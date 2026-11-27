@@ -29,11 +29,33 @@ You start a run from a skill's **Optimize** dialog. It asks for:
 
 The dialog fills in defaults from the server (`GET /api/skill-optimizations/defaults`).
 
+### What to improve, and cases it must pass
+
+Under the accounts and files section, the switch **Add what to improve and cases it must pass** is off by default; a run with it off works exactly as before. When it's on, **Start optimization** becomes **Next**, which opens a second page with **Back** and **Start optimization**. Start stays disabled until the page has a brief or at least one case.
+
+- **What should get better?** The skill's problems in plain sentences, typed or uploaded from a `.md` or `.txt` file. An uploaded file longer than the limit (8,000 characters) is refused with a message, and the text already there is kept. The task writer writes tasks, edge cases included, that test exactly these problems, and the optimiser gets the text on every call with the rule to fix the problems with real instructions, never by pasting the list into the skill. The judge never sees it: it grades against the reference answers and pass criteria.
+- **Cases it must pass.** **Add case** asks for a title, the request (the chat's first message), optional follow-up replies (each with a "When" note and the reply the simulated colleague sends) and the pass criteria, one per line. The replies are used in order, one per agent turn: a turn that ends gets the next reply as written; a question is answered with it as guidance. Once the replies are used up, the chat ends at the agent's next turn end (a question before that is still answered); a case with no replies ends at the agent's first turn end. So a case whose agent asks for a confirmation ("da") before it writes needs that reply added, or its chat ends before the write. Cases can be edited and removed. At most 10 cases per run. A case with a field over its limit (for example a pass criterion over 1,000 characters) is flagged in the list with the field and the limit, and Start stays disabled until it is edited or removed. If the run has cases but no test folder, the page notes "These cases run without files."
+- **Upload** a tests file in the `TESTE-GENERALE.md` format: `### Test <id>: <title>` headings, the prompt as the test's first block quote (with or without `**Prompt:**`, whatever the line before it says), replies as the block quotes after it, each after an instruction such as "When ... reply:" or "... send:", and `- [ ]` or `- [x]` pass items (ticks and the notes after an item, like "(yes, 17.11: ...)", are ignored). A block quote that follows another with only a blank line between continues it. Uploaded cases are checked against the same limits as typed ones. A test that continues another's chat ("same chat as A1", "same run as F2") is merged into that case: its replies become further turns and its pass items are added. In such a test, a first quote after a line ending "reply:" or "send:" is a reply. A test with neither a prompt nor such a link, or with no pass items, is skipped and listed with the reason. A sentence under a section heading, before its tests, of the form "Each passes only if ..." (or "Each test passes only if ...") is added as a pass item to every test in that section. Uploading a file again does not add its cases twice: a case with the same title and request as one already listed is left out. A file with no tests says "No tests found in that file."
+
+In the `TESTE-GENERALE.md` file, the merged case A1 + A2 has one reply (A2's change), but its last pass item is checked after "da": add a "da" reply after it in the editor, or the chat ends before the agent writes the row and the case can't pass.
+
+During the run:
+
+- The cases are saved with the run's settings. When the run starts, each becomes one of the run's tasks with `source` `must_pass` and its criteria as the reference. It is always checked with every edit, on top of the usual held-back tasks, and it is also in every training step's batch, so the optimiser sees the chat and the judge's reasons when a case fails. The final check on the test tasks and the end-of-epoch samples (the slow update and the meta skill) do not include the cases.
+- Each case chat gets its own fresh copy of the test folder, like every test chat.
+- The judge passes a case only if every criterion is met, and its rationale names any criterion that failed.
+- The task writer marks its edge cases, and they fill the held-back tasks first (only with the switch on).
+- **An edit that fails a case the original skill or the current best passed is rejected, whatever else it gains.** When the edit would be accepted on the other tasks (the broken cases left out), the case is first run once more with the edit, and the edit is rejected only if it fails again; an edit rejected for another reason is not re-run. A case whose chat could not be set up with the edit (no result) counts as failed, and is re-run the same way. The candidate's rejection reason names the cases. Passing a case the original failed counts as passing one more task.
+- The end-of-epoch slow update is normally written into the current and best skill whatever the scores. With must-pass cases, the slow-updated skill first runs the cases the original or best skill passed (with the same one re-run); if it still breaks one, the slow update is dropped and both skills stay as they were.
+- A case chat may take at least its number of replies plus 5 moves (the usual cap is 20).
+
+**Run again with this config** brings the brief and the cases back. The **Config** pop-up shows "What should get better" (cut to three lines; click it to see all of it) and the number of must-pass cases, and the runs list tags such a run with **Brief** and **N must-pass**. The runs list gets only the number of cases (`must_pass_count`); the run's own page loads the cases.
+
 The tasks are phrased the way a real user would ask, without restating the skill's rules. About a third are edge cases: missing information, an unclear request, another language, or something just outside the skill where the right move is to ask or say no.
 
 Click **START OPTIMIZATION**. An edit is accepted when it passes more of the held-back tasks than the current skill, or passes the same ones with a clearly better quality score (at least 0.05 higher on average). An edit that fails a held-back task the current skill passes is never accepted. If the skill isn't attached to the chosen agent, the run is rejected and you see the error.
 
-Runs are listed in the optimization runs table, showing **Status**, **Baseline** score, **Best** score, and **Δ hard**. Small tags next to the status show how a run was set up: **Soul+KB** when it used the soul and knowledge base, and one tag per account (for example **OneDrive**). The list keeps refreshing while any run is still going. Click a row to open the run page.
+Runs are listed in the optimization runs table, showing **Status**, **Baseline** score, **Best** score, and **Δ hard**. Small tags next to the status show how a run was set up: **Soul+KB** when it used the soul and knowledge base, **Brief** and **N must-pass** when it had them, and one tag per account (for example **OneDrive**). The list keeps refreshing while any run is still going. Click a row to open the run page.
 
 ## Run page
 
@@ -48,6 +70,12 @@ The run advances through these stages:
 `pending` → `preparing_workload` → `baseline_rollout` → `reflecting` → `candidate_rollout` → `gating` → `publishing_artifacts` → `completed`
 
 Terminal states are `completed`, `failed`, and `cancelled`.
+
+### When model calls fail
+
+Passing errors from the optimizer, judge or task writer (rate limits, timeouts, server errors) are retried with backoff; the optimizer waits up to about a minute and honours the provider's `Retry-After`. If the calls still fail, or the provider refuses them (for example a blocked or wrong API key), the run ends **Failed** with the provider's error message. It never ends as **Completed** after a failure like that.
+
+A failed run keeps the steps and candidates it recorded, and the best score found so far, so you can still inspect them on its run page. Its candidates can't be applied: fix the cause and use **Run again with this config**. A slow update or meta skill whose call fails for another reason than a key or permission problem (for example a prompt too long for the model) is skipped and the run goes on.
 
 ### Header
 
@@ -66,7 +94,7 @@ For the selected candidate:
 
 ## Applying the best candidate
 
-Click **APPLY BEST CANDIDATE** on a completed run. A confirmation dialog shows the diff of the best candidate against the baseline and warns:
+Click **APPLY BEST CANDIDATE** on a completed run. Failed and cancelled runs can't be applied; the API answers `409` for them. A confirmation dialog shows the diff of the best candidate against the baseline and warns:
 
 > This overwrites the live SKILL.md and republishes every agent that uses it.
 
@@ -76,10 +104,10 @@ Confirm to write the skill and republish the agents that use it. If you cancel, 
 
 | Method | Endpoint | Purpose |
 |---|---|---|
-| `POST` | `/api/skill-optimizations/runs` | Start a run |
-| `GET` | `/api/skill-optimizations/runs?project_id=&skill_id=` | List runs |
+| `POST` | `/api/skill-optimizations/runs` | Start a run (optional `brief` and `must_pass_cases`: `title`, `prompt`, `replies` of `when` and `text`, `criteria`; a blank reply or criterion is refused) |
+| `GET` | `/api/skill-optimizations/runs?project_id=&skill_id=` | List runs (each with `must_pass_count`; `must_pass_cases` is empty here) |
 | `GET` | `/api/skill-optimizations/runs/{runId}` | Run detail, including its settings (`run_config`, models, folder) |
-| `GET` | `/api/skill-optimizations/defaults` | The defaults a new run starts from |
+| `GET` | `/api/skill-optimizations/defaults` | The defaults a new run starts from, and `case_limits` (the most cases per run, replies and criteria per case, and the longest brief, title, request, reply, "When" note and criterion) |
 | `GET` | `/api/skill-optimizations/runs/{runId}/candidates` | Candidates |
 | `GET` | `/api/skill-optimizations/runs/{runId}/rollouts` | Rollouts |
 | `POST` | `/api/skill-optimizations/runs/{runId}/cancel` | Cancel |
