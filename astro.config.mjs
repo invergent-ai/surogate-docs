@@ -547,6 +547,19 @@ export default defineConfig({
           ],
         },
         {
+          // Synced from the engine repo's docs/ by scripts/sync-engine-docs.mjs; edit them there.
+          id: 'engine',
+          label: 'Surogate Engine',
+          link: '/engine/',
+          items: [
+            'engine',
+            ...[['Getting started', 'getting-started'], ['Examples and kits', 'examples'], ['Guides', 'guides'], ['Inference', 'inference'],
+              ['How it works', 'about'], ['Reference', 'reference'], ['Appendix', 'appendix']].map(([label, directory]) => ({
+              label, collapsed: directory !== 'getting-started' && directory !== 'examples', items: [{ autogenerate: { directory: `engine/${directory}` } }],
+            })),
+          ],
+        },
+        {
           id: 'superstar',
           label: 'Superstar',
           link: '/superstar/',

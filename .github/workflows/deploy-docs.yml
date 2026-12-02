@@ -5,6 +5,9 @@ on:
     branches:
       - main
   workflow_dispatch:
+  # The engine docs come from invergent-ai/surogate; rebuild daily so its edits reach the site.
+  schedule:
+    - cron: '30 4 * * *'
 
 permissions:
   contents: read
@@ -34,6 +37,20 @@ jobs:
 
       - name: Install dependencies
         run: npm ci
+
+      # The Surogate Engine section is the engine repo's docs/, synced at build time. The engine repo is public.
+      - name: Checkout the engine docs
+        uses: actions/checkout@v4
+        with:
+          repository: invergent-ai/surogate
+          path: engine-src
+          sparse-checkout: |
+            docs
+            examples
+          sparse-checkout-cone-mode: true
+
+      - name: Sync the engine docs
+        run: node scripts/sync-engine-docs.mjs engine-src && rm -rf engine-src
 
       # Structural rules only. The one-time migration corpus counts sit behind
       # --strict-counts and are deliberately NOT run here: they would fail the

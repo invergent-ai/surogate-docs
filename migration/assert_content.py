@@ -90,7 +90,7 @@ def main(strict_counts: bool) -> int:
                 continue
             if re.match(r'^#\s+\S', line):
                 fail(f'{p}:{i}: body H1 duplicates the frontmatter title')
-            if re.search(r'\]\([^)]*\.md[^)]*\)', line):
+            if re.search(r"\]\((?!https?:)[^)]*\.md[^)]*\)", line):
                 fail(f'{p}:{i}: unrewritten .md link - Astro ships this as a 404')
             if re.match(r'^\s*>\s*:::', line):
                 fail(f'{p}:{i}: blockquote-wrapped aside')
