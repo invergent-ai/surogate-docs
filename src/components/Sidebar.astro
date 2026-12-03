@@ -1,26 +1,40 @@
 ---
-// The sidebar: the product's name and mark, on Surogate Agents pages the
-// Work / Develop switch, then Starlight's page tree for the current track.
-// It replaces the topic list starlight-sidebar-topics would draw.
-import Default from '@astrojs/starlight/components/Sidebar.astro';
-import AgentsMark from './brand/AgentsMark.astro';
-import DmsMark from './brand/DmsMark.astro';
-import KeelMark from './brand/KeelMark.astro';
-import PortalMark from './brand/PortalMark.astro';
-import SuperstarMark from './brand/SuperstarMark.astro';
-import { PRODUCT_LABEL, TRACK_HOME, TRACK_LABEL, productFor, trackFor } from '../lib/product.mjs';
+// The sidebar: a product switcher (the current product's mark and name, opening onto all six), on Surogate Agents
+// pages the Work / Develop switch, then Starlight's page tree for the current track. It replaces the topic list
+// starlight-sidebar-topics would draw.
+import SidebarPersister from '@astrojs/starlight/components/SidebarPersister.astro';
+import MobileMenuFooter from './MobileMenuFooter.astro';
+import SidebarTree from './SidebarTree.astro';
+import ProductMark from './brand/ProductMark.astro';
+import { PRODUCTS, PRODUCT_HOME, PRODUCT_LABEL, PRODUCT_LINE, TRACK_HOME, TRACK_LABEL, productFor, trackFor } from '../lib/product.mjs';
 
-const { id } = Astro.locals.starlightRoute;
+const { id, sidebar } = Astro.locals.starlightRoute;
 const product = productFor(id);
 const track = trackFor(id);
 ---
 
 {
   product && (
-    <div class="product-head" data-docs="product-head">
-      {product === 'agents' ? <AgentsMark size={26} /> : product === 'keel' ? <KeelMark size={26} /> : product === 'dms' ? <DmsMark size={26} /> : product === 'portal' ? <PortalMark size={26} /> : <SuperstarMark size={26} />}
-      <span>{PRODUCT_LABEL[product]}</span>
-    </div>
+    <details class="switcher" data-docs="product-switcher">
+      <summary class="product-head" data-docs="product-head">
+        <ProductMark product={product} size={24} />
+        <span class="name">{PRODUCT_LABEL[product]}</span>
+        <svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="m7 10 5 5 5-5" />
+        </svg>
+      </summary>
+      <div class="menu">
+        {PRODUCTS.map((p) => (
+          <a href={PRODUCT_HOME[p]} aria-current={p === product ? 'page' : undefined}>
+            <ProductMark product={p} size={22} />
+            <span>
+              <strong>{PRODUCT_LABEL[p]}</strong>
+              <small>{PRODUCT_LINE[p]}</small>
+            </span>
+          </a>
+        ))}
+      </div>
+    </details>
   )
 }
 {
@@ -34,55 +48,128 @@ const track = trackFor(id);
     </div>
   )
 }
-<Default><slot /></Default>
+<SidebarPersister>
+  <SidebarTree sublist={sidebar} />
+</SidebarPersister>
+<div class="md:sl-hidden">
+  <MobileMenuFooter />
+</div>
+
+<script>
+  // Close the product menu on a click outside it or on Escape.
+  for (const menu of document.querySelectorAll<HTMLDetailsElement>('.switcher')) {
+    document.addEventListener('click', (e) => {
+      if (menu.open && !menu.contains(e.target as Node)) menu.open = false;
+    });
+    menu.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        menu.open = false;
+        menu.querySelector('summary')?.focus();
+      }
+    });
+  }
+</script>
 
 <style>
+  .switcher {
+    position: relative;
+  }
   .product-head {
     display: flex;
     align-items: center;
-    gap: 0.6rem;
-    margin-inline-start: 0.25rem;
-    font-size: 0.94rem;
-    font-weight: 800;
+    gap: 0.65rem;
+    padding: 0.45rem 0.6rem;
+    border-radius: var(--d-r-sm);
+    cursor: pointer;
+    list-style: none;
+    font-size: 0.92rem;
+    font-weight: 650;
+    color: var(--d-ink);
+    transition: border-color 0.15s;
+  }
+  .product-head::-webkit-details-marker {
+    display: none;
+  }
+  .product-head:hover {
+    background: var(--d-raised);
+  }
+  .name {
+    flex: 1 1 auto;
+  }
+  .chev {
+    color: var(--d-muted);
+    transition: transform 0.15s;
+  }
+  .switcher[open] .chev {
+    transform: rotate(180deg);
+  }
+  .menu {
+    position: absolute;
+    z-index: 20;
+    top: calc(100% + 6px);
+    left: 0;
+    right: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 6px;
+    background: var(--d-bg);
+    border: 1px solid var(--d-cardline);
+    border-radius: var(--d-r);
+    box-shadow: var(--d-shadow);
+  }
+  .menu a {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.65rem;
+    padding: 0.55rem 0.6rem;
+    border-radius: var(--d-r-sm);
+    text-decoration: none;
+    color: var(--d-text);
+  }
+  .menu a:hover,
+  .menu a[aria-current='page'] {
+    background: var(--d-raised);
+  }
+  .menu strong {
+    display: block;
+    font-size: 0.86rem;
+    font-weight: 600;
     color: var(--d-ink);
   }
+  .menu small {
+    display: block;
+    font-size: 0.76rem;
+    line-height: 1.4;
+    color: var(--d-muted);
+  }
+
   .track-switch {
     display: flex;
+    gap: 2px;
+    padding: 3px;
+    background: var(--d-raised);
+    border-radius: var(--d-r);
   }
   .track-switch a {
     flex: 1 1 0;
     text-align: center;
-    padding: 0.6rem 0;
+    padding: 0.42rem 0;
     font-size: 0.82rem;
-    font-weight: 600;
+    font-weight: 500;
     text-decoration: none;
+    color: var(--d-muted);
+    border-radius: 7px;
+    transition: color 0.15s, background 0.15s;
+  }
+  .track-switch a:hover {
     color: var(--d-ink);
-    background: var(--d-surface);
-    border: 1px solid var(--d-cardline);
   }
   .track-switch a[aria-current='page'] {
-    background: var(--d-mark);
-    color: var(--d-markink);
-    border-color: var(--d-mark);
-    font-weight: 700;
-  }
-  .track-switch a:focus-visible {
-    outline: 2px solid var(--d-link);
-    outline-offset: 2px;
+    background: var(--d-bg);
+    color: var(--d-ink);
+    font-weight: 600;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08), 0 0 0 1px var(--d-cardline);
   }
 
-  /* Starlight's page tree, as in the mockup: one size for every entry, the current page barred. */
-  :global(.sidebar-content ul a),
-  :global(.sidebar-content ul a.large),
-  :global(.sidebar-content ul .group-label .large) {
-    color: var(--d-text);
-    font-size: var(--sl-text-sm);
-    font-weight: 400;
-  }
-  :global(.sidebar-content ul a[aria-current='page']) {
-    background: var(--d-surface);
-    color: var(--d-ink);
-    font-weight: 700;
-    box-shadow: inset 3px 0 0 var(--d-bar);
-  }
 </style>

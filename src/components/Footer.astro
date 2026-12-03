@@ -1,9 +1,13 @@
 ---
-// Previous / next as two bordered boxes, then the slim site footer. The edit
-// link lives beside "On this page" on wide screens; below that, and on pages
-// without that list, it stays here.
+// Previous / next as two cards, then the site footer: the lockup and its line, the products with their marks,
+// resources and community, and the copyright row. The edit link lives beside "On this page" on wide screens; below
+// that, and on pages without that list, it stays here.
 import EditLink from '@astrojs/starlight/components/EditLink.astro';
 import Pagination from '@astrojs/starlight/components/Pagination.astro';
+import ProductMark from './brand/ProductMark.astro';
+import logoBlack from '../assets/surogate-black.svg';
+import logoWhite from '../assets/surogate-white.svg';
+import { PRODUCTS, PRODUCT_HOME, PRODUCT_SHORT } from '../lib/product.mjs';
 
 const { toc, entry } = Astro.locals.starlightRoute;
 const showEdit = !toc && entry.data.template !== 'splash';
@@ -14,12 +18,44 @@ const showEdit = !toc && entry.data.template !== 'splash';
   {toc && <div class="meta lg:sl-hidden" data-docs="edit-link-footer"><EditLink /></div>}
   <Pagination />
   <div class="site-footer" data-docs="site-footer">
-    <span><strong>Surogate</strong> © 2026</span>
-    <span class="links">
-      <a href="https://surogate.ai">surogate.ai</a>
-      <a href="https://discord.gg/eVTq93BrQ4">Discord</a>
-      <a href="https://github.com/invergent-ai/surogate">GitHub</a>
-    </span>
+    <div class="top">
+      <div class="brand">
+        <img class="logo light" src={logoBlack.src} alt="Surogate" width="96" height="31" />
+        <img class="logo dark" src={logoWhite.src} alt="" width="96" height="32" />
+        <p>Run your own model, on your own infrastructure.</p>
+      </div>
+      <nav class="cols" aria-label="Footer">
+        <div>
+          <p class="h">Products</p>
+          {
+            PRODUCTS.map((p) => (
+              <a href={PRODUCT_HOME[p]}>
+                <ProductMark product={p} size={16} />
+                {PRODUCT_SHORT[p]}
+              </a>
+            ))
+          }
+        </div>
+        <div>
+          <p class="h">Resources</p>
+          <a href="/work/whats-new/">What's new</a>
+          <a href="/engine/examples/kits/">GRPO kits</a>
+          <a href="https://surogate.ai">surogate.ai</a>
+          <a href="https://ops.surogate.ai">Sign in</a>
+        </div>
+        <div>
+          <p class="h">Community</p>
+          <a href="https://discord.gg/eVTq93BrQ4">Discord</a>
+          <a href="https://github.com/invergent-ai/surogate">GitHub</a>
+          <a href="https://huggingface.co/surogate">Hugging Face</a>
+          <a href="mailto:surogate@invergent.ai">Email us</a>
+        </div>
+      </nav>
+    </div>
+    <div class="bottom">
+      <span>© 2026 Invergent</span>
+      <a class="up" href="#_top">Back to top ↑</a>
+    </div>
   </div>
 </footer>
 
@@ -28,52 +64,119 @@ const showEdit = !toc && entry.data.template !== 'splash';
     display: flex;
     flex-direction: column;
     gap: 2.5rem;
-    margin-top: 3rem;
+    margin-top: 4rem;
   }
   .meta :global(a) {
     font-size: 0.82rem;
-    color: var(--d-link);
+    color: var(--d-muted);
+  }
+  .docs-footer :global(.pagination-links) {
+    gap: 0.75rem;
   }
   .docs-footer :global(.pagination-links a) {
-    border: 1px solid var(--d-line);
+    border: 1px solid var(--d-cardline);
+    border-radius: 14px;
     box-shadow: none;
-    padding: 1rem 1.2rem;
-    color: var(--d-text);
-    font-size: 0.76rem;
+    padding: 0.95rem 1.15rem;
+    color: var(--d-muted);
+    font-size: 0.78rem;
+    transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
   }
   .docs-footer :global(.pagination-links a:hover) {
     border-color: var(--d-ink);
   }
   .docs-footer :global(.pagination-links svg) {
-    display: none;
+    color: var(--d-accent);
   }
   .docs-footer :global(.pagination-links .link-title) {
-    font-size: 1.06rem;
-    font-weight: 800;
+    font-size: 1rem;
+    font-weight: 600;
     color: var(--d-ink);
   }
   .site-footer {
     display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    padding: 2.5rem 0 1.25rem;
+    border-top: 1px solid var(--d-line);
+    color: var(--d-muted);
+    font-size: 0.85rem;
+  }
+  .top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 2rem 3rem;
+  }
+  .brand {
+    max-width: 17rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  .brand p {
+    margin: 0;
+    line-height: 1.55;
+  }
+  .logo {
+    height: 24px;
+    width: auto;
+    display: block;
+    margin: 0;
+    align-self: flex-start;
+  }
+  .logo.dark,
+  :global([data-theme='dark']) .logo.light {
+    display: none;
+  }
+  :global([data-theme='dark']) .logo.dark {
+    display: block;
+  }
+  .cols {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem 3.5rem;
+  }
+  .cols > div {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    margin: 0;
+  }
+  .h {
+    margin: 0 0 0.25rem;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--d-ink);
+  }
+  .cols a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0;
+    color: var(--d-muted);
+    text-decoration: none;
+    transition: color 0.15s;
+  }
+  .cols a:hover {
+    color: var(--d-ink);
+  }
+  .bottom {
+    display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
     gap: 0.75rem;
-    padding: 1.4rem 1.6rem;
-    background: #1a0a1c;
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    color: rgba(255, 255, 255, 0.7);
-    font-size: 0.82rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--d-line);
+    font-size: 0.8rem;
   }
-  .site-footer strong {
-    color: #ffffff;
+  .up {
+    color: var(--d-muted);
+    text-decoration: none;
   }
-  .links {
-    display: flex;
-    gap: 1.4rem;
-  }
-  .links a {
-    color: inherit;
-  }
-  .links a:hover {
-    color: #ffffff;
+  .up:hover {
+    color: var(--d-ink);
   }
 </style>

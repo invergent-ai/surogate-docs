@@ -75,7 +75,7 @@ export default defineConfig({
   integrations: [
     starlight({
       title: 'Surogate Docs',
-      description: 'Guides, tutorials and reference for Surogate Agents, Surogate Keel, Surogate DMS and Surogate Portal.',
+      description: 'Guides, tutorials and reference for Surogate Agents, Surogate Keel, Surogate DMS, Surogate Portal, Superstar and Surogate Engine.',
       logo: {
         light: './src/assets/logo-black.svg',
         dark: './src/assets/logo-white.svg',
@@ -106,7 +106,7 @@ export default defineConfig({
         defaultProps: { frame: 'code' },
         plugins: [languageStrip()],
         styleOverrides: {
-          borderRadius: '0',
+          borderRadius: '10px',
           borderColor: 'var(--d-line)',
           codeBackground: 'var(--d-codebg)',
           codeFontFamily: "'JetBrains Mono', ui-monospace, monospace",
@@ -118,7 +118,7 @@ export default defineConfig({
             editorActiveTabForeground: 'rgba(255, 255, 255, 0.6)',
             editorActiveTabIndicatorTopColor: 'transparent',
             editorActiveTabIndicatorBottomColor: 'transparent',
-            editorTabBarBorderBottomColor: 'rgba(255, 255, 255, 0.12)',
+            editorTabBarBorderBottomColor: 'rgba(255, 255, 255, 0.08)',
           },
         },
       },
@@ -640,7 +640,7 @@ export default defineConfig({
           tag: 'meta',
           attrs: {
             name: 'twitter:description',
-            content: 'Guides, tutorials and reference for Surogate Agents, Surogate Keel, Surogate DMS and Surogate Portal.',
+            content: 'Guides, tutorials and reference for Surogate Agents, Surogate Keel, Surogate DMS, Surogate Portal, Superstar and Surogate Engine.',
           },
         },
         {

@@ -16,26 +16,43 @@ const { editUrl, toc } = Astro.locals.starlightRoute;
 
 <style>
   .edit {
-    padding: 0 var(--sl-sidebar-pad-x) 1rem;
+    padding: 0.25rem var(--sl-sidebar-pad-x) 1rem;
   }
   .edit a {
-    font-size: 0.82rem;
-    font-weight: 600;
-    color: var(--d-link);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--d-muted);
+    text-decoration: none;
   }
-  :global(.right-sidebar-panel h2) {
-    font-size: 0.76rem;
-    font-weight: 700;
+  .edit a:hover {
     color: var(--d-ink);
   }
+  .edit a::before {
+    content: '✎';
+  }
+  :global(.right-sidebar-panel h2) {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--d-muted);
+  }
   :global(.right-sidebar-panel starlight-toc a) {
-    color: var(--d-text);
-    border-inline-start: 2px solid var(--d-line);
-    padding-inline-start: 0.7rem;
+    color: var(--d-muted);
+    font-size: 0.82rem;
+    border-inline-start: 1px solid var(--d-line);
+    padding-inline-start: 0.8rem;
+    transition: color 0.12s;
+  }
+  :global(.right-sidebar-panel starlight-toc a:hover) {
+    color: var(--d-ink);
   }
   :global(.right-sidebar-panel starlight-toc a[aria-current='true']) {
     color: var(--d-ink);
-    font-weight: 700;
-    border-inline-start-color: var(--d-bar);
+    font-weight: 600;
+    border-inline-start: 2px solid var(--d-accent);
   }
 </style>

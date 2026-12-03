@@ -1,36 +1,38 @@
 ---
-// The nav bar, the same aubergine bar as surogate.ai in both themes: the docs
-// wordmark, the five products, search (surogate.ai on the home page, whose hero
-// carries the big search field), the theme switch and Sign in.
+// The nav bar, as on surogate.ai: the Surogate lockup with a "Docs" tag, the six products as tabs by short name, search,
+// the theme switch and Sign in. The bar is translucent over the page (custom.css), in both themes.
 import Search from '@astrojs/starlight/components/Search.astro';
 import ThemeToggle from './ThemeToggle.astro';
-import { PRODUCT_HOME, PRODUCT_LABEL, productFor } from '../lib/product.mjs';
+import logoBlack from '../assets/surogate-black.svg';
+import logoWhite from '../assets/surogate-white.svg';
+import { PRODUCTS, PRODUCT_HOME, PRODUCT_LABEL, PRODUCT_SHORT, productFor } from '../lib/product.mjs';
 
 const { id, hasSidebar } = Astro.locals.starlightRoute;
 const current = productFor(id);
-// Only the home page swaps search for a surogate.ai link: its hero holds the big search field.
-const isHome = id === '';
 ---
 
 <div class="docs-header" data-docs="header" data-has-menu={String(hasSidebar)}>
-  <a class="wordmark" href="/">
-    <span class="name">Surogate</span><span class="docs">Docs</span>
+  <a class="wordmark" href="/" aria-label="Surogate Docs, home">
+    <img class="logo light" src={logoBlack.src} alt="Surogate" width="96" height="31" />
+    <img class="logo dark" src={logoWhite.src} alt="" width="96" height="32" />
+    <span class="tag">Docs</span>
   </a>
-  <div class="products">
+  <nav class="products" aria-label="Products">
     {
-      (['agents', 'keel', 'dms', 'portal', 'superstar', 'engine'] as const).map((product) => (
+      PRODUCTS.map((product) => (
         <a
           data-docs="product-link"
           href={PRODUCT_HOME[product]}
+          title={PRODUCT_LABEL[product]}
           aria-current={product === current ? 'page' : undefined}
-        >{PRODUCT_LABEL[product]}</a>
+        >{PRODUCT_SHORT[product]}</a>
       ))
     }
-  </div>
+  </nav>
   <div class="tools">
-    {isHome ? <a class="site-link" href="https://surogate.ai">surogate.ai</a> : <Search />}
+    <Search />
     <ThemeToggle />
-    <a class="sign-in" href="https://ops.surogate.ai">Sign in</a>
+    <a class="sign-in" href="https://ops.surogate.ai">Sign in<span aria-hidden="true">→</span></a>
   </div>
 </div>
 
@@ -38,123 +40,146 @@ const isHome = id === '';
   .docs-header {
     display: flex;
     align-items: center;
-    gap: 2rem;
+    gap: 1.75rem;
     height: 100%;
-    color: #ffffff;
+    color: var(--d-ink);
   }
   .wordmark {
     display: inline-flex;
-    align-items: baseline;
+    align-items: center;
     gap: 0.6rem;
-    color: #ffffff;
     text-decoration: none;
-    white-space: nowrap;
+    flex: 0 0 auto;
   }
-  .name {
-    font-weight: 800;
-    font-size: 1.18rem;
-    letter-spacing: -0.02em;
+  .logo {
+    height: 26px;
+    width: auto;
+    display: block;
   }
-  .docs {
+  .logo.dark,
+  :global([data-theme='dark']) .logo.light {
+    display: none;
+  }
+  :global([data-theme='dark']) .logo.dark {
+    display: block;
+  }
+  .tag {
+    font-size: 0.72rem;
     font-weight: 600;
-    font-size: 0.88rem;
-    color: rgba(255, 255, 255, 0.7);
+    letter-spacing: 0.02em;
+    color: var(--d-muted);
+    border: 1px solid var(--d-cardline);
+    border-radius: 999px;
+    padding: 0.12rem 0.5rem;
   }
   .products {
     display: flex;
-    gap: 1.4rem;
+    align-items: center;
+    gap: 0.15rem;
     flex: 1 1 auto;
+    min-width: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
   }
-  .products a,
-  .site-link {
-    color: rgba(255, 255, 255, 0.82);
+  .products a {
+    position: relative;
+    color: var(--d-muted);
     text-decoration: none;
     font-size: 0.88rem;
-    padding: 0.7rem 0;
+    font-weight: 500;
+    padding: 0.4rem 0.75rem;
+    border-radius: var(--d-r-sm);
     white-space: nowrap;
+    transition: color 0.15s, background 0.15s;
+  }
+  .products a:hover {
+    color: var(--d-ink);
+    background: var(--d-raised);
   }
   .products a[aria-current='page'] {
-    color: #ffffff;
-    font-weight: 700;
+    color: var(--d-ink);
+    font-weight: 600;
   }
-  .products a:hover,
-  .site-link:hover {
-    color: #ffffff;
+  .products a[aria-current='page']::after {
+    content: '';
+    position: absolute;
+    left: 0.65rem;
+    right: 0.65rem;
+    bottom: -0.95rem;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--d-accent);
   }
   .tools {
     display: flex;
     align-items: center;
-    gap: 1rem;
+    gap: 0.6rem;
     margin-inline-start: auto;
+    flex: 0 0 auto;
   }
   .sign-in {
     display: inline-flex;
     align-items: center;
-    min-height: 40px;
-    padding: 0 1rem;
-    background: #ffaf10;
-    color: #2a102d;
+    gap: 0.4rem;
+    height: 36px;
+    padding: 0 0.95rem;
+    background: var(--d-mark);
+    color: var(--d-markink);
+    border-radius: var(--d-r-sm);
     text-decoration: none;
     font-weight: 600;
-    font-size: 0.88rem;
+    font-size: 0.84rem;
     white-space: nowrap;
+    transition: opacity 0.15s;
   }
-  .docs-header a:focus-visible {
-    outline: 2px solid #ffaf10;
-    outline-offset: 2px;
+  .sign-in span {
+    color: var(--d-accent);
+  }
+  .sign-in:hover {
+    opacity: 0.88;
   }
 
-  /* Starlight's search button, as the mockup's compact field. */
+  /* Starlight's search button, as a pill with its shortcut. */
   .tools :global(button[data-open-modal]) {
-    min-width: 240px;
-    height: 40px;
-    background: rgba(255, 255, 255, 0.1);
-    border: 0;
-    color: rgba(255, 255, 255, 0.75);
-    font-size: 0.82rem;
-    padding: 0 0.7rem;
-    gap: 0.6rem;
+    min-width: 220px;
+    height: 36px;
+    background: var(--d-soft);
+    border: 1px solid var(--d-cardline);
+    border-radius: 999px;
+    color: var(--d-muted);
+    font-size: 0.84rem;
+    padding: 0 0.5rem 0 0.85rem;
+    gap: 0.55rem;
+    transition: border-color 0.15s;
   }
-  .tools :global(button[data-open-modal] kbd) {
-    background: transparent;
-    border: 1px solid rgba(255, 255, 255, 0.3);
-    color: rgba(255, 255, 255, 0.75);
+  .tools :global(button[data-open-modal]:hover) {
+    border-color: var(--d-muted);
+    color: var(--d-ink);
   }
 
-  /* Three products and the search field crowd the bar between 800 and 1024 px: the field shrinks to its content. */
-  @media (max-width: 64rem) {
+  @media (max-width: 80rem) {
+    .tools :global(button[data-open-modal]) {
+      min-width: 0;
+    }
+  }
+  @media (max-width: 68rem) {
     .docs-header {
       gap: 1rem;
     }
-    .products {
-      gap: 0.8rem;
-    }
     .products a {
-      font-size: 0.82rem;
-    }
-    .tools {
-      gap: 0.6rem;
-    }
-    .sign-in {
-      padding: 0 0.8rem;
-    }
-    .tools :global(button[data-open-modal]) {
-      min-width: 0;
+      font-size: 0.8rem;
+      padding: 0.4rem 0.45rem;
     }
   }
 
   /* On phones the products and Sign in move to the menu; pages without a menu keep Sign in. */
   @media (max-width: 50rem) {
     .products,
-    .site-link,
     [data-has-menu='true'] .sign-in {
       display: none;
     }
-    .docs-header {
-      gap: 1rem;
-    }
-    .tools :global(button[data-open-modal]) {
-      min-width: 0;
+    .tag {
+      display: none;
     }
   }
 </style>

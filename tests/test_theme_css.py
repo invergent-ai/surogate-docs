@@ -11,7 +11,7 @@ def built_css():
 class ThemeCss(unittest.TestCase):
     def test_both_token_sets_ship(self):
         css = built_css().replace(' ', '').lower()
-        for value in ('--d-bg:#fff', '--d-bg:#1a0a1c', '--d-link:#9b1f61', '--d-link:#ffaf10', '--d-mark:#ffe845'):
+        for value in ('--d-bg:#fff', '--d-bg:#0a0a0b', '--d-link:#b45309', '--d-link:#ffaf10', '--d-accent:#ffaf10'):
             self.assertIn(value, css)
 
     def test_old_green_is_gone(self):

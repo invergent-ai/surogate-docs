@@ -19,30 +19,41 @@
   .inner {
     max-width: 1200px;
     margin: 0 auto;
-    padding: 48px 24px;
+    padding: 56px 24px;
     display: flex;
     flex-wrap: wrap;
-    gap: 16px 40px;
     align-items: center;
     justify-content: space-between;
+    gap: 16px 40px;
   }
   p {
     margin: 0;
-    font-size: 1rem;
-    line-height: 1.6;
+    font-size: 1.02rem;
     color: var(--d-text);
   }
   strong {
     color: var(--d-ink);
+    font-weight: 650;
   }
   .links {
     display: flex;
-    flex-wrap: wrap;
-    gap: 8px 28px;
+    gap: 10px;
+  }
+  .links {
+    gap: 24px;
   }
   .links a {
-    font-size: 0.94rem;
-    font-weight: 700;
-    color: var(--d-link);
+    color: var(--d-ink);
+    font-weight: 500;
+    font-size: 0.92rem;
+    text-decoration: none;
+  }
+  .links a::after {
+    content: ' →';
+    color: var(--d-accent);
+  }
+  .links a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
   }
 </style>

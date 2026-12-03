@@ -1,76 +1,35 @@
 ---
-// The five products, two by two, each with its mark, its line, a small drawing
-// and the way in.
-import AgentsMark from '../brand/AgentsMark.astro';
-import DmsMark from '../brand/DmsMark.astro';
-import KeelMark from '../brand/KeelMark.astro';
-import PortalMark from '../brand/PortalMark.astro';
-import SuperstarMark from '../brand/SuperstarMark.astro';
-import MiniAgents from './MiniAgents.astro';
-import MiniDms from './MiniDms.astro';
-import MiniKeel from './MiniKeel.astro';
-import MiniPortal from './MiniPortal.astro';
-import MiniSuperstar from './MiniSuperstar.astro';
+// The six products in a 3 × 2 grid divided by hairlines: each cell its logo, name, line, and two ways in.
+import ProductMark from '../brand/ProductMark.astro';
+import { PRODUCTS, PRODUCT_HOME, PRODUCT_LABEL, PRODUCT_LINE, PRODUCT_QUICKSTART } from '../../lib/product.mjs';
 ---
 
 <section class="band not-content">
   <div class="inner">
     <div class="intro">
-      <h2>Five products, built to work together.</h2>
+      <h2>Six products, built to work together.</h2>
       <p>
         Surogate Agents is where you build and run agents: each one has its own computer, browser and files, and works
-        with your skills and knowledge. Surogate Keel runs your business processes, with agents, people and systems each doing
-        their step. Surogate DMS keeps an institution's documents: filing, finding, signing, retention and handover to
-        the archive. Surogate Portal runs an institution's websites and portals, with the people and the access behind them.
-        Superstar is where a sales and marketing team works with its agents: they research and draft, and a person sends.
+        with your skills and knowledge. Surogate Engine trains and serves the models underneath, on your own GPUs.
+        Surogate Keel runs your business processes, with agents, people and systems each doing their step. Surogate DMS
+        keeps an institution's documents, and Surogate Portal runs its websites and portals. Superstar is where a sales
+        and marketing team works with its agents.
       </p>
     </div>
-    <div class="cards">
-      <article class="card" data-docs="product-card">
-        <div class="head"><AgentsMark size={48} /><h3>Surogate Agents</h3></div>
-        <p>Run agents for your team, or build and train them.</p>
-        <div class="drawing"><MiniAgents /></div>
-        <div class="actions">
-          <a class="button" href="/work/">Open the Agents docs</a>
-          <a class="link" href="/work/quickstart/">Quickstart</a>
-        </div>
-      </article>
-      <article class="card" data-docs="product-card">
-        <div class="head"><KeelMark size={48} /><h3>Surogate Keel</h3></div>
-        <p>Design processes in Keel Builder, and work the cases in the business app.</p>
-        <div class="drawing"><MiniKeel /></div>
-        <div class="actions">
-          <a class="button" href="/keel/">Open the Surogate Keel docs</a>
-          <a class="link" href="/keel/quickstart/">Quickstart</a>
-        </div>
-      </article>
-      <article class="card" data-docs="product-card">
-        <div class="head"><DmsMark size={48} /><h3>Surogate DMS</h3></div>
-        <p>Keep your institution's documents, from the first upload to the archive.</p>
-        <div class="drawing"><MiniDms /></div>
-        <div class="actions">
-          <a class="button" href="/dms/">Open the DMS docs</a>
-          <a class="link" href="/dms/quickstart/">Quickstart</a>
-        </div>
-      </article>
-      <article class="card" data-docs="product-card">
-        <div class="head"><PortalMark size={48} /><h3>Surogate Portal</h3></div>
-        <p>Run your portals, and the people and sign-in behind them, from one console.</p>
-        <div class="drawing"><MiniPortal /></div>
-        <div class="actions">
-          <a class="button" href="/portal/">Open the Portal docs</a>
-          <a class="link" href="/portal/quickstart/">Quickstart</a>
-        </div>
-      </article>
-      <article class="card" data-docs="product-card">
-        <div class="head"><SuperstarMark size={48} /><h3>Superstar</h3></div>
-        <p>Sell and market with a crew of agents that research and draft, while your team sends.</p>
-        <div class="drawing"><MiniSuperstar /></div>
-        <div class="actions">
-          <a class="button" href="/superstar/">Open the Superstar docs</a>
-          <a class="link" href="/superstar/quickstart/">Quickstart</a>
-        </div>
-      </article>
+    <div class="grid">
+      {
+        PRODUCTS.map((p) => (
+          <article class="cell" data-docs="product-card">
+            <ProductMark product={p} size={34} />
+            <h3><a href={PRODUCT_HOME[p]}>{PRODUCT_LABEL[p]}</a></h3>
+            <p>{PRODUCT_LINE[p]}</p>
+            <div class="actions">
+              <a href={PRODUCT_HOME[p]}>Docs<span aria-hidden="true">→</span></a>
+              <a href={PRODUCT_QUICKSTART[p]}>Quickstart<span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+        ))
+      }
     </div>
   </div>
 </section>
@@ -82,98 +41,116 @@ import MiniSuperstar from './MiniSuperstar.astro';
   .inner {
     max-width: 1200px;
     margin: 0 auto;
-    padding: 88px 24px;
+    padding: 104px 24px;
     display: flex;
     flex-direction: column;
-    gap: 40px;
+    gap: 56px;
   }
   .intro {
     display: flex;
     flex-direction: column;
-    gap: 14px;
-    max-width: 820px;
+    gap: 16px;
+    max-width: 760px;
   }
   h2 {
     margin: 0;
-    font-size: clamp(1.76rem, 3.4vw, 2.47rem);
-    line-height: 1.1;
-    letter-spacing: -0.025em;
-    font-weight: 800;
+    font-size: clamp(1.9rem, 3.4vw, 2.6rem);
+    line-height: 1.08;
+    letter-spacing: -0.04em;
+    font-weight: 600;
     color: var(--d-ink);
   }
   .intro p {
     margin: 0;
-    font-size: 1.12rem;
-    line-height: 1.6;
-    color: var(--d-text);
+    font-size: 1.05rem;
+    line-height: 1.65;
+    color: var(--d-muted);
   }
-  .cards {
+  .grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr));
-    gap: 24px;
-    align-items: stretch;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-top: 1px solid var(--d-line);
   }
-  .card {
+  .cell {
     min-width: 0;
-    background: var(--d-surface);
-    border: 1px solid var(--d-line);
-    border-top: 4px solid var(--d-rule);
-    padding: 36px;
     display: flex;
     flex-direction: column;
-    gap: 18px;
+    gap: 12px;
+    padding: 36px 32px 36px 0;
+    border-bottom: 1px solid var(--d-line);
   }
-  .head {
-    display: flex;
-    align-items: center;
-    gap: 16px;
+  .cell:not(:nth-child(3n + 1)) {
+    padding-left: 32px;
+    border-left: 1px solid var(--d-line);
+  }
+  .cell :global(.logo) {
+    margin-bottom: 8px;
   }
   h3 {
     margin: 0;
-    font-size: 1.65rem;
-    line-height: 1.1;
+    font-size: 1.15rem;
+    line-height: 1.25;
     letter-spacing: -0.02em;
-    font-weight: 800;
+    font-weight: 600;
+  }
+  h3 a {
     color: var(--d-ink);
+    text-decoration: none;
   }
-  .card > p {
+  h3 a:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--d-accent);
+    text-underline-offset: 4px;
+  }
+  .cell > p {
     margin: 0;
-    font-size: 1rem;
+    font-size: 0.94rem;
     line-height: 1.6;
-    color: var(--d-text);
-  }
-  .drawing {
-    padding: 12px 0 4px;
+    color: var(--d-muted);
   }
   .actions {
     margin-top: auto;
+    padding-top: 8px;
     display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 8px;
+    gap: 22px;
   }
-  .button {
+  .actions a {
     display: inline-flex;
     align-items: center;
-    min-height: 48px;
-    padding: 0 22px;
-    background: var(--d-mark);
-    color: var(--d-markink);
+    gap: 6px;
+    color: var(--d-ink);
+    font-size: 0.88rem;
+    font-weight: 500;
     text-decoration: none;
-    font-weight: 700;
-    font-size: 0.94rem;
   }
-  .link {
-    display: inline-flex;
-    align-items: center;
-    min-height: 48px;
-    padding: 0 4px;
-    color: var(--d-link);
-    font-weight: 700;
-    font-size: 0.94rem;
+  .actions span {
+    color: var(--d-accent);
+    transition: transform 0.15s;
   }
-  a:focus-visible {
-    outline: 2px solid var(--d-link);
-    outline-offset: 2px;
+  .actions a:hover span {
+    transform: translateX(3px);
+  }
+
+  @media (max-width: 64rem) {
+    .grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .cell:not(:nth-child(3n + 1)) {
+      padding-left: 0;
+      border-left: 0;
+    }
+    .cell:nth-child(2n) {
+      padding-left: 28px;
+      border-left: 1px solid var(--d-line);
+    }
+  }
+  @media (max-width: 42rem) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+    .cell:nth-child(2n) {
+      padding-left: 0;
+      border-left: 0;
+    }
   }
 </style>
