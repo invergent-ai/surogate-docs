@@ -1,7 +1,7 @@
 // Which product and track a docs page belongs to, from its Starlight route id
 // ('work', 'work/channels/slack', 'keel/builder/rules', '' for the home page).
 
-/** Every product, in nav order. */
+/** Every product, in nav order. @type {Array<'agents' | 'engine' | 'keel' | 'dms' | 'portal' | 'superstar'>} */
 export const PRODUCTS = ['agents', 'engine', 'keel', 'dms', 'portal', 'superstar'];
 /** The name in the top bar and on chips. */
 export const PRODUCT_SHORT = { agents: 'Agents', engine: 'Engine', keel: 'Keel', dms: 'DMS', portal: 'Portal', superstar: 'Superstar' };
