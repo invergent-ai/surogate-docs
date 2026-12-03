@@ -122,6 +122,7 @@ export default defineConfig({
           },
         },
       },
+      lastUpdated: true,
       editLink: {
         baseUrl: 'https://github.com/invergent-ai/surogate-docs/edit/main/',
       },

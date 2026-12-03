@@ -3,6 +3,7 @@
 // resources and community, and the copyright row. The edit link lives beside "On this page" on wide screens; below
 // that, and on pages without that list, it stays here.
 import EditLink from '@astrojs/starlight/components/EditLink.astro';
+import LastUpdated from '@astrojs/starlight/components/LastUpdated.astro';
 import Pagination from '@astrojs/starlight/components/Pagination.astro';
 import ProductMark from './brand/ProductMark.astro';
 import logoBlack from '../assets/surogate-black.svg';
@@ -14,8 +15,11 @@ const showEdit = !toc && entry.data.template !== 'splash';
 ---
 
 <footer class="docs-footer">
-  {showEdit && <div class="meta"><EditLink /></div>}
-  {toc && <div class="meta lg:sl-hidden" data-docs="edit-link-footer"><EditLink /></div>}
+  <div class="meta">
+    <LastUpdated />
+    {showEdit && <EditLink />}
+    {toc && <span class="lg:sl-hidden" data-docs="edit-link-footer"><EditLink /></span>}
+  </div>
   <Pagination />
   <div class="site-footer" data-docs="site-footer">
     <div class="top">
@@ -65,6 +69,20 @@ const showEdit = !toc && entry.data.template !== 'splash';
     flex-direction: column;
     gap: 2.5rem;
     margin-top: 4rem;
+  }
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 1.5rem;
+    font-size: 0.82rem;
+    color: var(--d-muted);
+  }
+  .meta:empty {
+    display: none;
+  }
+  .meta :global(p) {
+    margin: 0;
   }
   .meta :global(a) {
     font-size: 0.82rem;

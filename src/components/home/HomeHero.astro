@@ -1,8 +1,9 @@
 ---
 // The home page hero (Starlight's Hero override), centred as on surogate.ai: the title, its tagline, the large
-// search field, and the six products as their logos and names. surogate.ai's thin arcs sit behind; nothing else.
+// search field, and the six products as their logos and names. surogate.ai's brand rings turn behind; nothing else.
 import Search from '@astrojs/starlight/components/Search.astro';
 import ProductMark from '../brand/ProductMark.astro';
+import Transit from '../brand/Transit.astro';
 import { PRODUCTS, PRODUCT_HOME, PRODUCT_LABEL, PRODUCT_SHORT } from '../../lib/product.mjs';
 
 const { entry } = Astro.locals.starlightRoute;
@@ -10,13 +11,7 @@ const tagline = entry.data.hero?.tagline;
 ---
 
 <section class="home-hero not-content">
-  <svg class="arcs" viewBox="0 0 600 600" aria-hidden="true">
-    <circle cx="420" cy="180" r="170"></circle>
-    <circle cx="470" cy="240" r="120"></circle>
-    <circle cx="380" cy="300" r="230"></circle>
-    <path class="amber" d="M240 112 A170 170 0 0 1 380 15"></path>
-    <path class="amber" d="M170 380 A230 230 0 0 1 172 210"></path>
-  </svg>
+  <div class="rings"><Transit /></div>
   <div class="inner">
     <h1 id="_top">{entry.data.title}</h1>
     {tagline && <p class="tagline">{tagline}</p>}
@@ -43,23 +38,18 @@ const tagline = entry.data.hero?.tagline;
     border-bottom: 1px solid var(--d-line);
     background: var(--d-bg);
   }
-  .arcs {
+  /* The rings, as on surogate.ai's hero: off the right edge, fading out before the centred copy and the lower edge. */
+  .rings {
     position: absolute;
-    right: -140px;
-    top: -80px;
-    width: 640px;
-    height: 640px;
+    right: -4%;
+    top: -38%;
+    width: 46%;
+    max-width: 640px;
     pointer-events: none;
-  }
-  .arcs circle,
-  .arcs path {
-    fill: none;
-    stroke: var(--d-cardline);
-    stroke-width: 1;
-  }
-  .arcs .amber {
-    stroke: var(--d-accent);
-    stroke-width: 2;
+    -webkit-mask-image: radial-gradient(70% 70% at 100% 35%, #000 45%, transparent 100%), linear-gradient(#000 55%, transparent 92%);
+    mask-image: radial-gradient(70% 70% at 100% 35%, #000 45%, transparent 100%), linear-gradient(#000 55%, transparent 92%);
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
   }
   .inner {
     position: relative;
@@ -133,8 +123,8 @@ const tagline = entry.data.hero?.tagline;
     .inner {
       padding: 72px 20px 64px;
     }
-    .arcs {
-      opacity: 0.5;
+    .rings {
+      display: none;
     }
   }
 </style>
