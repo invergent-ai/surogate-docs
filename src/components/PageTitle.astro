@@ -1,7 +1,10 @@
 ---
-// The page title with a breadcrumb above it: the product, then for Surogate
-// Agents the track, then the page, ending early on a track's own home page.
-import { PRODUCT_HOME, PRODUCT_LABEL, TRACK_HOME, TRACK_LABEL, productFor, trackFor } from '../lib/product.mjs';
+// The page title. Above it, one row: the breadcrumb (the product, then for Surogate Agents the track, then the page)
+// and, on the right, the page's actions: copy it as Markdown, read it as Markdown, or hand it to ChatGPT or Claude.
+// The Markdown comes from src/pages/[...slug].md.ts.
+import Icon from './Icon.astro';
+import OptionFilter from './OptionFilter.astro';
+import { PRODUCT_HOME, PRODUCT_LABEL, PRODUCT_SHORT, TRACK_HOME, TRACK_LABEL, productFor, trackFor } from '../lib/product.mjs';
 
 const { id, entry } = Astro.locals.starlightRoute;
 const product = productFor(id);
@@ -12,44 +15,221 @@ if (product) {
   if (product === 'agents' && track) crumbs.push({ label: TRACK_LABEL[track], href: TRACK_HOME[track] });
   if (id !== track) crumbs.push({ label: entry.data.title });
 }
+const site = Astro.site ?? new URL('https://docs.surogate.ai');
+const md = `/${id}.md`;
+const ask = encodeURIComponent(`Read ${new URL(md, site).href} and answer my questions about it.`);
+const actions = [
+  { icon: 'ph:markdown-logo', label: 'View as Markdown', sub: 'This page as plain text', href: md },
+  { icon: 'ph:open-ai-logo', label: 'Open in ChatGPT', sub: 'Ask ChatGPT about this page', href: `https://chatgpt.com/?q=${ask}` },
+  { icon: 'ph:chat-circle-text', label: 'Open in Claude', sub: 'Ask Claude about this page', href: `https://claude.ai/new?q=${ask}` },
+];
 ---
 
+<div class="title-row">
+  {
+    crumbs.length > 0 && (
+      <nav class="breadcrumb" aria-label="Breadcrumb" data-docs="breadcrumb" data-pagefind-ignore="all">
+        {crumbs.map((crumb, i) => (
+          <>
+            {i > 0 && <span class="sep" aria-hidden="true">/</span>}
+            {crumb.href && i < crumbs.length - 1 ? <a href={crumb.href}>{crumb.label}</a> : <span>{crumb.label}</span>}
+          </>
+        ))}
+      </nav>
+    )
+  }
+  <page-actions data-pagefind-ignore="all" class="actions" data-docs="page-actions" data-md={md}>
+    <button type="button" class="copy">
+      <Icon name="ph:copy" size={15} class="i-copy" />
+      <Icon name="ph:check" size={15} class="i-done" />
+      <span class="copy-label">Copy page</span>
+    </button>
+    <details class="more">
+      <summary aria-label="More page actions"><Icon name="ph:caret-down" size={13} /></summary>
+      <div class="menu">
+        {
+          actions.map((a) => (
+            <a href={a.href} target={a.href.startsWith('http') ? '_blank' : undefined} rel="noopener">
+              <Icon name={a.icon} size={17} />
+              <span>
+                <strong>{a.label}</strong>
+                <small>{a.sub}</small>
+              </span>
+            </a>
+          ))
+        }
+      </div>
+    </details>
+  </page-actions>
+</div>
+<h1 id="_top">{entry.data.title}</h1>
 {
-  crumbs.length > 0 && (
-    <nav class="breadcrumb" aria-label="Breadcrumb" data-docs="breadcrumb">
-      {crumbs.map((crumb, i) => (
-        <>
-          {i > 0 && <span class="sep" aria-hidden="true">/</span>}
-          {crumb.href && i < crumbs.length - 1 ? <a href={crumb.href}>{crumb.label}</a> : <span>{crumb.label}</span>}
-        </>
-      ))}
-    </nav>
+  /* For search (src/components/Search.astro): the product to filter by, and the trail shown above each result. */
+  product && (
+    <>
+      <span hidden data-pagefind-filter="product">{PRODUCT_SHORT[product]}</span>
+      <span hidden data-pagefind-meta="trail">{crumbs.slice(0, -1).map((c) => c.label).join(' / ') || PRODUCT_LABEL[product]}</span>
+    </>
   )
 }
-<h1 id="_top">{entry.data.title}</h1>
+<OptionFilter />
+
+<script>
+  class PageActions extends HTMLElement {
+    connectedCallback() {
+      const button = this.querySelector<HTMLButtonElement>('.copy')!;
+      const label = this.querySelector('.copy-label')!;
+      const more = this.querySelector('details')!;
+      button.addEventListener('click', async () => {
+        try {
+          const text = await (await fetch(this.dataset.md!)).text();
+          await navigator.clipboard.writeText(text);
+          this.toggleAttribute('data-done', true);
+          label.textContent = 'Copied';
+          setTimeout(() => {
+            this.removeAttribute('data-done');
+            label.textContent = 'Copy page';
+          }, 1800);
+        } catch {
+          location.href = this.dataset.md!;
+        }
+      });
+      document.addEventListener('click', (e) => {
+        if (more.open && !more.contains(e.target as Node)) more.open = false;
+      });
+      more.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') more.open = false;
+      });
+    }
+  }
+  customElements.define('page-actions', PageActions);
+</script>
 
 <style>
+  .title-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1.5rem;
+    margin-top: 0.5rem;
+  }
   .breadcrumb {
     display: flex;
     flex-wrap: wrap;
-    align-items: baseline;
-    gap: 0.25rem 0.45rem;
-    margin-top: 1rem;
-    font-size: 0.82rem; /* 14px */
-    color: var(--d-text);
+    align-items: center;
+    gap: 0.25rem 0.5rem;
+    min-width: 0;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--d-muted);
   }
   .breadcrumb a {
-    color: var(--d-text);
+    color: var(--d-muted);
     text-decoration: none;
+    transition: color 0.15s;
   }
   .breadcrumb a:hover {
     color: var(--d-ink);
-    text-decoration: underline;
+  }
+  .breadcrumb span:last-child {
+    color: var(--d-text);
   }
   .sep {
-    opacity: 0.5;
+    opacity: 0.45;
   }
   h1 {
-    margin-top: 0.8rem;
+    margin-top: 0.6rem;
+  }
+
+  .actions {
+    position: relative;
+    display: inline-flex;
+    align-items: stretch;
+    margin-inline-start: auto;
+    flex: none;
+    border: 1px solid var(--d-cardline);
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 500;
+  }
+  .copy,
+  .more summary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    height: 30px;
+    background: none;
+    border: 0;
+    color: var(--d-text);
+    font: inherit;
+    cursor: pointer;
+    transition: color 0.15s;
+  }
+  .copy {
+    padding: 0 0.7rem 0 0.75rem;
+  }
+  .copy:hover,
+  .more summary:hover {
+    color: var(--d-ink);
+  }
+  .actions :global(.i-done),
+  .actions[data-done] :global(.i-copy) {
+    display: none;
+  }
+  .actions[data-done] :global(.i-done) {
+    display: inline-grid;
+    color: var(--d-accent);
+  }
+  .more summary {
+    list-style: none;
+    padding: 0 0.6rem 0 0.5rem;
+    border-inline-start: 1px solid var(--d-cardline);
+  }
+  .more summary::-webkit-details-marker {
+    display: none;
+  }
+  .more[open] summary :global(.sic) {
+    transform: rotate(180deg);
+  }
+  .menu {
+    position: absolute;
+    z-index: 30;
+    top: calc(100% + 6px);
+    right: 0;
+    width: 15.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 6px;
+    background: var(--d-bg);
+    border: 1px solid var(--d-cardline);
+    border-radius: var(--d-r);
+    box-shadow: var(--d-shadow);
+  }
+  .menu a {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.65rem;
+    padding: 0.5rem 0.55rem;
+    border-radius: var(--d-r-sm);
+    color: var(--d-text);
+    text-decoration: none;
+  }
+  .menu a:hover {
+    background: var(--d-raised);
+  }
+  .menu :global(.sic) {
+    margin-top: 2px;
+  }
+  .menu strong {
+    display: block;
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--d-ink);
+  }
+  .menu small {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--d-muted);
   }
 </style>

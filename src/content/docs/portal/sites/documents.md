@@ -3,114 +3,114 @@ title: Documents
 description: Connect the portal to Surogate DMS, show a DMS folder's documents or one document's versions in a page, and file new ones from it.
 ---
 
-Surogate DMS keeps the institution's documents. Connected, a page of the portal shows the documents of a DMS folder to the person signed in, as the DMS lets them see it, with a link to each in the DMS and a download.
+Surogate DMS keeps your institution's documents. Once you connect it, a portal page can show the documents in a DMS folder to whoever is signed in, as the DMS lets them see them, with a link to each document in the DMS and a download.
 
 ## What people see
 
-A person signed in sees, on a page of the portal, the documents of a DMS folder, or one document with its versions, as the DMS lets them see it. Each title opens the document in the DMS, and **Download** gets the file from the DMS. Where the DMS lets them, they also file a new document or a new version from the page. Visitors see a prompt to sign in. The sections below say what each widget shows, and what happens when the DMS does not answer.
+A person who is signed in sees, on a portal page, the documents in a DMS folder, or one document with its versions, exactly as the DMS lets them see it. Each title opens the document in the DMS, and **Download** gets the file from the DMS. Where the DMS allows it, they can also file a new document or a new version right from the page. Visitors are asked to sign in. The sections below explain what each widget shows, and what happens when the DMS does not answer.
 
 ## Connect the DMS
 
 The portal's configuration names your DMS. It gives:
 
 - The DMS's API address. Inside the same cluster, its service address works too.
-- The DMS's web app, where a document's link and its downloads go.
-- How long the portal waits for the DMS, from 1,000 to 10,000 ms; 3,000 when none is given.
-- The largest file a person can file from a page, from 1 to 5,120 megabytes; 100 when none is given. See [File documents from a page](#file-documents-from-a-page).
-- What the portal names the DMS as in its sign-ins. Give one only if the DMS's administrator set another.
-- The connector holding the DMS's key for its events; see [When something happens in the DMS](#when-something-happens-in-the-dms).
+- The DMS's web app, where a document's link and its downloads point.
+- How long the portal waits for the DMS, from 1,000 to 10,000 ms (3,000 by default).
+- The largest file a person can file from a page, from 1 to 5,120 megabytes (100 by default). See [File documents from a page](#file-documents-from-a-page).
+- The name the portal uses for the DMS when people sign in. Only set this if the DMS's administrator chose a different one.
+- The connector that holds the DMS's key for its events; see [When something happens in the DMS](#when-something-happens-in-the-dms).
 
-Set these under **Integrations → Documents (DMS)** in the console: see [Integrations](/portal/console/integrations/#documents-dms). Developers: see [Developer: Documents](/portal/developer/documents/#connect-the-dms-in-dmsyaml).
+You set these under **Integrations → Documents (DMS)** in the console: see [Integrations](/portal/console/integrations/#documents-dms). Developers: see [Developer: Documents](/portal/developer/documents/#connect-the-dms-in-dmsyaml).
 
-The DMS must trust the portal. Its administrator adds the portal's **issuer** and the address of its keys, both shown on the Documents (DMS) page under **What it needs from the portal**, to the DMS's trusted portals. The DMS then finds each person among its people by their email: the email they have in the portal must be the one they have in the DMS.
+The DMS also has to trust the portal. Its administrator adds the portal's **issuer** and the address of its keys to the DMS's trusted portals; you find both on the Documents (DMS) page under **What it needs from the portal**. The DMS then matches each person to its own people by email, so the email someone has in the portal must be the same one they have in the DMS.
 
 ## Show a folder
 
-The portal's documents widget is placed on a page. On [Pages](/portal/console/pages/#the-portals-widgets), add **Documents** with **Add a widget…**. Until the portal is connected to a DMS, the widget is listed as **needs a DMS** and cannot be added. Developers: see [Developer: Documents](/portal/developer/documents/#a-folder-on-a-page).
+The portal's documents widget goes on a page. On [Pages](/portal/console/pages/#the-portals-widgets), add **Documents** with **Add a widget…**. Until the portal is connected to a DMS, the widget is listed as **needs a DMS** and cannot be added. Developers: see [Developer: Documents](/portal/developer/documents/#a-folder-on-a-page).
 
-Set in its row:
+Set these in its row:
 
-- **DMS folder id**: the DMS folder, by its id. It is required. Open the folder in the DMS and copy the id from its address;
-- **Documents shown**: how many documents it shows, 1 to 50; 10 when none is set;
-- **Order**: how they are sorted: **By title** (when none is chosen) or **Newest first**, the ones changed last first.
+- **DMS folder id**: the DMS folder, by its id. This is required. Open the folder in the DMS and copy the id from its address.
+- **Documents shown**: how many documents to show, from 1 to 50 (10 if you leave it empty).
+- **Order**: how they are sorted: **By title** (the default) or **Newest first**, which puts the most recently changed first.
 
-A person signed in sees the folder's documents they may see in the DMS, each with its state, version, file name, size and date. Each title opens the document in the DMS. Below the list, a link opens the folder in the DMS, saying how many more it holds.
+A person who is signed in sees the documents in the folder that they may see in the DMS, each with its state, version, file name, size and date. Each title opens the document in the DMS. Below the list, a link opens the folder in the DMS and says how many more documents it holds.
 
-- **Visitors** see a prompt to sign in.
-- **Someone the DMS does not know**, or has deactivated, sees that they have no access to the DMS.
-- **A folder they cannot read** shows no documents. A folder that is not there says so.
-- **When the DMS does not answer**, the rest of the page shows as usual, and the widget says the documents cannot be read now.
+- **Visitors** are asked to sign in.
+- **Someone the DMS does not know**, or has deactivated, is told they have no access to the DMS.
+- **A folder they cannot read** shows no documents. A folder that does not exist says so.
+- **When the DMS does not answer**, the rest of the page shows as usual, and the widget says the documents cannot be read right now.
 - **An administrator seeing the portal as someone else** does not see that person's documents.
 
-What a document holds, its fields and their values, is never shown in the portal. A page with the widget is never kept in a cache and shown to someone else. Placed on a portal that names no DMS, the widget is refused when the site's configuration is published.
+The contents of a document, its fields and their values, are never shown in the portal. A page with the widget is never cached and shown to someone else. If you place the widget on a portal that names no DMS, the site's configuration is refused when you publish it.
 
 ## File documents from a page
 
-A documents widget can also let people file a new document into its folder, from the page. Developers: see [Developer: Documents](/portal/developer/documents/#a-folder-with-filing-from-the-page).
+A documents widget can also let people file a new document into its folder, straight from the page. Developers: see [Developer: Documents](/portal/developer/documents/#a-folder-with-filing-from-the-page).
 
-- **People may file documents here**: the widget shows a form under the list, with a title and a file. When it is not ticked, the widget only shows the folder.
-- **Document type id**: the DMS document type new documents are filed under, by its id. The row asks for it only when **People may file documents here** is ticked. When it is empty, they are filed with no type, if the folder allows that. A type with a folder of its own in the DMS files there, not in the widget's folder, so its new documents do not show in this list.
+- **People may file documents here**: the widget shows a form under the list, with a title and a file. When this is not ticked, the widget only shows the folder.
+- **Document type id**: the DMS document type that new documents are filed under, by its id. The row only asks for it when **People may file documents here** is ticked. If you leave it empty, documents are filed with no type, if the folder allows that. If the type has a folder of its own in the DMS, documents are filed there instead of in the widget's folder, so they will not appear in this list.
 
-The form shows only to people the DMS lets file into the folder, under that type. Everyone else sees the list as before. The file goes to the DMS as the person, and the DMS decides whether to take it. The portal keeps nothing of it. A title left blank becomes the file's name.
+The form only shows to people the DMS lets file into that folder, under that type. Everyone else sees the list as before. The file goes to the DMS on the person's behalf, and the DMS decides whether to accept it. The portal keeps no copy. If the title is left blank, the file's name is used.
 
 After the upload, the page shows what happened:
 
 - **Filed in the DMS:** the document is filed as a draft.
-- **Larger than this page takes:** the file is over the largest size the portal's configuration allows for a page, or over the largest file the DMS takes.
-- **The DMS did not take the file:** the DMS refused it. For example, the type needs fields the form does not ask for, or the folder is closed. File it from the DMS, where the reason is shown.
+- **Larger than this page takes:** the file is over the largest size the portal's configuration allows for a page, or over the largest file the DMS accepts.
+- **The DMS did not take the file:** the DMS refused it. For example, the type needs fields the form does not ask for, or the folder is closed. File it from the DMS, where you can see the reason.
 - **You may not file documents here:** the DMS does not let the person file into that folder.
 - **The folder is not in the DMS:** the widget's folder was deleted or never existed.
 - **The DMS is busy:** try again in a few minutes.
 - **Not filed now:** the DMS did not answer. Try again later.
-- **The DMS has not said whether it filed the document:** the DMS got the whole file but did not answer in time. Look in the folder before filing it again.
+- **The DMS has not said whether it filed the document:** the DMS received the whole file but did not answer in time. Check the folder before filing it again.
 
-An administrator seeing the portal as someone else cannot file for them. Each filing is in the portal's audit log, and in the DMS's.
+An administrator seeing the portal as someone else cannot file on their behalf. Each filing is recorded in the portal's audit log and in the DMS's.
 
 ## Show one document
 
 The portal's document widget shows one DMS document and its versions. On [Pages](/portal/console/pages/#the-portals-widgets), add **Document** with **Add a widget…**. Like **Documents**, it needs a DMS. Developers: see [Developer: Documents](/portal/developer/documents/#one-document-on-a-page).
 
-Set in its row:
+Set these in its row:
 
-- **DMS document id**: the DMS document, by its id. It is required. Open it in the DMS and copy the id from its address;
-- **Versions shown**: how many of the newest versions to list, 1 to 50; 10 when none is set. A link below the list says how many older ones the DMS holds;
-- **People may add a version**: whether people may add a version from the page. When it is not ticked, the widget only shows the document.
+- **DMS document id**: the DMS document, by its id. This is required. Open the document in the DMS and copy the id from its address.
+- **Versions shown**: how many of the newest versions to list, from 1 to 50 (10 if you leave it empty). A link below the list says how many older versions the DMS holds.
+- **People may add a version**: whether people can add a version from the page. When this is not ticked, the widget only shows the document.
 
-A person signed in sees the document's title and state, with **Open in the DMS**, where the document is viewed. Below are its versions, newest first: each version's number, date, file, size and comment, and a **Download**. The current version is marked. A file the DMS holds aside after a failed check has no Download.
+A person who is signed in sees the document's title and state, with **Open in the DMS** to view it there. Below are its versions, newest first, each with its number, date, file, size and comment, and a **Download**. The current version is marked. A file that the DMS has set aside after a failed check has no Download.
 
-- **Someone the document is closed to** sees that they may not see it.
+- **Someone the document is closed to** is told they may not see it.
 - **A document with personal data** asks the person to open it in the DMS and say why they need it.
 - **A document that was deleted**, or never existed, says it is not in the DMS.
 - **When the versions cannot be read** but the document can, the document still shows.
 
-The DMS records each time a person reads the document through the page, as it does in its own app.
+Each time a person reads the document through the page, the DMS records it, just as it does in its own app.
 
 ### Add a version
 
-When the widget lets people add versions, those the DMS lets edit the document see a form with a comment and a file. The DMS lets someone edit a document while it is a draft or validated, and not checked out by someone else. A new version of a validated document sends it back to draft, and the form says so. The file goes to the DMS as the person. The page then says what happened. Most outcomes read as for [filing a document](#file-documents-from-a-page); these differ:
+When the widget allows new versions, the people the DMS lets edit the document see a form with a comment and a file. The DMS lets someone edit a document while it is a draft or validated, and not checked out by someone else. A new version of a validated document sends it back to draft, and the form tells you so. The file goes to the DMS on the person's behalf, and the page then says what happened. Most outcomes read the same as for [filing a document](#file-documents-from-a-page). These ones differ:
 
 - **The new version is in the DMS:** it is now the current version.
 - **You may not add versions to this document:** the DMS does not let the person edit it.
 - **The document is not in the DMS:** it was deleted.
-- **The DMS has not said whether it added the version:** look at the document before trying again.
-- **Say in the DMS why you need the document:** the document holds personal data. Open it in the DMS, say why, and try again.
+- **The DMS has not said whether it added the version:** check the document before trying again.
+- **Say in the DMS why you need the document:** the document holds personal data. Open it in the DMS, give your reason, and try again.
 
-The DMS also turns a file down when it cannot take it now, for example while the document is open in the DMS's editor. The page then says the DMS did not take it.
+The DMS can also turn a file down when it cannot accept it right now, for example while the document is open in the DMS's editor. The page then says the DMS did not take it.
 
 ## Search the DMS from the portal
 
-A search box can show the DMS's documents too, as the person may read them there: see [Search](/portal/sites/search/#documents-in-the-dms). The DMS records each search, naming the portal.
+A search box can include the DMS's documents too, as far as the person may read them there: see [Search](/portal/sites/search/#documents-in-the-dms). The DMS records each search and names the portal.
 
 ## Downloads
 
-**Download** asks the DMS, as the person, for a link to the file that works for a minute, and opens it: the file comes from the DMS, never through the portal.
+**Download** asks the DMS, on the person's behalf, for a link to the file that works for one minute, and opens it. The file always comes straight from the DMS and never passes through the portal.
 
-- When the DMS asks why the person opens a document, as it does for documents with personal data, or holds the file aside after a failed check, Download opens the document in the DMS instead, where the person can say why or see what happened.
+- When the DMS asks why the person is opening a document (as it does for documents with personal data), or has set the file aside after a failed check, Download opens the document in the DMS instead. There the person can give their reason or see what happened.
 - A visitor is asked to sign in first.
 
 ## When something happens in the DMS
 
-A [job](/portal/sites/jobs/) can run each time a document is made, given a new version, moved to another state or folder, changed, or deleted in the DMS. The portal reads the DMS's events with a key of its own: ask the DMS's administrator for a service key, then under **Integrations → Documents (DMS)** choose **New key**, save, and **Set the key**. Then a job can wait for documents to be approved: build it on the [Jobs](/portal/sites/jobs/) page, with **When** set to an event of the DMS. Developers: see [Developer: Documents](/portal/developer/documents/#the-service-key-and-a-job).
+A [job](/portal/sites/jobs/) can run each time a document is created, gets a new version, moves to another state or folder, is changed, or is deleted in the DMS. The portal reads the DMS's events with a key of its own. Ask the DMS's administrator for a service key, then under **Integrations → Documents (DMS)** choose **New key**, save, and **Set the key**. Now a job can wait for documents to be approved: build it on the [Jobs](/portal/sites/jobs/) page, with **When** set to a DMS event. Developers: see [Developer: Documents](/portal/developer/documents/#the-service-key-and-a-job).
 
 | Event | When | What the run also reads |
 |---|---|---|
@@ -121,9 +121,9 @@ A [job](/portal/sites/jobs/) can run each time a document is made, given a new v
 | A document changed | Its title, type or a field changes | the names of what changed |
 | A document deleted | It is deleted after a selection | the selection |
 
-The names the configuration gives these events are in [Developer: Documents](/portal/developer/documents/#the-dmss-events-in-a-job).
+The names the configuration uses for these events are in [Developer: Documents](/portal/developer/documents/#the-dmss-events-in-a-job).
 
-- **What the run reads:** the event, the document's id, and when it happened. Events never hold a title, a file name or what a document says.
-- **What the key sees:** the DMS shows its key's account only the events of documents it may read. Ask the DMS's administrator to give the account the right to read the documents your jobs should hear of, the right to read the archive for deletions, and, for documents holding personal data, the clearance for their level. Without them the portal hears of nothing, and no error says so.
-- **Once each:** each event runs each job that takes it once, a few seconds after it happens, in the order the DMS recorded them. When the portal cannot read the DMS, it tries again and loses nothing. **Jobs** in the console shows when the DMS's events were last read. If the DMS has deleted old events the portal had not read yet, the portal reads on from then, and **Jobs** says when: those events are lost.
+- **What the run reads:** the event, the document's id, and when it happened. Events never include a title, a file name or what a document says.
+- **What the key sees:** the DMS only shows the key's account events for documents that account may read. Ask the DMS's administrator to give the account the right to read the documents your jobs should hear about, the right to read the archive (for deletions), and, for documents holding personal data, clearance for their level. Without these, the portal hears about nothing, and no error tells you so.
+- **Once each:** each event runs each job that listens for it once, a few seconds after it happens, in the order the DMS recorded the events. When the portal cannot reach the DMS, it tries again and loses nothing. **Jobs** in the console shows when the DMS's events were last read. If the DMS has deleted old events before the portal read them, the portal carries on from that point and **Jobs** shows when it happened: those events are lost.
 - **Also as events:** each one is also sent to [apps and webhooks](/portal/sites/apps/) as a portal event.

@@ -4,21 +4,23 @@ sidebar:
   label: Watch
 ---
 
-**Watch** shows what an agent does on a step of a case, or on a task of a [BPMN process](/keel/processes/), read-only and live. Any member of the project's staff can watch the sessions of the cases and processes they can open.
+**Watch** lets you follow an agent live as it works a step of a case, or a task of a [BPMN process](/keel/processes/). You see everything it does, read-only. Any member of the project's staff can watch the sessions of the cases and processes they can open.
 
 ## Opening Watch
 
 - On a case, press **Open its session** on the card of a step an agent works, or of a step whose agent asked a question.
 - On a process instance's page, press **Open its session** on the card of a task an agent works or drafts, or whose agent asked a question.
-- On the Work page, under **Agents at work**, pick an agent and press **Watch** on a run of one of its steps or tasks. A run on a work item, which the agent took from a queue or was handed, has no **Watch**.
+- On the Work page, under **Agents at work**, pick an agent and press **Watch** on a run of one of its steps or tasks. A run on a work item (one the agent took from a queue or was handed) has no **Watch**.
 
-The page is titled **Watching** and the agent's name. Under it are the step, the case and "read-only". The breadcrumb reads **Cases**, the case's number and **Watch**, and **Back to the case** returns to the case. For a process's task, the breadcrumb reads **Processes**, the instance's number and **Watch**, the line under the title names the task, the process and "read-only", and **Back to the process** returns to the instance.
+The page is titled **Watching** and the agent's name, with the step, the case and "read-only" under it. The breadcrumb reads **Cases**, the case's number and **Watch**. **Back to the case** takes you back.
 
-While the step is open, new entries appear as the agent works. Once the step is no longer open, the page says "This step is no longer open. Its session shows as it ended." For a process's task it says "This task is no longer open. Its session shows as it ended."
+For a process's task, the breadcrumb reads **Processes**, the instance's number and **Watch**. The line under the title names the task, the process and "read-only", and **Back to the process** returns to the instance.
+
+While the step is open, new entries appear as the agent works. Once it closes, the page says "This step is no longer open. Its session shows as it ended." For a process's task it says "This task is no longer open. Its session shows as it ended."
 
 ## What it shows
 
-The session reads like a chat, with no box to type in:
+The session reads like a chat, except there is no box to type in. You see:
 
 - the step starting: "Started" and the step's name;
 - the agent's own words, and its questions when it raises a hand;
@@ -30,7 +32,7 @@ The session reads like a chat, with no box to type in:
 
 ## What it does not show
 
-Watch shows the case's work, not the agent's machinery. It never shows:
+Watch stays with the work on the case and keeps the agent's setup out of view. It never shows:
 
 - the agent's configuration, prompt, model or cost;
 - which skill it followed, or the skill's text: a skill shows only as "Followed a procedure";
@@ -38,7 +40,7 @@ Watch shows the case's work, not the agent's machinery. It never shows:
 - tools' settings or their results, MCP servers, connections or credentials;
 - the agent's thinking, or the text of its step's setup.
 
-Keel records each time someone watches a session, as it records each time someone opens a case.
+Keel records each time someone watches a session, just as it records each time someone opens a case.
 
 ## When Watch cannot show a session
 

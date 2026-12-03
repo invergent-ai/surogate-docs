@@ -3,47 +3,49 @@ title: Announcements
 description: Tell everyone, people signed in, or chosen people and groups something for a while, wherever a site shows its announcements.
 ---
 
-The portal's announcements widget shows a site's announcements: what its editors want people to know for a while, such as a closed office or a change of hours. Each reader sees the announcements meant for them, the important ones first.
+Announcements tell your site's readers something they should know for a while, such as a closed office or new opening hours. Each reader sees the ones meant for them, most important first.
 
 ## What people see
 
-A visitor sees the announcements meant for everyone. The important one is marked and shown first:
+A visitor sees the announcements meant for everyone. An important one is marked and shown first:
 
 ![The announcements widget for a visitor: "Important: The city hall is closed on 1 December" with a red bar, then "New hours at the civil registry".](../../../../assets/screenshots/portal-announcements-visitor.png)
 
-- On [Pages](/portal/console/pages/#the-portals-widgets), add **Announcements** with **Add a widget…**, then set its settings in its row. **Announcements shown** is how many it shows at once: up to 3, or any number from 1 to 10. Editors' days and times are read in the widget's **Time zone**: Europe/Bucharest unless you choose another. Developers: see [Developer: Announcements](/portal/developer/announcements/#the-widget-on-a-page).
-- Announcements belong to the site, not to the widget: every announcements widget on the site shows the same ones, so a site can place it on its home page and on any other.
-- A page with the widget is made for each reader and never kept in a cache, visitors' pages included.
+- To place the widget, go to [Pages](/portal/console/pages/#the-portals-widgets), add **Announcements** with **Add a widget…**, then adjust its settings in its row. **Announcements shown** sets how many appear at once: up to 3 by default, or any number from 1 to 10. The days and times editors enter are read in the widget's **Time zone**, which is Europe/Bucharest unless you choose another. Developers: see [Developer: Announcements](/portal/developer/announcements/#the-widget-on-a-page).
+- Announcements belong to the site, so every announcements widget on the site shows the same ones. You can place the widget on the home page and on any other page too.
+- A page with the widget is built separately for each reader and never cached, even for visitors.
 
 ## Read and dismiss
 
-Readers see the current announcements meant for them, up to the widget's limit. People signed in can **Dismiss** one: it is no longer shown to them, and still shown to others. Visitors cannot dismiss announcements. Changing an announcement does not bring it back to those who dismissed it.
+Readers see the current announcements meant for them, up to the widget's limit. Signed-in people can **Dismiss** an announcement to hide it for themselves; others still see it. Visitors can't dismiss announcements. If an editor changes an announcement later, it stays hidden for people who dismissed it.
 
 ## Write an announcement
 
-The site's editors see **New announcement** and **Manage announcements** in the widget. **New announcement** opens the form:
+The site's editors see **New announcement** and **Manage announcements** in the widget. **New announcement** opens this form:
 
 ![The New announcement form: Title, Text, how important it is, who it is for, when it starts and ends, and the box "Tell them by a notification".](../../../../assets/screenshots/portal-announcements-new.png)
 
 An announcement has:
 
-- a title of up to 200 characters, and a text of up to 2,000, its line breaks kept;
-- how important it is: **For information**, or **Important**, which is marked as such and shown first;
-- who it is for: **Everyone**, visitors included; **People signed in**; or **Those chosen below**, one a line, up to 20: `user:<email>`, `group:<name>`, `organization:<name>/<name>` or `role:administrator`, as [permissions](/portal/sites/permissions/) name them. A group or an organization the portal does not have is refused;
-- when it starts and, if it should stop by itself, when it ends, as a day and a time in the widget's **Time zone** (Europe/Bucharest unless you choose another); a day given without a time means 00:00 that day. Left empty, it starts at once and stays until an editor deletes it. An end, when given, is in the future and at most a year after the start.
+- a title of up to 200 characters, and a text of up to 2,000, with its line breaks kept;
+- how important it is: **For information**, or **Important**, which is marked and shown first;
+- who it's for: **Everyone**, visitors included; **People signed in**; or **Those chosen below**, one a line, up to 20. Write them the way [permissions](/portal/sites/permissions/) do: `user:<email>`, `group:<name>`, `organization:<name>/<name>` or `role:administrator`. A group or organization the portal doesn't have is refused;
+- when it starts and, if it should stop on its own, when it ends. Give a day and a time in the widget's **Time zone** (Europe/Bucharest unless you choose another); a day without a time means 00:00 that day. If you leave these empty, it starts straight away and stays until an editor deletes it. An end must be in the future and no more than a year after the start.
 
-**Manage announcements** lists every announcement of the site, 50 a page, with its state: **Scheduled**, **Shown now** or **Ended**; it is the only place an editor sees announcements meant for others.
+**Manage announcements** lists all the site's announcements, 50 to a page, each with its state: **Scheduled**, **Shown now** or **Ended**. It's the only place where editors see announcements meant for other people.
 
 ![Manage announcements: three announcements, each with its state "Shown now", when it started, and Edit and Delete.](../../../../assets/screenshots/portal-announcements-manage.png)
 
-From there the editors change or delete one; deleting asks them to tick that they know it goes. A site keeps at most 500 announcements that have not ended, and an ended one given a new end counts again.
+From there, editors can change or delete an announcement. Before deleting, they tick a box to confirm it will be gone. A site can hold at most 500 announcements that haven't ended. If you give an ended announcement a new end, it counts towards that limit again.
 
-When a save is refused, the widget says what was wrong and the form opens again with what was written, kept as the editor's draft for a week. When two editors change the same announcement, the second save is refused and kept the same way; when the announcement was deleted meanwhile, the text waits as a new one.
+If a save is refused, the widget explains what was wrong and reopens the form with what you wrote, kept as your draft for a week. If two editors change the same announcement, the second save is refused and kept as a draft the same way. If the announcement was deleted in the meantime, your text waits as a new announcement.
 
 ## Tell them
 
-A new announcement that starts at once can also be sent as a notification: tick **Tell them by a notification**. It reaches the people named by `user:` and the members of the groups named by `group:` who may see the page, and links to the page of the widget; everyone else sees the announcement only in the widget, and the widget says when no one was told. When those names reach more than 100 people, the save is refused: name fewer, or untick the box. When the portal has sent as many notifications as it may in the hour, the announcement is still saved and the widget says no one was told.
+If a new announcement starts straight away, you can also send it as a notification: tick **Tell them by a notification**. The notification goes to the people named with `user:` and to members of the groups named with `group:`, as long as they may see the page, and it links to the widget's page. Everyone else sees the announcement only in the widget. If no one was notified, the widget tells you.
+
+If those names add up to more than 100 people, the save is refused: name fewer people, or untick the box. If the portal has already sent as many notifications as it may this hour, the announcement is still saved and the widget tells you no one was notified.
 
 ## What happens to them later
 
-When a person is erased from the portal, the announcements they wrote stay, without their name, and what they dismissed is forgotten. Their address leaves every audience; an announcement that was for them alone is deleted. The announcements they wrote, and the titles of those they dismissed, are part of what they get when they ask for their data.
+When a person is erased from the portal, the announcements they wrote stay but lose their name, and the portal forgets what they dismissed. Their address is removed from every audience, and an announcement meant only for them is deleted. If they ask for their data, they get the announcements they wrote and the titles of the ones they dismissed.

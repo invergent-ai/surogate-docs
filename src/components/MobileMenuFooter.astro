@@ -1,8 +1,9 @@
 ---
-// The foot of the mobile menu: the five products, the theme switch and Sign in,
+// The foot of the mobile menu: the six products, the theme switch and Sign in,
 // which the nav bar hides on narrow screens.
 import ThemeToggle from './ThemeToggle.astro';
-import { PRODUCT_HOME, PRODUCT_LABEL, productFor } from '../lib/product.mjs';
+import ProductMark from './brand/ProductMark.astro';
+import { PRODUCTS, PRODUCT_HOME, PRODUCT_SHORT, productFor } from '../lib/product.mjs';
 
 const current = productFor(Astro.locals.starlightRoute.id);
 ---
@@ -10,8 +11,11 @@ const current = productFor(Astro.locals.starlightRoute.id);
 <div class="mobile-foot" data-docs="mobile-foot">
   <div class="products">
     {
-      (['agents', 'keel', 'dms', 'portal', 'superstar'] as const).map((product) => (
-        <a href={PRODUCT_HOME[product]} aria-current={product === current ? 'page' : undefined}>{PRODUCT_LABEL[product]}</a>
+      PRODUCTS.map((product) => (
+        <a href={PRODUCT_HOME[product]} aria-current={product === current ? 'page' : undefined}>
+          <ProductMark product={product} size={20} />
+          {PRODUCT_SHORT[product]}
+        </a>
       ))
     }
   </div>
@@ -30,37 +34,40 @@ const current = productFor(Astro.locals.starlightRoute.id);
     border-top: 1px solid var(--d-line);
   }
   .products {
-    display: flex;
-    gap: 1.4rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
   }
   .products a {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem;
+    border-radius: var(--d-r-sm);
     color: var(--d-text);
     text-decoration: none;
-    font-size: 0.88rem;
+    font-size: 0.86rem;
   }
   .products a[aria-current='page'] {
+    background: var(--d-raised);
     color: var(--d-ink);
-    font-weight: 700;
+    font-weight: 600;
   }
   .row {
     display: flex;
     align-items: center;
-    gap: 1rem;
-  }
-  /* The toggle's white outline is drawn for the aubergine nav; in the menu it sits on the page. */
-  .row :global(.theme-toggle) {
-    color: var(--d-ink);
-    border-color: var(--d-cardline);
+    gap: 0.75rem;
   }
   .sign-in {
     display: inline-flex;
     align-items: center;
-    min-height: 40px;
+    height: 36px;
     padding: 0 1rem;
-    background: #ffaf10;
-    color: #2a102d;
+    background: var(--d-mark);
+    color: var(--d-markink);
+    border-radius: var(--d-r-sm);
     text-decoration: none;
     font-weight: 600;
-    font-size: 0.88rem;
+    font-size: 0.86rem;
   }
 </style>

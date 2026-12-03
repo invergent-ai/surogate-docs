@@ -1,0 +1,86 @@
+---
+// The products' own logos: one family drawn on a 32 grid, a 2-unit line in the text colour and a single amber accent
+// each, so they read on light and dark without a tile behind them.
+//   Agents     an agent in orbit round its work
+//   Engine     a chip with an amber core
+//   Keel       a flow: a start, an amber decision, two outcomes
+//   DMS        a page with an amber folded corner
+//   Portal     an arch over an amber threshold
+//   Superstar  the amber four-point star with a spark
+//
+// Each mark is drawn once per page, as a <symbol> in the hidden sprite the header renders (<ProductMark sprite />);
+// every other use is a small <svg><use href="#pm-…"/></svg>, so a page with thirty marks carries six drawings.
+type Product = 'agents' | 'keel' | 'dms' | 'portal' | 'superstar' | 'engine';
+type Props = { sprite: true; product?: never; size?: never } | { sprite?: false; product: Product; size?: number };
+const { sprite, product, size = 26 } = Astro.props;
+---
+
+{
+  sprite ? (
+    <svg class="pm-sprite" width="0" height="0" aria-hidden="true">
+    <symbol id="pm-agents" viewBox="0 0 32 32">
+        <circle cx="16" cy="16" r="10" />
+        <circle cx="16" cy="16" r="3.5" fill="currentColor" stroke="none" />
+        <circle cx="23.1" cy="8.9" r="3.6" class="amber" stroke="var(--d-bg)" stroke-width="2.5" />
+    </symbol>
+    <symbol id="pm-engine" viewBox="0 0 32 32">
+        <rect x="7" y="7" width="18" height="18" rx="4" />
+        <rect x="12" y="12" width="8" height="8" rx="1.5" class="amber" stroke="none" />
+        <path d="M12 3v4M20 3v4M12 25v4M20 25v4M3 12h4M3 20h4M25 12h4M25 20h4" />
+    </symbol>
+    <symbol id="pm-keel" viewBox="0 0 32 32">
+        <circle cx="16" cy="5.5" r="2.5" fill="currentColor" stroke="none" />
+        <path d="M16 8v4.5M16 19.5V21H8.5v3.5M16 21h7.5v3.5" />
+        <path d="M16 12l4 4-4 4-4-4z" class="amber" stroke="none" />
+        <circle cx="8.5" cy="26.5" r="2.5" />
+        <circle cx="23.5" cy="26.5" r="2.5" />
+    </symbol>
+    <symbol id="pm-dms" viewBox="0 0 32 32">
+        <path d="M8 4h11l7 7v15a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z" />
+        <path d="M19 4v7h7z" class="amber" stroke-linejoin="round" />
+        <path d="M11 17h10M11 22h7" />
+    </symbol>
+    <symbol id="pm-portal" viewBox="0 0 32 32">
+        <path d="M7 26V14a9 9 0 0 1 18 0v12" />
+        <path d="M12 26v-9a4 4 0 0 1 8 0v9" opacity=".45" />
+        <path d="M4 27h24" class="amber-line" stroke-width="2.5" />
+    </symbol>
+    <symbol id="pm-superstar" viewBox="0 0 32 32">
+        <path d="M14 5c.9 7.2 3.8 10.1 11 11-7.2.9-10.1 3.8-11 11-.9-7.2-3.8-10.1-11-11 7.2-.9 10.1-3.8 11-11z" class="amber" stroke="none" />
+        <path d="M25 3.5v5M22.5 6h5" stroke-width="1.8" />
+    </symbol>
+    </svg>
+  ) : (
+    <svg class="logo" width={size} height={size} viewBox="0 0 32 32"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+    >
+      <use href={`#pm-${product}`} />
+    </svg>
+  )
+}
+
+<style>
+  .pm-sprite {
+    position: absolute;
+    overflow: hidden;
+  }
+  .logo {
+    display: block;
+    flex: none;
+    color: var(--d-ink);
+  }
+  .amber {
+    fill: var(--d-accent);
+  }
+  path.amber[stroke-linejoin] {
+    stroke: var(--d-accent);
+  }
+  .amber-line {
+    stroke: var(--d-accent);
+  }
+</style>

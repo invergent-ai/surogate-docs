@@ -1,8 +1,7 @@
 ---
 title: "Basic tensor annotation"
+lastUpdated: 2026-12-03
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/docs/about/dsl.md"
-sidebar:
-  order: 47
 ---
 ---
 title: "DSL Language"
@@ -30,7 +29,7 @@ title: "DSL Language"
 
 ### 1.1 Purpose
 
-The Module DSL is a Python decorator-based domain-specific language for defining neural network architectures with explicit computation graphs. It compiles to a JSON IR that targets Surogate's high-performance C++/CUDA execution engine.
+The Module DSL lets you define neural network architectures in Python, with decorators and explicit computation graphs. It compiles to a JSON IR that Surogate's C++/CUDA execution engine runs. For where it sits in the engine, see [How Surogate Works](/engine/about/how-it-works/).
 
 ### 1.2 Design Goals
 
@@ -85,9 +84,10 @@ Param(Tensor["C", "D"])          # Class attribute style for parameters
 @save("x", "weight")             # Forward save list
 ```
 
-**Note**:
+:::note
 - `@save(...)` can be placed either above or below `@forward` (both orders work).
 - The compiled `forward.save` list is the union of decorator directives and any explicit `g.save(...)` calls in the `graph()` context (Section 8.14).
+:::
 
 ### 2.3 HuggingFace Decorators
 
@@ -131,8 +131,10 @@ Tensor["B", "T", "bf16"]                 # bfloat16 tensor
 Tensor["B", "T", "fp8_e4m3"]             # FP8 E4M3 tensor
 ```
 
-**Note**: Annotations typically use string dimensions (e.g., `"B"`, `"T"`, `"C"`) because Python evaluates type hints at class definition time before `self` is available.
+:::note
+Annotations typically use string dimensions (e.g., `"B"`, `"T"`, `"C"`) because Python evaluates type hints at class definition time before `self` is available.
 The implementation also accepts `Dim`, `DimExpr`, and integer dimensions inside `Tensor[...]`, but method annotations generally cannot reference `self` (e.g., `Tensor[self.C]` will not work).
+:::
 
 ### 3.2 Supported Dtypes
 
@@ -178,9 +180,10 @@ D = C // H  # DimExpr: computed dimension
 x_flat = g.view(x, shape=[B * T, self.C])
 ```
 
-**Important**:
+:::note[Important]
 - Annotations typically use strings: `Tensor["B", "T", "C"]` (string expressions like `"D // 2"` are allowed and preserved in the IR).
 - Graph operations can use `Dim` / `DimExpr` objects: `g.view(x, shape=[B * T, self.C])`.
+:::
 
 ### 3.5 Optional Types
 
@@ -276,7 +279,9 @@ Param(
 )
 ```
 
-**Note**: tied parameters (`ParamKind.TIED`) are currently only expressible via the method-style `@param` + `@tied_to(...)` decorators, not via the class-attribute `Param(...)` helper.
+:::note
+tied parameters (`ParamKind.TIED`) are currently only expressible via the method-style `@param` + `@tied_to(...)` decorators, not via the class-attribute `Param(...)` helper.
+:::
 
 ### 4.4 Abstract Modules
 
@@ -322,7 +327,7 @@ class LlamaAttention:
 
 ## 5. Block Definitions
 
-Blocks are modules representing transformer layers with activation slot declarations.
+Blocks are modules that represent transformer layers and declare their activation slots.
 
 ### 5.1 Block Structure
 
@@ -524,7 +529,7 @@ class Qwen3Model:
 
 ## 7. Primitive Definitions
 
-Primitives wrap CUDA kernels with type-safe signatures.
+Primitives wrap CUDA kernels in type-safe signatures.
 
 ### 7.1 Basic Primitive
 
@@ -582,7 +587,7 @@ The DSL provides registered `@primitive` operations:
 
 ## 8. Graph Builder API
 
-The `graph()` context manager provides a fluent API for building computation graphs.
+The `graph()` context manager gives you a fluent API for building computation graphs.
 
 ### 8.1 Basic Usage
 
@@ -915,7 +920,7 @@ experts_gate_up = stack_experts(
 
 ## 10. Activation Slots
 
-Activation slots pre-declare tensor buffers for forward/backward passes, eliminating hardcoded tensor-to-slot mappings in the C++ runtime.
+Activation slots declare the tensor buffers for the forward and backward passes up front, so the C++ runtime needs no hardcoded tensor-to-slot mappings.
 
 ### 10.1 Activation Class
 
@@ -973,7 +978,9 @@ Gradient(
 | `temporary`  | Stack-allocated, freed after use       |
 | `shared`     | Shares memory with another slot        |
 
-**Note**: `memory_hint` is derived automatically from `save`, `share_policy`, and `shares_with`. `temporary` is reserved for future use.
+:::note
+`memory_hint` is derived automatically from `save`, `share_policy`, and `shares_with`. `temporary` is reserved for future use.
+:::
 
 ### 10.5 Share Policies
 
@@ -1267,3 +1274,5 @@ surogate/dsl/
 └── models/              # @model definitions (Qwen3Model, LlamaModel, etc.)
 ```
 
+
+Next: [Automatic Differentiation](/engine/about/automatic-differentiation/) explains how backward graphs are derived from these forward graphs.

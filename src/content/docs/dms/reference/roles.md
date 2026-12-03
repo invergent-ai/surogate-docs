@@ -4,19 +4,19 @@ sidebar:
   label: Built-in roles
 ---
 
-For everyone who wants to know what a role may do: the built-in roles and their permissions, as the **Roles and permissions** page shows them in a new installation. Your administrator may have changed them or made other roles.
+What each built-in role may do, as the **Roles and permissions** page shows it on a new installation. Your administrator may have changed these roles or added others.
 
 ## The built-in roles
 
 - **Standard user**: files, edits, comments on and validates documents, and asks for signatures.
-- **Registrar**: registers documents, reads the registry and its registrations, reads, uploads and comments on documents, and works the captures of its units.
-- **Capture operator**: works the captures of its units: reads, uploads and comments on documents, with access to documents with personal data. It has no registry permissions.
-- **Electronic archivist**: everything a standard user does, and approves, publishes, archives and reopens documents, manages folders, runs the selection and the handover, and accepts documents that failed their reception checks.
-- **Archive administrator**: everything an archivist does, and administers the DMS: document types, the org chart, people, roles, collections, signatures, the nomenclator, the audit log, and the capture channels, separator sheets, templates and flows.
+- **Registrar**: registers documents and reads the registry and its registrations. Also reads, uploads and comments on documents, and works the captures of its units.
+- **Capture operator**: works the captures of its units. Reads, uploads and comments on documents, with access to documents with personal data, but has no registry permissions.
+- **Electronic archivist**: everything a standard user does, plus approving, publishing, archiving and reopening documents. Also manages folders, runs the selection and the handover, and accepts documents that failed their reception checks.
+- **Archive administrator**: everything an archivist does, plus administering the DMS: document types, the org chart, people, roles, collections, signatures, the nomenclator, the audit log, and the capture channels, separator sheets, templates and flows.
 - **Auditor**: reads documents and the audit log, the archive, the integrity checks and the alerts.
-- **Data protection officer (DPO)**: sees the personal-data register and the reasons for access, the alerts and the audit log, and manages the personal-data categories; does not read documents.
-- **Access to special data**: opens documents that hold special categories of personal data. It is given in addition to another role.
-- **Integration**: the role of connected systems, which act on behalf of a person. People do not hold it.
+- **Data protection officer (DPO)**: sees the personal-data register, the reasons for access, the alerts and the audit log, and manages the personal-data categories. Does not read documents.
+- **Access to special data**: opens documents that hold special categories of personal data. It is always given on top of another role.
+- **Integration**: the role for connected systems that act on behalf of a person. People never hold it.
 
 ## Permissions by role
 
@@ -68,4 +68,6 @@ For everyone who wants to know what a role may do: the built-in roles and their 
 
 ## How grants narrow a role
 
-A role is given by a **grant**. A grant can apply to the whole institution or to one unit with or without its subunits, and can be limited to some document types and some states. Administration permissions apply only when the grant is for the whole institution, without such limits. **Manage capture** also applies only when it is granted for the whole institution. **Process captures** works in a unit only together with **Access to documents with personal data** in the same unit, because the pages of a capture may show personal data. See [Roles and permissions](/dms/admin/roles/).
+You give someone a role through a **grant**. A grant can cover the whole institution, or one unit with or without its subunits, and it can be limited to certain document types and states.
+
+Administration permissions work only when the grant covers the whole institution with no such limits. The same goes for **Manage capture**. **Process captures** works in a unit only if the person also holds **Access to documents with personal data** in that same unit, because a capture's pages may show personal data. See [Roles and permissions](/dms/admin/roles/).

@@ -4,7 +4,7 @@ sidebar:
   label: Data
 ---
 
-The **Data** tab lists the case type's **fields**: the data every case of the type carries. Steps read and write fields, decisions and rules test them, and forms are made from them.
+The **Data** tab is where you define the case type's **fields**, the data every case of that type carries. Steps read and write fields, decisions and rules test them, and forms are built from them.
 
 ![The Data tab of Mortgage pre-approval: each field with its label, type, Required, Personal data, Read by and Written by.](../../../../assets/screenshots/keel-builder-data.png)
 
@@ -20,13 +20,13 @@ The **Data** tab lists the case type's **fields**: the data every case of the ty
 | **Read by** | Where it is read: steps by name, and decisions, rules, waits, conditions, the title and the summary. |
 | **Written by** | Where it is written: steps by name, rules, and the **Start form**. |
 
-Keel works out **Read by** and **Written by** from the case type as you edit it. A field nothing reads or writes yet shows **None**. While Keel works, the columns stay empty; if it cannot work them out, a warning says why.
+You never fill in **Read by** and **Written by** yourself: Keel works them out from the case type as you edit it. A field that nothing reads or writes yet shows **None**. While Keel is still working, the columns stay empty. If it cannot work them out, a warning says why.
 
 ![The Data tab of a new case type, Loan request: three fields, none read by a step yet.](../../../../assets/screenshots/keel-builder-data-fields.png)
 
 ## Add or change a field
 
-Editors and owners press **Add field**; anyone can press a row to open a field.
+Editors and owners press **Add field** to add one. Anyone can press a row to open a field and read it.
 
 ![The Add field dialog: Name applicant, Label Applicant, Type Text, Required on.](../../../../assets/screenshots/keel-builder-add-field-filled.png)
 
@@ -42,14 +42,14 @@ Editors and owners press **Add field**; anyone can press a row to open a field.
 | **Required** | A case must start with a value: the start form always asks for it. |
 | **Personal data** | Marks the field as holding personal data. |
 
-Press **Save**. Viewers see the same dialog with **Close**.
+Press **Save**. Viewers see the same dialog, read-only, with **Close** instead.
 
 ![The Add field dialog for a decimal: Type Decimal, Unit EUR, with the unit's help line under it.](../../../../assets/screenshots/keel-builder-add-field-decimal.png)
 
 ## Remove a field
 
-Open the field and press **Remove field**. Keel Builder asks first, **Remove *label*?**: "No step requires it any more. Steps and forms that name it, and the case's title and summary, will need changing." Press **Remove**. Run a [dry run](/keel/builder/publish/#dry-run) afterwards to find them.
+Open the field and press **Remove field**. Keel Builder asks first, **Remove *label*?**: "No step requires it any more. Steps and forms that name it, and the case's title and summary, will need changing." Press **Remove**, then run a [dry run](/keel/builder/publish/#dry-run) to find the steps and forms that still name it.
 
 ## Files and documents
 
-A **File** field holds one file and a list of **File** items holds several. In the business app, a step that writes a file field lets the person add the file from its form, and the case's files panel lists every file of the case. Office documents open there in the web editor. See [Files and documents](/keel/business/open-case/#files-and-documents).
+A **File** field holds one file. A list of **File** items holds several. In the business app, a step that writes a file field lets the person add the file from the step's form, and the case's files panel lists every file in the case. Office documents open there in the web editor. See [Files and documents](/keel/business/open-case/#files-and-documents).

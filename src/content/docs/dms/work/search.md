@@ -4,17 +4,17 @@ sidebar:
   label: Search
 ---
 
-For staff who look for documents: the search box and the words it understands, the filters, the advanced builder, and saved searches that appear in the sidebar. Search finds words inside the files as well as in titles and metadata.
+For staff looking for documents: the search box and what you can type in it, the filters, the advanced builder, and saved searches in the sidebar. Search looks inside the files as well as in titles and metadata.
 
 ## Search
 
-Choose **Search**, type in the box and press Enter. Search shows only documents you may read. Open **How to search** under the box for what you can type.
+Choose **Search**, type in the box and press Enter. You only see documents you are allowed to read. Open **How to search** under the box for a reminder of what you can type.
 
 ![Search results for a phrase, with the filters on the left](../../../../assets/screenshots/dms-search-results.png)
 
 ### What to type
 
-The card **Search tips** on the page lists the words the box understands. The field names are the ones the card prints.
+The **Search tips** card on the page lists what the box understands. Use the field names exactly as the card prints them.
 
 | Type | To find |
 |---|---|
@@ -34,33 +34,33 @@ The card **Search tips** on the page lists the words the box understands. The fi
 | `preluare:neconform` | documents filed not conforming at capture |
 | `referinta="1234/2026"` | documents filed by another system with that reference |
 
-What you type is kept in the audit log for 12 months; when the month is archived, the text is not kept.
+Your search text is kept in the audit log for 12 months. When the month is archived, the text is dropped.
 
 ## Filters
 
-The **Filters** card narrows the results: **State**, **Retention**, **Type**, the dates **Created from** and **Created until**, **Kept until the year**, and **Indicativ** and **Compartment**. Each filter writes its part into the box.
+The **Filters** card narrows the results by **State**, **Retention**, **Type**, the dates **Created from** and **Created until**, **Kept until the year**, **Indicativ** and **Compartment**. Each filter you set adds its part to the search box, so you can see and edit it.
 
-**Capture** has one button, **Not conforming at capture**. It lists the documents filed from a capture whose data failed a check and that nobody has marked as checked since; see [Checking the data read from forms](/dms/work/capture-validate/#the-document-afterwards).
+**Capture** has a single button, **Not conforming at capture**. It lists documents filed from a capture whose data failed a check and that nobody has marked as checked yet; see [Checking the data read from forms](/dms/work/capture-validate/#the-document-afterwards).
 
-**Latest version only** and **All versions** switch between the current version of each document and every version.
+**Latest version only** and **All versions** switch between searching each document's current version and searching every version.
 
 ## Advanced search
 
-**Advanced search** builds the query for you. Choose a field, an operator and a value for each condition, add more conditions or groups, and choose whether all or any must match. The search text writes itself and goes into the box.
+**Advanced search** builds the query for you. For each condition, choose a field, an operator and a value. Add more conditions or groups, and choose whether all of them or any of them must match. The builder writes the search text and puts it in the box.
 
 ![The Advanced search dialog: Type is Contract and Value in lei is greater than 100000](../../../../assets/screenshots/dms-search-advanced.png)
 
 ## The results
 
-The table shows the title, the type, the state, the folder and the date. **Columns** chooses the columns and **Group** groups the rows. **Export** saves the results, and **Download the files** prepares them as a download you find under **My downloads**.
+The results table shows each document's title, type, state, folder and date. **Columns** picks the columns and **Group** groups the rows. **Export** saves the results. **Download the files** bundles the files into a download that you collect from **My downloads**.
 
-Open a result and the viewer marks the matches; the bar over it says "1 of 10 matches" and steps through them.
+When you open a result, the viewer highlights the matches. The bar above it shows your place, such as "1 of 10 matches", and steps through them.
 
 ![The viewer with the matches of the search marked](../../../../assets/screenshots/dms-viewer-matches.png)
 
 ## Save a search
 
-**Save the search** keeps the query under a name. Tick **Show in the sidebar as a virtual folder** to find it under **Virtual folders** in the sidebar. **Saved searches** lists the ones you made.
+**Save the search** stores the query under a name. Tick **Show in the sidebar as a virtual folder** to have it appear under **Virtual folders** in the sidebar. **Saved searches** lists all the searches you have saved.
 
 ![The Save the search dialog with the name and the virtual folder option](../../../../assets/screenshots/dms-search-save.png)
 

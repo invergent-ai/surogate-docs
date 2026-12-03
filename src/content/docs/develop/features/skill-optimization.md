@@ -2,15 +2,15 @@
 title: Skill optimization
 ---
 
-Skill optimization automatically searches for a better `SKILL.md` for one of your skills. It runs the skill against a target agent, reflects on where it fell short, proposes edited candidates, scores them, and keeps the best. **The live skill is never changed** until you explicitly apply a candidate.
+Skill optimization searches for a better `SKILL.md` for one of your skills, on its own. It runs the skill on a target agent, works out where it fell short, proposes edited versions, scores them and keeps the best. **The live skill never changes** until you apply a candidate yourself.
 
-See [Skills](/develop/features/skills-and-experts/) for what a skill is; this page covers optimization runs. Skills built on the [Skill canvas](/develop/features/skill-canvas/) can't be optimized.
+See [Skills](/develop/features/skills-and-experts/) for what a skill is. This page covers optimization runs. Skills built on the [Skill canvas](/develop/features/skill-canvas/) can't be optimized.
 
 ## Starting a run
 
 ![Starting an optimization run: target agent, workload source, optimizer and judge models, and the search budget](../../../../assets/screenshots/work-skill-optimize.png)
 
-Optimization is started from the **Optimize** dialog for a skill. It asks for:
+You start a run from a skill's **Optimize** dialog. It asks for:
 
 | Field | What it is |
 |---|---|
@@ -27,19 +27,19 @@ Optimization is started from the **Optimize** dialog for a skill. It asks for:
 | **Meta skill** | Toggle (on by default). |
 | **Use the agent's soul and knowledge base** | Off by default. When ticked, the task writer, the judge and the optimiser see the agent's soul and the most relevant knowledge base excerpts, so tasks fit the team and the judge grades against the team's rules. Tick it when the agent's soul has rules the skill must follow. The skill's own stated scope (for example "chat only, no connected accounts") always wins over the soul's general rules. |
 
-The defaults come from the server (`GET /api/skill-optimizations/defaults`); the dialog starts from them.
+The dialog fills in defaults from the server (`GET /api/skill-optimizations/defaults`).
 
-The tasks are written the way a real user would ask, without restating the skill's rules, and about a third are edge cases: missing information, an unclear request, another language, or something just outside the skill where the right move is to ask or say no.
+The tasks are phrased the way a real user would ask, without restating the skill's rules. About a third are edge cases: missing information, an unclear request, another language, or something just outside the skill where the right move is to ask or say no.
 
-Click **START OPTIMIZATION**. An edit is accepted when it passes more of the held-back tasks than the current skill, or passes the same ones with a clearly better quality score (at least 0.05 higher on average). An edit that fails a held-back task the current skill passes is never accepted. If the skill isn't actually attached to the chosen agent the run is rejected and the error is surfaced.
+Click **START OPTIMIZATION**. An edit is accepted when it passes more of the held-back tasks than the current skill, or passes the same ones with a clearly better quality score (at least 0.05 higher on average). An edit that fails a held-back task the current skill passes is never accepted. If the skill isn't attached to the chosen agent, the run is rejected and you see the error.
 
-Runs are listed in the optimization runs table, showing **Status**, **Baseline** score, **Best** score, and **Δ hard**. Small tags next to the status show how a run was set up: **Soul+KB** when it used the soul and knowledge base, and one tag per account (for example **OneDrive**). The list polls while any run is non-terminal. Click a row to open the run page.
+Runs are listed in the optimization runs table, showing **Status**, **Baseline** score, **Best** score, and **Δ hard**. Small tags next to the status show how a run was set up: **Soul+KB** when it used the soul and knowledge base, and one tag per account (for example **OneDrive**). The list keeps refreshing while any run is still going. Click a row to open the run page.
 
 ## Run page
 
 `/studio/skills/$skillId/optimizations/$runId` shows a single run and polls every 5 seconds until it reaches a terminal state.
 
-A banner reminds you: *"Optimization has not changed the live skill. Applying a candidate writes it and republishes dependent agents."*
+A banner reminds you that nothing has changed yet: *"Optimization has not changed the live skill. Applying a candidate writes it and republishes dependent agents."*
 
 ### Status timeline
 
@@ -55,14 +55,14 @@ Shows the current status, the score summary **baseline → best**, and the **del
 
 ### Candidate list (left)
 
-Every candidate: **Baseline** (iteration 0) then **Step 1**, **Step 2**, … each with its hard score. Accepted steps are marked **accepted**; rejected ones show the rejection reason and the edit they tried. Select any candidate to inspect it.
+Every candidate is listed: **Baseline** (iteration 0), then **Step 1**, **Step 2** and so on, each with its hard score. Accepted steps are marked **accepted**. Rejected ones show why they were rejected and the edit they tried. Select any candidate to inspect it.
 
 ### Detail (right)
 
 For the selected candidate:
 
-- **Diff vs baseline** — a line diff of the candidate's `SKILL.md` against the baseline, with the reflection summary above it.
-- **Rollouts** — each rollout's **hard** and **soft** scores, any **failure modes**, and the judge's rationale.
+- **Diff vs baseline**: a line diff of the candidate's `SKILL.md` against the baseline, with the reflection summary above it.
+- **Rollouts**: each rollout's **hard** and **soft** scores, any **failure modes**, and the judge's rationale.
 
 ## Applying the best candidate
 
@@ -70,7 +70,7 @@ Click **APPLY BEST CANDIDATE** on a completed run. A confirmation dialog shows t
 
 > This overwrites the live SKILL.md and republishes every agent that uses it.
 
-Confirm to write the skill and republish dependent agents; otherwise nothing about the live skill changes.
+Confirm to write the skill and republish the agents that use it. If you cancel, the live skill stays as it was.
 
 ## REST API
 

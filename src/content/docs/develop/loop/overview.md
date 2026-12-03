@@ -4,7 +4,7 @@ sidebar:
   label: Overview
 ---
 
-Every agent improvement cycle has four phases:
+Improving an agent is a loop with four phases:
 
 ```
 ┌──────────────────────────────────────────────────────────┐
@@ -34,24 +34,24 @@ Every agent improvement cycle has four phases:
 
 ### BUILD
 
-You're declaring what the agent **is**: its identity, its tools, its data sources, its boundaries. Most of this happens on the agent's **Configure** page (Identity / Skills / Knowledge Bases / MCP Servers sections) and its **Publish** page (Channels, Users), with deeper knobs on Develop mode's CONFIG and KNOWLEDGE & TOOLS tabs. See [Build phase](/develop/loop/build/).
+Here you decide what the agent **is**: its identity, its tools, its data sources and its limits. Most of this happens on the agent's **Configure** page (Identity / Skills / Knowledge Bases / MCP Servers sections) and its **Publish** page (Channels, Users). The finer settings are on Develop mode's CONFIG and KNOWLEDGE & TOOLS tabs. See [Build phase](/develop/loop/build/).
 
 ### OBSERVE
 
-You're collecting signal about what the agent **does**. The Sessions surface is the source of truth — every conversation, tool call, governance decision is recorded. You'll mark good and bad sessions to drive everything downstream. See [Observe phase](/develop/loop/observe/).
+Here you learn what the agent **does**. Sessions record every conversation, tool call and governance decision, so they're where you go for the facts. The good and bad sessions you mark here drive everything that follows. See [Observe phase](/develop/loop/observe/).
 
 ### TRAIN
 
-You're improving the agent's behaviour on specific tasks. Two flavours:
+Here you make the agent better at specific tasks. There are two ways to do it:
 
-- **Skill / prompt iteration** (the cheap, fast path): edit SKILL.md content, update SOUL.md, change tool allowlists. Works for most improvement.
-- **Expert fine-tuning** (the expensive, slow path): collect successful trajectories, train a model on them, activate the expert. Use when the base LLM consistently fails on a specific class of task.
+- **Skill / prompt iteration** (the cheap, fast path): edit SKILL.md content, update SOUL.md, change tool allowlists. This handles most improvements.
+- **Expert fine-tuning** (the expensive, slow path): collect successful trajectories, train a model on them, activate the expert. Reach for this when the base LLM keeps failing at one kind of task.
 
 See [Train phase](/develop/loop/train/).
 
 ### REDEPLOY
 
-You're rolling out the changes. Surogate makes this cheap — config changes apply to new sessions immediately, expert endpoints can be swapped via a single API call. See [Redeploy phase](/develop/loop/redeploy/).
+Here you roll out your changes, and it's cheap to do. Config changes apply to new sessions immediately, and you can swap expert endpoints with a single API call. See [Redeploy phase](/develop/loop/redeploy/).
 
 ## How long the loop takes
 
@@ -65,13 +65,13 @@ You're rolling out the changes. Surogate makes this cheap — config changes app
 | Run a comparative evaluation | 30 minutes to several hours |
 | Roll out a new agent version | Seconds (config-only) to minutes (Helm rollout for serving changes) |
 
-The cheap changes are the ones you'll do most. The expensive ones earn their cost back over time on tasks you do repeatedly.
+You'll make the cheap changes most often. The expensive ones pay for themselves over time on tasks the agent does again and again.
 
 ## Where in the UI
 
 ![The Develop-mode navigation, where each phase of the loop lives](../../../../assets/screenshots/dev-nav.png)
 
-Each phase touches different parts of `ops.surogate.ai`:
+Each phase uses different parts of `ops.surogate.ai`:
 
 | Phase | UI surfaces |
 |---|---|
@@ -82,4 +82,4 @@ Each phase touches different parts of `ops.surogate.ai`:
 
 ## Next
 
-Start with [Build phase](/develop/loop/build/) — what you configure when you create or update an agent.
+Start with the [Build phase](/develop/loop/build/): what you configure when you create or update an agent.

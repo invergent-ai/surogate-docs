@@ -4,9 +4,9 @@ sidebar:
   label: Sessions
 ---
 
-Every conversation is a session, fully recorded and inspectable. This chapter is about reading and using session data deliberately — what to look at, what to filter on, what to extract for training and evaluation.
+Every conversation is a session, recorded in full so you can inspect it. This page shows you how to get the most out of session data: what to look at, what to filter on, and what to pull out for training and evaluation.
 
-For the operator's lighter walk-through, see [Work mode → Review what your agent did](/work/workflow/review-sessions).
+For a lighter walk-through aimed at operators, see [Work mode → Review what your agent did](/work/workflow/review-sessions).
 
 ## The six detail tabs
 
@@ -14,20 +14,20 @@ For the operator's lighter walk-through, see [Work mode → Review what your age
 
 | Tab | Use it for |
 |---|---|
-| **THREAD** | The conversation as the user saw it. Markdown renders; artifacts display inline; files are downloadable. |
-| **EVENTS** | Full ordered log of every event — user messages, LLM responses, tool calls, governance decisions. Your primary debugging surface. |
-| **TOOLS** | Filtered to `tool.call` + `tool.result`. Fastest way to answer "what did the agent actually do?" |
-| **SKILLS** | Which skills loaded into context, which the LLM invoked. Drift between the two is a signal: the skill loaded but didn't fire = `trigger` keywords don't match, or `description` is wrong. |
+| **THREAD** | The conversation as the user saw it. Markdown is rendered, artifacts show inline, and files can be downloaded. |
+| **EVENTS** | The full, ordered log of every event: user messages, LLM responses, tool calls, governance decisions. This is where you'll do most of your debugging. |
+| **TOOLS** | Only `tool.call` and `tool.result`. The fastest way to answer "what did the agent actually do?" |
+| **SKILLS** | Which skills loaded into context and which ones the LLM invoked. A gap between the two tells you something: if a skill loaded but didn't fire, the `trigger` keywords don't match or the `description` is wrong. |
 | **POLICIES** | Governance denials (`policy.denied`), plus allowed calls when the deployment enables `governance.log_allowed`. AI-disclosure events (`disclosure.presented` / `disclosure.confirmed`) appear in EVENTS. |
 | **METADATA** | Counters (turns, tokens, cost, duration), the 7 quality flags, the agent's frozen config snapshot at session start. |
 
-All six are Develop-mode tabs. Work mode's Sessions page shows only **THREAD**, **TOOLS** and **SKILLS** — open a session from **Dev → Sessions** when you need the audit three.
+All six are Develop-mode tabs. Work mode's Sessions page shows only **THREAD**, **TOOLS** and **SKILLS**, so open a session from **Dev → Sessions** when you need the other three for auditing.
 
-The Sessions list page has filters for: agent, status (Active / Completed / Failed / Archived), and chips for each quality flag (Denied, Overridden, Crashed, 👍, 👎). Filters compose into URL params, so you can bookmark a filtered view.
+The Sessions list lets you filter by agent and by status (Active / Completed / Failed / Archived), and has a chip for each quality flag (Denied, Overridden, Crashed, 👍, 👎). Filters become URL params, so you can bookmark a filtered view.
 
 ## The 7 quality flags
 
-These flip when corresponding events fire during the session:
+Each flag is set when the matching event happens during the session:
 
 | Flag | Set by |
 |---|---|
@@ -38,20 +38,20 @@ These flip when corresponding events fire during the session:
 | `expert.override` | Base LLM rejected an expert's answer |
 | `expert.endorse` | Base LLM accepted an expert's answer |
 
-Use them to slice traffic. Combine on the Sessions list — "sessions in the last 7 days where saga compensated AND the user thumb-downed."
+Use them to slice your traffic. They combine on the Sessions list, for example "sessions in the last 7 days where the saga compensated AND the user gave a thumbs-down."
 
 ## Reading the EVENTS log
 
 ![The THREAD tab: the conversation as the user saw it](../../../../assets/screenshots/work-session-thread.png)
 
-Each row is a typed event with a JSON payload. For the canonical list of event types and what their payloads contain, see [Event types](/develop/reference/event-types/).
+Each row is a typed event with a JSON payload. For the full list of event types and what their payloads contain, see [Event types](/develop/reference/event-types/).
 
-Failure-mode triage:
+Where to look when something goes wrong:
 
-- **Agent didn't search the KB** → SKILLS tab confirms the relevant skill loaded; if it did, check whether the `trigger` keywords match the user's phrasing.
-- **Agent searched but got bad results** → TOOLS tab, expand `tool.result` for `kb_read_page`. Often the KB content is the problem, not the agent.
-- **Agent looped** → check iteration count in METADATA; the last few `llm.response` events usually reveal the repetition pattern.
-- **Tool was blocked** → POLICIES tab; the denial reason is recorded.
+- **Agent didn't search the KB** → use the SKILLS tab to check that the relevant skill loaded. If it did, check whether the `trigger` keywords match the user's wording.
+- **Agent searched but got bad results** → in the TOOLS tab, expand `tool.result` for `kb_read_page`. The problem is often the KB content rather than the agent.
+- **Agent looped** → check the iteration count in METADATA. The last few `llm.response` events usually show the repetition.
+- **Tool was blocked** → the POLICIES tab records the denial reason.
 - **Saga rolled back** → look at `saga.step_failed` (the trigger) and the `saga.compensate` events that followed.
 
 ## Export
@@ -59,25 +59,25 @@ Failure-mode triage:
 | Destination | Where |
 |---|---|
 | **Copy session URL** | Shareable within your tenant |
-| **Export events JSON** | Full event log as a `.json` file. Used for audits or offline analysis. |
-| **Add to dataset** | Captures the session into a versioned dataset. Used to build training corpora — see [Datasets](/develop/features/datasets/). |
+| **Export events JSON** | The full event log as a `.json` file, for audits or offline analysis. |
+| **Add to dataset** | Captures the session into a versioned dataset, for building training corpora. See [Datasets](/develop/features/datasets/). |
 
 ## Per-channel sessions
 
-Channel determines who can see / interact with the session:
+The channel decides where a session starts and ends, and who can see it and interact with it:
 
 | Channel | Session boundary |
 |---|---|
-| **Web** | Each "New chat" click. End user owns it. |
+| **Web** | Each "New chat" click. The end user owns it. |
 | **Slack DM** | One DM thread = one session. |
 | **Slack channel** | Each `@mention` starts a thread-scoped session. |
 | **Telegram** | DM thread or forum topic. |
-| **Website widget** | One per visitor browser session (resumed via localStorage). Capped by `Session Message Cap` if set. |
-| **API channel** | Each `POST /v1/api/prompts` = one session. Service-account owned; no inbox. |
+| **Website widget** | One per visitor browser session (resumed through localStorage). Capped by `Session Message Cap` if set. |
+| **API channel** | Each `POST /v1/api/prompts` is one session. Owned by the service account, no inbox. |
 
 ## API channel sessions are different
 
-They have `channel="api"`, no interactive user (service-account ownership) and no inbox surface. The service-account token fixes the agent — the request body carries **no agent selector**. Poll for the terminal status, then read the log:
+API sessions have `channel="api"`, no interactive user (the service account owns them) and no inbox. The service-account token decides which agent runs, so the request body has **no agent selector**. Poll until the session reaches a final status, then read the log:
 
 ```python
 import json, requests, time
@@ -109,28 +109,28 @@ with requests.get(f"{BASE}/sessions/{session_id}/events", headers=H, stream=True
 print(answer)
 ```
 
-Three traps in that flow:
+Watch out for three traps in that flow:
 
 | Trap | What is actually true |
 |---|---|
-| Unknown body keys | `agent_slug`, `context` and friends are accepted and silently ignored — the session still runs against the token's agent. |
-| The final answer | An `llm.response` event, text at `data.message.content`. There is no `assistant.final` type. A turn emits several `llm.response` events (the intermediate ones narrate before a tool call), so take the **last** one. |
-| Stream termination | `session.done` is emitted for `completed` / `archived` only. A `failed` session never terminates the stream — it idles until the 300s cap and closes with `stream.timeout`. A run longer than the cap needs a reconnect with `?after=<last event id>`. |
+| Unknown body keys | `agent_slug`, `context` and similar keys are accepted and silently ignored. The session still runs against the token's agent. |
+| The final answer | An `llm.response` event, text at `data.message.content`. There is no `assistant.final` type. A turn emits several `llm.response` events (the ones in between narrate before a tool call), so take the **last** one. |
+| Stream termination | `session.done` is emitted for `completed` / `archived` only. A `failed` session never ends the stream. It idles until the 300s cap and closes with `stream.timeout`. A run longer than the cap needs a reconnect with `?after=<last event id>`. |
 
-Service-account tokens are honoured only under the `/v1/api/` prefix — every other `/v1/` path rejects them with a 403, and a user JWT is rejected on `/v1/api/` in turn.
+Service-account tokens work only under the `/v1/api/` prefix. Every other `/v1/` path rejects them with a 403, and the other way round, `/v1/api/` rejects a user JWT.
 
 See [Use cases → API channel for batch jobs](/develop/use-cases/) for an end-to-end recipe.
 
 ## Show the workspace and editor in your own app
 
-An API session has no file pane, so its agent gets no `office_read` or `office_edit` and answers no comment mentions. If your app shows the session's workspace and opens its office documents beside its own chat, say so when you create the session with the service-account token:
+An API session has no file pane, so its agent doesn't get `office_read` or `office_edit` and doesn't answer comment mentions. If your app shows the session's workspace and opens its office documents next to its own chat, say so when you create the session with the service-account token:
 
 ```http
 POST /v1/api/sessions
 {"config": {"file_pane": true}}
 ```
 
-The agent then edits documents live and answers mentions as it does in the web chat (see [Office documents](/work/tools/office-documents/)). Only `POST /v1/api/sessions` takes the flag; a session started by `POST /v1/api/prompts` has no file pane.
+The agent then edits documents live and answers mentions, just as it does in the web chat (see [Office documents](/work/tools/office-documents/)). Only `POST /v1/api/sessions` takes the flag. A session started by `POST /v1/api/prompts` has no file pane.
 
 To open a document in the editor, ask for its editor config on behalf of the person who will see it:
 
@@ -139,11 +139,11 @@ To open a document in the editor, ask for its editor config on behalf of the per
 | `GET /v1/api/sessions/{id}/workspace/editor?path=<path>&theme=light` | Returns `document_server_url`, the signed editor `config`, and `mentionable_users` (the agent, where it answers comments). `theme` is `light` or `dark`; `view=true` opens it read-only |
 | `POST /v1/api/sessions/{id}/workspace/editor/mention` | Tells the chat that a comment mentioned the agent. Body: `path`, `comment_id`, `message` and `emails`, from the editor's `onRequestSendNotify` event. Answers `202` |
 
-Both need the header `X-Surogate-Acting-User-Id`: the person's id in your app, at most 128 characters, without `:`. `X-Surogate-Acting-User-Name` (URL-encoded, at most 200 characters) is the name the editor shows; without it, the id is shown. Load `<document_server_url>/web-apps/apps/api/documents/api.js`, open the editor with `new DocsAPI.DocEditor(<element id>, config)`, and answer its `onRequestUsers` event with `mentionable_users`. The `@invergent/agent-chat-react` SDK does all of this through its adapter's `getWorkspaceEditorConfig` and `notifyWorkspaceEditorMention`.
+Both need the header `X-Surogate-Acting-User-Id`: the person's id in your app, at most 128 characters, without `:`. `X-Surogate-Acting-User-Name` (URL-encoded, at most 200 characters) is the name the editor shows. Without it, the editor shows the id. Load `<document_server_url>/web-apps/apps/api/documents/api.js`, open the editor with `new DocsAPI.DocEditor(<element id>, config)`, and answer its `onRequestUsers` event with `mentionable_users`. The `@invergent/agent-chat-react` SDK does all of this through its adapter's `getWorkspaceEditorConfig` and `notifyWorkspaceEditorMention`.
 
 ## Defining a goal programmatically
 
-An API client sets a goal by posting a `user.define_outcome` event — not by sending `/goal …` as a prompt:
+An API client sets a goal by posting a `user.define_outcome` event. Sending `/goal …` as a prompt doesn't work:
 
 ```http
 POST /v1/api/sessions/{session_id}/events
@@ -165,20 +165,20 @@ POST /v1/api/sessions/{session_id}/events
 }
 ```
 
-The endpoint is deliberately narrow: `user.define_outcome` is the only accepted type (anything else is a 422), and `rubric` is mandatory in exactly the `{"type": "text", "content": "…"}` shape. `max_iterations` defaults to 20 and is clamped to 1–20.
+The endpoint is narrow on purpose. `user.define_outcome` is the only type it accepts (anything else gets a 422), and `rubric` is required, in exactly the `{"type": "text", "content": "…"}` shape. `max_iterations` defaults to 20 and is clamped to 1–20.
 
-Do **not** send a user message as well. The handler persists the outcome on `sessions.config['outcome']`, appends the kickoff message itself, reactivates the session if it had already finished, and enqueues it — an extra message double-starts the work. See [Goals](/work/tools/goals/) for the evaluator's verdicts and the iteration budget.
+Do **not** send a user message as well. The handler saves the outcome on `sessions.config['outcome']`, adds the kickoff message itself, reactivates the session if it had already finished, and enqueues it. An extra message would start the work twice. See [Goals](/work/tools/goals/) for the evaluator's verdicts and the iteration budget.
 
 ## Sub-agent observability
 
 A session can have children (sub-agents it starts with `agent`, or a project's threads). The session detail shows:
 
-- The **Running** panel in the sidebar — live sub-agent tree, auto-refreshes every 4s while children are active
-- Per-child links — click to drill into the child's own session
+- The **Running** panel in the sidebar: a live sub-agent tree that refreshes every 4s while children are active
+- Links to each child: click one to open the child's own session
 - The parent's `delegation.*` events showing what each child did
 
-`GET /v1/sessions/{id}/tree` returns the full descendant graph (up to 200 nodes). It has no `/v1/api/` alias, so it is JWT-only. Use it to build your own dashboards over sub-agent fan-out.
+`GET /v1/sessions/{id}/tree` returns the full descendant graph (up to 200 nodes). It has no `/v1/api/` alias, so it only accepts a JWT. Use it to build your own dashboards of sub-agent activity.
 
 ## Retention
 
-Sessions are kept indefinitely by default — they're the source of truth for compliance and training-data extraction. To delete a specific one: METADATA tab → Delete (soft delete; the row stays for audit but disappears from default views).
+By default, sessions are kept forever, because they're the record you rely on for compliance and for extracting training data. To delete one, go to the METADATA tab → Delete. It's a soft delete: the row stays for auditing but disappears from the default views.

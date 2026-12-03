@@ -1,68 +1,52 @@
 ---
-// Twenty-five real tasks, five per product, each linking to the guide that does it.
-import AgentsMark from '../brand/AgentsMark.astro';
-import DmsMark from '../brand/DmsMark.astro';
-import KeelMark from '../brand/KeelMark.astro';
-import PortalMark from '../brand/PortalMark.astro';
-import SuperstarMark from '../brand/SuperstarMark.astro';
+// Thirty real tasks, five per product, each linking to the guide that does it.
+import ProductMark from '../brand/ProductMark.astro';
+import { PRODUCTS, PRODUCT_LABEL } from '../../lib/product.mjs';
 
-const columns = [
-  {
-    product: 'agents',
-    name: 'Surogate Agents',
-    tasks: [
-      ['Deploy a customer-support agent in 10 minutes', 'Work', '/work/use-cases/#1-deploy-a-customer-support-bot-in-10-minutes'],
-      ['Add Slack so your team can chat with the same agent', 'Work', '/work/use-cases/#2-add-slack-so-your-team-can-chat-with-the-same-agent'],
-      ['Build a knowledge base from your wiki and tickets', 'Work', '/work/use-cases/#4-build-a-product-knowledge-base-from-internal-wiki--tickets'],
-      ["Fine-tune an expert from your agent's sessions", 'Develop', '/develop/use-cases/#1-fine-tune-an-expert-from-your-traffic'],
-      ['Run batch jobs through the API', 'Develop', '/develop/use-cases/#6-integrate-via-the-api-channel-for-batch-jobs'],
-    ],
-  },
-  {
-    product: 'keel',
-    name: 'Surogate Keel',
-    tasks: [
-      ['Build a loan request and work your first case', 'Quickstart', '/keel/quickstart/'],
-      ['Route cases by amount with a decision table', 'Keel Builder', '/keel/builder/rules/'],
-      ['Give a team a queue with a serving order', 'Keel Builder', '/keel/builder/queues/'],
-      ['Let an agent work a step and ask when unsure', 'Business app', '/keel/business/agents/'],
-      ['Test a case type with scenarios before you publish', 'Keel Builder', '/keel/builder/scenarios/'],
-    ],
-  },
-  {
-    product: 'dms',
-    name: 'Surogate DMS',
-    tasks: [
-      ['File your first document and find it again', 'Quickstart', '/dms/quickstart/'],
-      ['Have a contract signed and approved', 'Example', '/dms/examples/contract/'],
-      ['Set up a new department with its roles and types', 'Administration', '/dms/examples/new-department/'],
-      ['Select the dosare whose term has ended', 'Archive', '/dms/archive/selection/'],
-      ['Scan the incoming mail and file each letter by rules', 'Capture', '/dms/examples/incoming-mail/'],
-    ],
-  },
-  {
-    product: 'portal',
-    name: 'Surogate Portal',
-    tasks: [
-      ['Sign in to the console and add your first user', 'Quickstart', '/portal/quickstart/'],
-      ['Let people sign in with their organisation account', 'Console', '/portal/console/sign-in-providers/'],
-      ['Build your organisation chart', 'Console', '/portal/console/organizations/'],
-      ['Create a token for the command line', 'Console', '/portal/console/tokens/'],
-      ['Give a new tenant its first administrator', 'Console', '/portal/console/tenants/'],
-    ],
-  },
-  {
-    product: 'superstar',
-    name: 'Superstar',
-    tasks: [
-      ['Set up a sales desk your agents route by', 'Quickstart', '/superstar/quickstart/'],
-      ['Answer every inbound lead within the hour', 'Playbook', '/superstar/playbooks/inbound-leads/'],
-      ['Find a sourced reason to write to an account now', 'Playbook', '/superstar/playbooks/signals/'],
-      ['Run a cold sequence that stops when they reply', 'Playbook', '/superstar/playbooks/cold-outbound/'],
-      ['Turn call notes into the follow-up and the next step', 'Playbook', '/superstar/playbooks/follow-ups/'],
-    ],
-  },
-] as const;
+const TASKS = {
+  agents: [
+    ['Deploy a customer-support agent in 10 minutes', 'Work', '/work/use-cases/#1-deploy-a-customer-support-bot-in-10-minutes'],
+    ['Add Slack so your team can chat with the same agent', 'Work', '/work/use-cases/#2-add-slack-so-your-team-can-chat-with-the-same-agent'],
+    ['Build a knowledge base from your wiki and tickets', 'Work', '/work/use-cases/#4-build-a-product-knowledge-base-from-internal-wiki--tickets'],
+    ["Fine-tune an expert from your agent's sessions", 'Develop', '/develop/use-cases/#1-fine-tune-an-expert-from-your-traffic'],
+    ['Run batch jobs through the API', 'Develop', '/develop/use-cases/#6-integrate-via-the-api-channel-for-batch-jobs'],
+  ],
+  keel: [
+    ['Build a loan request and work your first case', 'Quickstart', '/keel/quickstart/'],
+    ['Route cases by amount with a decision table', 'Keel Builder', '/keel/builder/rules/'],
+    ['Give a team a queue with a serving order', 'Keel Builder', '/keel/builder/queues/'],
+    ['Let an agent work a step and ask when unsure', 'Business app', '/keel/business/agents/'],
+    ['Test a case type with scenarios before you publish', 'Keel Builder', '/keel/builder/scenarios/'],
+  ],
+  dms: [
+    ['File your first document and find it again', 'Quickstart', '/dms/quickstart/'],
+    ['Have a contract signed and approved', 'Example', '/dms/examples/contract/'],
+    ['Set up a new department with its roles and types', 'Administration', '/dms/examples/new-department/'],
+    ['Select the dosare whose term has ended', 'Archive', '/dms/archive/selection/'],
+    ['Scan the incoming mail and file each letter by rules', 'Capture', '/dms/examples/incoming-mail/'],
+  ],
+  portal: [
+    ['Sign in to the console and add your first user', 'Quickstart', '/portal/quickstart/'],
+    ['Let people sign in with their organisation account', 'Console', '/portal/console/sign-in-providers/'],
+    ['Build your organisation chart', 'Console', '/portal/console/organizations/'],
+    ['Create a token for the command line', 'Console', '/portal/console/tokens/'],
+    ['Give a new tenant its first administrator', 'Console', '/portal/console/tenants/'],
+  ],
+  superstar: [
+    ['Set up a sales desk your agents route by', 'Quickstart', '/superstar/quickstart/'],
+    ['Answer every inbound lead within the hour', 'Playbook', '/superstar/playbooks/inbound-leads/'],
+    ['Find a sourced reason to write to an account now', 'Playbook', '/superstar/playbooks/signals/'],
+    ['Run a cold sequence that stops when they reply', 'Playbook', '/superstar/playbooks/cold-outbound/'],
+    ['Turn call notes into the follow-up and the next step', 'Playbook', '/superstar/playbooks/follow-ups/'],
+  ],
+  engine: [
+    ['Install the engine on a CUDA machine', 'Getting started', '/engine/getting-started/installation/'],
+    ['Fine-tune a model with LoRA', 'Quickstart', '/engine/getting-started/quickstart-sft/'],
+    ['Teach a small model one job with RL, on one GPU', 'Kits', '/engine/examples/kits/'],
+    ['Distil a big model into a small one', 'Guide', '/engine/guides/distillation/'],
+    ['Serve your model behind an OpenAI-compatible API', 'Inference', '/engine/inference/cli/'],
+  ],
+};
 ---
 
 <section class="band not-content">
@@ -73,13 +57,13 @@ const columns = [
     </div>
     <div class="columns">
       {
-        columns.map((column) => (
+        PRODUCTS.map((product) => (
           <div class="column">
             <div class="head">
-              {column.product === 'agents' ? <AgentsMark size={28} /> : column.product === 'keel' ? <KeelMark size={28} /> : column.product === 'dms' ? <DmsMark size={28} /> : column.product === 'portal' ? <PortalMark size={28} /> : <SuperstarMark size={28} />}
-              <p>{column.name}</p>
+              <ProductMark product={product} size={22} />
+              <p>{PRODUCT_LABEL[product]}</p>
             </div>
-            {column.tasks.map(([title, where, href]) => (
+            {TASKS[product].map(([title, where, href]) => (
               <a class="task" data-docs="task" href={href}>
                 <span class="title">{title}</span>
                 <span class="where">{where}</span>
@@ -95,39 +79,40 @@ const columns = [
 <style>
   .band {
     background: var(--d-soft);
+    border-block: 1px solid var(--d-line);
   }
   .inner {
     max-width: 1200px;
     margin: 0 auto;
-    padding: 88px 24px;
+    padding: 104px 24px;
     display: flex;
     flex-direction: column;
-    gap: 40px;
+    gap: 56px;
   }
   .intro {
     display: flex;
     flex-direction: column;
     gap: 14px;
-    max-width: 820px;
+    max-width: 760px;
   }
   h2 {
     margin: 0;
-    font-size: clamp(1.76rem, 3.4vw, 2.47rem);
-    line-height: 1.1;
-    letter-spacing: -0.025em;
-    font-weight: 800;
+    font-size: clamp(1.9rem, 3.4vw, 2.6rem);
+    line-height: 1.08;
+    letter-spacing: -0.04em;
+    font-weight: 600;
     color: var(--d-ink);
   }
   .intro p {
     margin: 0;
-    font-size: 1.12rem;
+    font-size: 1.05rem;
     line-height: 1.6;
-    color: var(--d-text);
+    color: var(--d-muted);
   }
   .columns {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr));
-    gap: 32px 56px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 56px 48px;
   }
   .column {
     min-width: 0;
@@ -137,40 +122,49 @@ const columns = [
   .head {
     display: flex;
     align-items: center;
-    gap: 12px;
-    margin-bottom: 14px;
+    gap: 10px;
+    margin-bottom: 10px;
   }
   .head p {
     margin: 0;
-    font-size: 1.12rem;
-    font-weight: 800;
+    font-size: 1rem;
+    font-weight: 600;
     color: var(--d-ink);
   }
   .task {
     display: flex;
-    flex-wrap: wrap;
     justify-content: space-between;
     align-items: baseline;
-    gap: 4px 16px;
-    padding: 16px 0;
+    gap: 16px;
+    padding: 13px 0;
     border-top: 1px solid var(--d-line);
     color: var(--d-ink);
     text-decoration: none;
   }
+  .title {
+    font-size: 0.92rem;
+    line-height: 1.4;
+    transition: color 0.15s;
+  }
   .task:hover .title {
     text-decoration: underline;
-  }
-  .task:focus-visible {
-    outline: 2px solid var(--d-link);
-    outline-offset: 2px;
-  }
-  .title {
-    font-size: 1rem;
-    font-weight: 600;
-    line-height: 1.4;
+    text-decoration-color: var(--d-accent);
+    text-underline-offset: 4px;
   }
   .where {
-    font-size: 0.82rem;
-    color: var(--d-text);
+    flex: none;
+    font-size: 0.78rem;
+    color: var(--d-muted);
+  }
+
+  @media (max-width: 64rem) {
+    .columns {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 42rem) {
+    .columns {
+      grid-template-columns: 1fr;
+    }
   }
 </style>

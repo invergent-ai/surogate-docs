@@ -3,11 +3,11 @@ title: Comments and ratings
 description: The comments and rating widgets on a page, and their moderation and limit.
 ---
 
-The configuration behind [Comments and ratings](/portal/sites/comments/). That page covers what people see, writing and answering, naming someone, flags, limits and what happens to comments later.
+This page is the configuration behind [Comments and ratings](/portal/sites/comments/). Go there for what people see, how to write and answer, naming someone, flags, limits and what happens to comments later.
 
 ## Comments and a rating on a page
 
-In a page's file (`sites/<site>/pages/<page>.yaml`), such as the display page of a content type:
+Add the widgets to a page's file (`sites/<site>/pages/<page>.yaml`). A content type's display page is a common place for them:
 
 ```yaml
 regions:
@@ -21,6 +21,6 @@ regions:
       preferences: { moderation: before, limit: 20 }
 ```
 
-- `moderation`: `after` (when left out) publishes a comment as soon as it is written; moderators hide or delete it later. `before` keeps it waiting until a moderator approves it.
-- `limit`: how many comments the widget shows, newest first, each with its answers (1 to 100; 50 when left out). Older comments are not shown.
-- The `rating` widget takes no preferences.
+- `moderation`: with `after`, the default, the portal publishes a comment as soon as someone writes it, and moderators can hide or delete it later. With `before`, a comment waits until a moderator approves it.
+- `limit`: how many comments the widget shows, newest first, each with its answers. Use 1 to 100; the default is 50. Older comments drop off.
+- The `rating` widget has no preferences.

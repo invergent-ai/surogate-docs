@@ -3,9 +3,9 @@ title: Give a site its look
 description: A site's colours, fonts and spacing come from its design package, kept with the site's files.
 ---
 
-A site looks the way its design package says: its colours, fonts, text sizes, spacing and corners. The package sits beside the site's pages in its files, so a change to the look is saved, and can be undone, like any other change. Apps' widgets on the site take the same look.
+A site's design package sets how it looks: its colours, fonts, text sizes, spacing and corners. The package sits beside the site's pages in its files, so you save a change to the look, and undo it, like any other change. Apps' widgets on the site pick up the same look.
 
-A site without a package has the portal's own look. A site's own frame, its header, navigation and footer, is a [layout](/portal/sites/layouts/) that styles itself with the same tokens.
+A site without a package gets the portal's own look. The site's frame (its header, navigation and footer) is a [layout](/portal/sites/layouts/), and it styles itself with the same tokens.
 
 ## The design package
 
@@ -18,7 +18,7 @@ sites/main/design/
   tokens.css       the brand in values
 ```
 
-The package is plain files, so it is written and reviewed like the rest of the site.
+It's just plain files, so you write and review it like the rest of the site.
 
 **`manifest.json`** names the package:
 
@@ -33,7 +33,7 @@ The package is plain files, so it is written and reviewed like the rest of the s
 }
 ```
 
-**`DESIGN.md`** describes the brand for people and coding agents: its theme, colour, typography, components, layout, depth, what to do and not do, and how it adapts to small screens.
+**`DESIGN.md`** describes the brand for people and coding agents: its theme, colour, typography, components, layout and depth, the dos and don'ts, and how it adapts to small screens.
 
 **`tokens.css`** holds the values, as design tokens:
 
@@ -61,20 +61,20 @@ The package is plain files, so it is written and reviewed like the rest of the s
 | `--section-y-*`, `--container-max`, `--container-gutter-*` | space between sections, the page's width and its margins on each kind of screen | yes |
 | `--accent-on`, `--space-*`, `--radius-*`, `--focus-ring`, `--success`, `--warn`, `--danger` and others | text on the brand colour, spacing, corners, the focus ring, and status colours | no: they have defaults |
 
-You can add tokens of your own; they are kept.
+You can add tokens of your own, and the portal keeps them.
 
-Values are colours, sizes, `var()`, `calc()` and colour functions. Names in quotes are allowed only in fonts. Anything else is refused: images, `url()`, imports, markup.
+A value can be a colour, a size, `var()`, `calc()` or a colour function. Quoted names are only allowed in fonts. Anything else is refused, including images, `url()`, imports and markup.
 
-Fonts are named, not loaded: name fonts the visitor's device has, or that a later version of the portal will serve.
+The portal names fonts but doesn't load them. Use fonts the visitor's device already has, or ones a later version of the portal will serve.
 
 ## Check it
 
-[`portal check`](/portal/developer/check-a-site/) reads the package with the rest of the site:
-- A missing required token is named.
-- A value the portal refuses is named, with its reason.
-- A manifest that is not a design package's is refused.
+[`portal check`](/portal/developer/check-a-site/) reads the package along with the rest of the site:
+- It names any required token that's missing.
+- It names any value the portal refuses, with the reason.
+- It refuses a manifest that isn't a design package's.
 
-A package with a problem keeps the whole change from going live, as any problem in the site's files does.
+A problem in the package stops the whole change from going live, just like any other problem in the site's files.
 
 To see the look, render the pages:
 
@@ -82,16 +82,16 @@ To see the look, render the pages:
 portal check ./portal-config --start --render
 ```
 
-The check fails when text is hard to read against its background, so a palette with too little contrast is caught before anyone sees it. To show the change to others, make a [preview](/portal/developer/previews/).
+The check fails when text is hard to read against its background, so a low-contrast palette gets caught before anyone sees it. To show the change to others, make a [preview](/portal/developer/previews/).
 
 ## Design it in the studio
 
-Administrators can explore a look in the portal's [design studio](/portal/console/studio/) before writing the package: describe the brand, see pages in it, and change it until it is right. The package in the site's files is still what the site uses.
+Before writing the package, administrators can try out a look in the portal's [design studio](/portal/console/studio/). Describe the brand, see pages in it, and adjust until it's right. The site still uses the package in its files.
 
 ## For apps
 
-A widget looks like the site it is on when it takes its colours from the page:
+A widget matches the site it's on when it takes its colours from the page:
 - **Colours:** `var(--foreground)` and `var(--muted-foreground)` for text, `var(--primary)` and `var(--primary-foreground)` for actions, `var(--background)`, `var(--card)` and `var(--border)` for surfaces and lines.
 - **Fonts and sizes:** `var(--font-body)` for the font, `var(--space-4)` and `var(--radius-md)` for spacing and corners.
 
-On a page, `--muted`, `--accent` and `--surface` hold the UI kit's light tints, not the site's colours: don't use them for text or actions. A widget built on the Surogate UI kit takes the site's look by itself. See [Build an app](/portal/developer/build-an-app/).
+On a page, `--muted`, `--accent` and `--surface` hold the UI kit's light tints, not the site's colours, so don't use them for text or actions. A widget built on the Surogate UI kit picks up the site's look on its own. See [Build an app](/portal/developer/build-an-app/).

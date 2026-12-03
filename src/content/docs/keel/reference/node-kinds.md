@@ -4,11 +4,11 @@ sidebar:
   label: Node kinds
 ---
 
-Every node of a stage's flow, with each setting its panel holds in Keel Builder. The pages [Steps](/keel/builder/steps/) and [Decisions, rules, waits and parallel paths](/keel/builder/flow-nodes/) explain them in full; the process node is under [Processes](/keel/builder/flow-nodes/#processes).
+This page is a quick reference to every kind of node in a stage's flow, with each setting its panel holds in Keel Builder. For the full explanations, see [Steps](/keel/builder/steps/) and [Decisions, rules, waits and parallel paths](/keel/builder/flow-nodes/). The process node is covered under [Processes](/keel/builder/flow-nodes/#processes).
 
 ## Step
 
-A step is work that waits for its performer. On the board it is a card; it ends with one of its outcomes.
+A step is a piece of work that waits for its performer, such as reviewing a loan request. On the board it is a card, and it ends with one of its outcomes.
 
 | Section | Settings |
 |---|---|
@@ -32,7 +32,7 @@ A step is work that waits for its performer. On the board it is a card; it ends 
 
 ## Decision
 
-Automatic. Takes the first branch whose condition holds.
+Runs automatically and takes the first branch whose condition holds.
 
 | Section | Settings |
 |---|---|
@@ -41,7 +41,7 @@ Automatic. Takes the first branch whose condition holds.
 
 ## Rule
 
-Automatic. Runs a decision table or scorecard and writes its results.
+Runs automatically: it applies a decision table or scorecard and writes the results to fields.
 
 | Section | Settings |
 |---|---|
@@ -51,7 +51,7 @@ Automatic. Runs a decision table or scorecard and writes its results.
 
 ## Wait
 
-Holds the case until something happens.
+Holds the case until something happens, such as a document arriving or a date passing.
 
 | Section | Settings |
 |---|---|
@@ -61,22 +61,22 @@ Holds the case until something happens.
 
 ## Parallel split
 
-Automatic. **Starts in parallel**: the places each path starts.
+Runs automatically. **Starts in parallel** lists where each parallel path begins.
 
 ## Join
 
-Automatic. Waits for every path leading to it, then goes to **Then**.
+Runs automatically. It waits for every path leading into it, then goes to **Then**.
 
 ## Process
 
-Starts one of the project's BPMN processes, and waits for it to end or goes on at once.
+Starts one of the project's BPMN processes, then either waits for it to end or moves on straight away.
 
 | Section | Settings |
 |---|---|
 | **Process** | One of the project's processes: those published, and those the open draft adds. |
 | **Waits** | **Waits until the process ends** or **Goes on at once**. |
 | **Passes in** | Each variable the process declares, and the field that fills it, or **Not passed**. |
-| **Receives** | Nodes that wait only: each **Field** and the **Variable** it receives. **Add a field** adds one. |
+| **Receives** | Only for nodes that wait: each **Field** and the **Variable** it receives. **Add a field** adds one. |
 | **Outcomes** | Ended and Failed, or Started, each with a **Label** and where it **Leads to**. |
 
 | Waits | Leaves by | When |
@@ -96,4 +96,4 @@ Starts one of the project's BPMN processes, and waits for it to end or goes on a
 | **Action:** *name* | Starts an optional action. |
 | **Closed:** *resolution* / **Close as…** | Closes the case with that resolution. |
 
-An optional action's outcomes can also lead to a node of any stage. A case event that interrupts can lead to a node, the next stage, a stage or a close; one that does not interrupt starts an optional action.
+An optional action's outcomes can also lead to a node in any stage. A case event that interrupts can lead to a node, the next stage, a stage or a close. A case event that does not interrupt starts an optional action.

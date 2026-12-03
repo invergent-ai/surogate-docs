@@ -4,13 +4,13 @@ sidebar:
   label: Sessions
 ---
 
-Every conversation is a **session** — fully recorded and inspectable. Open the **Sessions** page to review what your agent did: when something looks wrong, or to find good examples for improving your agent.
+Every conversation is a **session**, and every session is recorded in full so you can inspect it later. Open the **Sessions** page to review what your agent did, whether something looks wrong or you're looking for good examples to improve the agent with.
 
 ## Find a session
 
-Two paths:
+There are two ways in:
 
-- **Per-agent**: open an agent → click into past sessions on the left sidebar.
+- **Per-agent**: open an agent, then click into its past sessions from the left sidebar.
 - **Global**: the **Sessions** nav item shows every session in your tenant.
 
 In the global view:
@@ -22,21 +22,21 @@ Top filters: Status combobox (All / Active / Completed / Failed / Archived)
 Search box: title, ID, model
 ```
 
-The filter chips are your shortcut to finding **specific kinds** of sessions:
+The filter chips are the quickest way to find **specific kinds** of sessions:
 
 ![The session filters: quality chips plus status, channel, range and sort](../../../../assets/screenshots/work-sessions-filters.png)
 
-- 👎 — sessions a user thumbed-down (problems)
-- 👍 — sessions a user thumbed-up (good examples)
-- **Denied** — sessions where the governance gate blocked a tool call
-- **Crashed** — sessions where the agent's runtime crashed
-- **Overridden** — sessions where a rater thumbed-down an expert's answer
+- 👎: sessions a user gave a thumbs-down (problems)
+- 👍: sessions a user gave a thumbs-up (good examples)
+- **Denied**: sessions where the governance gate blocked a tool call
+- **Crashed**: sessions where the agent's runtime crashed
+- **Overridden**: sessions where a rater gave an expert's answer a thumbs-down
 
 ## The session detail page
 
 ![A session header: title, agent, channel, message and tool-call counts, tokens, duration and quality flag](../../../../assets/screenshots/work-session-header.png)
 
-Click a session → the detail view, with its tabs across the top. **Work mode shows three**:
+Click a session to open the detail view, with its tabs across the top. **Work mode shows three**:
 
 | Tab | What it shows |
 |---|---|
@@ -44,19 +44,19 @@ Click a session → the detail view, with its tabs across the top. **Work mode s
 | **TOOLS** | Only the tool calls and their results. |
 | **SKILLS** | Which skills loaded into the session, and which the agent actually used. |
 
-The three audit tabs — **EVENTS**, **POLICIES** and **METADATA** — are deliberately Develop-mode-only. Open the same session from **Dev → Sessions** to get them, along with multi-select and **Add to dataset**. They're documented in [Sessions (Develop mode)](/develop/features/sessions/).
+The three audit tabs, **EVENTS**, **POLICIES** and **METADATA**, are only in Develop mode, on purpose. Open the same session from **Dev → Sessions** to get them, along with multi-select and **Add to dataset**. They're described below and documented in full in [Sessions (Develop mode)](/develop/features/sessions/).
 
 ### THREAD — what the user saw
 
-The cleanest view. If you want to share a session with a teammate, copy the link from this tab.
+This is the cleanest view. To share a session with a teammate, copy the link from this tab.
 
 ![The THREAD tab: the conversation as the user saw it, with each tool call named inline](../../../../assets/screenshots/work-session-thread.png)
 
-You can also click 👍 / 👎 on any assistant turn. The mark becomes a quality flag on the session and feeds into training-data extraction later.
+You can also click 👍 / 👎 on any assistant turn. Your mark becomes a quality flag on the session, and later feeds into training-data extraction.
 
 ### EVENTS — the full story
 
-When the THREAD doesn't tell you why something happened, switch to EVENTS:
+When the THREAD doesn't explain why something happened, switch to EVENTS:
 
 ```
 12:43:01  user.message       "What's the refund policy?"
@@ -69,32 +69,32 @@ When the THREAD doesn't tell you why something happened, switch to EVENTS:
 12:43:09  session.complete
 ```
 
-The user-visible answer is the **last** `llm.response` — the earlier ones narrate before a tool call.
+The answer the user sees is the **last** `llm.response`. The earlier ones are the agent narrating before a tool call.
 
-You'll spot whether the LLM understood the question, whether it searched the right KB, whether tool calls succeeded.
+Here you can see whether the LLM understood the question, whether it searched the right KB, and whether its tool calls succeeded.
 
 ### TOOLS — just the calls
 
 ![The TOOLS tab with one call expanded to show its arguments and result](../../../../assets/screenshots/work-session-tools.png)
 
-When you specifically care about what the agent **did** (not what it said), this tab filters out everything except tool calls and results.
+When you care about what the agent **did** rather than what it said, use this tab. It hides everything except tool calls and their results.
 
-Each row shows tool name, arguments (the JSON the LLM sent), result, duration, and status (success / error / denied by governance / saga-compensated).
+Each row shows the tool name, the arguments (the JSON the LLM sent), the result, the duration, and the status (success / error / denied by governance / saga-compensated).
 
 ### SKILLS — what loaded vs what fired
 
-A subtle but useful distinction:
+These two are easy to mix up, and the difference is useful:
 
-- **Loaded** — the skill appeared in the agent's context (its description was visible to the LLM)
-- **Invoked** — the LLM actually triggered it
+- **Loaded**: the skill appeared in the agent's context (the LLM could see its description)
+- **Invoked**: the LLM actually triggered it
 
-If a skill loaded but never fired, the LLM didn't think it was relevant. Possibly the `description` is too vague or the `trigger` keywords don't match how users actually phrase requests. You can fix those in the Skills library — see [Skills](/work/library/skills/).
+If a skill loaded but never fired, the LLM didn't think it was relevant. The `description` may be too vague, or the `trigger` keywords may not match how users phrase their requests. You can fix both in the Skills library (see [Skills](/work/library/skills/)).
 
 ### POLICIES — governance decisions
 
-Every `policy.denied` event — a tool call the governance gate blocked — is listed here with the tool, reason, and timestamp. Not every one is a hard block: a call held for [human approval](/work/workflow/governance/#tools-that-need-approval-first) is denied first and shows a matching `policy.allowed` once someone approves it. Allowed calls are logged too (as `policy.allowed`) when the deployment enables `governance.log_allowed`. Useful for compliance audits ("which agents tried to do destructive things, and were any of them allowed through?").
+Every `policy.denied` event (a tool call the governance gate blocked) is listed here with the tool, the reason, and a timestamp. Not every one is a hard block: a call held for [human approval](/work/workflow/governance/#tools-that-need-approval-first) is denied first, then shows a matching `policy.allowed` once someone approves it. Allowed calls are logged too (as `policy.allowed`) when the deployment enables `governance.log_allowed`. This tab is handy for compliance audits ("which agents tried to do destructive things, and were any of them allowed through?").
 
-The AI-disclosure evidence trail (`disclosure.presented` when a messaging channel posts the notice, `disclosure.confirmed` when a web user accepts the banner) lives in the session's **EVENTS** tab — see [Governance & AI disclosure](/work/workflow/governance/).
+The AI-disclosure evidence trail (`disclosure.presented` when a messaging channel posts the notice, `disclosure.confirmed` when a web user accepts the banner) lives in the session's **EVENTS** tab. See [Governance & AI disclosure](/work/workflow/governance/).
 
 ### METADATA — counters and quality flags
 
@@ -121,35 +121,35 @@ Quality flags
 
 The seven quality flags drive everything downstream:
 
-- 👍 / 👎 — user feedback you set
-- `policy.denied` — governance blocked something
-- `harness.crash` — the runtime died mid-session
-- `saga.compensated` — a multi-step rollback fired
-- `expert.override` — an expert's answer was thumbed-down, by a person in the UI or by an automated judge
-- `expert.endorse` — an expert's answer was thumbed-up, by either of the same two
+- 👍 / 👎: user feedback you set
+- `policy.denied`: governance blocked something
+- `harness.crash`: the runtime died mid-session
+- `saga.compensated`: a multi-step rollback fired
+- `expert.override`: an expert's answer got a thumbs-down, either from a person in the UI or from an automated judge
+- `expert.endorse`: an expert's answer got a thumbs-up, from either of the same two
 
-Filter the Sessions list by any combination of these to slice your traffic.
+Filter the Sessions list by any combination of these to slice your traffic however you need.
 
 ## Export
 
-**Copy session URL** from the THREAD tab to share a session with a teammate — only people in your tenant can open it.
+Use **Copy session URL** on the THREAD tab to share a session with a teammate. Only people in your tenant can open it.
 
-The rest lives in Develop mode. **Dev → Sessions** adds a checkbox per row and an **Add to dataset** action that captures the selected transcripts into a dataset; the full event log is on that view's **METADATA** tab. See [Datasets](/develop/features/datasets/) for what to do with them.
+Everything else is in Develop mode. **Dev → Sessions** adds a checkbox per row and an **Add to dataset** action that captures the selected transcripts into a dataset; the full event log is on that view's **EVENTS** tab. See [Datasets](/develop/features/datasets/) for what to do with them.
 
 ## Sessions across channels
 
-A session can have messages from multiple channels — a user starts on Web, continues on Slack. The session detail shows them in order with a small channel badge per message.
+A session can hold messages from more than one channel: a user might start on Web and carry on in Slack. The session detail shows the messages in order, each with a small channel badge.
 
-Channels are named and drawn the same way everywhere in Studio: **Web chat**, **API**, **Website widget**, **WhatsApp**, **Slack**, **Telegram**, **Voice** and **Teams**. The channel filter on Sessions lists every channel the agents in view have, plus any the conversations used, each with how many sessions it holds. The Users tab, Insights, the Inbox and the Programs **People** tab filter by the same channels, with counts; a channel with nothing in it yet stays listed, dimmed.
+Channels are named and drawn the same way everywhere in Studio: **Web chat**, **API**, **Website widget**, **WhatsApp**, **Slack**, **Telegram**, **Voice** and **Teams**. The channel filter on Sessions lists every channel the agents in view have, plus any channel the conversations used, each with its session count. The Users tab, Insights, the Inbox and the Programs **People** tab filter by the same channels, with counts; a channel with nothing in it yet stays listed, dimmed.
 
-A person's name in a session opens their person panel — the same one Users, the Inbox and Programs open — with their channels, journeys, timeline, contacts, other conversations and escalations. **Their conversations** on a user's row, or **Open conversation** on an escalation, lands here filtered to them. Sessions, Users and Programs keep themselves current while they are open; there is nothing to refresh.
+Click a person's name in a session to open their person panel (the same one Users, the Inbox and Programs open), with their channels, journeys, timeline, contacts, other conversations and escalations. **Their conversations** on a user's row, or **Open conversation** on an escalation, lands here filtered to them. Sessions, Users and Programs keep themselves up to date while they're open, so you never need to refresh.
 
 ## Sessions retention
 
-By default sessions are kept **forever** (compliance, training-data extraction). Mostly that's free — the storage is dominated by event log rows.
+By default, sessions are kept **forever**, for compliance and training-data extraction. That is mostly free: the storage is dominated by event log rows.
 
-If you need to delete a session (GDPR right-to-be-forgotten, customer data lifecycle), use the trash icon beside it in the agent's session list, or the **METADATA** tab in Develop mode. Soft-deletes the row. For bulk deletes by date, ask your admin.
+If you need to delete a session (a GDPR right-to-be-forgotten request, or your customer data lifecycle), use the trash icon beside it in the agent's session list. This soft-deletes the row. For bulk deletes by date, ask your admin.
 
 ## What's next
 
-You've reviewed a session and have opinions about it. Now improve the agent: [Improve your agent](/work/workflow/improve-agent/).
+Once you've reviewed a session and know what you'd change, go and improve the agent: [Improve your agent](/work/workflow/improve-agent/).

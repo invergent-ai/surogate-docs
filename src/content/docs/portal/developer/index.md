@@ -3,17 +3,17 @@ title: For developers
 description: The site's configuration as files, for version control and CI, over the same settings the console edits.
 ---
 
-Everything about a site can be set in the console. Developers have a second path: the same configuration, as files in a folder. You keep the folder under version control, review changes in pull requests, and push it from CI. Both paths edit the same thing. A change saved in the console shows up in the files at the next pull, and a pushed change shows up in the console.
+You can set up everything about a site in the console. Developers also get a second way in: the same configuration as files in a folder. Keep the folder under version control, review changes in pull requests, and push it from CI. Both ways edit the same thing. A change saved in the console shows up in your files at the next pull, and a change you push shows up in the console.
 
-The pages in this section are the reference for those files: one page per feature, with examples and what each key does. Each links back to the user guide page that says what the feature does for people.
+The pages in this section are the reference for those files. There's one page per feature, with examples and an explanation of each key. Each one links back to the user guide page that describes what the feature does for people.
 
-Some features have no console screen yet. Their user guide page says so, and links to the page here.
+A few features don't have a console screen yet. Their user guide page says so and links to the matching page here.
 
 ## The files
 
-The portal keeps every site's files itself. Each saved change, from the console or from a push, becomes a [version](/portal/console/versions/) an administrator can open, compare and undo.
+The portal keeps every site's files itself. Each saved change, whether it comes from the console or a push, becomes a [version](/portal/console/versions/) that an administrator can open, compare and undo.
 
-A config folder holds one file per thing, in YAML. A few of them:
+A config folder holds one YAML file per thing. Here are some of them:
 
 | File | What it holds |
 | --- | --- |
@@ -31,25 +31,27 @@ A config folder holds one file per thing, in YAML. A few of them:
 | `agents.yaml`, `keel.yaml`, `dms.yaml` | the [agents](/portal/developer/assistants/), [Keel](/portal/developer/keel/) and the [DMS](/portal/developer/documents/) |
 | `environments.yaml` | the [environments](/portal/developer/environments/) this portal sends versions to |
 
-`portal schema --out <dir>` writes the JSON Schema of every file, for your editor.
+Run `portal schema --out <dir>` to write the JSON Schema of every file, so your editor can check and complete them.
 
 ## Pull and push
 
-The [command line](/portal/developer/command-line/) moves the files between a folder and the portal, with a [token](/portal/console/tokens/) of your own:
+The [command line](/portal/developer/command-line/) moves files between a folder and the portal, using a [token](/portal/console/tokens/) of your own:
 
-1. `portal config pull ./portal-config` writes the site's newest files into the folder. The token needs **Read users, groups and settings**.
-2. Change the files, and [check them](/portal/developer/check-a-site/) with `portal check ./portal-config`.
-3. `portal config push ./portal-config -m "<what changed>"` saves the folder as the site's next version. The token needs **Change users, groups and settings**.
+1. `portal config pull ./portal-config` writes the site's newest files into the folder. Your token needs **Read users, groups and settings**.
+2. Change the files, then [check them](/portal/developer/check-a-site/) with `portal check ./portal-config`.
+3. `portal config push ./portal-config -m "<what changed>"` saves the folder as the site's next version. Your token needs **Change users, groups and settings**.
 
-- A push that would break the site saves nothing. It lists each file and field to fix: "Nothing was saved: the files would break the site."
-- If someone saved the site since your pull, from the console or another push, the push is refused: "The site was changed since these files were pulled." Pull again, make your change on the newer files, and push.
-- A file you pulled and then removed from the folder is removed from the site.
-- From CI, `--onto-latest` saves the folder over the newest version without a pull first. The folder is then the whole site, whatever was saved since.
-- Each push is a version, with your message, on the [Versions](/portal/console/versions/) page. Undo it there like any other change.
+A few things to know about pushing:
+
+- If a push would break the site, nothing is saved. You get "Nothing was saved: the files would break the site." and a list of each file and field to fix.
+- If someone saved the site after your pull, from the console or another push, your push is refused with "The site was changed since these files were pulled." Pull again, make your change on the newer files, and push.
+- If you pulled a file and then deleted it from the folder, the push removes it from the site.
+- From CI, `--onto-latest` saves the folder over the newest version without pulling first. The folder then becomes the whole site, overriding anything saved in the meantime.
+- Each push becomes a version with your message on the [Versions](/portal/console/versions/) page. You can undo it there like any other change.
 
 ## Other ways in
 
-- **On your own machine**, [develop locally](/portal/developer/develop-locally/): a portal in dev mode takes the folder at every save.
-- **Before anyone sees it**, make a [preview](/portal/developer/previews/): the portal from a folder or a version, with fake people only.
-- **For an administrator to approve**, propose the change: it waits under [Proposed changes](/portal/console/proposals/). [Coding agents](/portal/developer/agents/) work this way.
+- **On your own machine**, [develop locally](/portal/developer/develop-locally/). A portal in dev mode picks up the folder every time you save.
+- **Before anyone sees it**, make a [preview](/portal/developer/previews/): a portal built from a folder or a version, with fake people only.
+- **For an administrator to approve**, propose the change. It waits under [Proposed changes](/portal/console/proposals/) until someone approves it. This is how [coding agents](/portal/developer/agents/) work.
 - **From one portal to another**, such as from Test to Production, send a version to [another environment](/portal/sites/environments/).

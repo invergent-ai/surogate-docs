@@ -2,9 +2,9 @@
 title: Groups
 ---
 
-A group is a set of people you give the same access, such as "Editors" or "Help desk". You need the **Administrator** role.
+A group is a set of people who get the same access, such as "Editors" or "Help desk". You need the **Administrator** role to manage them.
 
-**Groups** lists your groups with how many members each has.
+**Groups** lists your groups and how many members each one has.
 
 ![The Groups page: Editors and Help desk, each with its number of members.](../../../../assets/screenshots/portal-groups.png)
 
@@ -13,21 +13,21 @@ A group is a set of people you give the same access, such as "Editors" or "Help 
 1. Press **New group**.
 2. Type its **Name** and press **Create group**.
 
-The console opens the new group. Names are unique: a second group with the same name says **A group with this name already exists.**
+The console opens your new group. Group names must be unique: if you reuse one, you'll see **A group with this name already exists.**
 
 ## Members
 
-On a group's page, the **Members** card lists who is in it.
+On a group's page, the **Members** card lists who's in it.
 
-1. Type a name or an email in **Search for users to add**. Matching users appear under the field.
-2. Press the **+** beside each person to add them. Press the **×** beside a member to remove them.
+1. Type a name or an email in **Search for users to add**. Matching people appear under the field.
+2. Press **+** beside each person you want to add. Press **×** beside a member to take them out.
 3. Press **Save members**. Nothing changes until you save.
 
 ![The Editors group: a search for "an" offers Mihai Stan to add, above the three members.](../../../../assets/screenshots/portal-group.png)
 
-If nobody you could add matches the search, the card says **No user to add matches.**
+If nobody you could add matches your search, the card says **No user to add matches.**
 
 ## Rename or delete a group
 
-- Press **Rename**, type the new **Name** and press **Save**.
-- Press **Delete group**, then **Delete group** again to confirm. The members stay; only the group goes.
+- To rename it, press **Rename**, type the new **Name** and press **Save**.
+- To delete it, press **Delete group**, then **Delete group** again to confirm. Only the group is deleted; its members keep their accounts.

@@ -3,7 +3,7 @@ title: Files in OneDrive and SharePoint
 description: The microsoft365 connector and the microsoftDriveList, microsoftDriveUpload, microsoftDriveDownload, microsoftDriveShare and microsoftDriveDelete actions, as the site's configuration writes them.
 ---
 
-What these do, and who may run them, are on [Files in OneDrive and SharePoint](/portal/sites/microsoft-365/).
+This page shows how the site's configuration writes the connector and its actions. For what they do and who may run them, see [Files in OneDrive and SharePoint](/portal/sites/microsoft-365/).
 
 ## The connector
 
@@ -17,8 +17,11 @@ driveOf: site
 site: contoso.sharepoint.com/sites/hr
 ```
 
-- `directory` and `clientId` are GUIDs. `driveOf` is `site` (with `site`: a `*.sharepoint.com` host, and `/sites/<name>` or `/teams/<name>` unless it is the root site) or `user` (with `user`: the user's sign-in name).
-- The credential is `clientSecret`. `timeoutMs` is at most 60,000 (30,000 when left out). `baseUrl`, `auth`, `test` and `perUser` are not taken.
+- `directory` and `clientId` are GUIDs.
+- `driveOf` says whose files you reach. Set it to `site` and give `site`: a `*.sharepoint.com` host followed by `/sites/<name>` or `/teams/<name>` (leave the path off for the root site). Or set it to `user` and give `user`: the person's sign-in name.
+- The credential is `clientSecret`.
+- `timeoutMs` is at most 60,000. Leave it out and you get 30,000.
+- `baseUrl`, `auth`, `test` and `perUser` aren't accepted on this kind of connector.
 
 ## The actions
 
@@ -52,13 +55,17 @@ site: contoso.sharepoint.com/sites/hr
   itemId: vars.old.id
 ```
 
-- `path` and `toPath` are written as they are: `/`, or `/` and folder names separated by `/`, at most 400 characters. A name holds none of `" * : < > ? / \ |`, is not `.` or `..`, neither starts with a space nor ends with a space or a dot, and is not one SharePoint keeps for itself (`CON`, `_vti_`…). `itemId`, `name`, `toName`, `email` and `max` are expressions.
-- `microsoftDriveList` keeps `{items: [{id, name, size, folder, modifiedTime, webUrl}], more}`; `microsoftDriveUpload` keeps `{id, name, webUrl}`; `microsoftDriveDownload` keeps `{id, name, size}`; `microsoftDriveShare` keeps `{id, link}` (`link` null for a person); `microsoftDriveDelete` keeps nothing.
-- `replace` is `true` or `false`. `as` is `pdf`; the portal file's name ends with `.pdf`.
-- `microsoftDriveShare` takes `email` or `link` (`organization` or `anyone`), one of the two; `role` is `read` or `write` (only `read` with `anyone`); `notify` goes only with `email`.
+- `path` and `toPath` are literal text, not expressions: either `/` on its own, or `/` followed by folder names separated by `/`, at most 400 characters in all. A folder name can't contain any of `" * : < > ? / \ |`, can't be `.` or `..`, can't start with a space or end with a space or a dot, and can't be a name SharePoint reserves for itself (`CON`, `_vti_`…).
+- `itemId`, `name`, `toName`, `email` and `max` are expressions.
+- What each action puts in `into`: `microsoftDriveList` gives `{items: [{id, name, size, folder, modifiedTime, webUrl}], more}`, `microsoftDriveUpload` gives `{id, name, webUrl}`, `microsoftDriveDownload` gives `{id, name, size}`, and `microsoftDriveShare` gives `{id, link}` (`link` is null when you share with a person). `microsoftDriveDelete` gives nothing.
+- `replace` is `true` or `false`.
+- `as` can only be `pdf`, and the portal file's name then ends with `.pdf`.
+- `microsoftDriveShare` takes either `email` or `link` (`organization` or `anyone`), never both. `role` is `read` or `write`, and only `read` works with `anyone`. `notify` only goes with `email`.
 
 ## Load checks
 
-- A form with `public: true`, or an endpoint with `access: public` or a `cache`, may not use them: `microsoft_drive_public`.
-- A job not started by time (`every`, `at`, `daily`, `cron`) may not `microsoftDriveShare`, `microsoftDriveDelete` or `microsoftDriveUpload` with `replace: true`, in its actions, its `onError` and the endpoints and flows they reach: `microsoft_drive_untrusted`.
-- A `microsoftDriveShare` with both `email` and `link`, or neither: `share`.
+The portal checks these rules when it loads the configuration, and refuses it with the code shown:
+
+- A form with `public: true`, or an endpoint with `access: public` or a `cache`, can't use these actions: `microsoft_drive_public`.
+- A job that isn't started by time (`every`, `at`, `daily`, `cron`) can't use `microsoftDriveShare`, `microsoftDriveDelete`, or `microsoftDriveUpload` with `replace: true`. That covers its actions, its `onError`, and the endpoints and flows they reach: `microsoft_drive_untrusted`.
+- A `microsoftDriveShare` with both `email` and `link`, or with neither: `share`.

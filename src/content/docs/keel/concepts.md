@@ -4,7 +4,7 @@ sidebar:
   label: Concepts
 ---
 
-This page explains the words Keel uses. Each term also has a one-line entry in the [Glossary](/keel/reference/glossary/).
+Keel has a small vocabulary, and once you know it the rest of these docs read easily. This page explains each word and how the pieces fit. For a quick one-line definition, see the [Glossary](/keel/reference/glossary/).
 
 ## Case types and versions
 
@@ -21,17 +21,17 @@ Builders change case types in a **draft**. Publishing the draft gives each chang
 
 ## Cases
 
-A **case** is one running instance of a case type version. It has a number made of the case type's number prefix and a count, such as `LD-000042`, a title, its data, its files and its full history. A case is **open** until it closes with a **resolution**, such as `approved`, `declined` or `completed`.
+A **case** is one running instance of a case type version: one loan request, one claim. It has a number, such as `LD-000042`, made of the case type's number prefix and a count. It also has a title, its data, its files and its full history. A case stays **open** until it closes with a **resolution**, such as `approved`, `declined` or `completed`.
 
 ## Processes
 
-A **process** is a second way to define work, drawn as a diagram in BPMN, the standard notation for business processes. A process has tasks done by people and agents, decisions, waits, timers and calls to other systems. Builders upload a diagram made in another modeller, draw one in Keel Builder, or describe it to the designer agent. Publishing gives the process a version, as for a case type. Staff start **instances** of it in the business app. See [BPMN processes](/keel/processes/).
+A **process** is a second way to define work, drawn as a diagram in BPMN, the standard notation for business processes. A process has tasks done by people and agents, decisions, waits, timers and calls to other systems. You can upload a diagram made in another modeller, draw one in Keel Builder, or describe it to the designer agent. Publishing gives the process a version, just as it does for a case type, and staff start **instances** of it in the business app. See [BPMN processes](/keel/processes/).
 
-A case type and a process can work together: a case's process node starts an instance of a process, and a process can start and follow cases.
+Case types and processes can work together. A case's process node starts an instance of a process, and a process can start and follow cases.
 
 ## Stages
 
-A case is always in one **stage**. The **primary stages** are the normal path, shown left to right on the builder's board. **Alternate stages**, such as Withdrawn or Fraud hold, are stages a case only reaches when an outcome, a case event or a supervisor sends it there. A case type can have a single stage.
+A case is always in exactly one **stage**. The **primary stages** are the normal path, shown left to right on the builder's board. **Alternate stages**, such as Withdrawn or Fraud hold, are reached only when an outcome, a case event or a supervisor sends the case there. A case type can also have just one stage.
 
 When the last step of a stage leads to **Next stage**, the case enters the next primary stage. After the last primary stage, the case closes as `completed`.
 
@@ -52,18 +52,18 @@ Inside a stage, the **flow** is a graph of nodes. The case enters the stage at i
 
 ## Performers
 
-Every step has a **performer**: who does the work.
+Every step has a **performer**, the one who does the work. There are four kinds.
 
 - **An agent**: a Surogate agent of the project works the step in its own session. It must return one of the step's outcomes and the fields the step asks for, and say where each value came from. When it needs a person, it **raises a hand**.
 - **A person or a queue**: the step becomes a work item for one person, or for a queue whose members claim it. It can also be decided by a **vote** of the queue's members.
 - **An agent with a person**: the agent drafts the step, and one person checks the draft, changes it if needed, and submits it.
 - **A system**: Keel calls another system through one of the case type's connections and maps the answer into fields.
 
-People and agents are treated alike. Maker-checker and authority limits apply to both. An agent can also take a work item as a person does: as a member of a queue, as a delegate, or when a supervisor reassigns the item to it.
+Keel holds people and agents to the same rules: maker-checker and authority limits apply to both. An agent can also take a work item the way a person does, as a member of a queue, as a delegate, or when a supervisor reassigns the item to it.
 
 ## Outcomes
 
-A step ends with an **outcome**, such as Approve or Decline. Each outcome leads somewhere: another node in the stage, the next stage, another stage, an optional action, the end of this path, or a close with a resolution. An outcome can require fields: the step cannot finish with that outcome until they are filled.
+A step ends with an **outcome**, such as Approve or Decline. Each outcome leads somewhere: another node in the stage, the next stage, another stage, an optional action, the end of this path, or a close with a resolution. An outcome can also require fields, and the step can't finish with that outcome until they are filled.
 
 ## Fields, forms and documents
 
@@ -71,17 +71,17 @@ A **field** is one piece of a case's data: text, a number, a date, a choice, a f
 
 A step's **form** is made from the fields it writes. The form a case starts with shows the case type's required fields. Builders order, group and label form fields on the Forms tab.
 
-**Documents** are files the case holds in a file field, or files its agents wrote. Office documents open in the web editor inside the case. The person who holds a step of the case can edit them; other staff can comment.
+**Documents** are files the case holds in a file field, or files its agents wrote. Office documents open in the web editor inside the case. The person who holds a step of the case can edit them, and other staff can comment.
 
 ## Queues
 
-A **queue** is a shared list of work for a team. Builders define a queue's name, its **serving order** (which work comes first) and its **priority** among queues. Supervisors decide who works each queue: people, agents, or both. **Get next** hands a person the next item from their queues.
+A **queue** is a shared list of work for a team. Builders define a queue's name, its **serving order** (which work comes first) and its **priority** among queues. Supervisors decide who works each queue: people, agents, or both. Press **Get next** and Keel hands you the next item from your queues.
 
 ## Service levels and calendars
 
-A **service level** has a **goal** and a **deadline**, both as durations. It can be set on a step, a stage or the whole case. Past the goal, the work shows **Past goal**. Past the deadline it shows **Past deadline**, and when the service level names a queue to escalate to, an **escalation** item opens there. The step stays with whoever works it.
+A **service level** has a **goal** and a **deadline**, both set as durations. You can put one on a step, a stage or the whole case. Once the goal passes, the work shows **Past goal**. Once the deadline passes it shows **Past deadline**, and if the service level names a queue to escalate to, an **escalation** item opens there. The step itself stays with whoever is working it.
 
-A **calendar** sets working days, working hours and holidays. When a case type has a calendar, its service levels and waits can count **business time** only. While a case waits on the client, the case's own service-level clock pauses.
+A **calendar** sets working days, working hours and holidays. When a case type has a calendar, its service levels and waits can count **business time** only. While a case is waiting on the client, the case's own service-level clock pauses.
 
 ## Authority limits and maker-checker
 
@@ -91,13 +91,13 @@ An **authority check** on a step compares an amount field with the limit of the 
 
 ## Raised hands
 
-When an agent needs a person, it **raises a hand**: it asks a question, sometimes with answer choices and evidence. The question goes to the queue the step names. The agent waits, without a time limit, until someone answers. The answer, with an optional note, goes back to the agent and into the case's history.
+When an agent needs a person, it **raises a hand**. It asks a question, sometimes with answer choices and the evidence it found, and the question goes to the queue the step names. The agent waits until someone answers, with no time limit. The answer, with an optional note, goes back to the agent and into the case's history.
 
 ## The project's helpers
 
 Each project has two **helpers**, agents Keel sets up for it:
 
-- the **case agent**, which a person asks about one case, or one process instance, in the business app. It answers from the case's data, files and history, or the instance's data, tasks, waits and history, and fills in that person's form when they ask. It never submits. See [The case agent](/keel/business/case-agent/).
+- the **case agent**, which you ask about one case or one process instance in the business app. It answers from the case's data, files and history, or from the instance's data, tasks, waits and history. When you ask, it fills in your form. It never submits. See [The case agent](/keel/business/case-agent/).
 - the **designer agent**, which a builder chats with in Keel Builder. It drafts case types and processes in the open draft, as the builder, and never publishes. See [The designer agent](/keel/builder/designer-agent/).
 
 A helper never works a step or a work item, and is never offered as a step's agent or an intake agent.
@@ -106,4 +106,4 @@ A helper never works a step or a work item, and is never offered as a step's age
 
 An **optional action** is a step people can start from the case's header, in the stages and conditions the builder allows, such as "Ask the client for a document".
 
-A **case event** is a named signal another system sends to a case. A wait for that event moves on when it arrives. Otherwise the case type's event of that name fires: it either interrupts the case and moves it, or starts an optional action alongside the current work.
+A **case event** is a named signal another system sends to a case. If the case is waiting for that event, the wait moves on when it arrives. Otherwise the case type's event of that name fires. It either interrupts the case and moves it, or starts an optional action alongside the current work.

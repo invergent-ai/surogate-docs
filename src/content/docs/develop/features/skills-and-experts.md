@@ -4,15 +4,15 @@ sidebar:
   label: "Skills & Experts"
 ---
 
-The **Skills & Tools** page (**Library → Skills & Tools** in Work mode's nav; in Develop mode it has no nav entry and lives at `/studio/skills`) has two tabs, **SKILLS** and **MCP SERVERS**. This chapter is the builder's deep dive into both. A skill is a markdown file (`SKILL.md`) the agent loads into its prompt. An **expert** is a skill whose `type` is `expert`, backed by a fine-tuned model that runs in a bounded mini-loop.
+The **Skills & Tools** page has two tabs, **SKILLS** and **MCP SERVERS**. In Work mode it's at **Library → Skills & Tools**. Develop mode has no nav entry for it, so go to `/studio/skills`. A skill is a Markdown file (`SKILL.md`) that the agent loads into its prompt. An **expert** is a skill whose `type` is `expert`, backed by a fine-tuned model that runs in a bounded mini-loop.
 
-This chapter covers both. For the operator's walk-through of writing a skill in the UI, see [Work mode → Skills](/work/library/skills). To build a skill as a flowchart with branches and checks, see [Skill canvas](/develop/features/skill-canvas/).
+This page goes deep on both. For an operator's walk-through of writing a skill in the UI, see [Work mode → Skills](/work/library/skills). To build a skill as a flowchart with branches and checks, see [Skill canvas](/develop/features/skill-canvas/).
 
 ## `SKILL.md` format
 
 ![The skills library, with the selected SKILL.md rendered beside the list](../../../../assets/screenshots/work-library-skills.png)
 
-Markdown with YAML frontmatter:
+A skill is Markdown with YAML frontmatter:
 
 ```markdown
 ---
@@ -40,21 +40,21 @@ You are a code reviewer. When asked to review code:
 
 | Field | Type | Required | Description |
 |---|---|---|---|
-| `name` | string | yes | Lowercase, alphanumeric + hyphens, 1-64 chars |
+| `name` | string | yes | Lowercase letters, digits and hyphens, 1-64 chars |
 | `description` | string | yes | Shown to the LLM in `skills_list` |
 | `trigger` | string \| list | recommended | Keywords/phrases matched against the user message |
-| `tools` | list | no | For `type: expert`, the tools the expert may call in its mini-loop. On a regular skill it is author metadata only; the runtime does not read it. Use `requires_tools` to gate on tool availability. |
+| `tools` | list | no | For `type: expert`, the tools the expert may call in its mini-loop. On a regular skill it's only a note for authors, and the runtime doesn't read it. Use `requires_tools` to make a skill depend on which tools are available. |
 | `type` | string | no | `skill` (default) or `expert` |
 | `tags` | list | no | Metadata for categorisation |
 | `requires_tools` | list | no | Hidden unless ALL listed tools are available |
 | `fallback_for_tools` | list | no | Hidden when ALL listed tools are available |
-| `enabled` | bool | no | Parsed but not enforced — a skill file loads whether or not it is set |
+| `enabled` | bool | no | Parsed but not enforced. A skill file loads whether or not it's set |
 
-Body text after the frontmatter is the skill's prompt content — inlined into the system prompt when the skill triggers, or returned by `skill_view` when explicitly invoked.
+The body after the frontmatter is the skill's prompt content. It's inlined into the system prompt when the skill triggers, or returned by `skill_view` when someone invokes it explicitly.
 
 ## The 4-layer loading model
 
-Skills load from four layers in increasing precedence. Layer 1 has two halves, both served from the [Hub](/develop/features/hub/):
+Skills load from four layers, each taking precedence over the one before. Layer 1 has two halves, both served from the [Hub](/develop/features/hub/):
 
 ```
 Layer 1a: System bundle     platform/system-skills repo, <name>/SKILL.md   (lowest)
@@ -66,22 +66,22 @@ Layer 4:  User (DB)         skills table, user-specific                    (high
 
 | Layer | Managed by | How |
 |---|---|---|
-| 1a System bundle | Platform operator | One Hub repo (`platform/system-skills`) shared by every agent in the cluster — the framework built-ins (`brainstorming`, `executing-plans`, …). The runtime reads its latest `v*` tag and caches that snapshot per process, re-fetching when the catalog is republished. |
+| 1a System bundle | Platform operator | One Hub repo (`platform/system-skills`) shared by every agent in the cluster, holding the framework built-ins (`brainstorming`, `executing-plans`, …). The runtime reads its latest `v*` tag and caches that snapshot per process, fetching again when the catalog is republished. |
 | 1b Per-agent bundle | Org admin | Attaching a Hub-published skill to an agent copies its repo subtree under `skills/<name>/` in that agent's own bundle repo. |
 | 2 User files | End user | Written by the agent's `skill_manage` tool during a session. |
 | 3 Org (DB) | — | Org-wide rows in the runtime's `skills` table. |
-| 4 User (DB) | — | Per-user rows in the same table. Both DB layers are read paths only: nothing currently writes them, so in practice a skill you author reaches an agent through 1b. |
+| 4 User (DB) | — | Per-user rows in the same table. Both DB layers are only read: nothing writes to them at the moment, so in practice a skill you write reaches an agent through 1b. |
 
-Higher layers override by name, so a per-agent skill (1b) **shadows** a built-in of the same name for that agent — the system skill is not removed, just superseded. Org admins always win: an end user cannot override a skill the org admin has set. Disabling a DB skill row does not mask a lower layer — the row simply drops out of the merge and the lower layer's version loads instead.
+Higher layers override lower ones by name, so a per-agent skill (1b) **shadows** a built-in of the same name for that agent. The system skill isn't removed, just overridden. Org admins always win: an end user can't override a skill the org admin has set. Disabling a DB skill row doesn't hide a lower layer. The row just drops out of the merge, and the lower layer's version loads instead.
 
 ## Conditional activation
 
-Two fields:
+Two fields control when a skill is offered:
 
-- `requires_tools` — skill included only if **all** listed tools are available in the agent's allowlist
-- `fallback_for_tools` — skill excluded when **all** listed tools are available; only appears when at least one is missing
+- `requires_tools`: the skill is included only if **all** listed tools are in the agent's allowlist
+- `fallback_for_tools`: the skill is excluded when **all** listed tools are available, so it only appears when at least one is missing
 
-Use `fallback_for_tools` for graceful degradation. Example:
+Use `fallback_for_tools` to give the agent a fallback when a tool is missing. For example:
 
 ```yaml
 ---
@@ -91,9 +91,9 @@ fallback_for_tools: [web_search]
 ---
 ```
 
-Only loads when the agent's `web_search` tool is denied.
+This only loads when the agent's `web_search` tool is denied.
 
-Use `requires_tools` to gate skills that depend on specific tools:
+Use `requires_tools` for skills that only make sense with certain tools:
 
 ```yaml
 ---
@@ -103,11 +103,11 @@ requires_tools: [bash, docker]
 ---
 ```
 
-The loader evaluates conditional activation after merging all four layers.
+The loader applies these conditions after merging all four layers.
 
 ## agentskills.io / Hermes compatibility
 
-Skills authored in the [agentskills.io](https://agentskills.io) format are loaded without modification. The loader reads conditional fields and tags from the `metadata.hermes` namespace:
+Skills written in the [agentskills.io](https://agentskills.io) format load as they are. The loader reads conditional fields and tags from the `metadata.hermes` namespace:
 
 ```yaml
 ---
@@ -135,22 +135,22 @@ Top-level keys win when both are set.
 
 ## Dynamic skill commands
 
-Users invoke a skill explicitly via `/<skill-name> [args...]`:
+Users can call a skill directly with `/<skill-name> [args...]`:
 
 ```
 /research vector databases
 /babysit-prs
 ```
 
-Resolution order in the harness:
+The harness resolves a slash command in this order:
 
-1. Builtin commands — `/clear`, `/code`, `/compress`, `/deep-research`, `/goal`, `/loop`, `/mission`
+1. Builtin commands: `/clear`, `/code`, `/compress`, `/deep-research`, `/goal`, `/loop`, `/mission`
 2. Dynamic skill resolution
 3. Plain user message if no match
 
-Those eight names are **reserved**: the parser skips them, so a skill named `code` or `deep-research` is never reached by slash command.
+Those eight names are **reserved**. The parser skips them, so a skill named `code` or `deep-research` can never be reached by slash command.
 
-For dynamic invocation, the harness calls `skill_view` server-side and inlines the body into the user message.
+When a skill is invoked this way, the harness calls `skill_view` on the server and inlines the body into the user message.
 
 ## Skill REST API
 
@@ -163,13 +163,13 @@ For dynamic invocation, the harness calls `skill_view` server-side and inlines t
 | `POST` | `/api/skills/{skill_id}/publish` | Tag a version |
 | `DELETE` | `/api/skills/{skill_id}` | Delete (409 if in use) |
 
-Skills are addressed by `skill_id`, not by name. An API-created skill gets its own Hub repo; attaching it to an agent copies it into that agent's bundle (layer 1b). Agent-created skills (via the `skill_manage` tool) go to the tenant bucket (layer 2).
+Skills are addressed by `skill_id`, not by name. A skill created through the API gets its own Hub repo, and attaching it to an agent copies it into that agent's bundle (layer 1b). Skills the agent creates itself (with the `skill_manage` tool) go to the tenant bucket (layer 2).
 
 ## Validation rules
 
 | Rule | Constraint |
 |---|---|
-| Name | Lowercase, alphanumeric + hyphens, 1-64 chars |
+| Name | Lowercase letters, digits and hyphens, 1-64 chars |
 | Name uniqueness | No duplicates within scope (user or org) |
 | Frontmatter | Must include `name` and `description` |
 | Content size | Body ≤ configured limit (default 100 KB) |
@@ -181,7 +181,7 @@ Validation errors return `422 Unprocessable Entity`.
 
 ![Publishing a skill tags a version agents can pin to](../../../../assets/screenshots/work-skill-publish.png)
 
-When you PUBLISH a skill, you tag a version in the skill's [Hub](/develop/features/hub/) repo. Tags are immutable. Editing creates a new draft; the next PUBLISH creates `v0.1.1`, `v0.2.0`, etc.
+When you PUBLISH a skill, you tag a version in the skill's [Hub](/develop/features/hub/) repo. Tags are immutable. Editing creates a new draft, and the next PUBLISH creates `v0.1.1`, `v0.2.0`, and so on.
 
 Sessions record which version of each skill they used. You can:
 
@@ -193,7 +193,7 @@ Sessions record which version of each skill they used. You can:
 
 ## Experts — model-backed skills
 
-When you set `type: expert` on a skill, you turn it into something different. The body becomes the **expert's system prompt** (not the agent's), and you specify a model + endpoint.
+Setting `type: expert` on a skill changes what it is. The body becomes the **expert's system prompt** instead of part of the agent's, and you name a model and an endpoint.
 
 ## Example
 
@@ -230,7 +230,7 @@ Rules:
 | `description` | yes | — | Shown to the base LLM |
 | `type` | yes | `skill` | Must be `expert` |
 | `model` | yes | — | Model name passed to the inference endpoint |
-| `endpoint` | no | — | OpenAI-compatible URL; normally resolved from the served model at activation rather than set by hand |
+| `endpoint` | no | — | OpenAI-compatible URL. Usually filled in from the served model at activation instead of set by hand |
 | `trigger` | yes for routing | — | Phrases describing when to select this expert |
 | `adapter` | no | — | LoRA adapter path in tenant storage |
 | `tools` | no | `[]` | Tools the expert can use in its mini-loop |
@@ -248,11 +248,11 @@ Rules:
 6. Retrain    Collect → train → activate                (loop)
 ```
 
-Collect (and its dataset/trajectory inspection) lives on a separate **experts** router keyed by name (`/api/experts/{name}/...`); activation and retirement are on the **skills** router keyed by `skill_id` (`/api/skills/{skill_id}/...`).
+Collecting (and inspecting the dataset and trajectories) lives on a separate **experts** router keyed by name (`/api/experts/{name}/...`). Activation and retirement are on the **skills** router keyed by `skill_id` (`/api/skills/{skill_id}/...`).
 
 ### 1. Define
 
-Create the SKILL.md with `type: expert, expert_status: draft`, via the Studio or `POST /api/skills`.
+Create the SKILL.md with `type: expert, expert_status: draft`, in Studio or with `POST /api/skills`.
 
 ### 2. Collect training data
 
@@ -263,20 +263,20 @@ curl -X POST http://localhost:8000/api/experts/sql_writer/collect \
   -d '{"project_id": "<project>", "mode": "bootstrap"}'
 ```
 
-The platform walks the surogates session events and appends successful trajectories as fine-tuning JSONL to the expert's dataset repo in the Hub, committing each run. Two modes:
+The platform goes through the surogates session events and appends successful trajectories, as fine-tuning JSONL, to the expert's dataset repo in the Hub, committing after each run. There are two modes:
 
-- **Bootstrap** — walks the skill's trajectories for this name. Use to train an expert from an existing prompt-based skill.
-- **Improve** — walks the active expert's delegation → tool-call → result chains. Use once the expert is active to train on fresh successful trajectories.
+- **Bootstrap**: goes through the skill's trajectories for this name. Use it to train an expert from an existing prompt-based skill.
+- **Improve**: goes through the active expert's delegation → tool-call → result chains. Use it once the expert is active, to train on fresh successful trajectories.
 
-Each collect is a strict delta from the manifest's `last_collect_at` cursor (pass `since` to re-collect from an earlier point), and tainted sessions are excluded by default (`exclude_tainted: true`).
+Each collect only picks up what's new since the manifest's `last_collect_at` cursor (pass `since` to collect again from an earlier point). Tainted sessions are excluded by default (`exclude_tainted: true`).
 
-Preview candidate counts before a full run with `GET /api/experts/{name}/trajectories?project_id=&mode=bootstrap`; inspect the accumulated dataset manifest (row counts, run history, cursor) with `GET /api/experts/{name}/dataset?project_id=`. Note: the improve-mode preview is not yet implemented — only bootstrap preview is wired.
+To preview candidate counts before a full run, use `GET /api/experts/{name}/trajectories?project_id=&mode=bootstrap`. To inspect the dataset manifest built up so far (row counts, run history, cursor), use `GET /api/experts/{name}/dataset?project_id=`. The improve-mode preview isn't implemented yet. Only the bootstrap preview works.
 
 ### 3. Train (in-platform)
 
-The collected dataset closes the loop **inside the platform**. Wrap the expert's JSONL as a dataset and launch an in-platform **SFT or GRPO** training run over it — no external fine-tuning service required. See [Training](/develop/features/training/) for the run wizard and [Datasets](/develop/features/datasets/) for turning the collected export into a training dataset.
+You can train on the collected data **inside the platform**. Wrap the expert's JSONL as a dataset and launch an **SFT or GRPO** training run on it, with no external fine-tuning service needed. See [Training](/develop/features/training/) for the run wizard and [Datasets](/develop/features/datasets/) for turning the collected export into a training dataset.
 
-You can still export the JSONL and train elsewhere (OpenAI fine-tuning, Unsloth, Axolotl, or a custom `transformers` + `peft` script) if you prefer. Either way the output is a model with an OpenAI-compatible serving endpoint that the platform can serve and back the expert with.
+If you prefer, you can still export the JSONL and train elsewhere (OpenAI fine-tuning, Unsloth, Axolotl, or your own `transformers` + `peft` script). Either way, you end up with a model behind an OpenAI-compatible endpoint, which the platform can serve and use for the expert.
 
 ### 4. Activate
 
@@ -287,19 +287,19 @@ curl -X POST http://localhost:8000/api/skills/{skill_id}/activate \
   -d '{"model_id": "<served-model-id>"}'
 ```
 
-Activation resolves the endpoint from the model's serving service rather than taking a raw URL — so the expert's model **must already be serving a live endpoint**, otherwise activation fails with a 400 (an active expert always has a live endpoint invariant). Activation also republishes every agent bundle that embeds the skill, so the refreshed `SKILL.md` reaches the runtime.
+Activation looks up the endpoint from the model's serving service instead of taking a raw URL. So the expert's model **must already be serving a live endpoint**, or activation fails with a 400. An active expert always has a live endpoint. Activation also republishes every agent bundle that includes the skill, so the updated `SKILL.md` reaches the runtime.
 
-After activation, the base LLM sees the expert in its system prompt under `# Available Experts`. The harness routes hard tasks matching the expert's triggers; the base LLM can also explicitly call `consult_expert("sql_writer", task="...")`.
+Once it's active, the base LLM sees the expert in its system prompt under `# Available Experts`. The harness routes hard tasks that match the expert's triggers to it, and the base LLM can also call `consult_expert("sql_writer", task="...")` directly.
 
 ### 5. Monitor
 
-An expert's quality signal lives in the **session event log**, not on the skill row. Every consultation emits an `expert.result` or `expert.failure` event, and the feedback API adds `expert.endorse` / `expert.override` when a user or judge rates a result. Count those per expert to decide whether it is still earning its serving cost.
+To judge an expert's quality, look at the **session event log**, not the skill row. Every consultation emits an `expert.result` or `expert.failure` event, and the feedback API adds `expert.endorse` / `expert.override` when a user or judge rates a result. Count those per expert to decide whether it's still worth what it costs to serve.
 
 :::caution[The expert usage counters are dead columns]
-`GET /api/skills/{skill_id}` returns `total_uses` and `total_successes`, and the Studio renders them as a success rate — but **no code path writes them**. They always read `0`. Ignore that tile.
+`GET /api/skills/{skill_id}` returns `total_uses` and `total_successes`, and Studio shows them as a success rate, but **no code writes to them**. They always read `0`, so ignore that tile.
 :::
 
-Nothing retires an expert automatically. A failing expert stays `active` — and stays in the base LLM's `# Available Experts` block — until an operator calls `/retire`.
+Nothing retires an expert automatically. A failing expert stays `active`, and stays in the base LLM's `# Available Experts` block, until an operator calls `/retire`.
 
 ### 6. Retire / retrain
 
@@ -308,7 +308,7 @@ curl -X POST http://localhost:8000/api/skills/{skill_id}/retire \
   -H "Authorization: Bearer $TOKEN"
 ```
 
-Retirement flips `expert_status` to `retired` and, like activation, republishes the dependent agent bundles. To retrain: collect fresh data → train → activate against the newly served model.
+Retiring sets `expert_status` to `retired` and, like activation, republishes the agent bundles that use the expert. To retrain, collect fresh data, train, then activate against the newly served model.
 
 ## The expert mini-loop
 
@@ -324,11 +324,11 @@ When `consult_expert(name, task, context)` is called:
 6. Base LLM reviews and either accepts, modifies, or rejects
 ```
 
-Bounded — can't go forever, can't escalate its tool surface, can't keep the conversation going. Just answer the delegated question.
+The loop is bounded. The expert can't run forever, can't widen its set of tools, and can't take over the conversation. It answers the question it was given, and that's all.
 
 ## REST API for experts
 
-Collection is keyed by expert **name** on the `experts` router; lifecycle is keyed by **`skill_id`** on the `skills` router:
+Collection is keyed by expert **name** on the `experts` router, and the lifecycle by **`skill_id`** on the `skills` router:
 
 | Method | Endpoint | Description |
 |---|---|---|
@@ -341,4 +341,4 @@ Collection is keyed by expert **name** on the `experts` router; lifecycle is key
 
 ## What's next
 
-[Knowledge Bases](/develop/features/knowledge-bases/) for the other half of "agent's knowledge." [MCP & Vault](/develop/features/mcp-and-vault/) for external tool integration. [Datasets](/develop/features/datasets/) and [Training](/develop/features/training/) for the training pipeline.
+See [Knowledge Bases](/develop/features/knowledge-bases/) for the other half of what an agent knows, [MCP & Vault](/develop/features/mcp-and-vault/) for external tools, and [Datasets](/develop/features/datasets/) and [Training](/develop/features/training/) for the training pipeline.

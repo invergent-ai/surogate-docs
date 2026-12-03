@@ -3,22 +3,20 @@ title: Document actions
 description: The keys of the actions that make and read PDF, Word, Excel and CSV files and barcode images.
 ---
 
-The configuration behind [Document actions](/portal/sites/document-actions/). That page says what each action does for people, who may use it and its limits.
+This is the configuration behind [Document actions](/portal/sites/document-actions/). That page explains what each action does for people, who may use it, and its limits.
 
-These go in an action list: a form's `actions` (`forms/<id>.yaml`), a flow, an endpoint or a job. For the keys every action has, see [Developer: Actions](/portal/developer/actions/#an-action-list).
+These actions go in an action list: a form's `actions` (`forms/<id>.yaml`), a flow, an endpoint or a job. For the keys every action has, see [Developer: Actions](/portal/developer/actions/#an-action-list).
 
 ## A PDF from HTML, and a conversion
 
-`htmlToPdf` makes a PDF from HTML an expression gives.
+`htmlToPdf` turns HTML into a PDF. It takes these keys:
 
-- `html`: an expression giving the HTML. Headings, paragraphs, tables, lists, links, `<style>` and `style` are kept, with their fonts, colours, borders, backgrounds and alignment.
-- Images must be inside the HTML as `data:image/png`, `jpeg` or `gif`, up to 2 MB each. Any other image, frame, stylesheet or CSS `url()` is left out: the portal fetches nothing from an address.
-- `paper`: `a4` (when left out) or `letter`.
-- `toFolder` and `toName`: where the PDF is kept. The name must end in `.pdf`.
+- `html` is an expression that gives the HTML. The PDF keeps headings, paragraphs, tables, lists, links, `<style>` and `style`, with their fonts, colours, borders, backgrounds and alignment.
+- Images have to be inside the HTML as `data:image/png`, `jpeg` or `gif`, up to 2 MB each. Any other image, frame, stylesheet or CSS `url()` is left out, because the portal never fetches anything from an address.
+- `paper` is `a4` (the default) or `letter`.
+- `toFolder` and `toName` say where the PDF is kept, in a folder of the portal's files. The name must end in `.pdf`.
 
 `htmlToWord` takes the same keys and makes a Word document (`.docx`) instead.
-
-`convertToPdf` makes a PDF of a Word, Excel, PowerPoint or OpenDocument file in a folder.
 
 ```yaml
 - type: htmlToPdf
@@ -28,10 +26,7 @@ These go in an action list: a form's `actions` (`forms/<id>.yaml`), a flow, an e
   toName: '"adeverinta-" + vars.number + ".pdf"'
 ```
 
-- `html`: an expression giving the HTML.
-- `toFolder` and `toName`: where the PDF is kept, in a folder of the portal's files.
-
-A Word, Excel, PowerPoint or OpenDocument file in a folder becomes a PDF with `convertToPdf`:
+`convertToPdf` makes a PDF from a Word, Excel, PowerPoint or OpenDocument file in a folder:
 
 ```yaml
 - type: convertToPdf
@@ -41,8 +36,8 @@ A Word, Excel, PowerPoint or OpenDocument file in a folder becomes a PDF with `c
   toName: '"cerere-" + submission.id + ".pdf"'
 ```
 
-- `folder` and `name`: the file to convert.
-- `toFolder` and `toName`: where the PDF is kept.
+- `folder` and `name` point to the file to convert.
+- `toFolder` and `toName` say where the PDF is kept.
 
 ## Work with PDFs
 
@@ -53,7 +48,7 @@ A Word, Excel, PowerPoint or OpenDocument file in a folder becomes a PDF with `c
 | `splitPdf` | Makes a PDF of the pages named, in that order | `folder`, `name`, `pages`, `toFolder`, `toName` |
 | `readPdf` | Reads the text, its pages apart | `folder`, `name`, `into` |
 
-`pages` of `splitPdf` is an expression, so write the pages as quoted text: `pages: "'1-3,5'"`. Without the quotes, `1-3` is a subtraction. `readPdf` keeps `{ text, pages }` in `vars.<into>`.
+In `splitPdf`, `pages` is an expression, so write the pages as quoted text: `pages: "'1-3,5'"`. Without the quotes, `1-3` is read as a subtraction. `readPdf` puts `{ text, pages }` in `vars.<into>`.
 
 ## A filled Word template
 
@@ -68,12 +63,12 @@ Your request {number} was approved. The fees:
 {/fees}
 ```
 
-Then fill it with `fillWordTemplate`:
+Then fill it with `fillWordTemplate`. Here's how the tags work:
 
-- `{tag}` takes the value of the same name. A value is always text in the document, never formatting.
-- `{#list}` … `{/list}` repeats what is between them for each item of a list, whose fields fill the tags inside.
+- `{tag}` takes the value with the same name. A value always lands in the document as plain text, never as formatting.
+- `{#list}` … `{/list}` repeats whatever is between them once for each item of a list, and the item's fields fill the tags inside.
 - A tag with no value is left empty.
-- A template with a broken tag fails with "The template has a broken tag", naming what is wrong.
+- A template with a broken tag fails with "The template has a broken tag", which names what is wrong.
 
 ```yaml
 - type: fillWordTemplate
@@ -87,18 +82,15 @@ Then fill it with `fillWordTemplate`:
   toName: '"approval-" + vars.number + ".docx"'
 ```
 
-- `folder` and `name`: the template.
-- `values`: what fills the tags, each an expression; a list fills a `{#list}` block.
-- `toFolder` and `toName`: where the filled document is kept.
+- `folder` and `name` point to the template.
+- `values` holds what fills the tags, each one an expression. A list fills a `{#list}` block.
+- `toFolder` and `toName` say where the filled document is kept.
 
 `readWord` reads a Word document's text into `vars.<into>` as `{ text }`.
 
 ## An Excel file
 
 `writeExcel` writes a list of maps as one sheet: a header row, then a row for each map.
-
-- `columns` picks the columns and their titles, in order; in the example it leaves out the records' `id`, `ownerId`, `createdAt` and `updatedAt`. Without it, every key of the maps is a column, in the order first met (at most 100).
-- `sheet`: the sheet's name, `Sheet1` when left out.
 
 ```yaml
 - type: findRecords
@@ -115,13 +107,13 @@ Then fill it with `fillWordTemplate`:
   toName: '"approved.xlsx"'
 ```
 
-- `rows`: a list of maps, here the records `findRecords` found.
-- `columns`: the columns and their titles, in order.
-- `sheet`: the sheet's name.
+- `rows` is a list of maps, here the records `findRecords` found.
+- `columns` picks the columns and their titles, in order. In the example it leaves out the records' `id`, `ownerId`, `createdAt` and `updatedAt`. Without it, every key of the maps becomes a column, in the order the keys first appear (at most 100).
+- `sheet` is the sheet's name. Leave it out and you get `Sheet1`.
 
-`writeCsv` takes the same `rows` and `columns`, and `separator`: `","` (when left out), `";"` or `tab`.
+`writeCsv` takes the same `rows` and `columns`, plus `separator`: `","` (the default), `";"` or `tab`.
 
-Reading gives a list of maps, the first row naming the columns:
+Reading a file gives you a list of maps, with the first row naming the columns:
 
 | Type | Takes |
 |---|---|
@@ -135,7 +127,7 @@ Reading gives a list of maps, the first row naming the columns:
 
 ## A barcode
 
-`barcode` makes an image of a value. `format` is `code128` (when left out), `ean13`, `ean8`, `upca`, `code39`, `itf14`, `qrcode`, `datamatrix` or `pdf417`. The image is a PNG.
+`barcode` makes a PNG image of a value. `format` is `code128` (the default), `ean13`, `ean8`, `upca`, `code39`, `itf14`, `qrcode`, `datamatrix` or `pdf417`.
 
 ```yaml
 - type: barcode
@@ -145,11 +137,13 @@ Reading gives a list of maps, the first row naming the columns:
   toName: '"qr-" + vars.number + ".png"'
 ```
 
-- `value`: an expression giving what the code holds.
-- `format`: the kind of code, here a QR code.
-- `toFolder` and `toName`: where the PNG is kept.
+- `value` is an expression that gives what the code holds.
+- `format` is the kind of code, here a QR code.
+- `toFolder` and `toName` say where the PNG is kept.
 
 ## An image in a PDF
+
+`pdfImage` places an image on the pages of a PDF, such as a QR code in a corner:
 
 ```yaml
 - type: pdfImage   # an image of more than 25 million pixels is refused before it is decoded

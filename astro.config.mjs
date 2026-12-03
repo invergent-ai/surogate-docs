@@ -5,10 +5,14 @@ import starlightLlmsTxt from 'starlight-llms-txt';
 import starlightSidebarTopics from 'starlight-sidebar-topics';
 import rehypeFigure from './src/plugins/rehype-figure.mjs';
 import rehypeLead from './src/plugins/rehype-lead.mjs';
+import rehypeTables from './src/plugins/rehype-tables.mjs';
 import { PLAYBOOKS } from './src/data/superstar-playbooks.mjs';
+import { engineSidebar } from './src/lib/engine-sidebar.mjs';
 
-// Expressive Code shows a header strip only on titled blocks. Title every block
-// with its fence language (blank when it has none) so all of them get the strip.
+const DESCRIPTION = 'Guides, tutorials and reference for Surogate Agents, Surogate Keel, Surogate DMS, Surogate Portal, Superstar and Surogate Engine.';
+
+// Expressive Code shows a header strip only on titled blocks. Title every block with its fence language, so code
+// gets the strip; plain-text blocks and blocks with no language get none.
 function languageStrip() {
   return {
     name: 'language-strip',
@@ -16,7 +20,8 @@ function languageStrip() {
       preprocessMetadata: ({ codeBlock }) => {
         if (codeBlock.props.title) return;
         const lang = codeBlock.language;
-        codeBlock.props.title = lang && !['plaintext', 'txt', 'text'].includes(lang) ? lang : '\u00a0';
+        // A plain-text block gets no strip at all, rather than an empty one.
+        if (lang && !['plaintext', 'txt', 'text'].includes(lang)) codeBlock.props.title = lang;
       },
     },
   };
@@ -27,11 +32,12 @@ function languageStrip() {
 // hrefs, canonical tags, sitemap entries and Pagefind results all agree on
 // GitHub Pages. Setting `build.format: 'file'` bakes `.html` into every one of
 // them. See specs/2026-07-30-docusaurus-to-starlight-design.md section 7.2.
+
 export default defineConfig({
   site: 'https://docs.surogate.ai',
   // Screenshots get visible captions from their alt text; a short opening paragraph becomes the lead.
   markdown: {
-    rehypePlugins: [rehypeFigure, rehypeLead],
+    rehypePlugins: [rehypeFigure, rehypeLead, rehypeTables],
   },
   // 13 /ops/* entries ported verbatim from the deleted docusaurus.config.js,
   // plus /search -- which was a real page under Algolia and sits in today's
@@ -43,6 +49,8 @@ export default defineConfig({
   // with InvalidRedirectDestination: only '/prefix/[...slug]': '/[...slug]' is
   // legal, and the parameter must literally be named `slug`.
   redirects: {
+    // The Countdown kit was called "aha" for its first day (2026-12-02).
+    '/engine/examples/kits/aha': '/engine/examples/kits/countdown/',
     '/ops': '/work/',
     '/ops/getting-started/quickstart': '/work/',
     '/ops/features/agents': '/develop/features/agents/',
@@ -75,7 +83,7 @@ export default defineConfig({
   integrations: [
     starlight({
       title: 'Surogate Docs',
-      description: 'Guides, tutorials and reference for Surogate Agents, Surogate Keel, Surogate DMS and Surogate Portal.',
+      description: DESCRIPTION,
       logo: {
         light: './src/assets/logo-black.svg',
         dark: './src/assets/logo-white.svg',
@@ -106,7 +114,7 @@ export default defineConfig({
         defaultProps: { frame: 'code' },
         plugins: [languageStrip()],
         styleOverrides: {
-          borderRadius: '0',
+          borderRadius: '10px',
           borderColor: 'var(--d-line)',
           codeBackground: 'var(--d-codebg)',
           codeFontFamily: "'JetBrains Mono', ui-monospace, monospace",
@@ -118,17 +126,17 @@ export default defineConfig({
             editorActiveTabForeground: 'rgba(255, 255, 255, 0.6)',
             editorActiveTabIndicatorTopColor: 'transparent',
             editorActiveTabIndicatorBottomColor: 'transparent',
-            editorTabBarBorderBottomColor: 'rgba(255, 255, 255, 0.12)',
+            editorTabBarBorderBottomColor: 'rgba(255, 255, 255, 0.08)',
           },
         },
       },
+      lastUpdated: true,
       editLink: {
         baseUrl: 'https://github.com/invergent-ai/surogate-docs/edit/main/',
       },
       components: {
         Header: './src/components/Header.astro',
         ThemeSelect: './src/components/ThemeToggle.astro',
-        MobileMenuFooter: './src/components/MobileMenuFooter.astro',
         Sidebar: './src/components/Sidebar.astro',
         PageTitle: './src/components/PageTitle.astro',
         PageSidebar: './src/components/PageSidebar.astro',
@@ -331,6 +339,7 @@ export default defineConfig({
           link: '/keel/',
           items: [
             'keel',
+            'keel/whats-new',
             'keel/concepts',
             'keel/quickstart',
             'keel/quickstart-business',
@@ -404,6 +413,7 @@ export default defineConfig({
           link: '/dms/',
           items: [
             'dms',
+            'dms/whats-new',
             'dms/concepts',
             'dms/quickstart',
             'dms/quickstart-admin',
@@ -481,58 +491,32 @@ export default defineConfig({
           link: '/portal/',
           items: [
             'portal',
+            'portal/whats-new',
             'portal/quickstart',
             {
               label: 'The console',
+              collapsed: false,
               items: [
-                'portal/console/sign-in',
-                'portal/console/account',
-                'portal/console/users',
-                'portal/console/invitations',
-                'portal/console/groups',
-                'portal/console/roles',
-                'portal/console/user-fields',
-                'portal/console/organizations',
-                'portal/console/sign-in-providers',
-                'portal/console/directories',
-                'portal/console/group-mappings',
-                'portal/console/scim',
-                'portal/console/apps',
-                'portal/console/events',
-                'portal/console/service-accounts',
-                'portal/console/sign-in-policy',
-                'portal/console/access',
-                'portal/console/audit',
-                'portal/console/tokens',
-                'portal/console/tenants',
-                'portal/console/operate',
-                'portal/console/studio',
-                'portal/console/sites',
-                'portal/console/pages',
-                'portal/console/content',
-                'portal/console/moderation',
-                'portal/console/content-types',
-                'portal/console/vocabularies',
-                'portal/console/libraries',
-                'portal/console/folders',
-                'portal/console/search',
-                'portal/console/files',
-                'portal/console/forms',
-                'portal/console/flows',
-                'portal/console/connectors',
-                'portal/console/integrations',
-                'portal/console/workflows',
-                'portal/console/guides',
-                'portal/console/data',
-                'portal/console/data-console',
-                'portal/console/proposals',
-                'portal/console/versions',
-                'portal/console/collaboration',
+                { label: 'Get in', collapsed: true, items: ['portal/console/sign-in', 'portal/console/account', 'portal/console/tokens'] },
+                { label: 'People and access', collapsed: true, items: ['portal/console/users', 'portal/console/invitations', 'portal/console/groups', 'portal/console/roles', 'portal/console/user-fields', 'portal/console/organizations', 'portal/console/access', 'portal/console/service-accounts', 'portal/console/sign-in-policy'] },
+                { label: 'Single sign-on and directories', collapsed: true, items: ['portal/console/sign-in-providers', 'portal/console/directories', 'portal/console/group-mappings', 'portal/console/scim'] },
+                { label: 'Sites and pages', collapsed: true, items: ['portal/console/sites', 'portal/console/pages', 'portal/console/studio', 'portal/console/versions', 'portal/console/proposals', 'portal/console/collaboration'] },
+                { label: 'Content', collapsed: true, items: ['portal/console/content', 'portal/console/moderation', 'portal/console/content-types', 'portal/console/vocabularies', 'portal/console/libraries', 'portal/console/folders', 'portal/console/files', 'portal/console/search'] },
+                { label: 'Forms and automation', collapsed: true, items: ['portal/console/forms', 'portal/console/flows', 'portal/console/workflows', 'portal/console/guides', 'portal/console/apps', 'portal/console/events', 'portal/console/connectors', 'portal/console/integrations'] },
+                { label: 'Data', collapsed: true, items: ['portal/console/data', 'portal/console/data-console'] },
+                { label: 'Run the platform', collapsed: true, items: ['portal/console/operate', 'portal/console/audit', 'portal/console/tenants'] },
               ],
             },
             {
               label: 'Sites',
-              items: ['portal/sites/permissions', 'portal/sites/apps', 'portal/sites/layouts', 'portal/sites/menus', 'portal/sites/content-types', 'portal/sites/seo', 'portal/sites/analytics', 'portal/sites/search', 'portal/sites/forms', 'portal/sites/form-field-types', 'portal/sites/form-fields', 'portal/sites/model-forms', 'portal/sites/actions', 'portal/sites/document-actions', 'portal/sites/file-management', 'portal/sites/payments', 'portal/sites/marketing', 'portal/sites/crm', 'portal/sites/security', 'portal/sites/people-actions', 'portal/sites/portal-actions', 'portal/sites/web-pages', 'portal/sites/google-drive', 'portal/sites/microsoft-365', 'portal/sites/personalization', 'portal/sites/experiments', 'portal/sites/flows', 'portal/sites/values', 'portal/sites/connectors', 'portal/sites/guides', 'portal/sites/data-models', 'portal/sites/row-access', 'portal/sites/data-sources', 'portal/sites/database-actions', 'portal/sites/model-logic', 'portal/sites/model-lines-states', 'portal/sites/listings', 'portal/sites/maps', 'portal/sites/kpis', 'portal/sites/keel', 'portal/sites/embedded-content', 'portal/sites/documents', 'portal/sites/assistants', 'portal/sites/notifications', 'portal/sites/comments', 'portal/sites/activity', 'portal/sites/blogs', 'portal/sites/forums', 'portal/sites/wiki', 'portal/sites/calendar', 'portal/sites/announcements', 'portal/sites/polls', 'portal/sites/endpoints', 'portal/sites/jobs', 'portal/sites/environments'],
+              collapsed: true,
+              items: [
+                { label: 'Pages and layout', collapsed: true, items: ['portal/sites/permissions', 'portal/sites/apps', 'portal/sites/layouts', 'portal/sites/menus', 'portal/sites/seo', 'portal/sites/analytics', 'portal/sites/search', 'portal/sites/personalization', 'portal/sites/experiments'] },
+                { label: 'Community and content', collapsed: true, items: ['portal/sites/content-types', 'portal/sites/blogs', 'portal/sites/wiki', 'portal/sites/forums', 'portal/sites/announcements', 'portal/sites/polls', 'portal/sites/calendar', 'portal/sites/comments', 'portal/sites/activity', 'portal/sites/notifications', 'portal/sites/documents', 'portal/sites/guides', 'portal/sites/listings', 'portal/sites/maps', 'portal/sites/kpis', 'portal/sites/embedded-content', 'portal/sites/assistants'] },
+                { label: 'Forms and records', collapsed: true, items: ['portal/sites/forms', 'portal/sites/form-field-types', 'portal/sites/form-fields', 'portal/sites/model-forms', 'portal/sites/model-lines-states', 'portal/sites/model-logic', 'portal/sites/data-models', 'portal/sites/data-sources', 'portal/sites/row-access', 'portal/sites/values'] },
+                { label: 'Actions and automation', collapsed: true, items: ['portal/sites/actions', 'portal/sites/document-actions', 'portal/sites/database-actions', 'portal/sites/file-management', 'portal/sites/people-actions', 'portal/sites/portal-actions', 'portal/sites/flows', 'portal/sites/jobs', 'portal/sites/endpoints', 'portal/sites/environments', 'portal/sites/web-pages'] },
+                { label: 'Other systems', collapsed: true, items: ['portal/sites/connectors', 'portal/sites/crm', 'portal/sites/marketing', 'portal/sites/payments', 'portal/sites/google-drive', 'portal/sites/microsoft-365', 'portal/sites/keel', 'portal/sites/security'] },
+              ],
             },
             {
               label: 'Reference',
@@ -542,7 +526,15 @@ export default defineConfig({
             {
               label: 'Developer',
               collapsed: true,
-              items: ['portal/developer', 'portal/developer/develop-locally', 'portal/developer/check-a-site', 'portal/developer/previews', 'portal/developer/agents', 'portal/developer/command-line', 'portal/developer/build-an-app', 'portal/developer/apps', 'portal/developer/design', 'portal/developer/permissions', 'portal/developer/layouts', 'portal/developer/content-types', 'portal/developer/seo', 'portal/developer/search', 'portal/developer/forms', 'portal/developer/form-fields', 'portal/developer/actions', 'portal/developer/document-actions', 'portal/developer/file-management', 'portal/developer/payments', 'portal/developer/marketing', 'portal/developer/crm', 'portal/developer/security', 'portal/developer/people-actions', 'portal/developer/portal-actions', 'portal/developer/executor', 'portal/developer/web-pages', 'portal/developer/google-drive', 'portal/developer/microsoft-365', 'portal/developer/personalization', 'portal/developer/experiments', 'portal/developer/flows', 'portal/developer/values', 'portal/developer/connectors', 'portal/developer/guides', 'portal/developer/data-models', 'portal/developer/data-sources', 'portal/developer/listings', 'portal/developer/maps', 'portal/developer/kpis', 'portal/developer/keel', 'portal/developer/embedded-content', 'portal/developer/documents', 'portal/developer/assistants', 'portal/developer/notifications', 'portal/developer/comments', 'portal/developer/activity', 'portal/developer/blogs', 'portal/developer/forums', 'portal/developer/wiki', 'portal/developer/calendar', 'portal/developer/announcements', 'portal/developer/polls', 'portal/developer/endpoints', 'portal/developer/jobs', 'portal/developer/environments', 'portal/developer/files', 'portal/developer/invitations', 'portal/developer/data-console'],
+              items: [
+                { label: 'Overview', slug: 'portal/developer' },
+                { label: 'Set up', collapsed: true, items: ['portal/developer/develop-locally', 'portal/developer/check-a-site', 'portal/developer/previews', 'portal/developer/agents', 'portal/developer/command-line', 'portal/developer/executor'] },
+                { label: 'Build a site', collapsed: true, items: ['portal/developer/build-an-app', 'portal/developer/apps', 'portal/developer/design', 'portal/developer/layouts', 'portal/developer/permissions', 'portal/developer/content-types', 'portal/developer/seo', 'portal/developer/search', 'portal/developer/personalization', 'portal/developer/experiments'] },
+                { label: 'Forms and data', collapsed: true, items: ['portal/developer/forms', 'portal/developer/form-fields', 'portal/developer/data-models', 'portal/developer/data-sources', 'portal/developer/data-console', 'portal/developer/values', 'portal/developer/listings', 'portal/developer/maps', 'portal/developer/kpis'] },
+                { label: 'Actions', collapsed: true, items: ['portal/developer/actions', 'portal/developer/document-actions', 'portal/developer/file-management', 'portal/developer/people-actions', 'portal/developer/portal-actions', 'portal/developer/flows', 'portal/developer/jobs', 'portal/developer/endpoints', 'portal/developer/environments', 'portal/developer/web-pages', 'portal/developer/files', 'portal/developer/invitations'] },
+                { label: 'Community and content', collapsed: true, items: ['portal/developer/blogs', 'portal/developer/wiki', 'portal/developer/forums', 'portal/developer/announcements', 'portal/developer/polls', 'portal/developer/calendar', 'portal/developer/comments', 'portal/developer/activity', 'portal/developer/notifications', 'portal/developer/documents', 'portal/developer/guides', 'portal/developer/embedded-content', 'portal/developer/assistants'] },
+                { label: 'Other systems', collapsed: true, items: ['portal/developer/connectors', 'portal/developer/crm', 'portal/developer/marketing', 'portal/developer/payments', 'portal/developer/google-drive', 'portal/developer/microsoft-365', 'portal/developer/keel', 'portal/developer/security'] },
+              ],
             },
           ],
         },
@@ -552,11 +544,111 @@ export default defineConfig({
           label: 'Surogate Engine',
           link: '/engine/',
           items: [
-            'engine',
-            ...[['Getting started', 'getting-started'], ['Examples and kits', 'examples'], ['Guides', 'guides'], ['Inference', 'inference'],
-              ['How it works', 'about'], ['Reference', 'reference'], ['Appendix', 'appendix']].map(([label, directory]) => ({
-              label, collapsed: directory !== 'getting-started' && directory !== 'examples', items: [{ autogenerate: { directory: `engine/${directory}` } }],
-            })),
+            // Grouped by what the reader is trying to do, not by the engine repo's folders; page URLs keep the folders.
+            ...engineSidebar([
+              ['', 'Overview'],
+              ['appendix/release-notes', "What's new"],
+              { label: 'Get started', collapsed: false, items: [
+                ['getting-started/installation', 'Install'],
+                ['getting-started/training-modes', 'Choose a training method'],
+                ['examples', 'All examples'],
+                ['examples/recipes', 'All recipes'],
+              ] },
+              { label: 'Train', collapsed: false, items: [
+                { label: 'Fine-tuning (SFT)', collapsed: true, items: [
+                  ['getting-started/quickstart-sft', 'Quickstart'],
+                  ['guides/qlora', 'LoRA and QLoRA'],
+                  ['examples/sft/qwen3-lora', 'Qwen3 with LoRA'],
+                  ['examples/sft/qwen3-qlora', 'Qwen3 with QLoRA'],
+                  ['examples/sft/qwen3moe-lora', 'Qwen3 MoE with QLoRA'],
+                  ['guides/minicpm5-spark', 'MiniCPM5 and Spark-X2.5'],
+                  ['examples/recipes/sft-glm', 'Tiny GLM-5.3-Flash'],
+                ] },
+                { label: 'Preferences (DPO)', collapsed: true, items: [
+                  ['getting-started/quickstart-dpo', 'Quickstart'],
+                  ['examples/recipes/dpo', 'DPO recipes'],
+                ] },
+                { label: 'Reinforcement learning (GRPO)', collapsed: true, items: [
+                  ['getting-started/quickstart-grpo', 'Quickstart'],
+                  ['guides/rl-training', 'GRPO training'],
+                  ['guides/rl-environments', 'Environments and rewards'],
+                  ['guides/rl-colocate', 'GRPO on one GPU'],
+                  ['examples/recipes/grpo', 'GPU layouts'],
+                  ['examples/recipes/ruler', 'A RULER judge as reward'],
+                  ['examples/grpo/grpo', 'GRPO end to end'],
+                ] },
+                { label: 'GRPO kits', collapsed: true, items: [
+                  ['examples/kits', 'The four kits'],
+                  ['examples/kits/countdown', 'Countdown: reasoning'],
+                  ['examples/kits/phone', 'Phone actions: tool calls'],
+                  ['examples/kits/guard', 'Policy guard: classification'],
+                  ['examples/kits/extract', 'Extraction: text to JSON'],
+                ] },
+                { label: 'Pretraining', collapsed: true, items: [
+                  ['getting-started/quickstart-pretraining', 'Quickstart'],
+                  ['examples/pt/qwen3', 'Pretrain Qwen3'],
+                  ['examples/recipes/pt', 'Pretraining recipes'],
+                ] },
+                { label: 'Distillation', collapsed: true, items: [
+                  ['guides/distillation', 'Knowledge distillation'],
+                  ['examples/recipes/distillation', 'Offline distillation'],
+                  ['examples/recipes/turnopd', 'Multi-turn on-policy'],
+                ] },
+              ] },
+              { label: 'Training settings', collapsed: true, items: [
+                ['guides/configuration', 'Config files'],
+                ['guides/datasets', 'Datasets'],
+                ['examples/recipes/datasets', 'Local datasets'],
+                ['guides/precision-and-recipes', 'Precision'],
+                ['guides/optimizers', 'Optimizers'],
+                ['guides/moe', 'Mixture-of-experts models'],
+                ['guides/long-context', 'Long context'],
+                ['examples/recipes/training', 'Training features'],
+              ] },
+              { label: 'Scale and speed', collapsed: true, items: [
+                ['guides/memory', 'Fit in memory'],
+                ['guides/offloading', 'Offloading'],
+                ['guides/performance', 'Speed'],
+                ['guides/multi-gpu', 'Multiple GPUs'],
+                ['guides/multi-node', 'Multiple machines'],
+                ['guides/dispatch-pp', 'Pipeline parallelism'],
+              ] },
+              { label: 'Monitor and debug', collapsed: true, items: [
+                ['guides/metrics', 'Metrics'],
+                ['guides/debugging', 'Debugging'],
+              ] },
+              { label: 'Serve', collapsed: true, items: [
+                ['inference', 'Overview'],
+                ['inference/serving-models', 'Serve a model'],
+                ['inference/cli', 'Command line'],
+                ['inference/api', 'OpenAI-compatible API'],
+                ['inference/decisions', 'Decisions API'],
+                ['examples/recipes/serve', 'Serving recipes'],
+                ['inference/speech', 'Speech recognition'],
+                ['inference/tts', 'Text to speech'],
+                ['inference/cpu-kernels', 'Speech on CPU'],
+                ['inference/stt-cpu-kernels', 'Speech on CPU: measurements'],
+              ] },
+              { label: 'Under the hood', collapsed: true, items: [
+                ['about/how-it-works', 'How it works'],
+                ['about/adaptive-training', 'Adaptive training'],
+                ['about/automatic-differentiation', 'Automatic differentiation'],
+                ['about/dsl', 'Model DSL'],
+              ] },
+              { label: 'Reference', collapsed: true, items: [
+                ['reference/config', 'Config options'],
+                ['reference/cli', 'Command line'],
+                ['reference/python-api', 'Python API'],
+                ['reference/benchmarks', 'Benchmarks'],
+                ['reference/candidate-loss', 'Candidate-only loss'],
+                ['reference/glm-dsa-kernels', 'Sparse-attention kernels'],
+              ] },
+              { label: 'Help', collapsed: true, items: [
+                ['appendix/faq', 'FAQ'],
+                ['appendix/glossary', 'Glossary'],
+                ['appendix/compatibility', 'Compatibility'],
+              ] },
+            ]),
           ],
         },
         {
@@ -565,6 +657,7 @@ export default defineConfig({
           link: '/superstar/',
           items: [
             'superstar',
+            'superstar/whats-new',
             'superstar/quickstart',
             'superstar/how-it-works',
             'superstar/crew',
@@ -640,7 +733,7 @@ export default defineConfig({
           tag: 'meta',
           attrs: {
             name: 'twitter:description',
-            content: 'Guides, tutorials and reference for Surogate Agents, Surogate Keel, Surogate DMS and Surogate Portal.',
+            content: DESCRIPTION,
           },
         },
         {

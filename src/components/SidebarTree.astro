@@ -1,0 +1,145 @@
+---
+// Starlight's sidebar list (its SidebarSublist), with an icon from Superstar's set on every top-level entry. Same markup and state persistence as Starlight's own.
+import SidebarRestorePoint from '@astrojs/starlight/components/SidebarRestorePoint.astro';
+import { Badge } from '@astrojs/starlight/components';
+import Icon from './Icon.astro';
+import { sidebarIcon } from '../lib/sidebar.mjs';
+
+interface Props {
+  sublist: any[];
+  nested?: boolean;
+}
+const { sublist, nested } = Astro.props;
+const hasCurrent = (e: any): boolean => (e.type === 'link' ? e.isCurrent : e.entries.some(hasCurrent));
+---
+
+<ul class:list={[{ 'top-level': !nested }, 'tree']}>
+  {
+    sublist.map((entry) => (
+      <li>
+        {entry.type === 'link' ? (
+          <a
+            href={entry.href}
+            aria-current={entry.isCurrent ? 'page' : undefined}
+            class:list={[{ large: !nested }, entry.attrs?.class]}
+            {...entry.attrs}
+          >
+            {!nested && <Icon name={sidebarIcon(entry.label, false)} size={17} class="ico" />}
+            <span>{entry.label}</span>
+            {entry.badge && <Badge variant={entry.badge.variant} class={entry.badge.class} text={entry.badge.text} />}
+          </a>
+        ) : (
+          <details open={hasCurrent(entry) || !entry.collapsed}>
+            <summary>
+              {!nested && <Icon name={sidebarIcon(entry.label, true)} size={17} class="ico" />}
+              <span class="group-label">
+                <span class="large">{entry.label}</span>
+                {entry.badge && <Badge variant={entry.badge.variant} class={entry.badge.class} text={entry.badge.text} />}
+              </span>
+              <svg class="caret" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="m9 6 6 6-6 6" />
+              </svg>
+            </summary>
+            <SidebarRestorePoint />
+            <Astro.self sublist={entry.entries} nested />
+          </details>
+        )}
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .tree {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  li {
+    overflow-wrap: anywhere;
+    margin: 0;
+  }
+  .top-level > li + li {
+    margin-top: 1px;
+  }
+  a,
+  summary {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.38rem 0.6rem;
+    border-radius: var(--d-r-sm);
+    color: var(--d-text);
+    font-size: 0.875rem;
+    line-height: 1.35;
+    text-decoration: none;
+    transition: color 0.12s, background 0.12s;
+  }
+  a:hover,
+  summary:hover {
+    color: var(--d-ink);
+    background: var(--d-raised);
+  }
+  a[aria-current='page'],
+  a[aria-current='page']:hover {
+    color: var(--d-ink);
+    font-weight: 600;
+    background: var(--d-raised);
+  }
+  /* Icons are outlines in the sidebar; the current page's gets its amber body. */
+  .tree :global(.ico [opacity]) {
+    opacity: 0;
+  }
+  a[aria-current='page'] :global(.ico),
+  details:has(a[aria-current='page']) > summary :global(.ico) {
+    color: var(--d-ink);
+  }
+  a[aria-current='page'] :global(.ico [opacity]),
+  details:has(a[aria-current='page']) > summary :global(.ico [opacity]) {
+    opacity: 1;
+  }
+  summary {
+    cursor: pointer;
+    list-style: none;
+    user-select: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  .group-label {
+    flex: 1 1 auto;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .top-level > li > details > summary .large {
+    font-weight: 600;
+    color: var(--d-ink);
+  }
+  :global(.ico) {
+    color: var(--d-muted);
+  }
+  .caret {
+    flex: none;
+    color: var(--d-muted);
+    transition: transform 0.15s;
+  }
+  details[open] > summary > .caret {
+    transform: rotate(90deg);
+  }
+  /* Nested lists hang off a hairline, indented to the parent's text. */
+  .tree .tree {
+    margin: 2px 0 6px 1.15rem;
+    padding-inline-start: 0.55rem;
+    border-inline-start: 1px solid var(--d-line);
+  }
+  .tree .tree a,
+  .tree .tree summary {
+    font-size: 0.85rem;
+    padding-block: 0.32rem;
+  }
+  .tree .tree summary .large {
+    font-weight: 500;
+    color: var(--d-ink);
+  }
+</style>

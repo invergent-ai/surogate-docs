@@ -4,18 +4,18 @@ sidebar:
   label: Sign in and find your way
 ---
 
-For everyone who uses the DMS: how to sign in, what the sidebar shows and which messages the sign-in page can give. Your institution has its own address for the DMS; your administrator gives it to you.
+For everyone who uses the DMS: how to sign in, what the sidebar shows and what the sign-in messages mean. Your institution has its own DMS address; your administrator will give it to you.
 
 ## Sign in
 
-1. Open the address of the DMS.
-2. Type your **Email address** and **Password**. They are the ones of your account in your institution's sign-in service; the DMS keeps no passwords and makes no accounts.
-3. Leave **Remember me on this computer** ticked if the computer is yours, and untick it on a shared computer.
+1. Open your DMS address.
+2. Type your **Email address** and **Password**. These are your usual credentials for your institution's sign-in service. The DMS stores no passwords and creates no accounts of its own.
+3. Leave **Remember me on this computer** ticked if the computer is yours. Untick it on a shared computer.
 4. Press **Sign in**.
 
 ![The sign-in page with Email address, Password, Remember me on this computer and Sign in](../../../../assets/screenshots/dms-sign-in.png)
 
-After you sign in you land on **My desk**, or on the page you had opened before. If your administrator added you before your first sign-in, your status is "Pending" until then, and the roles given to you work from that moment.
+After signing in you land on **My desk**, or on the page you had open before. If your administrator added you before you ever signed in, your status shows as "Pending" until your first sign-in, and the roles you were given take effect from then.
 
 ### Messages on the sign-in page
 
@@ -31,7 +31,7 @@ After you sign in you land on **My desk**, or on the page you had opened before.
 
 ## The sidebar
 
-The sidebar lists the pages your roles allow. A person who files documents and reads them sees the first two groups. The **Registry** group appears for people with a registry permission, the **Capture** group for people who may upload documents or work captures, and the **Archive** and **Administration** groups for people with the right roles. **Registry** and **Capture** are folded until you open them.
+The sidebar lists the pages your roles give you. Someone who files and reads documents sees the first two groups. **Registry** appears if you have a registry permission, **Capture** if you can upload documents or process captures, and **Archive** and **Administration** if you have the matching roles. **Registry** and **Capture** stay folded until you open them.
 
 ![The sidebar of a staff member: My desk, To review, To sign and Notifications, then Documents with Library, Search, Favorites, Collections, Uploads and Import, and the folded groups Registry and Capture](../../../../assets/screenshots/dms-shell-sidebar.png)
 
@@ -48,8 +48,8 @@ A first administrator sees every group.
 
 ![My desk of the first administrator, with the Archive and Administration groups in the sidebar](../../../../assets/screenshots/dms-desk-first-admin.png)
 
-Under the groups the sidebar lists your **Favorite documents** and your **Virtual folders**, when you have any. At the bottom are your name, the language button (**EN** or **RO**), the theme button and **Sign out**.
+Below the groups, the sidebar lists your **Favorite documents** and **Virtual folders**, if you have any. At the bottom are your name, the language button (**EN** or **RO**), the theme button and **Sign out**.
 
 ## Sign out
 
-Press **Sign out** at the bottom of the sidebar. The DMS also signs you out after 30 minutes without use, with the message above.
+Press **Sign out** at the bottom of the sidebar. The DMS also signs you out after 30 minutes of inactivity and shows the message listed above.

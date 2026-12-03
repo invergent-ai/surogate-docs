@@ -38,11 +38,11 @@ class Home(unittest.TestCase):
 
     def test_hero(self):
         self.assertIn('Surogate documentation', self.doc)
-        self.assertIn('Guides, tutorials and reference for Surogate Agents, Surogate Keel, Surogate DMS and Surogate Portal.', self.doc)
+        self.assertIn('Guides, tutorials and reference for Surogate Agents, Surogate Keel, Surogate DMS, Surogate Portal, Superstar and Surogate Engine.', self.doc)
 
     def test_product_cards(self):
-        self.assertEqual(self.doc.count('data-docs="product-card"'), 5)
-        self.assertIn('Five products, built to work together.', self.doc)
+        self.assertEqual(self.doc.count('data-docs="product-card"'), 6)
+        self.assertIn('Six products, built to work together.', self.doc)
         for href in ('href="/work/"', 'href="/work/quickstart/"', 'href="/keel/"', 'href="/keel/quickstart/"', 'href="/dms/"', 'href="/dms/quickstart/"',
                      'href="/portal/"', 'href="/portal/quickstart/"', 'href="/superstar/"', 'href="/superstar/quickstart/"'):
             self.assertIn(href, self.doc)

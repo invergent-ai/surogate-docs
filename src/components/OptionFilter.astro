@@ -1,0 +1,127 @@
+---
+// "Find an option": on a reference page with many option rows (made linkable by src/plugins/rehype-tables.mjs), a
+// field that narrows the page to the matching rows, their tables and the heading above each. "/" focuses it. It is
+// rendered hidden and shows itself only where there are enough options to need it.
+---
+
+<option-filter class="option-filter" hidden data-docs="option-filter">
+  <label>
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+      <path d="M3 5h18M6 12h12M10 19h4"></path>
+    </svg>
+    <input type="search" placeholder="Find an option" autocomplete="off" spellcheck="false" />
+    <kbd>/</kbd>
+  </label>
+  <p class="count" aria-live="polite"></p>
+</option-filter>
+
+<script>
+  const MIN = 20;
+  class OptionFilter extends HTMLElement {
+    connectedCallback() {
+      const content = document.querySelector<HTMLElement>('.sl-markdown-content');
+      const rows = content ? [...content.querySelectorAll<HTMLTableRowElement>('tr.opt')] : [];
+      if (!content || rows.length < MIN) return;
+      this.hidden = false;
+      const input = this.querySelector('input')!;
+      const count = this.querySelector('.count')!;
+      // The article-level block holding each option table: the table itself, or the aside, tabs or details around
+      // it. Filtering hides whole blocks, so it is these that stay visible.
+      const blockOf = (el: HTMLElement) => {
+        while (el.parentElement && el.parentElement !== content) el = el.parentElement;
+        return el;
+      };
+      const wraps = [...new Set(rows.map((r) => r.closest<HTMLElement>('.table-wrap')).filter(Boolean))] as HTMLElement[];
+      const headingOf = (el: HTMLElement) => {
+        for (let p = el.previousElementSibling; p; p = p.previousElementSibling) {
+          if (p.matches('h2, h3, h4, .sl-heading-wrapper')) return p as HTMLElement;
+        }
+        return null;
+      };
+      const apply = () => {
+        const q = input.value.trim().toLowerCase();
+        content.classList.toggle('filtering', q !== '');
+        content.querySelectorAll('.keep').forEach((el) => el.classList.remove('keep'));
+        if (!q) {
+          rows.forEach((r) => (r.hidden = false));
+          count.textContent = '';
+          return;
+        }
+        let shown = 0;
+        for (const r of rows) {
+          r.hidden = !r.textContent!.toLowerCase().includes(q);
+          if (!r.hidden) shown++;
+        }
+        for (const w of wraps) {
+          if (w.querySelector('tr.opt:not([hidden])')) {
+            const block = blockOf(w);
+            block.classList.add('keep');
+            headingOf(block)?.classList.add('keep');
+          }
+        }
+        count.textContent = shown ? `${shown} of ${rows.length} options` : `No option matches “${input.value.trim()}”.`;
+      };
+      input.addEventListener('input', apply);
+      input.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          input.value = '';
+          apply();
+        }
+      });
+      document.addEventListener('keydown', (e) => {
+        const t = e.target as HTMLElement;
+        if (e.key === '/' && !e.metaKey && !e.ctrlKey && !t.closest('input, textarea, [contenteditable]')) {
+          e.preventDefault();
+          input.focus();
+        }
+      });
+      count.textContent = `${rows.length} options`;
+    }
+  }
+  customElements.define('option-filter', OptionFilter);
+</script>
+
+<style>
+  .option-filter {
+    display: block;
+    margin-top: 1.25rem;
+  }
+  .option-filter[hidden] {
+    display: none;
+  }
+  label {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    height: 44px;
+    padding: 0 0.6rem 0 0.9rem;
+    border: 1px solid var(--d-cardline);
+    border-radius: var(--d-r);
+    color: var(--d-muted);
+    transition: border-color 0.15s;
+  }
+  label:focus-within {
+    border-color: var(--d-ink);
+  }
+  input {
+    flex: 1 1 auto;
+    min-width: 0;
+    border: 0;
+    background: none;
+    outline: none;
+    color: var(--d-ink);
+    font: inherit;
+    font-size: 0.92rem;
+  }
+  kbd {
+    font-size: 0.72rem;
+  }
+  .count {
+    margin: 0.5rem 0 0;
+    font-size: 0.78rem;
+    color: var(--d-muted);
+  }
+  :global(.sl-markdown-content.filtering > :not(.keep)) {
+    display: none;
+  }
+</style>

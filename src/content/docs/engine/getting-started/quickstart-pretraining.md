@@ -1,14 +1,13 @@
 ---
 title: "Quickstart: Pretraining (PT)"
+lastUpdated: 2026-12-03
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/docs/getting-started/quickstart-pretraining.md"
-sidebar:
-  order: 4
 ---
-This runs a pretraining job using a YAML config.
+This quickstart runs a pretraining job from a YAML config. Pretraining (PT) teaches a model by next-token prediction on raw text; use it to train a base model from scratch or to continue training one on your own domain. See [Training Modes](/engine/getting-started/training-modes/) if you are not sure PT is the right mode.
 
 ## 1) Pick an example config
 
-Example configs are in `examples/pt/`.
+You'll find example configs in `examples/pt/`.
 
 Start with:
 - `examples/pt/qwen3.yaml`
@@ -19,7 +18,7 @@ Start with:
 surogate pt examples/pt/qwen3.yaml
 ```
 
-Or, via `uv`:
+The [`pt` command](/engine/reference/cli/#pt) takes the config path as its only required argument. With `uv`:
 
 ```bash
 uv run surogate pt examples/pt/qwen3.yaml
@@ -27,7 +26,7 @@ uv run surogate pt examples/pt/qwen3.yaml
 
 ## 3) Outputs
 
-Outputs are written under the config's `output_dir`.
+Checkpoints and logs are written under the config's `output_dir`.
 
 ## 4) Recommended Hyperparameters
 
@@ -44,14 +43,14 @@ For pretraining from scratch, use a learning rate schedule with warmup and cosin
 
 ### Batch Size
 
-Global batch size should be large for stable pretraining:
+Pretraining is more stable with a large global batch:
 
 - **Recommended global batch size**: 1M-4M tokens
   - Small models: 1M-2M tokens
   - Medium models: 2M-4M tokens
   - Large models: 2M-4M tokens
 
-Calculate per-device batch size:
+Work out the per-device batch size from this formula:
 ```
 global_batch_size = per_device_train_batch_size × gradient_accumulation_steps × num_gpus × sequence_len
 ```
@@ -64,12 +63,12 @@ global_batch_size = per_device_train_batch_size × gradient_accumulation_steps �
 ### Weight Decay
 
 - **Recommended**: `0.1`
-- Applied to all parameters except biases and layer norms
+- Applies to all parameters except biases and layer norms
 
 ### Gradient Clipping
 
 - **Recommended**: `1.0`
-- Prevents training instability from outlier gradients
+- Keeps outlier gradients from destabilizing training
 
 ### Precision
 
@@ -82,6 +81,8 @@ global_batch_size = per_device_train_batch_size × gradient_accumulation_steps �
 - **1-2 GPUs**: ZeRO disabled or ZeRO-1
 - **4-8 GPUs**: ZeRO-2 (shard optimizer + gradients)
 - **8+ GPUs**: ZeRO-3 (shard optimizer + gradients + weights)
+
+The [Multi-GPU Training guide](/engine/guides/multi-gpu/) explains each ZeRO level.
 
 ### Example Configuration
 
@@ -114,7 +115,7 @@ zero_level: 2
 
 ## See also
 
-- [Training modes: Pretraining vs Full Fine-Tuning vs LoRA](/engine/getting-started/training-modes/)
-- [Quickstart: SFT](/engine/getting-started/quickstart-sft/)
-- [Configuration](/engine/guides/configuration/)
-- [Back to docs index](https://github.com/invergent-ai/surogate/blob/main/docs/index.mdx)
+- [Training modes: Pretraining vs Full Fine-Tuning vs LoRA](/engine/getting-started/training-modes/): how PT compares with the other modes
+- [Quickstart: SFT](/engine/getting-started/quickstart-sft/): fine-tune the model you pretrained on instructions or conversations
+- [Configuration](/engine/guides/configuration/): how a config file is put together; every key is in the [Configuration Reference](/engine/reference/config/)
+- [Back to docs index](/engine/)

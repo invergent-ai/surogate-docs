@@ -1,5 +1,5 @@
 ---
-// The theme switch: one square button that flips light and dark. The choice is
+// The theme switch: one round button that flips light and dark. The choice is
 // stored under Starlight's own key; with nothing stored, Starlight follows the OS.
 ---
 
@@ -33,20 +33,23 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 40px;
-    height: 40px;
+    width: 36px;
+    height: 36px;
     flex: 0 0 auto;
     background: transparent;
-    border: 1px solid rgba(255, 255, 255, 0.3);
-    color: #ffffff;
+    border: 1px solid var(--d-cardline);
+    border-radius: 999px;
+    color: var(--d-muted);
     cursor: pointer;
+    transition: color 0.15s, border-color 0.15s;
+  }
+  .theme-toggle svg {
+    width: 16px;
+    height: 16px;
   }
   .theme-toggle:hover {
-    border-color: #ffffff;
-  }
-  .theme-toggle:focus-visible {
-    outline: 2px solid #ffaf10;
-    outline-offset: 2px;
+    color: var(--d-ink);
+    border-color: var(--d-muted);
   }
   .sun {
     display: none;

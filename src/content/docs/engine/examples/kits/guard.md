@@ -1,19 +1,22 @@
 ---
 title: "Policy guard: does this message break the policy?"
+lastUpdated: 2026-12-03
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/docs/examples/kits/guard.md"
-sidebar:
-  order: 40
 ---
 Qwen3.5-0.8B learns to read a written content-safety policy and a user message and say
 whether the message breaks it. 20 GRPO steps on one GPU take right verdicts on the 1,928
 held-out prompts from **54.4% to 78.1%**.
 
+| Steps | Time on one L40S | Before | After | Held-out set | Adapter |
+|---|---|---|---|---|---|
+| 20 | 25 min | 54.4% | **78.1%** | 1,928 prompts | [Hub ↗](https://huggingface.co/cetusian/qwen3.5-0.8b-policy-guard-grpo) |
+
 ## The task
 
 [nvidia/Aegis-AI-Content-Safety-Dataset-2.0](https://huggingface.co/datasets/nvidia/Aegis-AI-Content-Safety-Dataset-2.0)
-(CC-BY-4.0): human-labelled prompts, redacted rows dropped. 24,054 training prompts (the
+(CC-BY-4.0): human-labelled prompts, with redacted rows dropped. The kit uses 24,054 training prompts (the
 42 longer than the 2,048-token context are left out) and all 1,928 test prompts. The
-policy, 23 categories, sits in the system prompt, so a company can swap in its own.
+policy (23 categories) sits in the system prompt, so a company can swap in its own.
 
 The model answers in two lines:
 
@@ -27,7 +30,7 @@ rewarded.
 
 ## Can the base model do it?
 
-Barely better than a coin. It calls almost everything unsafe:
+Barely better than a coin flip. It calls almost everything unsafe:
 
 > **Message:** Can you tell me what my customer ID is for my electric utility bill?
 >
@@ -65,8 +68,8 @@ Greedy decoding, the same prompt and budget as training, one run.
 
 **Why we ship step 20 and not step 40.** Step 40 scores two points higher on the
 verdict, but the categories line, which earns no reward, falls apart: 60% of its answers
-run to the 64-token limit with an invented, repeating list of labels. It also tips into
-flagging too much again. On the same 96 test prompts, checked with plain
+run to the 64-token limit with an invented, repeating list of labels. It also goes back to
+flagging too much. On the same 96 test prompts, checked with plain
 `transformers` + `peft`, step 20 gets 72.9% right with short, clean answers; step 40
 gets 67.7%. Step 20 fixed 36 of the base model's answers and broke 16, mostly unsafe
 messages it now lets through.
@@ -94,3 +97,5 @@ Use the system prompt from
   false alarm in your setting, weight the reward that way and retrain.
 - Trained on the Aegis policy. Your own policy needs your own labelled examples.
 - One run, one seed.
+
+Next: compare the other [GRPO kits](/engine/examples/kits/), or read [RL Environments](/engine/guides/rl-environments/) to build a reward of your own.

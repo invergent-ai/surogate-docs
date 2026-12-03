@@ -2,31 +2,31 @@
 title: Events
 ---
 
-Things happen on the portal: a person is created, an app is approved, a new configuration goes live. Apps have events of their own, such as a deal won or a form sent. **Events** is where an administrator decides where these events go: to apps that take them, and to other services at addresses of their own.
+Things happen on the portal all the time. A person is created, an app is approved, a new configuration goes live. Apps have events of their own too, such as a deal won or a form sent. On **Events**, you as an administrator decide where these events go: to apps that take them, or to other services at their own addresses.
 
 ![The Events page: two wires, two webhooks and the latest deliveries.](../../../../assets/screenshots/portal-events.png)
 
 ## Wires
 
-A wire sends an event to an app that takes it. Apps say in their manifest which events they send and which they take, so the console only offers what can be joined.
+A wire sends an event to an app that takes it. Each app lists in its manifest which events it sends and which it takes, so the console only offers pairs that fit together.
 
 1. Press **New wire**.
 2. Choose the **Event**. The portal's own events come first, then the apps' events.
-3. Choose the **Receiver**. A receiver that cannot get this event is shown but cannot be chosen, with why: **needs city** when it needs something the event cannot always give, **takes events only in the browser** or **takes events only at its webhook** when the two never meet.
-4. If the event is about a person, the dialog says what the receiving app will be told about each person, from what you [approved](/portal/console/apps/) for it. For an app's own events, it says what the app will be told when an event names a person.
+3. Choose the **Receiver**. A receiver that can't get this event is still listed, but you can't choose it, and it says why. You'll see **needs city** when it needs something the event can't always give, and **takes events only in the browser** or **takes events only at its webhook** when sender and receiver never meet.
+4. If the event is about a person, the dialog shows what the receiving app will learn about each person, based on what you [approved](/portal/console/apps/) for it. For an app's own events, it shows what the app will learn when an event names a person.
 5. Press **Create wire**.
 
 ![The new wire dialog says what the receiving app will learn about each person.](../../../../assets/screenshots/portal-event-wire.png)
 
-Each wire shows whether it is **Live**. A wire is **Broken** when:
+Each wire shows whether it's **Live**. A wire is **Broken** when:
 
-- an app waits for approval;
+- an app is waiting for approval;
 - an app's new version no longer declares the event or the receiver;
-- the receiver now needs something the event cannot always give, or can no longer get it.
+- the receiver now needs something the event can't always give, or can no longer get the event.
 
-A broken wire sends nothing, and what it still had to send is cancelled. When the site's files remove an app, its wires go too.
+A broken wire sends nothing, and anything it still had to send is cancelled. When the site's files remove an app, its wires are removed too.
 
-**Delete** stops a wire at once, including what it still had to send.
+**Delete** stops a wire straight away, along with anything it still had to send.
 
 ## The portal's events
 
@@ -39,35 +39,35 @@ A broken wire sends nothing, and what it still had to send is cancelled. When th
 | Configuration activated | A new configuration goes live |
 | App approved, Approval revoked | An administrator approves or revokes an app |
 
-People added or changed by a [directory](/portal/console/directories/) sync, or when they first sign in with a sign-in provider, do not raise these events yet.
+People added or changed by a [directory](/portal/console/directories/) sync, or when they first sign in with a sign-in provider, don't raise these events yet.
 
 ## Webhooks
 
-A webhook sends events to any service, at the address it gives you, such as a CRM or a log store.
+A webhook sends events to any service that gives you an address for them, such as a CRM or a log store.
 
 1. Press **New webhook**.
 2. **URL**: the service's address. It starts with `https://`.
-3. **Description**: what the service is, for whoever reads the list later.
-4. Tick the events it takes, or **All events**. Events that apps send only on the page, in the browser, are not listed: they never reach a server.
-5. Press **Create webhook**. Copy the **Signing secret** and give it to the service's team over a safe channel. It is shown this once.
+3. **Description**: what the service is, so whoever reads the list later knows.
+4. Tick the events it should get, or **All events**. Events that apps send only on the page, in the browser, aren't listed, because they never reach a server.
+5. Press **Create webhook**. Copy the **Signing secret** and send it to the service's team over a safe channel. You'll only see it this once.
 
-The service gets each event with the person's id, name and email when the event is about a person, signed with the secret so it can tell the request comes from your portal.
+The service gets each event signed with the secret, so it can tell the request really comes from your portal. When the event is about a person, it includes the person's id, name and email.
 
-- **Disable** stops sending to it and cancels what it still had to send; the console asks first. **Enable** starts again with new events.
-- **New secret** gives the webhook a new secret, after asking. The old one stops at once, so give the new one to the service straight away.
-- **Delete** removes it.
+- **Disable** stops sending to the webhook and cancels anything it still had to send. The console asks you to confirm first. **Enable** starts it again with new events.
+- **New secret** gives the webhook a new secret, once you confirm. The old one stops working immediately, so pass the new one to the service straight away.
+- **Delete** removes the webhook.
 
 ## Deliveries
 
-**Deliveries** lists the latest events sent and how each went. Choose a status to see only those.
+**Deliveries** lists the latest events sent and how each one went. Choose a status to see only those deliveries.
 
 | Status | Means |
 | --- | --- |
-| **Delivered** | The app or service took it. |
-| **Waiting** | It will be sent, or sent again. A delivery that fails is tried again after a minute, then after longer and longer waits, for about two days. |
+| **Delivered** | The app or service received it. |
+| **Waiting** | It will be sent, or sent again. If a delivery fails, the portal tries again after a minute, then waits longer each time, for about two days. |
 | **Failed** | It failed eight times, or the service said it no longer wants it. |
 | **Cancelled** | Its wire was deleted or broke, its webhook was disabled or no longer takes the event, or the receiving app is no longer approved or no longer takes what was sent. |
 
-Each delivery says why it did not go, such as **no answer in time** or **its webhook was disabled**. **Retry** sends a failed or cancelled delivery again, now; it is not offered when the wire or webhook it was for is gone. Delivered, failed and cancelled deliveries are kept 30 days.
+Each delivery that didn't go through says why, such as **no answer in time** or **its webhook was disabled**. **Retry** sends a failed or cancelled delivery again, right away. You won't see it if the wire or webhook it was for is gone. Delivered, failed and cancelled deliveries are kept for 30 days.
 
-Each wire, webhook and retry is in the [audit log](/portal/console/audit/).
+Every wire, webhook and retry is recorded in the [audit log](/portal/console/audit/).

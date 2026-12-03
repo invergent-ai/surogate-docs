@@ -3,11 +3,11 @@ title: Environments
 description: The environments file that names the portals a portal sends versions to, and the connector that holds each key.
 ---
 
-The configuration behind [Environments](/portal/sites/environments/). That page covers sending a version from one portal to another, what travels, and how the key is made.
+This is the configuration behind [Environments](/portal/sites/environments/). That page explains how you send a version from one portal to another, what travels with it, and how the key is made.
 
 ## The environments file
 
-In `environments.yaml`, at the top of the portal's files:
+You list the environments in `environments.yaml`, at the top of the portal's files:
 
 ```yaml
 production:
@@ -16,25 +16,20 @@ production:
   key: production-key
 ```
 
-The key's connector is a file of its own, `connectors/production-key.yaml`:
+The key's connector lives in a file of its own, `connectors/production-key.yaml`:
 
 ```yaml
 name: { ro: Cheia pentru Producție, en: Key for Production }
 kind: secret
 ```
 
-- `production`: the environment's id.
-- `name`: what the console calls it.
-- `url`: the other portal's address.
-- `key`: the secret connector holding the key, here `production-key`.
+Here is what each key means and the rules it follows:
 
-The rules for each key:
+- The id (`production`) names the environment. Use lowercase letters, digits and dashes, and start with a letter. You can have at most 10 environments.
+- `name` is what the console calls it, in Romanian, English or both.
+- `url` is the other portal's address, with no path. Inside the same cluster you can also use its service address, such as `http://portal.portal.svc`.
+- `key` is the secret [connector](/portal/developer/connectors/#a-connectors-file) of this portal that holds the key Production accepts versions with, here `production-key`.
 
-- The id (`production`): lowercase letters, digits and dashes, starting with a letter. At most 10 environments.
-- `name`: what the console calls it, in Romanian, English or both.
-- `url`: the other portal's address, with no path. Inside the same cluster, its service address works too, such as `http://portal.portal.svc`.
-- `key`: a secret [connector](/portal/developer/connectors/#a-connectors-file) of this portal, holding the key Production takes the version with.
+The key only opens for the address that `environments.yaml` names, so if the address changes, set the key again. It is used for sending versions and nothing else: no action can use it, and Keel, the DMS and agents can't name it either.
 
-The key opens only for the address `environments.yaml` names. If the address changes, set the key again. The key is for sending versions alone: no action may use it, and Keel, the DMS or an agent may not name it too.
-
-Once the file is published, make the key as [Make the key](/portal/sites/environments/#make-the-key) says, and set its value on Test under **Connectors**, as the secret of the connector `environments.yaml` names.
+Once the file is published, make the key as described in [Make the key](/portal/sites/environments/#make-the-key). Then, on Test, open **Connectors** and set the key's value as the secret of the connector `environments.yaml` names.

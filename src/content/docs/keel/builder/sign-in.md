@@ -4,11 +4,11 @@ sidebar:
   label: Sign in and projects
 ---
 
-Keel Builder, at https://keel-builder.surogate.ai, is where a project's builders design and publish its case types. You sign in with your Surogate account, the one you use in Studio, and you see the projects you are a member of.
+Keel Builder, at https://keel-builder.surogate.ai, is where you design and publish your project's case types. You sign in with the same Surogate account you use in Studio, and you see every project you are a member of.
 
 ## Signing in
 
-The sign-in page is titled **Sign in to Keel Builder**: "Use your Surogate account."
+The sign-in page is titled **Sign in to Keel Builder**, with the line "Use your Surogate account."
 
 ![The Keel Builder sign-in page: Username or email, Password, Remember me, Sign in, and Continue with Google and Continue with GitHub.](../../../../assets/screenshots/keel-builder-sign-in.png)
 
@@ -16,9 +16,9 @@ The sign-in page is titled **Sign in to Keel Builder**: "Use your Surogate accou
 2. Leave **Remember me** on to stay signed in on this browser.
 3. Press **Sign in**.
 
-Where your Surogate installation offers them, **Continue with Google** and **Continue with GitHub** sign you in with that account instead.
+If your Surogate installation offers them, you can use **Continue with Google** or **Continue with GitHub** instead.
 
-If sign-in does not work, the page says why:
+If sign-in fails, the page tells you why:
 
 | Message | What to do |
 |---|---|
@@ -28,17 +28,19 @@ If sign-in does not work, the page says why:
 | **Your password must be changed. Change it in Studio, then sign in here.** | Change your password in Studio first. |
 | **You have no Surogate account yet. Create one in Studio first.** | Sign up in Studio, then come back. |
 | **The browser blocked the sign-in window. Allow pop-ups for this site and try again.** | Allow pop-ups for Keel Builder. |
-| **Cannot reach Surogate. Try again.** | A temporary problem; try again. |
+| **Cannot reach Surogate. Try again.** | This is usually a passing problem. Try again. |
 
 ## Picking a project
 
-After signing in, Keel Builder opens the **Case types** page of the project you used last, or of the first of your projects by name. The switcher at the top of the left rail shows the project and your role in it: **Owner**, **Editor** or **Viewer**. Press it to see your **Projects**, each with your role, and pick another project to open the same page in that project.
+Once you are in, Keel Builder opens the **Case types** page of the project you used last. The first time, it opens the first of your projects by name.
+
+The switcher at the top of the left rail shows the project and your role in it: **Owner**, **Editor** or **Viewer**. Press it to see your **Projects**, each with your role. Pick another project and the same page opens there.
 
 ![The project switcher open over the left rail: the Projects list, with Example Bank picked and the role Owner beside each project.](../../../../assets/screenshots/keel-builder-project-switcher.png)
 
-When an editor or owner opens a project, Keel sets up the project's helpers, the case agent and the designer agent, if it lacks them. See [The project's helpers](/keel/builder/designer-agent/#the-projects-helpers).
+When an editor or owner opens a project that lacks its helpers (the case agent and the designer agent), Keel sets them up. See [The project's helpers](/keel/builder/designer-agent/#the-projects-helpers).
 
-Projects are made in Studio, not here, and their owners add members there. If you are a member of no project, the app says **You are not a member of any project**, with **Open Studio** and **Sign out**. A link to a project you are not a member of shows **You are not a member of this project**.
+You create projects in Studio, and their owners add members there too. If you belong to no project, the app says **You are not a member of any project** and offers **Open Studio** and **Sign out**. If you follow a link to a project you don't belong to, you see **You are not a member of this project**.
 
 ## The left rail
 
@@ -59,28 +61,28 @@ The bar at the bottom shows your name. Its buttons switch between **Dark theme**
 
 ## What your role lets you do
 
-- **Viewers** see everything but agents' sessions, raised hands and exports, and change nothing. Pages that edit show **You can view this project. Its editors and owners change it.**
+- **Viewers** see everything except agents' sessions, raised hands and exports, and they change nothing. Pages that edit show **You can view this project. Its editors and owners change it.**
 - **Editors** change case types, rules, queues and connections in drafts, ask the designer agent, run dry runs, publish, set credentials and retry effects. They also read agents' sessions and raised hands, and export their runs.
-- **Owners** do what editors do, and also appoint, invite and demote supervisors, and create and revoke service keys.
+- **Owners** can do everything editors do. They also appoint, invite and demote supervisors, and create and revoke service keys.
 
 The full table is in [Roles and permissions](/keel/reference/roles/).
 
 ## Phones
 
-The designer needs a desktop screen. On a phone, a case type shows **The designer needs a wider screen** and asks you to open it on a computer. The other pages work on a phone.
+The designer needs a desktop screen. Open a case type on a phone and you see **The designer needs a wider screen**, with a request to switch to a computer. Every other page works on a phone.
 
 ## Signing in from a portal
 
-When your organisation runs Surogate Portal, its console may open Keel Builder in its **Workflows** section. You are then signed in with the portal, with no second sign-in: your role in the project is the one the portal gives you, **Viewer**, **Editor** or **Owner**, and the project is the one the portal is connected to. See [Workflows](/portal/console/workflows/).
+If your organisation runs Surogate Portal, its console may open Keel Builder in its **Workflows** section. The portal signs you in, so there is no second sign-in. Your role, **Viewer**, **Editor** or **Owner**, is the one the portal gives you, and the project is the one the portal is connected to. See [Workflows](/portal/console/workflows/).
 
-In that window the builder asks the portal for a new sign-in every few minutes, and ends the session, with "The portal ended this session", when the portal no longer gives one: you signed out of the portal, or you no longer have the section. Open **Workflows** in the portal again.
+In that window the builder asks the portal for a fresh sign-in every few minutes. If the portal stops giving one, because you signed out of the portal or lost access to the section, the builder ends the session with "The portal ended this session". Open **Workflows** in the portal again to carry on.
 
-With the portal's sign-in you work with the project's workflows, not with Studio:
+A portal sign-in reaches the project's workflows but not Studio, so a few things work differently:
 
 - The designer agent, the agents and knowledge bases lists and the project's helpers are not offered: they need a sign-in through Studio.
-- A draft that names an agent or a knowledge base cannot be checked, so it cannot be tested or published from the portal's window; use a sign-in through Studio.
-- You cannot create a service key; you can see the project's keys and revoke one.
-- The portal may keep you from changing some workflows: saving, reverting, retiring, moving instances, setting credentials, and updating, publishing or discarding a draft that changes one then answer "You may not change the workflow …".
-- The builder runs only in the portal's window, and only when the portal opened it: opened by any other page in a frame, it says "This page cannot be used in a frame".
+- A draft that names an agent or a knowledge base cannot be checked, so you cannot test or publish it from the portal's window. Sign in through Studio for that.
+- You cannot create a service key. You can see the project's keys and revoke one.
+- The portal may stop you changing some workflows. For those, saving, reverting, retiring, moving instances, setting credentials, and updating, publishing or discarding a draft that changes one all answer "You may not change the workflow …".
+- The builder runs only in the portal's window, and only when the portal opened it. If any other page opens it in a frame, it says "This page cannot be used in a frame".
 
-Agents, knowledge bases and project members come from Studio, which this sign-in does not reach: their pickers are empty, and the designer agent is not offered. Use the Studio sign-in for them.
+Agents, knowledge bases and project members all come from Studio, which this sign-in cannot reach. Their pickers stay empty and the designer agent is not offered. Use the Studio sign-in when you need them.
