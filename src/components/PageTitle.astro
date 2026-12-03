@@ -28,7 +28,7 @@ const actions = [
 <div class="title-row">
   {
     crumbs.length > 0 && (
-      <nav class="breadcrumb" aria-label="Breadcrumb" data-docs="breadcrumb">
+      <nav class="breadcrumb" aria-label="Breadcrumb" data-docs="breadcrumb" data-pagefind-ignore="all">
         {crumbs.map((crumb, i) => (
           <>
             {i > 0 && <span class="sep" aria-hidden="true">/</span>}
@@ -38,7 +38,7 @@ const actions = [
       </nav>
     )
   }
-  <page-actions class="actions" data-docs="page-actions" data-md={md}>
+  <page-actions data-pagefind-ignore="all" class="actions" data-docs="page-actions" data-md={md}>
     <button type="button" class="copy">
       <Icon name="ph:copy" size={15} class="i-copy" />
       <Icon name="ph:check" size={15} class="i-done" />

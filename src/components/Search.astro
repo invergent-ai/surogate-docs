@@ -176,7 +176,7 @@ import { PRODUCTS, PRODUCT_QUICKSTART, PRODUCT_SHORT } from '../lib/product.mjs'
         list.innerHTML = data
           .map((d) => {
             const product = d.filters?.product?.[0] ?? '';
-            const subs = (d.sub_results ?? []).filter((s) => clean(s.url) !== clean(d.url)).slice(0, 3);
+            const subs = (d.sub_results ?? []).filter((s) => clean(s.url) !== clean(d.url) && s.title !== d.meta.title).slice(0, 3);
             return `<li>
               <a class="item page" href="${esc(clean(d.url))}" data-title="${esc(d.meta.title ?? '')}">
                 <span class="mark">${markHTML[product] ?? ''}</span>
@@ -279,33 +279,33 @@ import { PRODUCTS, PRODUCT_QUICKSTART, PRODUCT_SHORT } from '../lib/product.mjs'
   customElements.define('docs-search', DocsSearch);
 </script>
 
-<style>
+<style is:global>
   docs-search {
     display: contents;
   }
 
   /* The header's button: a pill with its shortcut (sized in Header.astro). */
-  button[data-open-modal] {
+  docs-search button[data-open-modal] {
     display: flex;
     align-items: center;
     cursor: pointer;
   }
-  button[data-open-modal] .label {
+  docs-search button[data-open-modal] .label {
     flex: 1 1 auto;
     text-align: start;
   }
-  .shortcut {
+  docs-search .shortcut {
     display: inline-flex;
     gap: 0.15rem;
   }
   @media (max-width: 50rem) {
-    button[data-open-modal] .label,
-    button[data-open-modal] .shortcut {
+    docs-search button[data-open-modal] .label,
+    docs-search button[data-open-modal] .shortcut {
       display: none;
     }
   }
 
-  dialog {
+  docs-search dialog {
     width: min(720px, calc(100vw - 2rem));
     max-height: min(680px, calc(100vh - 6rem));
     margin: 8vh auto auto;
@@ -317,17 +317,20 @@ import { PRODUCTS, PRODUCT_QUICKSTART, PRODUCT_SHORT } from '../lib/product.mjs'
     box-shadow: 0 24px 80px rgba(0, 0, 0, 0.28);
     overflow: hidden;
   }
-  dialog::backdrop {
+  docs-search dialog::backdrop {
     background: rgba(10, 10, 11, 0.55);
     backdrop-filter: blur(3px);
   }
-  .frame {
+  docs-search .frame {
     display: flex;
     flex-direction: column;
     max-height: inherit;
   }
 
-  .field {
+  docs-search :is(.field, .chips, .foot) {
+    flex: none;
+  }
+  docs-search .field {
     display: flex;
     align-items: center;
     gap: 0.75rem;
@@ -336,7 +339,7 @@ import { PRODUCTS, PRODUCT_QUICKSTART, PRODUCT_SHORT } from '../lib/product.mjs'
     border-bottom: 1px solid var(--d-line);
     color: var(--d-muted);
   }
-  .field input {
+  docs-search .field input {
     flex: 1 1 auto;
     min-width: 0;
     height: 100%;
@@ -347,10 +350,10 @@ import { PRODUCTS, PRODUCT_QUICKSTART, PRODUCT_SHORT } from '../lib/product.mjs'
     font: inherit;
     font-size: 1.08rem;
   }
-  .field input::-webkit-search-cancel-button {
+  docs-search .field input::-webkit-search-cancel-button {
     display: none;
   }
-  .esc {
+  docs-search .esc {
     padding: 0.2rem 0.5rem;
     border: 1px solid var(--d-cardline);
     border-radius: 6px;
@@ -360,7 +363,7 @@ import { PRODUCTS, PRODUCT_QUICKSTART, PRODUCT_SHORT } from '../lib/product.mjs'
     cursor: pointer;
   }
 
-  .chips {
+  docs-search .chips {
     display: flex;
     gap: 0.35rem;
     padding: 0.65rem 1rem;
@@ -368,7 +371,7 @@ import { PRODUCTS, PRODUCT_QUICKSTART, PRODUCT_SHORT } from '../lib/product.mjs'
     scrollbar-width: none;
     border-bottom: 1px solid var(--d-line);
   }
-  .chips button {
+  docs-search .chips button {
     display: inline-flex;
     align-items: center;
     gap: 0.4rem;
@@ -384,25 +387,25 @@ import { PRODUCTS, PRODUCT_QUICKSTART, PRODUCT_SHORT } from '../lib/product.mjs'
     cursor: pointer;
     transition: border-color 0.15s, background 0.15s;
   }
-  .chips button:hover {
+  docs-search .chips button:hover {
     border-color: var(--d-muted);
   }
-  .chips button[aria-checked='true'] {
+  docs-search .chips button[aria-checked='true'] {
     background: var(--d-mark);
     border-color: var(--d-mark);
     color: var(--d-markink);
   }
-  .chips button[aria-checked='true'] :global(.logo) {
+  docs-search .chips button[aria-checked='true'] .logo {
     color: var(--d-markink);
   }
 
-  .body {
+  docs-search .body {
     flex: 1 1 auto;
     overflow-y: auto;
     padding: 0.5rem;
     min-height: 120px;
   }
-  .h {
+  docs-search .h {
     margin: 0.6rem 0.6rem 0.4rem;
     font-size: 0.7rem;
     font-weight: 600;
@@ -410,18 +413,22 @@ import { PRODUCTS, PRODUCT_QUICKSTART, PRODUCT_SHORT } from '../lib/product.mjs'
     text-transform: uppercase;
     color: var(--d-muted);
   }
-  .starts {
+  docs-search .starts {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 2px;
   }
-  .recent-list {
+  docs-search .recent-list {
     display: flex;
     flex-direction: column;
     gap: 2px;
   }
 
-  .item {
+  docs-search .item,
+  docs-search .item:hover {
+    text-decoration: none;
+  }
+  docs-search .item {
     display: flex;
     align-items: center;
     gap: 0.7rem;
@@ -431,35 +438,35 @@ import { PRODUCTS, PRODUCT_QUICKSTART, PRODUCT_SHORT } from '../lib/product.mjs'
     text-decoration: none;
     font-size: 0.9rem;
   }
-  .item:hover,
-  .item[aria-selected='true'] {
+  docs-search .item:hover,
+  docs-search .item[aria-selected='true'] {
     background: var(--d-raised);
     color: var(--d-ink);
   }
-  .item[aria-selected='true'] {
+  docs-search .item[aria-selected='true'] {
     box-shadow: inset 2px 0 0 var(--d-accent);
   }
-  .recent-list .item :global(svg) {
+  docs-search .recent-list .item svg {
     color: var(--d-muted);
     flex: none;
   }
 
-  .results {
+  docs-search .results {
     margin: 0;
     padding: 0;
     list-style: none;
   }
-  .results :global(li) {
+  docs-search .results li {
     margin: 0;
     padding: 0.15rem 0;
   }
-  .results :global(li + li) {
+  docs-search .results li + li {
     border-top: 1px solid var(--d-line);
   }
-  .results :global(.page) {
+  docs-search .results .page {
     align-items: flex-start;
   }
-  .results :global(.mark) {
+  docs-search .results .mark {
     display: grid;
     place-items: center;
     flex: none;
@@ -469,26 +476,26 @@ import { PRODUCTS, PRODUCT_QUICKSTART, PRODUCT_SHORT } from '../lib/product.mjs'
     border: 1px solid var(--d-cardline);
     border-radius: 8px;
   }
-  .results :global(.mark svg) {
+  docs-search .results .mark svg {
     width: 17px;
     height: 17px;
     color: var(--d-ink);
   }
-  .results :global(.text) {
+  docs-search .results .text {
     display: flex;
     flex-direction: column;
     gap: 0.1rem;
     min-width: 0;
   }
-  .results :global(.trail) {
+  docs-search .results .trail {
     font-size: 0.72rem;
     color: var(--d-muted);
   }
-  .results :global(.title) {
+  docs-search .results .title {
     font-weight: 600;
     color: var(--d-ink);
   }
-  .results :global(.excerpt) {
+  docs-search .results .excerpt {
     font-size: 0.82rem;
     line-height: 1.5;
     color: var(--d-muted);
@@ -497,7 +504,7 @@ import { PRODUCTS, PRODUCT_QUICKSTART, PRODUCT_SHORT } from '../lib/product.mjs'
     -webkit-box-orient: vertical;
     overflow: hidden;
   }
-  .results :global(mark) {
+  docs-search .results mark {
     background: none;
     color: var(--d-ink);
     font-weight: 600;
@@ -506,29 +513,29 @@ import { PRODUCTS, PRODUCT_QUICKSTART, PRODUCT_SHORT } from '../lib/product.mjs'
     text-decoration-thickness: 2px;
     text-underline-offset: 3px;
   }
-  .results :global(.sub) {
+  docs-search .results .sub {
     margin-left: 2.6rem;
     padding-block: 0.4rem;
     align-items: flex-start;
   }
-  .results :global(.sub .title) {
+  docs-search .results .sub .title {
     font-weight: 500;
     font-size: 0.85rem;
   }
-  .results :global(.hash) {
+  docs-search .results .hash {
     color: var(--d-accent);
     font-weight: 600;
   }
-  .status {
+  docs-search .status {
     margin: 0.5rem 0.7rem;
     font-size: 0.78rem;
     color: var(--d-muted);
   }
-  .status:empty {
+  docs-search .status:empty {
     display: none;
   }
 
-  .foot {
+  docs-search .foot {
     display: flex;
     gap: 1.2rem;
     padding: 0.6rem 1.1rem;
@@ -536,13 +543,13 @@ import { PRODUCTS, PRODUCT_QUICKSTART, PRODUCT_SHORT } from '../lib/product.mjs'
     font-size: 0.74rem;
     color: var(--d-muted);
   }
-  .foot kbd {
+  docs-search .foot kbd {
     margin-inline-end: 0.2rem;
     font-size: 0.7rem;
   }
 
   @media (max-width: 50rem) {
-    dialog {
+    docs-search dialog {
       width: 100vw;
       max-width: none;
       height: 100dvh;
@@ -551,10 +558,10 @@ import { PRODUCTS, PRODUCT_QUICKSTART, PRODUCT_SHORT } from '../lib/product.mjs'
       border: 0;
       border-radius: 0;
     }
-    .starts {
+    docs-search .starts {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
-    .foot {
+    docs-search .foot {
       display: none;
     }
   }
