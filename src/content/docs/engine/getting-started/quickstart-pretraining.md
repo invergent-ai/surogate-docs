@@ -2,8 +2,6 @@
 title: "Quickstart: Pretraining (PT)"
 lastUpdated: 2026-12-03
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/docs/getting-started/quickstart-pretraining.md"
-sidebar:
-  order: 52
 ---
 This quickstart runs a pretraining job from a YAML config. Pretraining (PT) teaches a model by next-token prediction on raw text; use it to train a base model from scratch or to continue training one on your own domain. See [Training Modes](/engine/getting-started/training-modes/) if you are not sure PT is the right mode.
 

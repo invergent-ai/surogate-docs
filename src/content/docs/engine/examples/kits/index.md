@@ -2,8 +2,6 @@
 title: "GRPO kits: one small model, one job, one GPU"
 lastUpdated: 2026-12-03
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/docs/examples/kits/index.md"
-sidebar:
-  order: 85
 ---
 A kit is a task, a reward and three configs. Each one teaches Qwen3.5-0.8B a single job
 with [GRPO](/engine/appendix/glossary/) on one GPU ([`surogate grpo-colocate`](/engine/guides/rl-colocate/)). Before training, it scores the untouched

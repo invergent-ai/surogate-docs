@@ -2,8 +2,6 @@
 title: "Long Context Training"
 lastUpdated: 2026-12-03
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/docs/guides/long-context.md"
-sidebar:
-  order: 66
 ---
 Set `long_context: true` to cut MLP activation memory during training and
 policy scoring, so longer sequences fit on the same GPU. Tokens pass through the

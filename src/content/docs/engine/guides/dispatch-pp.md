@@ -2,8 +2,6 @@
 title: "Dispatch Pipeline Parallelism (dispatch-PP)"
 lastUpdated: 2026-12-03
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/docs/guides/dispatch-pp.md"
-sidebar:
-  order: 65
 ---
 Dispatch Pipeline Parallelism lets you train a model whose base weights do not fit on one GPU,
 on a single PCIe-only multi-GPU machine. It is a model-parallel mode and needs no NVLink or

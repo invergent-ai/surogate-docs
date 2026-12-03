@@ -2,8 +2,6 @@
 title: "Qwen3 MoE QLoRA"
 lastUpdated: 2026-12-03
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/docs/examples/sft/qwen3moe-lora.md"
-sidebar:
-  order: 83
 ---
 ```bash
 surogate sft examples/sft/qwen3moe/qwen3moe-lora-qbnb.yaml

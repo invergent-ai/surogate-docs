@@ -2,8 +2,6 @@
 title: "Multi-Node Training"
 lastUpdated: 2026-12-03
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/docs/guides/multi-node.md"
-sidebar:
-  order: 64
 ---
 When one machine isn't enough, you can train across several. Surogate uses [Ray](https://www.ray.io/) to manage the cluster and NCCL for fast GPU-to-GPU communication. This guide shows how to set up and run a multi-node job.
 

@@ -2,8 +2,6 @@
 title: "Mixture-of-Experts (MoE) Models"
 lastUpdated: 2026-12-03
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/docs/guides/moe.md"
-sidebar:
-  order: 67
 ---
 You can pre-train and fine-tune Mixture-of-Experts (MoE) models with Surogate. An MoE model replaces the dense feed-forward network (FFN) with several "expert" FFNs, and a learned router picks which experts process each token. That lets a model grow its parameter count without a matching growth in compute.
 

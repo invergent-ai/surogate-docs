@@ -1,6 +1,7 @@
 ---
 // surogate.ai's footer mark (surogate-website components/site/FooterMark.jsx): the star drawn as hairlines with three
-// fading echoes and the rabbit in amber, tracing themselves in once the footer is on screen.
+// fading echoes and the rabbit in amber, tracing themselves in once the footer is on screen. The star's path is
+// defined once and drawn four times with <use>; the dash animation is inherited into each copy.
 import { LOGO_RABBIT, LOGO_STAR } from './logo-paths.mjs';
 
 const ECHOES = [1.25, 1.55, 1.9];
@@ -8,12 +9,12 @@ const STAR = LOGO_STAR.split('M581.22,0')[0]; // the inner contour alone; both c
 ---
 
 <svg class="footer-mark" viewBox="300 -110 590 450" aria-hidden="true" fill="none" data-footer-mark>
+  <defs><path id="fm-star" d={STAR} pathLength="1" /></defs>
   {
     ECHOES.map((s, i) => (
-      <path
+      <use
+        href="#fm-star"
         class="fm-line echo"
-        d={STAR}
-        pathLength="1"
         stroke-opacity={0.1 - i * 0.03}
         stroke-width={1.3 / s}
         transform={`translate(595 115) scale(${s}) translate(-595 -115)`}
@@ -21,7 +22,7 @@ const STAR = LOGO_STAR.split('M581.22,0')[0]; // the inner contour alone; both c
       />
     ))
   }
-  <path class="fm-line star" d={STAR} pathLength="1" stroke-opacity=".28" stroke-width="1.3" />
+  <use href="#fm-star" class="fm-line star" stroke-opacity=".28" stroke-width="1.3" />
   <path class="fm-line rabbit" d={LOGO_RABBIT} pathLength="1" stroke-width="1.3" style="--del:350ms" />
 </svg>
 

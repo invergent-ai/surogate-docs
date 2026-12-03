@@ -9,6 +9,8 @@ import rehypeTables from './src/plugins/rehype-tables.mjs';
 import { PLAYBOOKS } from './src/data/superstar-playbooks.mjs';
 import { engineSidebar } from './src/lib/engine-sidebar.mjs';
 
+const DESCRIPTION = 'Guides, tutorials and reference for Surogate Agents, Surogate Keel, Surogate DMS, Surogate Portal, Superstar and Surogate Engine.';
+
 // Expressive Code shows a header strip only on titled blocks. Title every block with its fence language, so code
 // gets the strip; plain-text blocks and blocks with no language get none.
 function languageStrip() {
@@ -81,7 +83,7 @@ export default defineConfig({
   integrations: [
     starlight({
       title: 'Surogate Docs',
-      description: 'Guides, tutorials and reference for Surogate Agents, Surogate Keel, Surogate DMS, Surogate Portal, Superstar and Surogate Engine.',
+      description: DESCRIPTION,
       logo: {
         light: './src/assets/logo-black.svg',
         dark: './src/assets/logo-white.svg',
@@ -135,7 +137,6 @@ export default defineConfig({
       components: {
         Header: './src/components/Header.astro',
         ThemeSelect: './src/components/ThemeToggle.astro',
-        MobileMenuFooter: './src/components/MobileMenuFooter.astro',
         Sidebar: './src/components/Sidebar.astro',
         PageTitle: './src/components/PageTitle.astro',
         PageSidebar: './src/components/PageSidebar.astro',
@@ -544,94 +545,109 @@ export default defineConfig({
           link: '/engine/',
           items: [
             // Grouped by what the reader is trying to do, not by the engine repo's folders; page URLs keep the folders.
-            { label: 'Overview', slug: 'engine' },
-            { label: "What's new", link: '/engine/appendix/release-notes/' },
             ...engineSidebar([
-              ['Get started', false, [
+              ['', 'Overview'],
+              ['appendix/release-notes', "What's new"],
+              { label: 'Get started', collapsed: false, items: [
                 ['getting-started/installation', 'Install'],
-                ['getting-started/training-modes', 'Choose a training mode'],
-                ['getting-started/quickstart-sft', 'Quickstart: fine-tune (SFT)'],
-                ['getting-started/quickstart-dpo', 'Quickstart: preferences (DPO)'],
-                ['getting-started/quickstart-grpo', 'Quickstart: RL (GRPO)'],
-                ['getting-started/quickstart-pretraining', 'Quickstart: pretrain'],
-              ]],
-              ['Tutorials', false, [
+                ['getting-started/training-modes', 'Choose a training method'],
                 ['examples', 'All examples'],
-                { label: 'GRPO kits', collapsed: false, items: [
+                ['examples/recipes', 'All recipes'],
+              ] },
+              { label: 'Train', collapsed: false, items: [
+                { label: 'Fine-tuning (SFT)', collapsed: true, items: [
+                  ['getting-started/quickstart-sft', 'Quickstart'],
+                  ['guides/qlora', 'LoRA and QLoRA'],
+                  ['examples/sft/qwen3-lora', 'Qwen3 with LoRA'],
+                  ['examples/sft/qwen3-qlora', 'Qwen3 with QLoRA'],
+                  ['examples/sft/qwen3moe-lora', 'Qwen3 MoE with QLoRA'],
+                  ['guides/minicpm5-spark', 'MiniCPM5 and Spark-X2.5'],
+                  ['examples/recipes/sft-glm', 'Tiny GLM-5.3-Flash'],
+                ] },
+                { label: 'Preferences (DPO)', collapsed: true, items: [
+                  ['getting-started/quickstart-dpo', 'Quickstart'],
+                  ['examples/recipes/dpo', 'DPO recipes'],
+                ] },
+                { label: 'Reinforcement learning (GRPO)', collapsed: true, items: [
+                  ['getting-started/quickstart-grpo', 'Quickstart'],
+                  ['guides/rl-training', 'GRPO training'],
+                  ['guides/rl-environments', 'Environments and rewards'],
+                  ['guides/rl-colocate', 'GRPO on one GPU'],
+                  ['examples/recipes/grpo', 'GPU layouts'],
+                  ['examples/recipes/ruler', 'A RULER judge as reward'],
+                  ['examples/grpo/grpo', 'GRPO end to end'],
+                ] },
+                { label: 'GRPO kits', collapsed: true, items: [
                   ['examples/kits', 'The four kits'],
                   ['examples/kits/countdown', 'Countdown: reasoning'],
                   ['examples/kits/phone', 'Phone actions: tool calls'],
                   ['examples/kits/guard', 'Policy guard: classification'],
                   ['examples/kits/extract', 'Extraction: text to JSON'],
                 ] },
-                { label: 'Model walkthroughs', collapsed: true, items: [
-                  ['examples/sft/qwen3-lora', 'Qwen3 with LoRA'],
-                  ['examples/sft/qwen3-qlora', 'Qwen3 with QLoRA'],
-                  ['examples/sft/qwen3moe-lora', 'Qwen3 MoE with QLoRA'],
+                { label: 'Pretraining', collapsed: true, items: [
+                  ['getting-started/quickstart-pretraining', 'Quickstart'],
                   ['examples/pt/qwen3', 'Pretrain Qwen3'],
-                  ['examples/grpo/grpo', 'GRPO end to end'],
-                  ['guides/minicpm5-spark', 'MiniCPM5 and Spark-X2.5'],
+                  ['examples/recipes/pt', 'Pretraining recipes'],
                 ] },
-                { label: 'Recipes', collapsed: true, items: [{ autogenerate: { directory: 'engine/examples/recipes' } }] },
-              ]],
-              ['Train', true, [
+                { label: 'Distillation', collapsed: true, items: [
+                  ['guides/distillation', 'Knowledge distillation'],
+                  ['examples/recipes/distillation', 'Offline distillation'],
+                  ['examples/recipes/turnopd', 'Multi-turn on-policy'],
+                ] },
+              ] },
+              { label: 'Training settings', collapsed: true, items: [
                 ['guides/configuration', 'Config files'],
                 ['guides/datasets', 'Datasets'],
-                ['guides/qlora', 'LoRA and QLoRA'],
+                ['examples/recipes/datasets', 'Local datasets'],
                 ['guides/precision-and-recipes', 'Precision'],
                 ['guides/optimizers', 'Optimizers'],
-                ['guides/distillation', 'Distillation'],
                 ['guides/moe', 'Mixture-of-experts models'],
                 ['guides/long-context', 'Long context'],
-              ]],
-              ['Reinforcement learning', true, [
-                ['guides/rl-training', 'GRPO training'],
-                ['guides/rl-environments', 'Environments and rewards'],
-                ['guides/rl-colocate', 'GRPO on one GPU'],
-              ]],
-              ['Scale and speed', true, [
+                ['examples/recipes/training', 'Training features'],
+              ] },
+              { label: 'Scale and speed', collapsed: true, items: [
                 ['guides/memory', 'Fit in memory'],
                 ['guides/offloading', 'Offloading'],
                 ['guides/performance', 'Speed'],
                 ['guides/multi-gpu', 'Multiple GPUs'],
                 ['guides/multi-node', 'Multiple machines'],
                 ['guides/dispatch-pp', 'Pipeline parallelism'],
-              ]],
-              ['Monitor and debug', true, [
+              ] },
+              { label: 'Monitor and debug', collapsed: true, items: [
                 ['guides/metrics', 'Metrics'],
                 ['guides/debugging', 'Debugging'],
-              ]],
-              ['Serve', true, [
+              ] },
+              { label: 'Serve', collapsed: true, items: [
                 ['inference', 'Overview'],
                 ['inference/serving-models', 'Serve a model'],
                 ['inference/cli', 'Command line'],
                 ['inference/api', 'OpenAI-compatible API'],
                 ['inference/decisions', 'Decisions API'],
+                ['examples/recipes/serve', 'Serving recipes'],
                 ['inference/speech', 'Speech recognition'],
                 ['inference/tts', 'Text to speech'],
                 ['inference/cpu-kernels', 'Speech on CPU'],
                 ['inference/stt-cpu-kernels', 'Speech on CPU: measurements'],
-              ]],
-              ['Under the hood', true, [
+              ] },
+              { label: 'Under the hood', collapsed: true, items: [
                 ['about/how-it-works', 'How it works'],
                 ['about/adaptive-training', 'Adaptive training'],
                 ['about/automatic-differentiation', 'Automatic differentiation'],
                 ['about/dsl', 'Model DSL'],
-              ]],
-              ['Reference', true, [
+              ] },
+              { label: 'Reference', collapsed: true, items: [
                 ['reference/config', 'Config options'],
                 ['reference/cli', 'Command line'],
                 ['reference/python-api', 'Python API'],
                 ['reference/benchmarks', 'Benchmarks'],
                 ['reference/candidate-loss', 'Candidate-only loss'],
                 ['reference/glm-dsa-kernels', 'Sparse-attention kernels'],
-              ]],
-              ['Help', true, [
+              ] },
+              { label: 'Help', collapsed: true, items: [
                 ['appendix/faq', 'FAQ'],
                 ['appendix/glossary', 'Glossary'],
                 ['appendix/compatibility', 'Compatibility'],
-                ['appendix/release-notes', 'Release notes'],
-              ]],
+              ] },
             ]),
           ],
         },
@@ -717,7 +733,7 @@ export default defineConfig({
           tag: 'meta',
           attrs: {
             name: 'twitter:description',
-            content: 'Guides, tutorials and reference for Surogate Agents, Surogate Keel, Surogate DMS, Surogate Portal, Superstar and Surogate Engine.',
+            content: DESCRIPTION,
           },
         },
         {

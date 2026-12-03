@@ -2,8 +2,6 @@
 title: "Countdown: learning to reason from scratch"
 lastUpdated: 2026-12-03
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/docs/examples/kits/countdown.md"
-sidebar:
-  order: 89
 ---
 Qwen3.5-0.8B learns Countdown: reach a target number using each given number exactly
 once with + − × ÷. With thinking off, the base model solves **1%** of 200 held-out

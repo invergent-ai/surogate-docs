@@ -2,8 +2,6 @@
 title: "Single-GPU GRPO"
 lastUpdated: 2026-12-03
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/docs/guides/rl-colocate.md"
-sidebar:
-  order: 72
 ---
 Native co-locate mode lets you run [GRPO](/engine/guides/rl-training/) rollouts and LoRA training on a single GPU. The base
 weights, including embeddings and normalization weights, are loaded once and shared by

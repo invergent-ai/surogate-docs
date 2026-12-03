@@ -2,8 +2,6 @@
 title: "Datasets"
 lastUpdated: 2026-12-03
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/docs/guides/datasets.md"
-sidebar:
-  order: 56
 ---
 You point Surogate at your data under `datasets` (and optionally `validation_datasets`) and tell it which format each dataset is in. Surogate then applies the chat template, tokenizes and masks the data for you.
 

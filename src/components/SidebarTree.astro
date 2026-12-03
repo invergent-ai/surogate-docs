@@ -1,10 +1,9 @@
 ---
-// Starlight's sidebar list (its SidebarSublist), with an icon from Superstar's set on every top-level entry and
-// readable labels for the engine's folder names. Same markup and state persistence as Starlight's own.
+// Starlight's sidebar list (its SidebarSublist), with an icon from Superstar's set on every top-level entry. Same markup and state persistence as Starlight's own.
 import SidebarRestorePoint from '@astrojs/starlight/components/SidebarRestorePoint.astro';
 import { Badge } from '@astrojs/starlight/components';
 import Icon from './Icon.astro';
-import { sidebarIcon, sidebarLabel } from '../lib/sidebar.mjs';
+import { sidebarIcon } from '../lib/sidebar.mjs';
 
 interface Props {
   sublist: any[];
@@ -26,7 +25,7 @@ const hasCurrent = (e: any): boolean => (e.type === 'link' ? e.isCurrent : e.ent
             {...entry.attrs}
           >
             {!nested && <Icon name={sidebarIcon(entry.label, false)} size={17} class="ico" />}
-            <span>{sidebarLabel(entry.label)}</span>
+            <span>{entry.label}</span>
             {entry.badge && <Badge variant={entry.badge.variant} class={entry.badge.class} text={entry.badge.text} />}
           </a>
         ) : (
@@ -34,7 +33,7 @@ const hasCurrent = (e: any): boolean => (e.type === 'link' ? e.isCurrent : e.ent
             <summary>
               {!nested && <Icon name={sidebarIcon(entry.label, true)} size={17} class="ico" />}
               <span class="group-label">
-                <span class="large">{sidebarLabel(entry.label)}</span>
+                <span class="large">{entry.label}</span>
                 {entry.badge && <Badge variant={entry.badge.variant} class={entry.badge.class} text={entry.badge.text} />}
               </span>
               <svg class="caret" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">

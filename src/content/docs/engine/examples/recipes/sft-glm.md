@@ -2,8 +2,6 @@
 title: "Tiny GLM-5.3-Flash"
 lastUpdated: 2026-12-03
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/examples/sft/glm/README.md"
-sidebar:
-  order: 10
 ---
 
 <!-- From examples/sft/glm/README.md in the engine repo; configs and scripts it names are linked on GitHub. -->

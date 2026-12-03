@@ -2,8 +2,6 @@
 title: "Optimizers"
 lastUpdated: 2026-12-03
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/docs/guides/optimizers.md"
-sidebar:
-  order: 59
 ---
 Surogate gives you two optimizers: AdamW 8-bit and NorMuon. Both store their state in 8-bit quantized form, which cuts memory use without hurting training stability.
 

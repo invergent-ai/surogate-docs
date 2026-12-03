@@ -2,8 +2,6 @@
 title: "Policy guard: does this message break the policy?"
 lastUpdated: 2026-12-03
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/docs/examples/kits/guard.md"
-sidebar:
-  order: 88
 ---
 Qwen3.5-0.8B learns to read a written content-safety policy and a user message and say
 whether the message breaks it. 20 GRPO steps on one GPU take right verdicts on the 1,928

@@ -1,0 +1,22 @@
+---
+// The Surogate lockup, black on light and white on dark, switched by Starlight's theme utility classes.
+import logoBlack from '../../assets/surogate-black.svg';
+import logoWhite from '../../assets/surogate-white.svg';
+
+interface Props {
+  height?: number;
+}
+const { height = 24 } = Astro.props;
+---
+
+<img class="lockup dark:sl-hidden" src={logoBlack.src} alt="Surogate" width="96" height="31" style={`height:${height}px`} />
+<img class="lockup light:sl-hidden" src={logoWhite.src} alt="Surogate" width="96" height="32" style={`height:${height}px`} />
+
+<style>
+  /* No display here: an unlayered display rule would beat Starlight's light:/dark:sl-hidden, which are layered. */
+  .lockup {
+    width: auto;
+    margin: 0;
+    vertical-align: middle;
+  }
+</style>

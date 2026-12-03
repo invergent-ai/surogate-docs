@@ -2,8 +2,6 @@
 title: "Python API"
 lastUpdated: 2026-12-03
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/docs/reference/python-api.md"
-sidebar:
-  order: 92
 ---
 Surogate's main Python API lives in the `surogate._surogate` extension module, built with nanobind. Use it when you want to drive training from your own Python code instead of the [CLI](/engine/reference/cli/).
 

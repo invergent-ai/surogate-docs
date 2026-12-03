@@ -1,8 +1,8 @@
-// Sidebar dressing: an icon from Superstar's set for each top-level entry, picked by its label, and readable labels
-// for the folder names the engine's synced docs bring in ('pt', 'sft', 'grpo', 'kits').
+// Sidebar dressing: an icon from Superstar's set for each top-level entry, picked by its label.
 
 const RULES = [
   [/^(welcome|overview|introduction|home)$|^surogate (engine|keel|dms|portal)$|^superstar$/i, 'house'],
+  [/training settings/i, 'sliders-horizontal'],
   [/quickstart|get(ting)? started|start here|first steps/i, 'rocket-launch'],
   [/reinforcement/i, 'target'],
   [/^monitor/i, 'chart-line-up'],
@@ -50,11 +50,4 @@ const RULES = [
 export function sidebarIcon(label, isGroup) {
   for (const [re, icon] of RULES) if (re.test(label)) return `ph:${icon}`;
   return isGroup ? 'ph:folder-simple' : 'ph:file-text';
-}
-
-const LABELS = { pt: 'Pretraining', sft: 'Fine-tuning (SFT)', dpo: 'Preferences (DPO)', grpo: 'RL (GRPO)', kits: 'GRPO kits', moe: 'MoE', recipes: 'Recipes' };
-
-/** A readable label: the engine's folder names become words; anything else is kept as written. */
-export function sidebarLabel(label) {
-  return LABELS[label] ?? label;
 }

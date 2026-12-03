@@ -7,27 +7,23 @@ import LastUpdated from '@astrojs/starlight/components/LastUpdated.astro';
 import Pagination from '@astrojs/starlight/components/Pagination.astro';
 import ProductMark from './brand/ProductMark.astro';
 import FooterMark from './brand/FooterMark.astro';
-import logoBlack from '../assets/surogate-black.svg';
-import logoWhite from '../assets/surogate-white.svg';
+import Lockup from './brand/Lockup.astro';
 import { PRODUCTS, PRODUCT_HOME, PRODUCT_SHORT } from '../lib/product.mjs';
 
 const { toc, entry } = Astro.locals.starlightRoute;
 const splash = entry.data.template === 'splash';
-const showEdit = !toc && !splash;
 ---
 
 <footer class="docs-footer">
   {!splash && <div class="meta">
     <LastUpdated />
-    {showEdit && <EditLink />}
-    {toc && <span class="lg:sl-hidden" data-docs="edit-link-footer"><EditLink /></span>}
+    <span class:list={[{ 'lg:sl-hidden': toc }]} data-docs="edit-link-footer"><EditLink /></span>
   </div>}
   <Pagination />
   <div class="site-footer" data-docs="site-footer">
     <div class="top">
       <div class="brand">
-        <img class="logo light" src={logoBlack.src} alt="Surogate" width="96" height="31" />
-        <img class="logo dark" src={logoWhite.src} alt="" width="96" height="32" />
+        <Lockup />
         <p>Agents and models on infrastructure you control. Built in Europe by Invergent.</p>
       </div>
       <nav class="cols" aria-label="Footer">
@@ -144,19 +140,8 @@ const showEdit = !toc && !splash;
     margin: 0;
     line-height: 1.55;
   }
-  .logo {
-    height: 24px;
-    width: auto;
-    display: block;
-    margin: 0;
+  .brand :global(.lockup) {
     align-self: flex-start;
-  }
-  .logo.dark,
-  :global([data-theme='dark']) .logo.light {
-    display: none;
-  }
-  :global([data-theme='dark']) .logo.dark {
-    display: block;
   }
   .cols {
     display: contents;

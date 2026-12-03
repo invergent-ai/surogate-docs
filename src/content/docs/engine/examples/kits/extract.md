@@ -2,8 +2,6 @@
 title: "Document extraction: text to the JSON its schema asks for"
 lastUpdated: 2026-12-03
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/docs/examples/kits/extract.md"
-sidebar:
-  order: 86
 ---
 Qwen3.5-0.8B learns to read a document (an email, a receipt, a badge scan, a school
 notice) and return exactly the JSON object its schema describes. 60 GRPO steps on one

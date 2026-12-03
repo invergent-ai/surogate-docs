@@ -5,15 +5,6 @@
 export const PRODUCTS = ['agents', 'engine', 'keel', 'dms', 'portal', 'superstar'];
 /** The name in the top bar and on chips. */
 export const PRODUCT_SHORT = { agents: 'Agents', engine: 'Engine', keel: 'Keel', dms: 'DMS', portal: 'Portal', superstar: 'Superstar' };
-/** Each product's icon from Superstar's set, as a tile in its own colour. */
-export const PRODUCT_ICON = {
-  agents: ['sg:agent', 'amber'],
-  engine: ['sg:gpu', 'ember'],
-  keel: ['ph:tree-structure', 'violet'],
-  dms: ['ph:files', 'blue'],
-  portal: ['ph:browsers', 'teal'],
-  superstar: ['sg:superstar', 'rose'],
-};
 /** One line per product, for cards and the product switcher. */
 export const PRODUCT_LINE = {
   agents: 'Run agents for your team, or build and train them.',

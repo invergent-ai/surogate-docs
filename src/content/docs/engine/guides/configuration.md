@@ -2,8 +2,6 @@
 title: "Configuration"
 lastUpdated: 2026-12-03
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/docs/guides/configuration.md"
-sidebar:
-  order: 55
 ---
 Every Surogate run is described by one YAML config file: the model, the data, how to train and where to write the results. You pass the file to a command such as `surogate sft`, and anything you leave out takes its default. This page shows what a config looks like; the [config reference](/engine/reference/config/) lists every option.
 

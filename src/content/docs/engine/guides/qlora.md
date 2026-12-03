@@ -2,8 +2,6 @@
 title: "Quantized LoRA (QLoRA)"
 lastUpdated: 2026-12-03
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/docs/guides/qlora.md"
-sidebar:
-  order: 58
 ---
 QLoRA lets you fine-tune with much less memory. The frozen base model weights are quantized, and the LoRA adapters (see [LoRA settings](/engine/reference/config/#lora-settings)) train in higher precision. Surogate supports two modes:
 

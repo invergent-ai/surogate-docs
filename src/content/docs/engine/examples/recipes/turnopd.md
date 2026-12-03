@@ -2,8 +2,6 @@
 title: "Multi-turn on-policy distillation"
 lastUpdated: 2026-12-03
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/examples/turnopd/README.md"
-sidebar:
-  order: 10
 ---
 
 <!-- From examples/turnopd/README.md in the engine repo; configs and scripts it names are linked on GitHub. -->

@@ -2,8 +2,6 @@
 title: "Inference CLI"
 lastUpdated: 2026-12-03
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/docs/inference/cli.md"
-sidebar:
-  order: 77
 ---
 ```bash
 surogate serve <model> [options...]                       # OpenAI/Anthropic HTTP server

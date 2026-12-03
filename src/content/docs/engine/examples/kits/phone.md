@@ -2,8 +2,6 @@
 title: "Phone actions: requests to function calls"
 lastUpdated: 2026-12-03
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/docs/examples/kits/phone.md"
-sidebar:
-  order: 87
 ---
 Qwen3.5-0.8B learns to turn a phone request ("turn on the flashlight and show me the
 library on the map") into the exact function calls a phone would run. 20 GRPO steps on

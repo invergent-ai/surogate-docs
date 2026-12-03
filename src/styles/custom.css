@@ -58,15 +58,15 @@ header.header {
   margin-top: 0.35rem;
 }
 
-/* Keyboard keys in prose. */
-.sl-markdown-content kbd {
+/* Keyboard keys, in prose and in the search, filter and hero. */
+kbd {
   font-family: var(--sl-font);
   font-size: 0.8em;
   font-weight: 600;
   padding: 0.1em 0.45em;
   border: 1px solid var(--d-cardline);
   border-bottom-width: 2px;
-  border-radius: 5px;
+  border-radius: var(--d-r-sm);
   background: var(--d-soft);
   color: var(--d-ink);
 }
@@ -370,17 +370,6 @@ starlight-tabs [role='tab'][aria-selected='true'] {
 .expressive-code .copy button:hover,
 .expressive-code .copy button:focus-visible {
   opacity: 1 !important;
-}
-
-/* The search shortcut as one key cap (Search.astro). */
-button[data-open-modal] .shortcut {
-  padding: 0.05rem 0.4rem;
-  border: 1px solid var(--d-cardline);
-  border-radius: 6px;
-  background: var(--d-bg);
-  font-family: var(--sl-font);
-  font-size: 0.7rem;
-  color: var(--d-muted);
 }
 
 /* The home page: its bands run the full width and set their own measure. */

@@ -2,8 +2,6 @@
 title: "Qwen3 LoRA"
 lastUpdated: 2026-12-03
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/docs/examples/sft/qwen3-lora.md"
-sidebar:
-  order: 81
 ---
 ```bash
 surogate sft examples/sft/qwen3/qwen3-lora-bf16.yaml

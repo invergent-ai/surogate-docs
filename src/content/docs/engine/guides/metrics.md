@@ -2,8 +2,6 @@
 title: "Training Metrics & Monitoring"
 lastUpdated: 2026-12-03
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/docs/guides/metrics.md"
-sidebar:
-  order: 73
 ---
 Surogate logs training metrics to a JSON file, to stdout, and to external backends such as Weights & Biases (wandb) or Aim (see [Logging & reporting](/engine/reference/config/#logging--reporting)). This page lists what each metric means and where to find it.
 

@@ -2,8 +2,6 @@
 title: "Inference"
 lastUpdated: 2026-12-03
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/docs/inference/index.md"
-sidebar:
-  order: 75
 ---
 You serve models with the same CLI you train them with. Start a server, then point any
 OpenAI- or Anthropic-compatible client at it:

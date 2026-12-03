@@ -2,8 +2,6 @@
 title: "Configuration Reference"
 lastUpdated: 2026-12-03
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/docs/reference/config.md"
-sidebar:
-  order: 90
 ---
 This page lists every configuration option in Surogate, with what it does, its default and the values it accepts.
 

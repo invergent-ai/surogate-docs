@@ -2,8 +2,6 @@
 title: "automatic-differentiation"
 lastUpdated: 2026-12-03
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/docs/about/automatic-differentiation.md"
-sidebar:
-  order: 96
 ---
 ---
 title: Automatic Differentiation

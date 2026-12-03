@@ -2,8 +2,6 @@
 title: "Qwen3 pretraining"
 lastUpdated: 2026-12-03
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/docs/examples/pt/qwen3.md"
-sidebar:
-  order: 80
 ---
 [The maintained pretraining examples](/engine/examples/recipes/pt/) show two ways to
 train on raw text: from random initialization with NorMuon, and continued pretraining of

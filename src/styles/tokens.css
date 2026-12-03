@@ -13,7 +13,6 @@
   --d-surface: #ffffff; /* cards */
   --d-raised: #f4f4f5; /* hover and current rows */
   --d-card: #f4f4f5; /* fills inside drawings and diagrams */
-  --d-rule: #0a0a0a; /* strong strokes in drawings */
   --d-ink: #0a0a0a; /* headings, strong text */
   --d-text: #3f3f46; /* body */
   --d-muted: #71717a; /* captions, meta */
@@ -23,10 +22,8 @@
   --d-accent: #ffaf10; /* the brand amber: indicators, arrows, focus */
   --d-mark: #0a0a0a; /* primary buttons */
   --d-markink: #ffffff;
-  --d-bar: #ffaf10;
   --d-codeinline: #f4f4f5;
   --d-codebg: #0c0c0e;
-  --d-glow: rgba(255, 175, 16, 0.14);
   --d-shadow: 0 1px 2px rgba(10, 10, 10, 0.04), 0 8px 24px rgba(10, 10, 10, 0.06);
   --d-nav: #ffffff;
 
@@ -48,7 +45,6 @@
   --d-surface: #131315;
   --d-raised: #1b1b1e;
   --d-card: #1b1b1e;
-  --d-rule: rgba(255, 255, 255, 0.82);
   --d-ink: #fafafa;
   --d-text: #c9c9cf;
   --d-muted: #8b8b94;
@@ -58,10 +54,8 @@
   --d-accent: #ffaf10;
   --d-mark: #fafafa;
   --d-markink: #0a0a0a;
-  --d-bar: #ffaf10;
   --d-codeinline: rgba(255, 255, 255, 0.08);
   --d-codebg: #0f0f11;
-  --d-glow: rgba(255, 175, 16, 0.1);
   --d-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.3);
   --d-nav: #0a0a0b;
 

@@ -2,8 +2,6 @@
 title: "Installation"
 lastUpdated: 2026-12-03
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/docs/getting-started/installation.md"
-sidebar:
-  order: 49
 ---
 This page gets Surogate onto your machine. Most people should use the install script (Option A); build from source only if you are working on Surogate itself.
 

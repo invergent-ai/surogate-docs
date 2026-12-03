@@ -2,9 +2,6 @@
 title: "Recipes"
 lastUpdated: 2026-12-02
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/examples/README.md"
-sidebar:
-  order: 0
-  label: "All recipes"
 ---
 
 <!-- From examples/README.md in the engine repo; configs and scripts it names are linked on GitHub. -->

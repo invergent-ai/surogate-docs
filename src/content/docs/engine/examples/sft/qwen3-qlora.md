@@ -2,8 +2,6 @@
 title: "Qwen3 QLoRA"
 lastUpdated: 2026-12-03
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/docs/examples/sft/qwen3-qlora.md"
-sidebar:
-  order: 82
 ---
 Pick one online quantization mode:
 

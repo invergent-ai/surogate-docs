@@ -2,8 +2,6 @@
 title: "Speed Benchmarks"
 lastUpdated: 2026-12-03
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/docs/reference/benchmarks.md"
-sidebar:
-  order: 93
 ---
 All numbers are total throughput in tokens per second (TPS).
 

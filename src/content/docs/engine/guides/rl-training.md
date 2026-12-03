@@ -2,8 +2,6 @@
 title: "RL Training (GRPO)"
 lastUpdated: 2026-12-03
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/docs/guides/rl-training.md"
-sidebar:
-  order: 70
 ---
 You can fine-tune a model with reinforcement learning in Surogate using [GRPO](/engine/appendix/glossary/) (Group Relative Policy Optimization). The pipeline ties together three parts: Surogate's own inference server, a GRPO orchestrator, and the Surogate trainer.
 

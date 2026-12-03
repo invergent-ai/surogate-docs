@@ -2,8 +2,6 @@
 title: "Serving models"
 lastUpdated: 2026-12-03
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/docs/inference/serving-models.md"
-sidebar:
-  order: 76
 ---
 This page shows how to serve the common cases. `surogate serve <model>` takes a Hugging Face
 repo id, a local safetensors directory or a GGUF file. The first start prepares the model and

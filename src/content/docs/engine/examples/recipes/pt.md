@@ -2,8 +2,6 @@
 title: "Pretraining"
 lastUpdated: 2026-12-03
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/examples/pt/README.md"
-sidebar:
-  order: 10
 ---
 
 <!-- From examples/pt/README.md in the engine repo; configs and scripts it names are linked on GitHub. -->

@@ -36,26 +36,27 @@ export default function rehypeTables() {
       if (node.tagName !== 'table' || !parent || index === undefined) return;
       if (parent.type === 'element' && parent.properties?.className?.includes?.('table-wrap')) return;
 
-      const rows = [];
+      const trs = [];
       visit(node, 'element', (el) => {
-        if (el.tagName === 'tr') rows.push(cellsOf(el));
+        if (el.tagName === 'tr') trs.push(el);
       });
-      const body = rows.filter((r) => r.some((c) => c.tagName === 'td'));
+      // Each cell's text once: [row][col] → { cell, text }.
+      const rows = trs.map((tr) => cellsOf(tr).map((cell) => ({ cell, text: toString(cell).trim() })));
+      const body = rows.filter((r) => r.some((c) => c.cell.tagName === 'td'));
       const width = Math.max(0, ...rows.map((r) => r.length));
       for (let col = 0; col < width; col++) {
-        const texts = body.map((r) => (r[col] ? toString(r[col]).trim() : '')).filter(Boolean);
+        const texts = body.map((r) => r[col]?.text ?? '').filter(Boolean);
         const numeric = texts.length > 0 && texts.every((t) => /\d/.test(t) && NUMERIC.test(t));
         for (const r of rows) {
-          const cell = r[col];
-          if (!cell) continue;
-          if (numeric) addClass(cell, 'num');
-          else if (cell.tagName === 'td' && toString(cell).trim().length <= SHORT) addClass(cell, 'nowrap');
+          const c = r[col];
+          if (!c) continue;
+          if (numeric) addClass(c.cell, 'num');
+          else if (c.cell.tagName === 'td' && c.text.length <= SHORT) addClass(c.cell, 'nowrap');
         }
       }
-      visit(node, 'element', (row) => {
-        if (row.tagName !== 'tr') return;
+      for (const row of trs) {
         const opt = optionOf(row);
-        if (!opt) return;
+        if (!opt) continue;
         const base = 'opt-' + opt.name.replace(/^-+/, '').replace(/[^\w-]+/g, '-').toLowerCase();
         let id = base;
         for (let n = 2; used.has(id); n++) id = `${base}-${n}`;
@@ -68,7 +69,7 @@ export default function rehypeTables() {
           properties: { href: `#${id}`, className: ['opt-anchor'], ariaLabel: `Link to ${opt.name}` },
           children: [{ type: 'text', value: '#' }],
         });
-      });
+      }
       parent.children[index] = {
         type: 'element',
         tagName: 'div',

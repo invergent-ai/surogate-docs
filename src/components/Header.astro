@@ -3,18 +3,18 @@
 // the theme switch and Sign in. The bar is translucent over the page (custom.css), in both themes.
 import Search from './Search.astro';
 import ThemeToggle from './ThemeToggle.astro';
-import logoBlack from '../assets/surogate-black.svg';
-import logoWhite from '../assets/surogate-white.svg';
+import Lockup from './brand/Lockup.astro';
+import ProductMark from './brand/ProductMark.astro';
 import { PRODUCTS, PRODUCT_HOME, PRODUCT_LABEL, PRODUCT_SHORT, productFor } from '../lib/product.mjs';
 
 const { id, hasSidebar } = Astro.locals.starlightRoute;
 const current = productFor(id);
 ---
 
+<ProductMark sprite />
 <div class="docs-header" data-docs="header" data-has-menu={String(hasSidebar)}>
   <a class="wordmark" href="/" aria-label="Surogate Docs, home">
-    <img class="logo light" src={logoBlack.src} alt="Surogate" width="96" height="31" />
-    <img class="logo dark" src={logoWhite.src} alt="" width="96" height="32" />
+    <Lockup height={26} />
     <span class="tag">Docs</span>
   </a>
   <nav class="products" aria-label="Products">
@@ -50,18 +50,6 @@ const current = productFor(id);
     gap: 0.6rem;
     text-decoration: none;
     flex: 0 0 auto;
-  }
-  .logo {
-    height: 26px;
-    width: auto;
-    display: block;
-  }
-  .logo.dark,
-  :global([data-theme='dark']) .logo.light {
-    display: none;
-  }
-  :global([data-theme='dark']) .logo.dark {
-    display: block;
   }
   .tag {
     font-size: 0.72rem;
@@ -140,29 +128,6 @@ const current = productFor(id);
     opacity: 0.88;
   }
 
-  /* Starlight's search button, as a pill with its shortcut. */
-  .tools :global(button[data-open-modal]) {
-    min-width: 220px;
-    height: 36px;
-    background: var(--d-soft);
-    border: 1px solid var(--d-cardline);
-    border-radius: 999px;
-    color: var(--d-muted);
-    font-size: 0.84rem;
-    padding: 0 0.5rem 0 0.85rem;
-    gap: 0.55rem;
-    transition: border-color 0.15s;
-  }
-  .tools :global(button[data-open-modal]:hover) {
-    border-color: var(--d-muted);
-    color: var(--d-ink);
-  }
-
-  @media (max-width: 80rem) {
-    .tools :global(button[data-open-modal]) {
-      min-width: 0;
-    }
-  }
   @media (max-width: 68rem) {
     .docs-header {
       gap: 1rem;

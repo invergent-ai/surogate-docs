@@ -2,8 +2,6 @@
 title: "Fine-tuning MiniCPM5 and Spark-X2.5"
 lastUpdated: 2026-12-03
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/docs/guides/minicpm5-spark.md"
-sidebar:
-  order: 68
 ---
 This guide gets you from a MiniCPM5 or Spark-X2.5 checkpoint to a trained LoRA adapter and a merged model you can serve. Train from the Hugging Face safetensors checkpoints. Supported checkpoints include `openbmb/MiniCPM5-1B`, `openbmb/MiniCPM5-2B`, `XHToken/Spark-X2.5-1.7B`, and `XHToken/Spark-X2.5-4B`. Model dimensions are read from `config.json`, so a local checkpoint directory works too. GGUF files are for serving only.
 

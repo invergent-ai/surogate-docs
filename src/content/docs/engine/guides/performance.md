@@ -2,8 +2,6 @@
 title: "Performance"
 lastUpdated: 2026-12-03
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/docs/guides/performance.md"
-sidebar:
-  order: 62
 ---
 This page is a work in progress. It collects practical tuning tips and describes the main optimizations in Surogate, so you know which ones run on their own and which you switch on.
 

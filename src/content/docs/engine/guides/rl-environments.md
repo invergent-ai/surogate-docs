@@ -2,8 +2,6 @@
 title: "RL Environments"
 lastUpdated: 2026-12-03
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/docs/guides/rl-environments.md"
-sidebar:
-  order: 71
 ---
 An environment gives the model its tasks and scores what it does, which makes it the reward side of [RL training](/engine/guides/rl-training/). This guide shows you how to build one with the [verifiers](https://github.com/PrimeIntellect-ai/verifiers) library, from simple single-turn tasks to multi-turn agents with tools.
 
