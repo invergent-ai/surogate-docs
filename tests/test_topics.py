@@ -89,7 +89,7 @@ class Topics(unittest.TestCase):
         self.assertNotIn('rel="prev"', page('/dms/'))
         self.assertNotIn('rel="next"', page('/dms/reference/faq/'))
         self.assertNotIn('rel="prev"', page('/portal/'))
-        self.assertNotIn('rel="next"', page('/portal/developer/data-console/'))
+        self.assertNotIn('rel="next"', page('/portal/developer/security/'))
         self.assertNotIn('rel="prev"', page('/superstar/'))
         self.assertNotIn('rel="next"', page('/superstar/outreach-rules/'))
 
