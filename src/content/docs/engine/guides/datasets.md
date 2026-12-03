@@ -1,5 +1,6 @@
 ---
 title: "Datasets"
+lastUpdated: 2026-12-03
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/docs/guides/datasets.md"
 sidebar:
   order: 56

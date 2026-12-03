@@ -1,5 +1,6 @@
 ---
 title: "Dispatch Pipeline Parallelism (dispatch-PP)"
+lastUpdated: 2026-12-03
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/docs/guides/dispatch-pp.md"
 sidebar:
   order: 65

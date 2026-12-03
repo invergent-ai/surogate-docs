@@ -1,5 +1,6 @@
 ---
 title: "Precision & Recipes"
+lastUpdated: 2026-12-03
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/docs/guides/precision-and-recipes.md"
 sidebar:
   order: 57

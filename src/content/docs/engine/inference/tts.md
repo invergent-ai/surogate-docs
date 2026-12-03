@@ -1,5 +1,6 @@
 ---
 title: "Romanian text-to-speech"
+lastUpdated: 2026-12-03
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/docs/inference/tts.md"
 ---
 You can serve the published Romanian text-to-speech model on a CPU, with three voices:

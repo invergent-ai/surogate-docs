@@ -1,5 +1,6 @@
 ---
 title: "Training features"
+lastUpdated: 2026-12-03
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/examples/training/README.md"
 sidebar:
   order: 10

@@ -1,5 +1,6 @@
 ---
 title: "Single-GPU GRPO"
+lastUpdated: 2026-12-03
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/docs/guides/rl-colocate.md"
 sidebar:
   order: 72

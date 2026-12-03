@@ -100,12 +100,13 @@ const current = productFor(id);
     color: var(--d-ink);
     font-weight: 600;
   }
+  /* Inside the link's own box: .products scrolls sideways, so anything below it would be clipped. */
   .products a[aria-current='page']::after {
     content: '';
     position: absolute;
-    left: 0.65rem;
-    right: 0.65rem;
-    bottom: -0.95rem;
+    left: 0.75rem;
+    right: 0.75rem;
+    bottom: 0;
     height: 2px;
     border-radius: 2px;
     background: var(--d-accent);

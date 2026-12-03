@@ -1,5 +1,6 @@
 ---
 title: "OpenAI-compatible API"
+lastUpdated: 2026-12-03
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/docs/inference/api.md"
 sidebar:
   order: 78

@@ -1,5 +1,6 @@
 ---
 title: "Glossary"
+lastUpdated: 2026-12-03
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/docs/appendix/glossary.md"
 sidebar:
   order: 100

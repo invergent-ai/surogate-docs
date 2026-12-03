@@ -1,5 +1,6 @@
 ---
 title: "Mixture-of-Experts (MoE) Models"
+lastUpdated: 2026-12-03
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/docs/guides/moe.md"
 sidebar:
   order: 67

@@ -1,5 +1,6 @@
 ---
 title: "How Surogate Works"
+lastUpdated: 2026-12-03
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/docs/about/how-it-works.md"
 sidebar:
   order: 94

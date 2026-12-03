@@ -1,5 +1,6 @@
 ---
 title: "GRPO kits: one small model, one job, one GPU"
+lastUpdated: 2026-12-03
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/docs/examples/kits/index.md"
 sidebar:
   order: 85

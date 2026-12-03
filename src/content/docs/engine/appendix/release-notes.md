@@ -1,5 +1,6 @@
 ---
 title: "Release notes"
+lastUpdated: 2026-12-03
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/docs/appendix/release-notes.md"
 sidebar:
   order: 101

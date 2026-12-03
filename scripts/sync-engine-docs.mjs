@@ -8,9 +8,17 @@
 // point at the file on GitHub. Design notes (superpowers/) are not documentation and are skipped.
 import fs from 'node:fs';
 import path from 'node:path';
+import { execFileSync } from 'node:child_process';
 
 const SRC = path.resolve(process.argv[2] ?? '../../platform/surogate');
 const DOCS = path.join(SRC, 'docs');
+
+// "Last updated" for a synced page: when the file last changed in the engine repo, not when this repo last
+// committed the synced copy. With no full history to ask (a shallow clone, or not a git checkout), the page shows
+// no date rather than a wrong one.
+const git = (...args) => { try { return execFileSync('git', ['-C', SRC, ...args], { encoding: 'utf8' }).trim(); } catch { return ''; } };
+const fullHistory = git('rev-parse', '--is-shallow-repository') === 'false';
+const lastUpdated = (file) => `lastUpdated: ${(fullHistory && git('log', '-1', '--format=%cs', '--', file)) || 'false'}`;
 const OUT = path.resolve('src/content/docs/engine');
 const GITHUB = 'https://github.com/invergent-ai/surogate/blob/main/';
 const SKIP = new Set(['superpowers', 'grpo_routing_replay.md']);
@@ -69,14 +77,17 @@ function rewriteRecipe(body, repoDir) { // links in a README: other READMEs are 
     const [target, hash = ''] = href.split('#');
     const repoPath = path.normalize(path.join(repoDir, target));
     const anchor = hash ? '#' + hash : '';
-    if (repoPath.startsWith('docs/') && repoPath.endsWith('.md')) return `[${text}](${route(repoPath.slice(5))}${anchor})`;
+    const docsPath = repoPath.startsWith('docs/') && repoPath.endsWith('.md') ? repoPath.slice(5) : null;
+    if (docsPath && !SKIP.has(docsPath.split('/')[0])) return `[${text}](${route(docsPath)}${anchor})`;
+    // Images are served raw: a /blob/ URL is GitHub's HTML viewer, not an image.
+    if (bang) return `![${text}](${GITHUB.replace('github.com', 'raw.githubusercontent.com').replace('/blob/', '/')}${repoPath})`;
     const full = path.join(SRC, repoPath);
     const isDir = fs.existsSync(full) && fs.statSync(full).isDirectory();
     const readme = isDir ? path.join(repoPath, 'README.md') : repoPath;
     const recipe = fs.existsSync(path.join(SRC, readme)) ? recipeRoute(readme) : null;
     if (recipe) return `[${text}](${recipe}${anchor})`;
     const kind = isDir ? 'tree' : 'blob';
-    return `${bang}[${text}](${GITHUB.replace('/blob/', `/${kind}/`)}${repoPath}${anchor})`;
+    return `[${text}](${GITHUB.replace('/blob/', `/${kind}/`)}${repoPath}${anchor})`;
   });
 }
 
@@ -125,7 +136,7 @@ for (const file of walk(DOCS)) {
   const m = text.match(/^#\s+(.+)\n/m);
   const title = rel === 'index.md' ? 'Surogate Engine' : (m ? m[1].trim() : path.basename(rel, '.md'));
   const body = m && text.trimStart().startsWith('#') ? text.replace(m[0], '') : text;
-  const front = ['---', `title: ${JSON.stringify(title)}`,
+  const front = ['---', `title: ${JSON.stringify(title)}`, lastUpdated(file),
     `editUrl: ${JSON.stringify(GITHUB.replace('/blob/', '/edit/') + 'docs/' + rel)}`,
     ...(order.has(rel) ? ['sidebar:', `  order: ${order.get(rel)}`] : []), '---', ''];
   fs.writeFileSync(dest, front.join('\n') + demoteH1(asides(rewrite(body, rel, m ? m[1].trim() : ''))).trimStart());
@@ -145,7 +156,7 @@ for (const file of fs.existsSync(EXAMPLES) ? walk(EXAMPLES) : []) {
   const m = text.match(/^#\s+(.+)\n/m);
   const title = sub ? (m ? m[1].trim() : sub.replace(/\/$/, '')) : 'Recipes';
   const body = m && text.trimStart().startsWith('#') ? text.replace(m[0], '') : text;
-  const front = ['---', `title: ${JSON.stringify(title)}`,
+  const front = ['---', `title: ${JSON.stringify(title)}`, lastUpdated(file),
     `editUrl: ${JSON.stringify(GITHUB.replace('/blob/', '/edit/') + repoPath)}`,
     'sidebar:', `  order: ${sub ? 10 : 0}`, ...(sub ? [] : ['  label: "All recipes"']), '---', '',
     `<!-- From ${repoPath} in the engine repo; configs and scripts it names are linked on GitHub. -->`, ''];

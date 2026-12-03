@@ -181,7 +181,7 @@ import { PRODUCTS, PRODUCT_QUICKSTART, PRODUCT_SHORT } from '../lib/product.mjs'
               <a class="item page" href="${esc(clean(d.url))}" data-title="${esc(d.meta.title ?? '')}">
                 <span class="mark">${markHTML[product] ?? ''}</span>
                 <span class="text">
-                  <span class="trail">${esc(d.meta.trail ?? product ?? 'Surogate docs')}</span>
+                  <span class="trail">${esc(d.meta.trail || product || 'Surogate docs')}</span>
                   <span class="title">${esc(d.meta.title ?? d.url)}</span>
                   <span class="excerpt">${d.excerpt}</span>
                 </span>
@@ -280,6 +280,9 @@ import { PRODUCTS, PRODUCT_QUICKSTART, PRODUCT_SHORT } from '../lib/product.mjs'
 </script>
 
 <style is:global>
+  body[data-search-modal-open] {
+    overflow: hidden;
+  }
   docs-search {
     display: contents;
   }

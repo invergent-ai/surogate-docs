@@ -1,5 +1,6 @@
 ---
 title: "Inference"
+lastUpdated: 2026-12-03
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/docs/inference/index.md"
 sidebar:
   order: 75

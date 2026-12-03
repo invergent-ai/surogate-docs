@@ -1,5 +1,6 @@
 ---
 title: "Configuration"
+lastUpdated: 2026-12-03
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/docs/guides/configuration.md"
 sidebar:
   order: 55

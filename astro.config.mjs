@@ -7,9 +7,10 @@ import rehypeFigure from './src/plugins/rehype-figure.mjs';
 import rehypeLead from './src/plugins/rehype-lead.mjs';
 import rehypeTables from './src/plugins/rehype-tables.mjs';
 import { PLAYBOOKS } from './src/data/superstar-playbooks.mjs';
+import { engineSidebar } from './src/lib/engine-sidebar.mjs';
 
-// Expressive Code shows a header strip only on titled blocks. Title every block
-// with its fence language (blank when it has none) so all of them get the strip.
+// Expressive Code shows a header strip only on titled blocks. Title every block with its fence language, so code
+// gets the strip; plain-text blocks and blocks with no language get none.
 function languageStrip() {
   return {
     name: 'language-strip',
@@ -29,10 +30,6 @@ function languageStrip() {
 // hrefs, canonical tags, sitemap entries and Pagefind results all agree on
 // GitHub Pages. Setting `build.format: 'file'` bakes `.html` into every one of
 // them. See specs/2026-07-30-docusaurus-to-starlight-design.md section 7.2.
-// Engine sidebar entries: [slug under engine/, label] pairs, and groups of them.
-const engineItems = (pairs) => pairs.map(([slug, label]) => (typeof slug === 'string' ? { slug: `engine/${slug}`, label } : slug));
-const engineGroups = (groups) =>
-  groups.map(([label, collapsed, items]) => ({ label, collapsed, items: items.map((i) => (Array.isArray(i) ? engineItems([i])[0] : i)) }));
 
 export default defineConfig({
   site: 'https://docs.surogate.ai',
@@ -549,7 +546,7 @@ export default defineConfig({
             // Grouped by what the reader is trying to do, not by the engine repo's folders; page URLs keep the folders.
             { label: 'Overview', slug: 'engine' },
             { label: "What's new", link: '/engine/appendix/release-notes/' },
-            ...engineGroups([
+            ...engineSidebar([
               ['Get started', false, [
                 ['getting-started/installation', 'Install'],
                 ['getting-started/training-modes', 'Choose a training mode'],
@@ -560,21 +557,21 @@ export default defineConfig({
               ]],
               ['Tutorials', false, [
                 ['examples', 'All examples'],
-                { label: 'GRPO kits', collapsed: false, items: engineItems([
+                { label: 'GRPO kits', collapsed: false, items: [
                   ['examples/kits', 'The four kits'],
                   ['examples/kits/countdown', 'Countdown: reasoning'],
                   ['examples/kits/phone', 'Phone actions: tool calls'],
                   ['examples/kits/guard', 'Policy guard: classification'],
                   ['examples/kits/extract', 'Extraction: text to JSON'],
-                ]) },
-                { label: 'Model walkthroughs', collapsed: true, items: engineItems([
+                ] },
+                { label: 'Model walkthroughs', collapsed: true, items: [
                   ['examples/sft/qwen3-lora', 'Qwen3 with LoRA'],
                   ['examples/sft/qwen3-qlora', 'Qwen3 with QLoRA'],
                   ['examples/sft/qwen3moe-lora', 'Qwen3 MoE with QLoRA'],
                   ['examples/pt/qwen3', 'Pretrain Qwen3'],
                   ['examples/grpo/grpo', 'GRPO end to end'],
                   ['guides/minicpm5-spark', 'MiniCPM5 and Spark-X2.5'],
-                ]) },
+                ] },
                 { label: 'Recipes', collapsed: true, items: [{ autogenerate: { directory: 'engine/examples/recipes' } }] },
               ]],
               ['Train', true, [

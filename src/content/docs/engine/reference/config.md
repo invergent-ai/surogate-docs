@@ -1,5 +1,6 @@
 ---
 title: "Configuration Reference"
+lastUpdated: 2026-12-03
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/docs/reference/config.md"
 sidebar:
   order: 90

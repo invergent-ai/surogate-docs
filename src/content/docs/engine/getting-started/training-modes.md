@@ -1,5 +1,6 @@
 ---
 title: "Training Modes"
+lastUpdated: 2026-12-03
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/docs/getting-started/training-modes.md"
 sidebar:
   order: 50

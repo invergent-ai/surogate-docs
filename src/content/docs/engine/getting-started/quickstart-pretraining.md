@@ -1,5 +1,6 @@
 ---
 title: "Quickstart: Pretraining (PT)"
+lastUpdated: 2026-12-03
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/docs/getting-started/quickstart-pretraining.md"
 sidebar:
   order: 52

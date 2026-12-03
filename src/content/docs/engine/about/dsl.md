@@ -1,5 +1,6 @@
 ---
 title: "Basic tensor annotation"
+lastUpdated: 2026-12-03
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/docs/about/dsl.md"
 sidebar:
   order: 95

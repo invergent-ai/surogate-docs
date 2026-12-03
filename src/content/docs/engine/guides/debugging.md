@@ -1,5 +1,6 @@
 ---
 title: "Debugging training issues"
+lastUpdated: 2026-12-03
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/docs/guides/debugging.md"
 sidebar:
   order: 74

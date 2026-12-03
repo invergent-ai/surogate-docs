@@ -25,6 +25,12 @@
       this.hidden = false;
       const input = this.querySelector('input')!;
       const count = this.querySelector('.count')!;
+      // The article-level block holding each option table: the table itself, or the aside, tabs or details around
+      // it. Filtering hides whole blocks, so it is these that stay visible.
+      const blockOf = (el: HTMLElement) => {
+        while (el.parentElement && el.parentElement !== content) el = el.parentElement;
+        return el;
+      };
       const wraps = [...new Set(rows.map((r) => r.closest<HTMLElement>('.table-wrap')).filter(Boolean))] as HTMLElement[];
       const headingOf = (el: HTMLElement) => {
         for (let p = el.previousElementSibling; p; p = p.previousElementSibling) {
@@ -48,8 +54,9 @@
         }
         for (const w of wraps) {
           if (w.querySelector('tr.opt:not([hidden])')) {
-            w.classList.add('keep');
-            headingOf(w)?.classList.add('keep');
+            const block = blockOf(w);
+            block.classList.add('keep');
+            headingOf(block)?.classList.add('keep');
           }
         }
         count.textContent = shown ? `${shown} of ${rows.length} options` : `No option matches “${input.value.trim()}”.`;

@@ -1,5 +1,6 @@
 ---
 title: "Decisions API"
+lastUpdated: 2026-12-03
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/docs/inference/decisions.md"
 ---
 `POST /v1/decisions` lets you ask a model several single-token questions about one shared

@@ -1,5 +1,6 @@
 ---
 title: "STT CPU kernel measurements"
+lastUpdated: 2026-12-03
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/docs/inference/stt-cpu-kernels.md"
 ---
 The optimized FP32 path is now the default for CPU serving with MKL-enabled

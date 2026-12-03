@@ -1,5 +1,6 @@
 ---
 title: "Examples library"
+lastUpdated: 2026-12-03
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/docs/examples/index.md"
 sidebar:
   order: 79

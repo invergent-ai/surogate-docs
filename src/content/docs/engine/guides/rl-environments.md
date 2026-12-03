@@ -1,5 +1,6 @@
 ---
 title: "RL Environments"
+lastUpdated: 2026-12-03
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/docs/guides/rl-environments.md"
 sidebar:
   order: 71

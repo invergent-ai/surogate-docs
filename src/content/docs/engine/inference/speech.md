@@ -1,5 +1,6 @@
 ---
 title: "Romanian speech recognition"
+lastUpdated: 2026-12-03
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/docs/inference/speech.md"
 ---
 For speech generation with named voices on CPU, see [Romanian text-to-speech](/engine/inference/tts/).

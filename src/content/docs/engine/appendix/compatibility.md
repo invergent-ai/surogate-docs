@@ -1,5 +1,6 @@
 ---
 title: "Compatibility"
+lastUpdated: 2026-12-03
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/docs/appendix/compatibility.md"
 sidebar:
   order: 98

@@ -1,5 +1,6 @@
 ---
 title: "Quickstart: Preference Fine-Tuning (DPO)"
+lastUpdated: 2026-12-03
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/docs/getting-started/quickstart-dpo.md"
 sidebar:
   order: 54

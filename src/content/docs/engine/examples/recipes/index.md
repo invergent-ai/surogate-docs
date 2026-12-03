@@ -1,5 +1,6 @@
 ---
 title: "Recipes"
+lastUpdated: 2026-12-02
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/examples/README.md"
 sidebar:
   order: 0

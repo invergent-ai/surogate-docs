@@ -1,5 +1,6 @@
 ---
 title: "Fine-tuning MiniCPM5 and Spark-X2.5"
+lastUpdated: 2026-12-03
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/docs/guides/minicpm5-spark.md"
 sidebar:
   order: 68

@@ -1,5 +1,6 @@
 ---
 title: "Policy guard: does this message break the policy?"
+lastUpdated: 2026-12-03
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/docs/examples/kits/guard.md"
 sidebar:
   order: 88

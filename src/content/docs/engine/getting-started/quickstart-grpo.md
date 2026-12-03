@@ -1,5 +1,6 @@
 ---
 title: "Quickstart: RL Training (GRPO)"
+lastUpdated: 2026-12-03
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/docs/getting-started/quickstart-grpo.md"
 sidebar:
   order: 53

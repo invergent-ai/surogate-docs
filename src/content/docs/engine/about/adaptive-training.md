@@ -1,5 +1,6 @@
 ---
 title: "Adaptive Training System"
+lastUpdated: 2026-12-03
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/docs/about/adaptive-training.md"
 sidebar:
   order: 97

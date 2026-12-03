@@ -1,5 +1,6 @@
 ---
 title: "Qwen3 pretraining"
+lastUpdated: 2026-12-03
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/docs/examples/pt/qwen3.md"
 sidebar:
   order: 80

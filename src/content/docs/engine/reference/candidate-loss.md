@@ -1,5 +1,6 @@
 ---
 title: "Candidate-only supervised loss"
+lastUpdated: 2026-12-03
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/docs/reference/candidate-loss.md"
 ---
 With the [offline-sidecar distillation path](/engine/guides/distillation/) you can train hard-label classification over a

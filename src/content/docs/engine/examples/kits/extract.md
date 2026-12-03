@@ -1,5 +1,6 @@
 ---
 title: "Document extraction: text to the JSON its schema asks for"
+lastUpdated: 2026-12-03
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/docs/examples/kits/extract.md"
 sidebar:
   order: 86

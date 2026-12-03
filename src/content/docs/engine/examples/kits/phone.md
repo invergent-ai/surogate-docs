@@ -1,5 +1,6 @@
 ---
 title: "Phone actions: requests to function calls"
+lastUpdated: 2026-12-03
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/docs/examples/kits/phone.md"
 sidebar:
   order: 87

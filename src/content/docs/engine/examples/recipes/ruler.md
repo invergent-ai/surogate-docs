@@ -1,5 +1,6 @@
 ---
 title: "GRPO with a RULER judge"
+lastUpdated: 2026-12-03
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/examples/ruler/README.md"
 sidebar:
   order: 10

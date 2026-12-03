@@ -1,5 +1,6 @@
 ---
 title: "Preference training (DPO)"
+lastUpdated: 2026-12-03
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/examples/dpo/README.md"
 sidebar:
   order: 10

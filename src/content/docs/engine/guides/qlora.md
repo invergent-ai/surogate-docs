@@ -1,5 +1,6 @@
 ---
 title: "Quantized LoRA (QLoRA)"
+lastUpdated: 2026-12-03
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/docs/guides/qlora.md"
 sidebar:
   order: 58

@@ -1,5 +1,6 @@
 ---
 title: "CPU speech kernel validation"
+lastUpdated: 2026-12-03
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/docs/inference/cpu-kernels.md"
 ---
 Validation date: September 18, 2026. Host: AMD EPYC 9124, two sockets, 32

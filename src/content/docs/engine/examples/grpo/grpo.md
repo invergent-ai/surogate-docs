@@ -1,5 +1,6 @@
 ---
 title: "GRPO training"
+lastUpdated: 2026-12-03
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/docs/examples/grpo/grpo.md"
 sidebar:
   order: 84

@@ -47,6 +47,9 @@ jobs:
         with:
           repository: invergent-ai/surogate
           path: engine-src
+          # Full history (without file contents) so each synced page can show when it last changed upstream.
+          fetch-depth: 0
+          filter: blob:none
           sparse-checkout: |
             docs
             examples

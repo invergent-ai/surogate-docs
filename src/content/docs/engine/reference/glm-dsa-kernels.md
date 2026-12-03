@@ -1,5 +1,6 @@
 ---
 title: "DeepSeek sparse-attention kernel review"
+lastUpdated: 2026-12-03
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/docs/reference/glm-dsa-kernels.md"
 ---
 Reviewed on 2026-09-09 at

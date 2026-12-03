@@ -1,5 +1,6 @@
 ---
 title: "Offloading in Surogate"
+lastUpdated: 2026-12-03
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/docs/guides/offloading.md"
 sidebar:
   order: 61
