@@ -21,12 +21,13 @@ You describe a run in one YAML file and start it with one command, such as `suro
 
 ## Learn by doing
 
-The [GRPO kits](/engine/examples/kits/) are the fastest way to see what the engine does. Each kit teaches a 0.8B model one job on one GPU in about an hour or less, and scores the model before and after on questions it never trained on:
+The [GRPO kits](/engine/examples/kits/) are the fastest way to see what the engine does. Each kit teaches a small model (0.8B, or 2B for the agent) one job on one GPU in about an hour or less, and scores the model before and after on questions it never trained on:
 
 - [Countdown](/engine/examples/kits/countdown/): reach a target number with arithmetic, reasoning step by step.
 - [Phone actions](/engine/examples/kits/phone/): turn a request into the right function calls.
 - [Policy guard](/engine/examples/kits/guard/): decide whether a message breaks a written policy.
 - [Document extraction](/engine/examples/kits/extract/): fill the JSON a schema asks for from a document.
+- [MCP agent](/engine/examples/kits/mcp/): answer questions by calling the tools of an MCP server.
 
 For other models and methods, the [examples library](/engine/examples/) has ready configs for Qwen3 with LoRA and QLoRA, a Qwen3 MoE model, pretraining and GRPO, and the recipes cover DPO, distillation, serving and more.
 
