@@ -1,7 +1,6 @@
 ---
 // The home page hero (Starlight's Hero override), centred as on surogate.ai: the title, its tagline, the large
 // search field, and the six products as their logos and names. surogate.ai's brand rings turn behind; nothing else.
-import Search from '@astrojs/starlight/components/Search.astro';
 import ProductMark from '../brand/ProductMark.astro';
 import Transit from '../brand/Transit.astro';
 import { PRODUCTS, PRODUCT_HOME, PRODUCT_LABEL, PRODUCT_SHORT } from '../../lib/product.mjs';
@@ -15,9 +14,13 @@ const tagline = entry.data.hero?.tagline;
   <div class="inner">
     <h1 id="_top">{entry.data.title}</h1>
     {tagline && <p class="tagline">{tagline}</p>}
-    <div class="search">
-      <Search />
-    </div>
+    <button type="button" class="search" data-open-search>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path>
+      </svg>
+      <span>Search guides, kits, settings and references</span>
+      <kbd>/</kbd>
+    </button>
     <nav class="products" aria-label="Products">
       {
         PRODUCTS.map((p) => (
@@ -77,26 +80,35 @@ const tagline = entry.data.hero?.tagline;
     line-height: 1.6;
     color: var(--d-muted);
   }
+  /* Opens the header's search dialog (Search.astro); the page has one search, not two. */
   .search {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
     width: 100%;
     max-width: 38rem;
+    height: 58px;
     margin-top: 14px;
-  }
-  .search :global(button[data-open-modal]) {
-    width: 100%;
-    max-width: none;
-    height: 56px;
-    padding: 0 0.8rem 0 1.15rem;
-    gap: 0.75rem;
+    padding: 0 0.9rem 0 1.2rem;
     background: var(--d-bg);
     border: 1px solid var(--d-cardline);
     border-radius: 14px;
     color: var(--d-muted);
+    font: inherit;
     font-size: 1rem;
-    transition: border-color 0.15s;
+    text-align: start;
+    cursor: text;
+    transition: border-color 0.15s, color 0.15s;
   }
-  .search :global(button[data-open-modal]:hover) {
+  .search span {
+    flex: 1 1 auto;
+  }
+  .search:hover {
     border-color: var(--d-ink);
+    color: var(--d-text);
+  }
+  .search kbd {
+    font-size: 0.75rem;
   }
   .products {
     display: flex;

@@ -4,7 +4,7 @@
 // The Markdown comes from src/pages/[...slug].md.ts.
 import Icon from './Icon.astro';
 import OptionFilter from './OptionFilter.astro';
-import { PRODUCT_HOME, PRODUCT_LABEL, TRACK_HOME, TRACK_LABEL, productFor, trackFor } from '../lib/product.mjs';
+import { PRODUCT_HOME, PRODUCT_LABEL, PRODUCT_SHORT, TRACK_HOME, TRACK_LABEL, productFor, trackFor } from '../lib/product.mjs';
 
 const { id, entry } = Astro.locals.starlightRoute;
 const product = productFor(id);
@@ -63,6 +63,15 @@ const actions = [
   </page-actions>
 </div>
 <h1 id="_top">{entry.data.title}</h1>
+{
+  /* For search (src/components/Search.astro): the product to filter by, and the trail shown above each result. */
+  product && (
+    <>
+      <span hidden data-pagefind-filter="product">{PRODUCT_SHORT[product]}</span>
+      <span hidden data-pagefind-meta="trail">{crumbs.slice(0, -1).map((c) => c.label).join(' / ') || PRODUCT_LABEL[product]}</span>
+    </>
+  )
+}
 <OptionFilter />
 
 <script>

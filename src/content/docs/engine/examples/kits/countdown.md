@@ -1,6 +1,6 @@
 ---
-title: "Countdown (aha): learning to reason from scratch"
-editUrl: "https://github.com/invergent-ai/surogate/edit/main/docs/examples/kits/aha.md"
+title: "Countdown: learning to reason from scratch"
+editUrl: "https://github.com/invergent-ai/surogate/edit/main/docs/examples/kits/countdown.md"
 sidebar:
   order: 41
 ---
@@ -35,9 +35,9 @@ next to it:
 
 ```bash
 CUDA_VISIBLE_DEVICES=0 surogate grpo-colocate \
-  --train examples/kits/aha/train.yaml \
-  --infer examples/kits/aha/infer.yaml \
-  --orch  examples/kits/aha/orch.yaml
+  --train examples/kits/countdown/train.yaml \
+  --infer examples/kits/countdown/infer.yaml \
+  --orch  examples/kits/countdown/orch.yaml
 ```
 
 16 puzzles × 8 rollouts a step, answers up to 1,536 tokens, thinking off, LoRA rank 16.

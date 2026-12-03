@@ -20,14 +20,14 @@ test('a table is wrapped in a scrolling frame', async () => {
 });
 
 test('a column of figures is marked numeric, head included', async () => {
-  const out = await run(table(['Kit', 'Steps', 'Time'], ['aha', '80', '67 min'], ['phone', '20', '60 min']));
+  const out = await run(table(['Kit', 'Steps', 'Time'], ['countdown', '80', '67 min'], ['phone', '20', '60 min']));
   assert.match(out, /<th class="num">Steps<\/th>/);
   assert.match(out, /<td class="num">67 min<\/td>/);
 });
 
 test('short text cells stay on one line, long ones wrap', async () => {
-  const out = await run(table(['Kit', 'What'], ['aha', 'Countdown: reach a target number with plus, minus and times']));
-  assert.match(out, /<td class="nowrap">aha<\/td>/);
+  const out = await run(table(['Kit', 'What'], ['countdown', 'Countdown: reach a target number with plus, minus and times']));
+  assert.match(out, /<td class="nowrap">countdown<\/td>/);
   assert.match(out, /<td>Countdown/);
 });
 
@@ -54,6 +54,6 @@ test('the same option twice on a page gets distinct ids', async () => {
 });
 
 test('a first cell with prose is not an option', async () => {
-  const out = await run(table(['Kit'], ['<a href="aha">aha</a>'], ['Use <code>x</code> here']));
+  const out = await run(table(['Kit'], ['<a href="countdown">countdown</a>'], ['Use <code>x</code> here']));
   assert.doesNotMatch(out, /opt-/);
 });

@@ -45,6 +45,8 @@ export default defineConfig({
   // with InvalidRedirectDestination: only '/prefix/[...slug]': '/[...slug]' is
   // legal, and the parameter must literally be named `slug`.
   redirects: {
+    // The Countdown kit was called "aha" for its first day (2026-12-02).
+    '/engine/examples/kits/aha': '/engine/examples/kits/countdown/',
     '/ops': '/work/',
     '/ops/getting-started/quickstart': '/work/',
     '/ops/features/agents': '/develop/features/agents/',

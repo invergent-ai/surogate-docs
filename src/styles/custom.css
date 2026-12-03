@@ -372,117 +372,15 @@ starlight-tabs [role='tab'][aria-selected='true'] {
   opacity: 1 !important;
 }
 
-/* Search: the shortcut as one key cap (Starlight nests a <kbd> per key inside one <kbd>), and the dialog in the site's
-   skin: a floating panel, a big field, results as rounded rows with an amber hit. */
-button[data-open-modal] > kbd {
-  gap: 0.15rem;
-  align-items: center;
-  margin-inline-start: auto;
-  padding: 0.12rem 0.42rem;
-  background: var(--d-bg);
+/* The search shortcut as one key cap (Search.astro). */
+button[data-open-modal] .shortcut {
+  padding: 0.05rem 0.4rem;
   border: 1px solid var(--d-cardline);
   border-radius: 6px;
-  box-shadow: 0 1px 0 var(--d-cardline);
-  color: var(--d-muted);
+  background: var(--d-bg);
   font-family: var(--sl-font);
   font-size: 0.7rem;
-  font-weight: 600;
-  line-height: 1.4;
-}
-button[data-open-modal] > kbd kbd {
-  all: unset;
-  font: inherit;
-  color: inherit;
-}
-
-site-search dialog {
-  width: min(680px, calc(100vw - 2rem));
-  max-height: min(640px, calc(100vh - 6rem));
-  margin: 8vh auto auto;
-  border: 1px solid var(--d-cardline);
-  border-radius: 16px;
-  box-shadow: 0 0 0 1px rgba(255, 175, 16, 0.06), 0 32px 80px -12px rgba(0, 0, 0, 0.35);
-  background: var(--d-bg);
-}
-site-search dialog::backdrop {
-  background: rgba(10, 10, 11, 0.5);
-  backdrop-filter: blur(6px);
-}
-site-search .dialog-frame {
-  padding: 1rem;
-}
-site-search {
-  --pagefind-ui-scale: 0.82;
-  --pagefind-ui-primary: var(--d-ink);
-  --pagefind-ui-text: var(--d-text);
-  --pagefind-ui-background: var(--d-bg);
-  --pagefind-ui-border: var(--d-cardline);
-  --pagefind-ui-tag: var(--d-raised);
-  --pagefind-ui-border-width: 1px;
-  --pagefind-ui-border-radius: 12px;
-  --pagefind-ui-font: var(--sl-font);
-}
-site-search .pagefind-ui__search-input {
-  height: 52px !important;
-  font-size: 1.02rem !important;
-  font-weight: 500 !important;
-  background: var(--d-soft) !important;
-  border: 1px solid var(--d-cardline) !important;
-  border-radius: 12px !important;
-  color: var(--d-ink) !important;
-}
-site-search .pagefind-ui__search-input:focus {
-  border-color: color-mix(in srgb, var(--d-accent) 65%, var(--d-cardline)) !important;
-  box-shadow: 0 0 0 4px var(--d-glow);
-  outline: none;
-}
-site-search .pagefind-ui__search-clear {
-  background: transparent !important;
-  color: var(--d-muted) !important;
-}
-site-search .pagefind-ui__message {
-  font-size: 0.8rem;
   color: var(--d-muted);
-  padding: 0.6rem 0.25rem 0.25rem;
-}
-site-search .pagefind-ui__result {
-  border: 0 !important;
-  padding: 0 !important;
-  margin-top: 0.35rem;
-}
-site-search .pagefind-ui__result-inner {
-  border: 1px solid var(--d-line);
-  border-radius: 12px;
-  padding: 0.75rem 0.9rem !important;
-  background: var(--d-bg);
-  transition: border-color 0.15s, background 0.15s;
-}
-site-search .pagefind-ui__result-inner:hover {
-  border-color: color-mix(in srgb, var(--d-accent) 50%, var(--d-cardline));
-  background: var(--d-soft);
-}
-site-search .pagefind-ui__result-title {
-  font-weight: 600;
-}
-site-search .pagefind-ui__result-link {
-  color: var(--d-ink) !important;
-}
-site-search .pagefind-ui__result-excerpt {
-  font-size: 0.85rem;
-  color: var(--d-muted);
-}
-site-search mark {
-  background: color-mix(in srgb, var(--d-accent) 30%, transparent);
-  color: var(--d-ink);
-  border-radius: 3px;
-  padding: 0 2px;
-}
-site-search .pagefind-ui__button {
-  border-radius: 10px !important;
-  background: var(--d-raised) !important;
-  border: 1px solid var(--d-cardline) !important;
-  color: var(--d-ink) !important;
-  font-weight: 500;
 }
 
 /* The home page: its bands run the full width and set their own measure. */
