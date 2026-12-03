@@ -2,13 +2,13 @@
 title: Quickstart
 ---
 
-Deploy a custom agent with attached skill + KB + scoped tool envelope, then call it from a Python script. **~15 minutes.**
+In about **15 minutes** you'll deploy a custom agent with a skill, a knowledge base and a tight set of allowed tools, then call it from a Python script.
 
-This walks the full build → expose surface — UI for design, REST API for integration. If you only need the operator workflow, [Work mode → Quickstart](/work/quickstart) is faster.
+You'll go all the way from building to exposing the agent: the UI for design, the REST API for integration. If you only need the operator workflow, [Work mode → Quickstart](/work/quickstart) is faster.
 
 ## 1. Write a skill
 
-**Library → Skills & Tools → NEW SKILL** (see [Skills](/develop/features/skills-and-experts/); Develop mode has no nav entry for it, so open `/studio/skills`):
+Go to **Library → Skills & Tools → NEW SKILL**. Develop mode has no nav entry for it, so open `/studio/skills` directly (see [Skills](/develop/features/skills-and-experts/)):
 
 ```markdown
 ---
@@ -35,34 +35,34 @@ Output:
 No prose outside the JSON.
 ```
 
-Click **SAVE** → **PUBLISH** as `v0.1.0`.
+Click **SAVE**, then **PUBLISH** as `v0.1.0`.
 
-The skill is now versioned in the Hub at `p-{project}/skill-triage-incident` with `v0.1.0` as its first tag.
+Your skill is now versioned in the Hub at `p-{project}/skill-triage-incident`, with `v0.1.0` as its first tag.
 
 ## 2. Compile a knowledge base
 
-**Library → Knowledge Bases → NEW KNOWLEDGE BASE**:
+Go to **Library → Knowledge Bases → NEW KNOWLEDGE BASE**:
 
 - Name: `incident-runbooks`
 - Language: English (or the language of your documents)
 - **CREATE**
 
-Add sources (`SOURCES → ADD SOURCE`): drop in 3–10 markdown files that describe your incident-response procedures.
+Add sources (`SOURCES → ADD SOURCE`): drop in 3–10 Markdown files that describe your incident-response procedures.
 
-Click **Build**. Wait until status flips to `active`. Open the wiki from the **Wiki pages** card on the Overview tab (see [Browsing the wiki](/work/library/knowledge-bases/#browsing-the-wiki)) and search it for a typical question to confirm the curator extracted what you need.
+Click **Build** and wait for the status to change to `active`. Then open the wiki from the **Wiki pages** card on the Overview tab (see [Browsing the wiki](/work/library/knowledge-bases/#browsing-the-wiki)) and search it for a typical question, to check that the curator pulled out what you need.
 
 ## 3. Deploy an agent
 
-In Develop mode, open **Agents** in the left nav → **DEPLOY AGENT** at the top of the list. Fill the dialog:
+In Develop mode, open **Agents** in the left nav and click **DEPLOY AGENT** at the top of the list. Fill in the dialog:
 
-- **Display Name** — `Incident Bot`
-- **Slug** — `incident-bot` (becomes `incident-bot.cloud.surogate.ai`)
-- **Description** — `Triage incoming incidents, ground answers in runbooks`
-- **Model** — leave as `Surogate`
+- **Display Name**: `Incident Bot`
+- **Slug**: `incident-bot` (becomes `incident-bot.cloud.surogate.ai`)
+- **Description**: `Triage incoming incidents, ground answers in runbooks`
+- **Model**: leave it as `Surogate`
 
-Click **CREATE AGENT**. Wait for status `running`.
+Click **CREATE AGENT** and wait for the status to reach `running`.
 
-(From Work mode the equivalent path is Templates → **Start from scratch** → same dialog.)
+(In Work mode, Templates → **Start from scratch** opens the same dialog.)
 
 ## 4. Configure it
 
@@ -71,12 +71,12 @@ In Develop mode, with the agent selected, open the **KNOWLEDGE & TOOLS** tab in 
 - **+ ATTACH SKILL** → `triage-incident@v0.1.0`
 - **+ ATTACH KNOWLEDGE BASE** → `incident-runbooks`
 
-Then open the **CONFIG** tab → **Tool Access** section:
+Then open the **CONFIG** tab and go to the **Tool Access** section:
 
 - **Allowed**: `kb_search_pages`, `kb_list_pages`, `kb_read_page`, `read_file`, `web_search`, `create_artifact`
-- **Denied**: `terminal`, `process`, `run_coding_agent`, `write_file`, `patch` (this agent shouldn't be running code)
+- **Denied**: `terminal`, `process`, `run_coding_agent`, `write_file`, `patch` (this agent has no reason to run code)
 
-Open **CONFIG** → **SOUL.md**:
+Open **CONFIG** → **SOUL.md** and write the persona:
 
 ```markdown
 # Incident Triage Bot
@@ -94,27 +94,27 @@ Never invent an oncall name. If you don't know who owns it, write
 "suggested_owner": "unassigned".
 ```
 
-**SAVE CONFIG**. New sessions pick up the changes.
+Click **SAVE CONFIG**. New sessions pick up the changes.
 
 ## 5. Smoke-test from the UI
 
 ![The Develop dashboard, where the deployed agent shows up once it is running](../../../assets/screenshots/dev-dashboard.png)
 
-Click **CHAT** → paste an incident description:
+Click **CHAT** and paste an incident description:
 
-> *"PagerDuty firing — 'auth-service' returning 502 to 30% of requests for the last 10 minutes."*
+> *"PagerDuty firing: 'auth-service' returning 502 to 30% of requests for the last 10 minutes."*
 
-Confirm in the EVENTS tab:
+In the EVENTS tab, check that:
 
-- The skill triggered (you'll see `skill.invoked` for `triage-incident`)
-- `kb_search_pages` / `kb_list_pages` / `kb_read_page` fired against `incident-runbooks`
-- The response is structured JSON + a runbook reference
+- The skill triggered (you'll see `skill.invoked` for `triage-incident`).
+- `kb_search_pages` / `kb_list_pages` / `kb_read_page` ran against `incident-runbooks`.
+- The response is structured JSON plus a runbook reference.
 
-If not, check SKILLS tab — did the skill load? Are the triggers specific enough? Iterate.
+If not, look at the SKILLS tab. Did the skill load? Are the triggers specific enough? Adjust and try again.
 
 ## 6. Get a service-account token
 
-For programmatic access, ask your admin for a service-account token via:
+To call the agent from code, you need a service-account token. Ask your admin to create one:
 
 ```bash
 curl -X POST https://ops.surogate.ai/v1/admin/service-accounts \
@@ -122,7 +122,7 @@ curl -X POST https://ops.surogate.ai/v1/admin/service-accounts \
   -d '{"org_id": "<your-org-uuid>", "name": "incident-pipeline"}'
 ```
 
-Returns the token **once** as `surg_sk_...`. Store it; you can't retrieve it again. Tokens are valid only on `/v1/api/*` routes — which covers the SSE event stream but not the JSON `/events/poll` route, and not the inbox.
+The token comes back **once**, as `surg_sk_...`. Store it somewhere safe, because you can't retrieve it again. Tokens work only on `/v1/api/*` routes. That covers the SSE event stream, but not the JSON `/events/poll` route or the inbox.
 
 ## 7. Call the agent from Python
 
@@ -175,18 +175,18 @@ print(card)
 # {'severity': 'P1', 'category': 'api-availability', ...}
 ```
 
-`idempotency_key` is a **body field**, not a header. Replaying the same key for the same org returns the original session with `deduplicated: true` instead of running the work twice — send your webhook's own id and retries are free. See [Sessions → API channel sessions are different](/develop/features/sessions/#api-channel-sessions-are-different) for the traps in that flow.
+`idempotency_key` is a **body field**, not a header. Sending the same key again for the same org returns the original session with `deduplicated: true` instead of running the work twice. Use your webhook's own id and retries cost nothing. See [Sessions → API channel sessions are different](/develop/features/sessions/#api-channel-sessions-are-different) for the traps in that flow.
 
 ## What you've built
 
 - A **versioned skill** in the Hub (rollback-able)
 - A **compiled KB** the agent searches at runtime
 - A **scoped agent** with a tight tool envelope and explicit persona
-- A **programmatic interface** via service-account token + REST
+- A **programmatic interface** through a service-account token and REST
 
-That's a real production-shape integration. From here you can:
+That's the same shape as a real production integration. From here you can:
 
 - Pull thumb-downed sessions into a [dataset](/develop/features/datasets/) and [evaluate](/develop/features/evaluations/) future agent versions
 - Promote the skill to an [expert](/develop/features/skills-and-experts/) once you have ≥100 successful trajectories
-- Add an MCP server to talk to PagerDuty, Linear, your data warehouse, etc. — see [MCP & Vault](/develop/features/mcp-and-vault/)
+- Add an MCP server to talk to PagerDuty, Linear, your data warehouse and so on. See [MCP & Vault](/develop/features/mcp-and-vault/)
 - See [Use cases](/develop/use-cases/) for richer recipes (A/B evaluation, synthetic data, Saga rollback flows)

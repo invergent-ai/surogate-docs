@@ -4,35 +4,35 @@ sidebar:
   label: Playground
 ---
 
-The Playground is an interactive chat where you send prompts to a model that is currently serving and watch it stream a reply live. Use it to sanity-check a model or a fine-tune before you wire it into an agent.
+The Playground is a chat window for any model that's currently serving. Send it a prompt and watch the reply stream in. It's the quickest way to sanity-check a model or a fine-tune before you wire it into an agent.
 
-Open it from the Develop sidebar, or land directly on a model with `/studio/playground?modelId=<model>` (the Models page deep-links here).
+Open it from the Develop sidebar, or go straight to a model with `/studio/playground?modelId=<model>`. The Models page links here this way.
 
 ## Only serving models appear
 
 ![The playground: a served model answering, with the parameters panel beside it](../../../../assets/screenshots/dev-playground.png)
 
-The model picker lists **only models that are serving** — models whose status is `running`, plus proxy (BYO-LLM) models. Anything not currently served is hidden.
+The model picker lists **only models that are serving**: models whose status is `running`, plus proxy (BYO-LLM) models. Anything that isn't being served is hidden.
 
-If nothing is serving, the page shows an empty state ("Start a model to use the playground.") with an **OPEN MODELS →** button that takes you to `/studio/models`. Start a model there first, then come back.
+If nothing is serving, the page says "Start a model to use the playground." and shows an **OPEN MODELS →** button that takes you to `/studio/models`. Start a model there, then come back.
 
 ## Picking a model
 
-At the top of the workspace a dropdown shows the selected model (with a green "serving" dot). Open it to switch to any other serving model.
+A dropdown at the top shows the selected model, with a green "serving" dot. Open it to switch to any other serving model.
 
-- If you arrived via `?modelId=`, that model is pre-selected when it is serving.
+- If you arrived through `?modelId=`, that model is pre-selected, as long as it's serving.
 - When the Playground is embedded elsewhere with a locked model, the picker is read-only and shows just the model name.
-- Switching models **starts a fresh chat** rather than reloading the previous model's conversation.
+- Switching models **starts a fresh chat**. The previous model's conversation isn't carried over.
 
 ## Chatting
 
-The center pane is a chat thread. Type a prompt and the model streams its response token by token. Conversations are held per model, so each model you pick has its own thread history.
+The center pane is a chat thread. Type a prompt and the model streams its answer token by token. Each model keeps its own thread history.
 
 ## Parameters panel
 
 ![Temperature, top-p, top-k, max tokens and repetition penalty, with presets below](../../../../assets/screenshots/dev-playground-parameters.png)
 
-The right-hand **Parameters** panel controls sampling. Each is a slider:
+The **Parameters** panel on the right controls sampling. Each parameter is a slider:
 
 | Parameter | Range | Step |
 |---|---|---|
@@ -44,7 +44,7 @@ The right-hand **Parameters** panel controls sampling. Each is a slider:
 
 ## Presets
 
-Below the sliders is a row of **Presets**. Clicking one applies a bundle of sampling settings (and a matching system prompt) in one go. The active preset is highlighted, and each button shows its temperature (`t=…`).
+Below the sliders is a row of **Presets**. Click one to apply a set of sampling settings and a matching system prompt in one go. The active preset is highlighted, and each button shows its temperature (`t=…`).
 
 | Preset | Temp | Style |
 |---|---|---|
@@ -56,4 +56,4 @@ Below the sliders is a row of **Presets**. Clicking one applies a bundle of samp
 
 ## How it relates to deployed models
 
-The Playground talks to the same served endpoint your agents would use — it does not deploy or change anything. It is a scratchpad for trying prompts and tuning sampling parameters against a live model. To make a model available here, deploy/serve it from [Models](/develop/features/models/).
+The Playground talks to the same served endpoint your agents would use, and it doesn't deploy or change anything. Think of it as a scratchpad for trying prompts and tuning sampling against a live model. To make a model available here, serve it from [Models](/develop/features/models/).

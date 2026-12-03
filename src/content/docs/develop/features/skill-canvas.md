@@ -2,22 +2,22 @@
 title: Skill canvas
 ---
 
-A **procedure skill** is a skill you build as a flowchart. You lay out the steps on a canvas, and Studio compiles them into the numbered instructions the agent reads. Use it when the order of steps, the branches, or the checks between them matter. For a skill that is just guidance, a plain markdown skill is simpler.
+A **procedure skill** is a skill you build as a flowchart. You lay out the steps on a canvas, and Studio compiles them into the numbered instructions the agent reads. Use it when the order of steps, the branches, or the checks between them matter. For a skill that's just guidance, a plain Markdown skill is simpler.
 
 The flowchart is saved with the skill, and the instructions are generated from it. You can't edit them by hand: the skill's **Edit** form shows an **Edit on canvas** link in place of the content box.
 
 ## Open the canvas
 
-Only new skills can use the canvas. A skill written as markdown can't be converted to one, and saving a graph onto it is refused.
+Only new skills can use the canvas. A skill written in Markdown can't be converted, and saving a graph onto one is refused.
 
 1. Go to **Skills & Tools → Skills** and click **New skill**. You need the editor role.
 2. In the **Add a skill** panel, choose **Procedure canvas** instead of **Write markdown**.
-3. Fill in **Name** (lowercase letters, digits and hyphens), **Display name**, **Description**, **Trigger phrases** and **Tags**. Write the description well: the router picks skills by it.
+3. Fill in **Name** (lowercase letters, digits and hyphens), **Display name**, **Description**, **Trigger phrases** and **Tags**. Take care over the description, because the router picks skills by it.
 4. Click **Create and open canvas**.
 
 Later, open the skill's detail page and click **Edit on canvas**. A canvas skill left before its first save shows **Build on canvas** instead.
 
-The canvas needs a wide screen; on a phone it says so.
+The canvas needs a wide screen. On a phone, it tells you so.
 
 ## The layout
 
@@ -67,7 +67,7 @@ Names in **Tool**, **Bundle file** and **Target** are free text. The box suggest
 
 ## Checks
 
-The **Checks** panel reports problems as you edit. Click a finding to select its step. Two kinds exist.
+The **Checks** panel reports problems as you edit. Click a finding to select its step. There are two kinds.
 
 **Problems that block saving.** These are structural and show a red **blocks saving** tag, and **Save** stays off until they are fixed. Examples: a required field left empty, more than one outgoing edge on a step that isn't a **Decision**, a `fail` edge on anything but a **Verify**, an edge out of an **End**, too many steps or edges. The server refuses a bad graph too, and the save-failed message points you to the Checks panel.
 
@@ -98,7 +98,7 @@ With no agent chosen, the panel says the tool, channel and delegate checks are s
 2. Type a **Prompt**. The skill name is added for you. Use **Attach files** to give it input files.
 3. Click **Run**. It stays off while the graph has blocking problems or a run is in progress.
 
-This is a real session on the agent. It uses the agent's model like any chat. Nothing is published: the draft travels as an override for that one session. If the runtime doesn't allow draft overrides, the panel says the published version ran.
+This is a real session on the agent, and it uses the agent's model like any chat. Nothing is published: the draft is sent as an override for that one session. If the runtime doesn't allow draft overrides, the panel says the published version ran.
 
 While it runs, steps light up on the canvas, and a list shows each step visited, its time, and any tool calls. **Stop watching** stops following the run but not the session. **Open session** opens it on the **Skill path** tab.
 

@@ -2,15 +2,15 @@
 title: Copilot (⌘+/)
 ---
 
-The Copilot drives the platform itself on your behalf. Press **⌘+/** (Mac) or **Ctrl+/** anywhere in `ops.surogate.ai`. For the operator's introduction, see [Work mode → Copilot](/work/tools/copilot).
+The Copilot runs the platform for you. Press **⌘+/** (Mac) or **Ctrl+/** anywhere in `ops.surogate.ai`. For the operator's introduction, see [Work mode → Copilot](/work/tools/copilot).
 
-This chapter covers what builders should know that operators don't need: where it slots into automation, what it can and can't do, and the safety pattern that wraps destructive operations.
+This page covers what builders need to know and operators don't: where it fits into automation, what it can and can't do, and the safety pattern around destructive operations.
 
 ## What the Copilot does for you
 
 ![The Surogate Copilot panel](../../../../assets/screenshots/work-copilot-panel.png)
 
-It exposes the platform's tools as natural-language commands. Instead of clicking through CONFIG / KNOWLEDGE & TOOLS / channels, you describe what you want and the Copilot calls the corresponding tools. There are over 150 of them (served by the ops MCP server at `/api/copilot/mcp`). The Copilot's agent definition lists exactly the tools below, and a tool not on that list is not shown to the model. The areas, with the main tools in each:
+It turns the platform's tools into plain-language commands. Instead of clicking through CONFIG / KNOWLEDGE & TOOLS / channels, you describe what you want and the Copilot calls the matching tools. There are over 150 of them (served by the ops MCP server at `/api/copilot/mcp`). The Copilot's agent definition lists exactly the tools below, and the model never sees a tool that isn't on that list. Here are the areas, with the main tools in each:
 
 | Area | Main tools |
 |---|---|
@@ -36,45 +36,45 @@ It exposes the platform's tools as natural-language commands. Instead of clickin
 | Billing and members | `get_project_billing`, `get_project_usage`, `list_project_members`, `add_project_member`, `update_project_member_role`, `remove_project_member` |
 | Documentation | `search_docs`, `read_doc`, `list_docs`, `read_guide` |
 
-Besides those, it can use a few built-in tools: `ask_user_question`, `create_artifact` (for plans, documents and tables), `todo`, and the sandbox file and terminal tools (`read_file`, `write_file`, `patch`, `search_files`, `list_files`, `terminal`), which let it read documents you attach in chat. Its browser tools are switched off.
+It can also use a few built-in tools: `ask_user_question`, `create_artifact` (for plans, documents and tables), `todo`, and the sandbox file and terminal tools (`read_file`, `write_file`, `patch`, `search_files`, `list_files`, `terminal`), which let it read documents you attach in chat. Its browser tools are switched off.
 
 ### Looking things up
 
-`search_docs` ranks sections of the product documentation. Its top results carry the matching section's text, so most answers need no second call. `read_doc` reads a page or one section of it by path, and `list_docs` lists every page. The documentation is a bundled snapshot of the Work and Develop pages, so it can lag the live site. When you ask from a Studio page that has a doc, the page tells the Copilot which doc covers it. Pages without one give no doc hint.
+`search_docs` ranks sections of the product documentation. Its top results include the matching section's text, so most answers need no second call. `read_doc` reads a page, or one section of it, by path, and `list_docs` lists every page. The documentation is a bundled snapshot of the Work and Develop pages, so it can fall behind the live site. When you ask from a Studio page that has a doc, the page tells the Copilot which doc covers it. Pages without one give no hint.
 
-`find_sessions` finds conversations by what was said in them. With no agent named it searches the current project's agents; with an agent named, only that agent. Either way you need the editor or owner role on the project (or to be a platform admin); a viewer gets no results. `search` looks across resources in the current project, or in every project you are a member of. It matches the name Studio shows, the internal name and the ID, ignoring case, among the first 100 items of each kind; in a larger project, narrow it with `kinds`. Its results, like the agent, skill, dataset and model lists, include `display_name`. `list_skills` with `scope="mine"` lists only the skills you wrote, a full page at a time.
+`find_sessions` finds conversations by what was said in them. With no agent named, it searches all the current project's agents. With an agent named, it searches only that agent. Either way you need the editor or owner role on the project (or to be a platform admin), and a viewer gets no results. `search` looks across resources in the current project, or in every project you're a member of. It matches the name Studio shows, the internal name and the ID, ignoring case, among the first 100 items of each kind. In a larger project, narrow it with `kinds`. Its results, like the agent, skill, dataset and model lists, include `display_name`. `list_skills` with `scope="mine"` lists only the skills you wrote, a full page at a time.
 
 ### Agents
 
-`get_agent` returns the agent's settings with the skills, knowledge bases and MCP servers attached to it. Long fields such as the system prompt come back shortened; with `full=true` it returns them whole (environment variable values stay hidden either way), and `update_agent` refuses a value that still carries the shortening marker, so a cut-off prompt can't be saved back over the real one. `list_knowledge_bases` lists the project's knowledge bases, to find one to attach.
+`get_agent` returns the agent's settings with the skills, knowledge bases and MCP servers attached to it. Long fields such as the system prompt come back shortened. With `full=true` it returns them whole (environment variable values stay hidden either way). `update_agent` refuses a value that still has the shortening marker in it, so a cut-off prompt can't be saved over the real one. Use `list_knowledge_bases` to find a knowledge base to attach.
 
-`attach_kb_to_agent` takes a `mode`: `grounding` (the default for a new attach: the agent answers from the knowledge base and cites it), `grounding_nocite` (the same authority, in plain prose without citations) or `reference` (optional material it consults when it judges useful). On a knowledge base that is already attached, a given mode changes it and leaving it out keeps it. `get_agent` shows each attached knowledge base with its mode.
+`attach_kb_to_agent` takes a `mode`: `grounding` (the default for a new attach: the agent answers from the knowledge base and cites it), `grounding_nocite` (the same authority, in plain prose without citations) or `reference` (optional material it consults when it thinks it's useful). On a knowledge base that's already attached, passing a mode changes it and leaving it out keeps the current one. `get_agent` shows each attached knowledge base with its mode.
 
-`attach_skill_to_agent` attaches a skill's `main` unless you name a version. A named version must be one the skill has published; otherwise the tool refuses and lists the published versions it finds. If the Hub can't be read, it says so instead.
+`attach_skill_to_agent` attaches a skill's `main` unless you name a version. A named version must be one the skill has published. Otherwise the tool refuses and lists the published versions it finds. If it can't read the Hub, it says so instead.
 
-`start_agent`, `stop_agent` and `delete_agent` run the same checks and steps as the buttons in Studio and wait for the result. Start is refused at the plan's limit for running agents or workspace storage. If delete removes the agent but a clean-up step fails (its workspace files, session data, API keys or service account), the result names that step so the Copilot can tell you.
+`start_agent`, `stop_agent` and `delete_agent` run the same checks and steps as the buttons in Studio, and wait for the result. Start is refused once the plan's limit for running agents or workspace storage is reached. If delete removes the agent but a clean-up step fails (its workspace files, session data, API keys or service account), the result names that step so the Copilot can tell you.
 
-Agents can't be scaled: they run on the shared runtime with no replicas, CPU or memory to set, and `update_agent` refuses a `resources` field. Only model deployments have replicas.
+Agents can't be scaled. They run on the shared runtime with no replicas, CPU or memory to set, and `update_agent` refuses a `resources` field. Only model deployments have replicas.
 
 ### Skills and experts
 
-`create_skill` makes a skill from a name, description and instructions (and `max_iterations`). An expert, the license, `requires_tools` and `fallback_for_tools` come from importing a skill folder with `import_skill_from_workspace`, which also reads `max_iterations`; the other fields are set in Studio. An imported expert has no model until one is chosen in Studio.
+`create_skill` makes a skill from a name, description and instructions (and `max_iterations`). An expert, the license, `requires_tools` and `fallback_for_tools` come from importing a skill folder with `import_skill_from_workspace`, which also reads `max_iterations`. The other fields are set in Studio. An imported expert has no model until one is chosen in Studio.
 
 ### Phone lines
 
 The voice tools read and change an agent's phone line (see [Voice](/work/channels/voice/)) through the same checks as the Voice screen: reading needs the viewer role, changing needs the editor role, and the Copilot changes a system agent's line only for an administrator.
 
 - `get_agent_voice` returns the agent's number (none when it has no line), its settings and the free numbers in the pool. `list_voice_calls` lists recent calls, and `list_voice_options` lists what a line can be set to: Surogate's speech models and languages, the default lines, and the background scenes and hold music.
-- `set_agent_voice` gives the agent a free number and/or changes its settings. Only what you name changes; the rest is kept. Pronunciations are added word by word, and a word set to `null` is removed. With no line and no number named, it refuses and lists the free numbers rather than picking one; a number that is taken or retired is refused before you are asked anything.
+- `set_agent_voice` gives the agent a free number and/or changes its settings. Only what you name changes, and the rest is kept. Pronunciations are added word by word, and a word set to `null` is removed. If the agent has no line and you name no number, it refuses and lists the free numbers instead of picking one. A number that's taken or retired is refused before you're asked anything.
 - `release_agent_voice` returns the number to the pool and keeps the settings for next time.
 
-The Copilot can't switch a line to another speech provider: that needs your account's key, so it sends you to the Voice screen. Surogate's own speech is Romanian only, so on a line that uses it the language stays Romanian. On a line already set to another provider in Studio, it can still change the other settings. Adding numbers to the pool is for administrators.
+The Copilot can't switch a line to another speech provider. That needs your account's key, so it sends you to the Voice screen. Surogate's own speech is Romanian only, so on a line that uses it the language stays Romanian. On a line already set to another provider in Studio, it can still change the other settings. Adding numbers to the pool is for administrators.
 
 ### Billing, usage and members
 
-`get_project_billing` reads the active project's plan and limits, its credit balances and its workspace storage (measured about hourly). `get_project_usage` reads the last 1 to 90 days (default 30): the project's platform-credit compute spend per workload, and the asking user's own token usage across all their projects. Runs billed to the user's own cloud or Modal account are not in it; `get_compute_costs` reads those. A serving row's credits are the deployment's running total, not only the period's spend. Neither tool pays, changes the plan or buys credits.
+`get_project_billing` reads the active project's plan and limits, its credit balances and its workspace storage (measured about hourly). `get_project_usage` reads the last 1 to 90 days (default 30): the project's platform-credit compute spend per workload, and the asking user's own token usage across all their projects. Runs billed to the user's own cloud or Modal account aren't included; `get_compute_costs` reads those. A serving row's credits are the deployment's running total, not just the period's spend. Neither tool pays, changes the plan or buys credits.
 
-`list_project_members` needs the viewer role. `add_project_member`, `update_project_member_role` and `remove_project_member` are for owners, as in [Members](/work/settings/members/), and act on the active project only. A member is added by the exact username or email of an existing account, and nothing is sent. Making someone a viewer pauses their running work; removing them pauses it and, if this was their default project, moves their default to another. Leaving no owner is refused. `create_project` makes a project owned by the user, on the account's default plan, and needs no active project; in an enterprise deployment only administrators can create projects.
+`list_project_members` needs the viewer role. `add_project_member`, `update_project_member_role` and `remove_project_member` are for owners, as in [Members](/work/settings/members/), and act on the active project only. A member is added by the exact username or email of an existing account, and nothing is sent. Making someone a viewer pauses their running work. Removing them pauses it too and, if this was their default project, moves their default to another one. A change that would leave no owner is refused. `create_project` makes a project owned by the user, on the account's default plan, and doesn't need an active project. In an enterprise deployment only administrators can create projects.
 
 ### Missions, scheduled work and reports
 
@@ -107,18 +107,18 @@ The five ML guides cover what the tools allow:
 - `build-dataset` uploads one workspace file of up to 50 MB with `upload_dataset_from_workspace`, then shows you real rows and the stats with `read_dataset` (at most 20 rows, long values and lists cut).
 - `run-training` reads the project's compute with `list_compute`, which says per compute what it can train on: the exact GPUs on Modal, live offers on a cloud, the fleet's own GPUs on SSH (see [Supported GPUs](/develop/features/training/#supported-gpus)), and starts SFT, DPO, distillation and GRPO runs with `start_training`. A GRPO run trains on a published environment version, or in RULER mode on a project dataset with a judge: colocated by default, which needs three GPUs instead of two. RULER's system prompt goes to the model being trained; the judge's criteria go in its rubric. With an external judge the run is saved, not started, and you paste the judge's key on the run's Config tab; the Copilot never takes it. Before any start it asks a yes on the whole plan. `get_training_rollouts` reads a GRPO run's sampled rollouts. A refused start leaves the run saved: the Copilot edits it with `update_saved_run` (settings, a GPU on its own compute, a Hugging Face subset; a GRPO run takes learning rate, group size, max steps, checkpoint interval and precision) and starts it with `start_saved_run` instead of creating another. `get_training_metrics` samples a run's metrics evenly (over the latest 20,000 rows of a kind, which covers almost every run) and says whether it is still going.
 - `build-environment` creates an environment from a template or forks a catalogue entry, writes its code, validates it and, on your yes, publishes a version. Validation shows that the environment loads, not that its reward is right, so the Copilot shows you the reward code and the real preview samples first, and publishes only once validation has passed. If you ask it to publish before that, the confirmation says the code has not passed validation yet. A file longer than a read returns whole is edited in Studio instead, so its end is never lost. It never changes the platform's own RULER environment.
-- `run-evaluation` evaluates a model, a trained adapter (`get_training_run` names a finished run's adapter) or an agent on benchmarks, optionally against a serving comparison model. It creates the run as a draft and starts it after your yes; a copy of a past run keeps its MCP credentials, and its stored judge key as long as the judge's base URL is unchanged. Each score comes with the number of samples it rests on, or says that number is unknown when the runner stored no samples, and a score's delta is measured against the comparison model, or, with none, against the model's previous score on that benchmark. A judge key or MCP credential is never taken in chat: the draft is created without it and you paste it on the run's Config tab.
-- `deploy-model` starts and stops serving an entry already on Models and switches an agent onto it. `deploy_model`, `stop_serving` and `cancel_training` run Studio's own start, stop and run-stop routes and return their answer: the status after the call, or Studio's refusal (`payment_required` for too few credits, with Studio's hint to top up or upgrade the plan; `invalid_args` for missing Compute or Engine). A launch that ends `failed` comes back as an `upstream` error pointing at the model page and its job logs. A call that outlives the runtime's 120 s tool timeout still completes in Studio; the Copilot is told not to call it again and to tell you Studio hasn't confirmed it yet. `cancel_training` refuses a run that has already ended, and `stop_serving` a model that isn't serving. `list_models` and `get_model` show each entry's `engine`; proxy entries and the platform models `surogate` and `surogate-pro` read `available` and are never deployed.
+- `run-evaluation` evaluates a model, a trained adapter (`get_training_run` names a finished run's adapter) or an agent on benchmarks, optionally against a serving comparison model. It creates the run as a draft and starts it after your yes. A copy of a past run keeps its MCP credentials, and keeps its stored judge key as long as the judge's base URL hasn't changed. Each score comes with the number of samples behind it, or says that number is unknown when the runner stored no samples. A score's delta is measured against the comparison model or, if there isn't one, against the model's previous score on that benchmark. A judge key or MCP credential is never taken in chat: the draft is created without it, and you paste it on the run's Config tab.
+- `deploy-model` starts and stops serving an entry already on Models and switches an agent onto it. `deploy_model`, `stop_serving` and `cancel_training` run Studio's own start, stop and run-stop routes and return their answer: the status after the call, or Studio's refusal (`payment_required` for too few credits, with Studio's hint to top up or upgrade the plan; `invalid_args` for missing Compute or Engine). A launch that ends `failed` comes back as an `upstream` error pointing at the model page and its job logs. A call that runs past the runtime's 120 s tool timeout still completes in Studio. The Copilot is told not to call it again, and to tell you Studio hasn't confirmed it yet. `cancel_training` refuses a run that has already ended, and `stop_serving` a model that isn't serving. `list_models` and `get_model` show each entry's `engine`; proxy entries and the platform models `surogate` and `surogate-pro` read `available` and are never deployed.
 
 ## How it asks before acting
 
-Two mechanisms apply.
+Two things stop it acting without your say-so.
 
-**It asks in the chat.** The Copilot's instructions have it ask with `ask_user_question` before spend and risky changes: `start_training`, `deploy_model`, `compile_knowledge_base`, any `delete_*`, `start_agent` on an `error` agent, `set_agent_env_vars`, `update_agent` on `policy` or `browser_enabled`, `register_mcp_server` with `stdio`, and overwriting a skill or sub-agent. This is an instruction to the model. The tools themselves do not check for it.
+**It asks in the chat.** The Copilot's instructions have it ask with `ask_user_question` before spend and risky changes: `start_training`, `deploy_model`, `compile_knowledge_base`, any `delete_*`, `start_agent` on an `error` agent, `set_agent_env_vars`, `update_agent` on `policy` or `browser_enabled`, `register_mcp_server` with `stdio`, and overwriting a skill or sub-agent. This is an instruction to the model. The tools themselves don't check for it.
 
-**An unanswered question is not an answer.** A cancelled `ask_user_question` (for example [when nobody answers](/develop/reference/tool-catalog/#when-nobody-answers)) is neither a yes nor a no, for an interview question, a plan approval or a confirmation alike, and the instructions forbid acting on it. If a message or step arrived meanwhile, the Copilot deals with that first and asks again only for what is still missing; otherwise it says in one line that it is waiting and stops, without asking again in that turn.
+**An unanswered question is not an answer.** A cancelled `ask_user_question` (for example [when nobody answers](/develop/reference/tool-catalog/#when-nobody-answers)) is neither a yes nor a no, whether it was an interview question, a plan approval or a confirmation, and the instructions forbid acting on it. If a message or step arrived in the meantime, the Copilot deals with that first and asks again only for what's still missing. Otherwise it says in one line that it's waiting and stops, without asking again in that turn.
 
-**The tool refuses without `confirmed=true` and its code.** For actions that message people, start or stop what they receive, spend money or change who can do what, the tool takes `confirmed` and `confirmation`. A tool that acts on an agent first checks your role on its project, so a viewer is refused there and never asked to confirm; `update_monetize_settings` and the member tools need the owner role, as in Studio, and `create_project` needs none, since anyone can create a project. Called without a valid code, the tool changes nothing and returns `needs_confirmation` with the action. The Copilot then asks you, quoting the action (and the exact text, for a message), and calls again with `confirmed=true` only after your yes. These tools are:
+**The tool refuses without `confirmed=true` and its code.** For actions that message people, start or stop what they receive, spend money or change who can do what, the tool takes `confirmed` and `confirmation`. A tool that acts on an agent first checks your role on its project, so a viewer is refused at that point and never asked to confirm. `update_monetize_settings` and the member tools need the owner role, as in Studio, and `create_project` needs no role, since anyone can create a project. Called without a valid code, the tool changes nothing and returns `needs_confirmation` with the action. The Copilot then asks you, quoting the action (and the exact text, for a message), and calls again with `confirmed=true` only after your yes. These tools are:
 
 - `activate_journey`, `pause_journey`, `delete_journey`, `remove_journey_step`, `send_journey_test`, `create_whatsapp_template`
 - `enroll_person`, `update_person_enrollment` (status changes), `manage_person_contacts` (add, confirm, remove), `message_person`
@@ -135,15 +135,15 @@ Two mechanisms apply.
 
 Every tool on this list answers `needs_confirmation` with a code tied to you, the chat and what is about to happen, and acts only when called again with that code. For the journey, people, team and plan tools it covers what is being approved: a message's text, a plan's terms, the guarded settings, the journey, step or person it acts on. For a run it covers the run's current state (and, for an edit, the exact change), so the code stops working once the run starts or changes. For an environment publish it covers main's commit and the published version, so an edit after the yes voids it; a catalogue fork's code covers the project and the copy's name, so one yes makes one copy. For an evaluation start it covers the run's status, targets, benchmarks and settings; for a delete, when the run last started and ended, so a re-run voids it. For a phone-line change it covers the number now, the number after and the settings as they will be stored; for a disconnect, the number being released. For the others it covers the exact change and the state it would act on, such as a member's current role, a person's current bindings, a form's status or contents, a mission's or scheduled item's status, or the landing page's published state with the blocks and theme sent alongside, so a change in between voids the code. `confirmed=true` alone changes nothing, and a yes doesn't carry over to other values. So the Copilot always receives the tool's own wording (for a delete, that a Modal run's storage and unpublished weights go too); showing it to you is still up to its instructions.
 
-An approved plan does not cover these. Each one needs its own yes.
+An approved plan doesn't cover these. Each one needs its own yes.
 
 ## What the Copilot won't do
 
-For each of these the Copilot says plainly that it can't, and names the page and control where it is done.
+For each of these, the Copilot tells you plainly that it can't, and names the page and control where you can do it.
 
 ### Secrets, keys and payments: it guides, you act
 
-Anything that needs a secret or moves money is yours to do. The Copilot links the place and explains the steps.
+Anything that needs a secret or moves money is up to you. The Copilot links to the right place and explains the steps.
 
 | What | Where |
 |---|---|
@@ -160,7 +160,7 @@ Anything that needs a secret or moves money is yours to do. The Copilot links th
 | Payments, plan changes and top-ups | Settings, Billing (the Copilot can read the plan, credits and usage) |
 | Inviting someone who has no account yet | Settings (the Copilot adds existing accounts as members) |
 
-This is an instruction, not a missing tool: `set_agent_env_vars` can write an agent's environment variables, which carry channel keys, and the Copilot is instructed to ask you first and never echo secret values back.
+This rule comes from its instructions, not from a missing tool. `set_agent_env_vars` can write an agent's environment variables, which hold channel keys, so the Copilot is told to ask you first and never repeat secret values back.
 
 ### Studio-only work
 
@@ -181,9 +181,9 @@ This is an instruction, not a missing tool: `set_agent_env_vars` can write an ag
 - Publishing skill versions, the skill canvas, test runs and optimization.
 
 **Models, data and training**
-- **Models beyond starting, stopping and redeploying.** `deploy_model` starts a model, and on one that is running or starting it stops it and starts it again. No tool adds, edits, scales or deletes a model, merges or promotes an adapter, or publishes a run to the Hub.
-- **The Data Hub.** It can't browse or change repositories, branches, tags or files; it links [Data Hub](/develop/features/hub/) and explains from its doc.
-- **Some RL work.** It cannot start PPO, write a coded reward over a project dataset (it offers RULER mode instead; an environment can't read a project dataset), or run an environment's reward on the preview samples, since validation never runs the reward. The GRPO settings beyond the new-run form's five are on the run's RL Config tab.
+- **Models beyond starting, stopping and redeploying.** `deploy_model` starts a model. On one that's already running or starting, it stops it and starts it again. No tool adds, edits, scales or deletes a model, merges or promotes an adapter, or publishes a run to the Hub.
+- **The Data Hub.** It can't browse or change repositories, branches, tags or files. It links to [Data Hub](/develop/features/hub/) and explains from that page.
+- **Some RL work.** It can't start PPO, write a coded reward over a project dataset (it offers RULER mode instead; an environment can't read a project dataset), or run an environment's reward on the preview samples, since validation never runs the reward. The GRPO settings beyond the new-run form's five are on the run's RL Config tab.
 - **Some evaluation work.** Ingesting external results, exporting a run, and deleting a custom benchmark for good are done in [Evaluations](/develop/features/evaluations/); the Copilot archives and restores benchmarks. A judge key or MCP credential for a run is pasted on its Config tab, never in chat.
 
 ### Not possible yet
@@ -193,25 +193,25 @@ This is an instruction, not a missing tool: `set_agent_env_vars` can write an ag
 
 ### By design
 
-- **No browser tool.** It works from the platform's own tools, not the open web. It is not a research agent.
+- **No browser tool.** It works with the platform's own tools, not the open web. It isn't a research agent.
 - **No governance decisions.** Approvals stay in the Inbox.
 - **No images or videos.**
 
 ## Programmatic equivalents
 
-Every Copilot operation maps to a REST API endpoint, except the docs and guide tools (`search_docs`, `read_doc`, `list_docs`, `read_guide`), which read the documentation and build guides bundled with the Copilot. If you're building automation, prefer the API directly: the Copilot is for interactive use, not headless pipelines. See the API reference sections under each feature ([Agents](/develop/features/agents/), [Skills & Experts](/develop/features/skills-and-experts/), [Datasets](/develop/features/datasets/), etc.).
+Every Copilot operation maps to a REST API endpoint, except the docs and guide tools (`search_docs`, `read_doc`, `list_docs`, `read_guide`), which read the documentation and build guides bundled with the Copilot. If you're building automation, call the API directly. The Copilot is meant for interactive use, not headless pipelines. See the API reference sections under each feature ([Agents](/develop/features/agents/), [Skills & Experts](/develop/features/skills-and-experts/), [Datasets](/develop/features/datasets/), etc.).
 
 ## Failure modes you'll see
 
-**401 "Invalid base LLM token"** — the platform's default LLM credential isn't provisioned for your tenant. Admin-side fix.
+**401 "Invalid base LLM token"**: the platform's default LLM credential isn't set up for your tenant. An admin has to fix it.
 
-**Copilot returned `{error: ...}` and gave up** — by design. It won't retry blindly on errors. Read the error, fix the underlying issue, re-ask.
+**Copilot returned `{error: ...}` and gave up**: this is deliberate. It won't retry blindly after an error. Read the error, fix the underlying problem, and ask again.
 
 ## Keyboard shortcuts
 
-- **⌘+/** / **Ctrl+/** — open the drawer
-- **Esc** — close
-- **Enter** — submit
-- **Shift+Enter** — newline
+- **⌘+/** / **Ctrl+/**: open the drawer
+- **Esc**: close
+- **Enter**: submit
+- **Shift+Enter**: newline
 
-The drawer's header has a history menu (clock icon) — switch between past Copilot conversations, rename them, or start a new chat. Each conversation is its own session and resumes where you left off.
+The drawer's header has a history menu (clock icon) where you can switch between past Copilot conversations, rename them, or start a new chat. Each conversation is its own session and picks up where you left off.

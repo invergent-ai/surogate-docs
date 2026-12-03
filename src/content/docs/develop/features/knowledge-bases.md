@@ -2,7 +2,7 @@
 title: Knowledge Bases
 ---
 
-A KB is a curated corpus the agent can search and read at runtime via `kb_search_pages`, `kb_list_pages` and `kb_read_page`. Where a skill teaches the agent **how** to do something, a KB tells it **what it knows**.
+A knowledge base (KB) is a curated collection of documents your agent can search and read while it works, using `kb_search_pages`, `kb_list_pages` and `kb_read_page`. A skill teaches the agent **how** to do something. A KB gives it **what it knows**.
 
 For the operator's view, see [Work mode → Knowledge bases](/work/library/knowledge-bases).
 
@@ -31,7 +31,7 @@ Source files (markdown, PDF, CSV)
    Agent's session context grows by relevant pages
 ```
 
-The curator distills and links the material into a wiki. Hybrid search covers passages from both original sources and generated pages. Agents can read exact source passages, expand to the parent document, or follow a PDF section tree to its page ranges.
+The curator condenses the material into a wiki and links it together. Hybrid search covers passages from both the original sources and the generated pages. Agents can read exact source passages, expand to the parent document, or follow a PDF's section tree to its page ranges.
 
 ## What a KB carries
 
@@ -44,11 +44,11 @@ The curator distills and links the material into a wiki. Hybrid search covers pa
 | **Status** | `error` (no successful compile yet) → `compiling` → `active` |
 | **Counters** | sources, wiki pages, attached agents |
 
-Published artifacts are versioned in Hub. Search results and reads refer to the same published content. A failed compile preserves the previous publication; changing a Hub branch alone does not roll back the search registry.
+Published artifacts are versioned in the Hub, and search results and reads point at the same published content. A failed compile keeps the previous publication in place. Changing a Hub branch on its own doesn't roll back the search registry.
 
 ## Five source types
 
-Five types are listed in ADD SOURCE. **Only File is enabled in current builds** — the rest are scaffolded but not yet wired.
+ADD SOURCE lists five types. **Only File is enabled in current builds**. The others are scaffolded but not wired up yet.
 
 | Type | Available | Notes |
 |---|---|---|
@@ -58,13 +58,13 @@ Five types are listed in ADD SOURCE. **Only File is enabled in current builds** 
 | **Notion** | 🚧 | OAuth into a Notion workspace |
 | **URL** | 🚧 | Crawl a domain or specific URLs |
 
-When the other source types ship, they'll have continuous sync (re-compile on detected changes).
+When the other source types ship, they'll sync continuously, recompiling when they detect changes.
 
 ## Curator model
 
-Not chosen at creation. Change it later in the **Configure** tab of the KB. The choices are **Surogate** (the default), **Surogate Pro**, and any model deployed in the KB's project. A change applies to the next compile; use **Rebuild** to redo pages an earlier model wrote.
+You don't pick the curator when you create the KB. Change it later in the KB's **Configure** tab. The choices are **Surogate** (the default), **Surogate Pro**, and any model deployed in the KB's project. A change applies from the next compile. Use **Rebuild** to redo pages an earlier model wrote.
 
-The curator runs once per source on each **Build**. The cost is dominated by the size of the source corpus.
+The curator runs once per source on each **Build**, so cost depends mostly on how much source material you have.
 
 ## Compile
 
@@ -73,84 +73,65 @@ curl -X POST http://localhost:8000/api/knowledge-bases/{id}/compiles \
   -H "Authorization: Bearer $TOKEN"
 ```
 
-What happens:
+Here's what happens:
 
-1. For each source: read, parse, chunk
-2. For each chunk: curator extracts structured knowledge
-3. Per-source wiki page assembled
-4. Cross-source synthesis index built
-5. Wiki committed to the Hub
+1. Each source is read, parsed and chunked.
+2. For each chunk, the curator extracts structured knowledge.
+3. A wiki page is assembled for each source.
+4. A cross-source synthesis index is built.
+5. The wiki is committed to the Hub.
 
-Compile time: 30s to several minutes per source.
+A compile takes from 30s to several minutes per source.
 
 ### When compile fails
 
-A failed source is marked `error` with its recorded message in the SOURCES list. Source, concept-generation, upload or publication failures leave the previous published knowledge available. Successfully prepared summaries are checkpointed for a retry; a PDF retry also recovers its extracted source and section tree.
+A failed source is marked `error` in the SOURCES list, with the recorded message. If a source, concept generation, upload or publication fails, the previously published knowledge stays available. Summaries that were already prepared are checkpointed for the retry, and a PDF retry also recovers its extracted source and section tree.
 
-- **Retry the failing file** — transient failures (curator LLM rate limits) are common, and files a dead compile left locked are requeued automatically on every finalize path, so retry never reports "no files to compile"
-- **Reduce source size** — splitting large documents into chapters can shorten individual retries. Long PDFs use the section-tree indexer; oversized documents and sections are summarized in parts, then combined so the summary process covers the full text.
-- **Check format** — corrupt PDFs and non-UTF-8 markdown choke the parser
-- **Read the per-file error** — it names the actual reason
+- **Retry the failing file.** Transient failures (curator LLM rate limits) are common. Files a dead compile left locked are requeued automatically on every finalize path, so a retry never reports "no files to compile".
+- **Reduce source size.** Splitting large documents into chapters can make each retry shorter. Long PDFs use the section-tree indexer, and oversized documents and sections are summarized in parts and then combined, so the summary covers the full text.
+- **Check the format.** Corrupt PDFs and non-UTF-8 Markdown choke the parser.
+- **Read the per-file error.** It names the actual reason.
 
 ### Document identity and ingestion diagnostics
 
-Expand **Document identity and ingestion** under a source file to see extracted
-titles, identifiers, explicit editions and aliases with their source quotations.
-This works across document types and languages. Filename and content claims are
-kept separately; disagreements are flagged, and matching identifiers never
-automatically merge documents. Edition strings are preserved without inferring
-dates from codes.
+Expand **Document identity and ingestion** under a source file to see the titles, identifiers, explicit editions and aliases extracted from it, each with its source quotation. This works for any document type and language. What the filename says and what the content says are kept apart. Disagreements are flagged, and matching identifiers never merge documents automatically. Edition strings are kept as written, and no dates are guessed from codes.
 
-Identity extraction uses a bounded sample from the beginning and end of the
-source and separate optional model calls for filename and content. Quotes are checked
-against extracted source text, but identity interpretation can still be incomplete
-or incorrect. Agents should read the source before selecting a document or edition.
+Identity extraction reads a limited sample from the beginning and end of the source, with separate optional model calls for the filename and the content. Quotes are checked against the extracted source text, but the identity can still be incomplete or wrong. Agents should read the source before choosing a document or edition.
 
-Identity extraction uses the configured base model by default; bulk summaries
-keep using the summary model. Operators can set `kb_identity_llm_profile: summary`
-to use the summary model for both. The base profile can cost more per source.
-An identifier that exactly equals the complete filename stem is also confirmed
-in code, preserving punctuation and version suffixes.
+By default, identity extraction uses the configured base model, while bulk summaries keep using the summary model. Operators can set `kb_identity_llm_profile: summary` to use the summary model for both, since the base profile can cost more per source. An identifier that exactly matches the whole filename stem is also confirmed in code, with punctuation and version suffixes kept.
 
-The same disclosure shows the latest ingestion attempt's warnings and failures,
-including pages with no extracted text, failed or limited image captioning,
-section-index fallback, rejected identity claims and missing embeddings at
-publication. Diagnostic counts include a few examples. A blank PDF page can be
-intentional, so inspect the original before treating it as missing content.
+The same panel shows the warnings and failures from the latest ingestion attempt: pages with no extracted text, failed or limited image captioning, section-index fallback, rejected identity claims and missing embeddings at publication. Each diagnostic count comes with a few examples. A blank PDF page can be intentional, so check the original before you treat it as missing content.
 
-Published identity remains available when a later compile fails. The ingestion
-report records the latest attempt, not a full history or current health status;
-an embedding backfill may have repaired an earlier warning. Existing sources
-receive this metadata when compiled again; rebuild the KB to populate all files.
+Published identity stays available when a later compile fails. The ingestion report covers only the latest attempt. It isn't a full history or a current health check, and an embedding backfill may have fixed an earlier warning since. Existing sources get this metadata the next time they're compiled. Rebuild the KB to fill it in for every file.
 
 ## Detail tabs
 
-Open a knowledge base to see four tabs: **Overview**, **Sources**, **Review** and **Configure**. Viewers can read every tab. **Build**, **Delete**, source changes and the Configure settings are disabled for them. **Retry document**, **Retry N documents** and the review buttons (**Confirm identity**, **Confirm link**, **Reject reference**, **Undo decision**, **Save decision**, **Undo latest decision**) stay clickable, but the server refuses them ([what each role can do](/work/settings/members/#what-each-role-can-do)).
+Open a knowledge base to see four tabs: **Overview**, **Sources**, **Review** and **Configure**. Viewers can read every tab, but **Build**, **Delete**, source changes and the Configure settings are disabled for them. **Retry document**, **Retry N documents** and the review buttons (**Confirm identity**, **Confirm link**, **Reject reference**, **Undo decision**, **Save decision**, **Undo latest decision**) stay clickable for viewers, but the server refuses them ([what each role can do](/work/settings/members/#what-each-role-can-do)).
 
 ### Overview
 
-The stat cards (Sources, Wiki pages, Files, Attached to) sit above the **KB health** card. Its summary line lists only what is true: failed documents, documents with warnings, queued documents, and search entries that need embeddings. During a build it reports the build instead.
+The stat cards (Sources, Wiki pages, Files, Attached to) sit above the **KB health** card. Its summary line lists only what applies right now: failed documents, documents with warnings, queued documents, and search entries that need embeddings. During a build, it reports on the build instead.
 
-- **Needs attention** lists documents with ingestion problems, 25 per page. Each row has **Retry document** (confirmation first, because it uses model credits), **Review document** (opens the Review tab on that file) and **Referenced by** (the change-impact dialog). **Retry N documents** retries every retryable row on the page.
+- **Needs attention** lists documents with ingestion problems, 25 per page. Each row has **Retry document** (it asks you to confirm first, because it uses model credits), **Review document** (opens the Review tab on that file) and **Referenced by** (the change-impact dialog). **Retry N documents** retries every retryable row on the page.
 - **Recent builds** lists the compile runs.
 - When statement conflicts are open, a line shows the count and **Review statement conflicts**.
-- Health refreshes with **Refresh**, and again when the latest build or the source count changes.
+- Health updates when you click **Refresh**, and also when the latest build or the source count changes.
 
-**Referenced by** is also on each file in the **Sources** tab. It is read-only: confirmed links, possible matches, review decisions and wiki pages that depend on the file, the documents with incoming links (each with **Open document review**), and a warning when link extraction is incomplete. Removing a source opens this dialog in removal mode, with the impact first. If document links or reviews in the knowledge base changed since the preview, the removal is refused: the dialog shows the error and reloads the preview, so confirm again against the new one.
+**Referenced by** is also on each file in the **Sources** tab. It's read-only and shows the confirmed links, possible matches, review decisions and wiki pages that depend on the file, the documents that link to it (each with **Open document review**), and a warning when link extraction is incomplete. Removing a source opens this dialog in removal mode, with the impact shown first. If document links or reviews in the knowledge base changed since you opened the preview, the removal is refused. The dialog shows the error and reloads the preview, so check the new one and confirm again.
 
 ### Review
 
-Two sub-tabs.
+The Review tab has two sub-tabs.
 
-**Identities & links** is the document review queue. Filters: **Needs review**, **Decision history** or **All references**; **All issue types**, **Identity** or **Document links**; and a filename filter. To review an item:
+**Identities & links** is the document review queue. You can filter by **Needs review**, **Decision history** or **All references**, by **All issue types**, **Identity** or **Document links**, and by filename. To review an item:
 
-1. For an identity item, which shows the identifiers and editions extracted from a file, tick the ones you verified and click **Confirm identity**.
-2. For a link item, a reference from one document to another, pick the target document from the suggestions or by searching, then click **Confirm link** or **Reject reference**.
-3. Tick "I checked the source evidence" (required for both) and optionally add a reason.
+1. An identity item shows the identifiers and editions extracted from a file. Tick the ones you verified and click **Confirm identity**.
+2. A link item is a reference from one document to another. Pick the target document from the suggestions or by searching, then click **Confirm link** or **Reject reference**.
+3. Tick "I checked the source evidence" (required for both) and add a reason if you like.
 
-**Undo decision** reverts a decision. A decision applies to the document versions reviewed; a changed source or target needs another review.
+**Undo decision** reverts a decision. A decision covers the document versions you reviewed, so a changed source or target needs another review.
 
-**Statement conflicts** compares statements that disagree across documents. Filters: **Open conflicts**, **Reviewed comparisons** or **All comparisons**, plus a filename filter. Each comparison shows both quotations and a **Review decision**:
+**Statement conflicts** compares statements that disagree across documents. You can filter by **Open conflicts**, **Reviewed comparisons** or **All comparisons**, and by filename. Each comparison shows both quotations and a **Review decision**:
 
 - Sources conflict, needs correction
 - Both apply under different conditions
@@ -158,13 +139,13 @@ Two sub-tabs.
 - Use statement B for this comparison
 - Incorrect comparison
 
-A reason is required, and you confirm that you checked both quotations. **Save decision** stores it, and **Undo latest decision** reverts it. Agents see unresolved disagreements and your current decision when they read either source. If the sources change, the comparison shows **Sources changed** and is archived. Statement conflicts are produced by **Semantic analysis** (see Configure).
+You must give a reason and confirm that you checked both quotations. **Save decision** stores it, and **Undo latest decision** reverts it. When agents read either source, they see unresolved disagreements and your current decision. If the sources change, the comparison shows **Sources changed** and is archived. Statement conflicts come from **Semantic analysis** (see Configure).
 
 Saving a review decision needs the editor role, like every other write on this page.
 
 ### Configure
 
-Settings save as soon as you change them and apply to the next compile. They are locked while a build runs, and for viewers.
+Settings save as soon as you change them and apply from the next compile. They're locked while a build runs, and always locked for viewers.
 
 | Setting | What it does |
 |---|---|
@@ -172,28 +153,23 @@ Settings save as soon as you change them and apply to the next compile. They are
 | **Curator model** | The model that reads each document and writes the wiki: **Surogate**, **Surogate Pro** or a deployed model. |
 | **Vision model** | Describes figures extracted from PDFs. **Platform default** or a deployed model. It must accept images. |
 | **Semantic analysis** | Extracts references and stated facts, then compares statements across documents. Feeds link review and statement conflicts. It is the slowest part of a compile. |
-| **Concept pages** | Writes pages that gather what many documents say about one topic. Slow on large KBs; without them, answers that combine many documents take longer. |
+| **Concept pages** | Writes pages that gather what many documents say about one topic. Slow on large KBs, but without them, answers that combine many documents take longer. |
 
-**Rebuild knowledge base** appears at the bottom when the KB has sources. **Build** only processes new documents and missing search vectors. Rebuild re-curates every document from scratch, including text extraction, summaries, analysis and the wiki, so use it to apply a changed setting to documents already processed. When some documents were curated with a different curator model, language or prompt, a note says how many. The confirmation dialog shows how many documents will be processed, warns that it can take hours on a large KB and uses model credits, and says "Reviews remain valid only while their source and target versions still match." When statement comparisons are affected, it also says how many and that reviews will need re-checking. Confirm with **Rebuild everything**.
+**Rebuild knowledge base** appears at the bottom once the KB has sources. **Build** only processes new documents and missing search vectors. Rebuild re-curates every document from scratch, including text extraction, summaries, analysis and the wiki, so use it to apply a changed setting to documents that were already processed. If some documents were curated with a different curator model, language or prompt, a note tells you how many. The confirmation dialog shows how many documents will be processed, warns that it can take hours on a large KB and uses model credits, and says "Reviews remain valid only while their source and target versions still match." When statement comparisons are affected, it also says how many and that reviews will need re-checking. Confirm with **Rebuild everything**.
 
 ## Wiki search
 
-After attaching a KB, agents use `kb_search_pages` for hybrid lexical/vector search across their permitted knowledge bases, then `kb_read_page` to read the matching pages. Validate retrieval by asking the attached agent representative questions and inspecting its search and read tool results.
+Once a KB is attached, agents use `kb_search_pages` for hybrid lexical/vector search across the knowledge bases they're allowed to use, then `kb_read_page` to read the matching pages. To check retrieval, ask the agent some typical questions and look at its search and read tool results.
 
-For a known document, use `kb_search_pages(query="DOC-003", mode="documents")`
-to look up an exact filename, title, identifier or explicit alias. Results make
-ambiguity and filename/content conflicts explicit. Case and whitespace are
-normalized; punctuation, accents and edition differences remain meaningful.
-If identity lookup finds nothing, search content with `mode="passages"` (the
-default). Both modes use the same permitted KB scope.
+To find a known document, use `kb_search_pages(query="DOC-003", mode="documents")` to look up an exact filename, title, identifier or explicit alias. The results spell out any ambiguity and any conflict between filename and content. Case and whitespace are normalized, but punctuation, accents and edition differences still count. If the identity lookup finds nothing, search the content with `mode="passages"` (the default). Both modes search the same set of permitted KBs.
 
-Search hits include a `passage_id` when an exact evidence passage is available. Pass it to `kb_read_page` with the returned KB ID and path. Omit it to expand the document; use `pages` for a PDF range. Reads report the published version and location.
+Search hits include a `passage_id` when an exact evidence passage is available. Pass it to `kb_read_page` along with the returned KB ID and path. Leave it out to expand the whole document, or use `pages` for a PDF range. Reads report the published version and location.
 
-For table headings or clauses continued around a passage, pass `context="surrounding"` together with `passage_id`. The reader keeps the passage and expands its PDF page and immediate neighbors within a budget. Markdown sources receive a window around the passage. The default is 8,000 source characters, with a maximum of 24,000; `limit` sets the budget. Each slice reports its original location and marks omitted text. Use a parent read or PDF `pages` range for further context; `surrounding` cannot be combined with `pages` or `offset`.
+When you need table headings or clauses that continue around a passage, pass `context="surrounding"` together with `passage_id`. The reader keeps the passage and expands to its PDF page and immediate neighbors, within a budget. Markdown sources get a window around the passage. The budget defaults to 8,000 source characters, with a maximum of 24,000, and `limit` sets it. Each slice reports its original location and marks any omitted text. For more context, use a parent read or a PDF `pages` range. `surrounding` can't be combined with `pages` or `offset`.
 
-Deleting a source file retires its dependent searchable evidence. Existing KBs need a full rebuild to populate source passages and provenance.
+Deleting a source file also retires the searchable evidence that came from it. Existing KBs need a full rebuild to fill in source passages and provenance.
 
-The wiki browser's "Search wiki" field filters page titles locally; it does not run the agent's retrieval pipeline.
+The wiki browser's "Search wiki" field only filters page titles in your browser. It doesn't run the agent's retrieval pipeline.
 
 ## Attach to an agent
 
@@ -203,7 +179,7 @@ curl -X POST http://localhost:8000/api/agents/{agent_id}/knowledge-bases \
   -d '{"kb_id": "..."}'
 ```
 
-The agent's system prompt gains a section like this (abridged; `...` marks cut text, shown for a KB attached in the default grounding mode):
+The agent's system prompt gains a section like this one, shown for a KB attached in the default grounding mode (abridged, with `...` marking cut text):
 
 ```
 # Available Knowledge Bases
@@ -223,7 +199,7 @@ These knowledge bases are your authoritative source for the topics they cover. .
   ...
 ```
 
-Plus the agent's tool catalogue grows by `kb_search_pages`, `kb_list_pages` and `kb_read_page`.
+The agent's tools also gain `kb_search_pages`, `kb_list_pages` and `kb_read_page`.
 
 ## REST API
 
@@ -243,4 +219,4 @@ Plus the agent's tool catalogue grows by `kb_search_pages`, `kb_list_pages` and 
 
 ## What's next
 
-[MCP & Vault](/develop/features/mcp-and-vault/) for external system integration. [Datasets](/develop/features/datasets/) for the other corpus type used in training.
+See [MCP & Vault](/develop/features/mcp-and-vault/) to connect external systems, and [Datasets](/develop/features/datasets/) for the other kind of corpus, the one used in training.

@@ -4,33 +4,33 @@ sidebar:
   label: Models
 ---
 
-The Models page is where you register and serve the LLM endpoints your agents call. Click **+ Deploy model** at the top of the page to open the deploy flow: first a source picker, then a per-source form, then the model's detail page where you configure and start it.
+On the Models page you register and serve the LLM endpoints your agents call. Click **+ Deploy model** at the top of the page to start. You pick a source, fill in a short form for it, and land on the model's detail page, where you configure and start it.
 
 ## The four sources
 
 ![Deploying a model: local hub, Hugging Face, OpenRouter, or any OpenAI-compatible URL](../../../../assets/screenshots/dev-models-deploy-sources.png)
 
-The deploy flow opens on **"Where is the model coming from?"** — four cards:
+The deploy flow opens with **"Where is the model coming from?"** and four cards:
 
 | Source | What it is | When to use |
 |---|---|---|
 | **Local Hub** | A model already in your tenant's Hub | A model you trained (see [Local Hub](#local-hub)) |
-| **Hugging Face** | Pull a public model from HF Hub by repo + revision | Public bases, quantized variants |
-| **OpenRouter** | Use OpenRouter as the backing endpoint | Mix-and-match commercial models through one key |
+| **Hugging Face** | Pull a public model from the HF Hub by repo and revision | Public bases, quantized variants |
+| **OpenRouter** | Use OpenRouter as the backing endpoint | Mix commercial models through one key |
 | **URL** | Any OpenAI-compatible endpoint | Your own vLLM server, Anthropic, OpenAI direct, etc. |
 
-The split that matters: **Local Hub** and **Hugging Face** are *served* models — Surogate provisions GPUs and runs an inference server (vLLM / llama.cpp) for them, so they have a start/stop lifecycle. **OpenRouter** and **URL** are *proxy* models — Surogate just forwards to an endpoint someone else runs, so there's no GPU, no CONFIG compute step, and they're usable the moment you save.
+The sources fall into two groups. **Local Hub** and **Hugging Face** are *served* models: Surogate provisions GPUs and runs an inference server (vLLM / llama.cpp) for them, so you start and stop them. **OpenRouter** and **URL** are *proxy* models: Surogate just forwards requests to an endpoint someone else runs. There's no GPU and no CONFIG compute step, and you can use them as soon as you save.
 
-Every form ends with a **Display name** (shown in the models list and to your agents; defaults to the last path segment of what you picked) and a **Deploy →** button. The back arrow returns to the source picker; **Cancel** returns to the models overview.
+Every form ends with a **Display name** and a **Deploy →** button. The display name is what the models list and your agents show, and it defaults to the last path segment of what you picked. The back arrow takes you to the source picker, and **Cancel** to the models overview.
 
 ### Local Hub
 
-Serve a model that already lives in your hub. This is where a trained model reaches Models: a finished run is never added here by itself. On the run's page, **Publish to Hub** (for a LoRA run, also **Merge** or **Promote** it, see [Header actions](/develop/features/training/#header-actions)), then add it here.
+Serve a model that's already in your hub. This is how a trained model gets into Models, because a finished run is never added here on its own. On the run's page, click **Publish to Hub** (for a LoRA run, also **Merge** or **Promote** it, see [Header actions](/develop/features/training/#header-actions)), then add it here.
 
 | Field | Required | Notes |
 |---|---|---|
 | **Model** | yes | Dropdown of the `model`-type repos in your hub. Empty state: "No models in your hub yet." |
-| **Revision** | — | A commit or tag in that repo. The dropdown groups **Branches** and **Tags** (each shows its short commit); defaults to the repo's default branch. |
+| **Revision** | — | A commit or tag in that repo. The dropdown groups **Branches** and **Tags** (each shows its short commit) and defaults to the repo's default branch. |
 | **Display name** | — | e.g. `support-sft-001`. |
 
 Registered with source `local_hub` and a `hub_ref` of `repo@revision`.
@@ -39,13 +39,13 @@ Registered with source `local_hub` and a `hub_ref` of `repo@revision`.
 
 ![The Hugging Face source: repository, revision and the display name agents will see](../../../../assets/screenshots/dev-models-hf-form.png)
 
-Pull a public base or fine-tune from the HF Hub.
+Pull a public base model or fine-tune from the HF Hub.
 
 | Field | Required | Notes |
 |---|---|---|
 | **Repository** | yes | Type ≥3 characters to search HF, or paste a repo id directly (`owner/name`, e.g. `Qwen/Qwen2.5-Coder-7B`). |
-| **Revision** | — | Branch, tag, or commit — the dropdown lists the repo's refs (grouped Branches / Tags), defaulting to `main`. |
-| **Quantization** | — | Segmented control: **fp16 · int8 · int4 · GGUF**. Lower precision = less GPU memory, slightly lower quality. |
+| **Revision** | — | Branch, tag, or commit. The dropdown lists the repo's refs (grouped Branches / Tags) and defaults to `main`. |
+| **Quantization** | — | Segmented control: **fp16 · int8 · int4 · GGUF**. Lower precision uses less GPU memory, at slightly lower quality. |
 | **Display name** | — | e.g. `qwen2.5-coder-7b`. |
 
 Registered with source `huggingface`, the chosen `quantization`, and a `revision` in the serving config when it isn't `main`.
@@ -58,7 +58,7 @@ Point at a model hosted by OpenRouter and use it as the backing endpoint.
 
 | Field | Required | Notes |
 |---|---|---|
-| **Model id** | yes | Type to filter OpenRouter's catalog (shows each model's context length) or paste an id — e.g. `openai/gpt-4o`, `anthropic/claude-3.5-sonnet`. |
+| **Model id** | yes | Type to filter OpenRouter's catalog (it shows each model's context length) or paste an id, e.g. `openai/gpt-4o`, `anthropic/claude-3.5-sonnet`. |
 | **OpenRouter API key** | yes | Picked from the Vault (see [The key picker](#the-key-picker)). **Deploy** stays off until you choose one. |
 | **Display name** | — | e.g. `gpt-4o (judge)`. |
 
@@ -70,13 +70,13 @@ Point at any OpenAI-compatible endpoint you already run.
 
 | Field | Required | Notes |
 |---|---|---|
-| **Endpoint URL** | yes | Your vLLM, OpenAI, Anthropic, or any OpenAI-compatible server — e.g. `https://expert-pool.your-cluster.svc:8000/v1`. |
+| **Endpoint URL** | yes | Your vLLM, OpenAI, Anthropic, or any OpenAI-compatible server, e.g. `https://expert-pool.your-cluster.svc:8000/v1`. |
 | **Model name** | — | Passed verbatim to the endpoint (e.g. `expert-router`). |
 | **API key** | — | Optional. Picked from the Vault (see [The key picker](#the-key-picker)). |
-| **Context window** | — | Tokens the model accepts, as a whole number. Agents compact their context against it. Blank uses 128K. |
+| **Context window** | — | How many tokens the model accepts, as a whole number. Agents compact their context to fit it. Leave it blank for 128K. |
 | **Display name** | — | e.g. `expert-pool`. |
 
-Registered with source `url`, engine `openai_compat`, and the endpoint (plus a reference to the Vault key, if you picked one) in the serving config. Also a proxy model, usable immediately.
+Registered with source `url`, engine `openai_compat`, and the endpoint (plus a reference to the Vault key, if you picked one) in the serving config. This is a proxy model too, so you can use it straight away.
 
 ### The key picker
 
@@ -84,28 +84,28 @@ On OpenRouter and URL models the API key is a dropdown of the keys in your proje
 
 - **Select a key** (OpenRouter) or **No key** (URL): none chosen.
 - Each Vault key by name, with the agent that uses it when there is one. Keys that belong to a single agent's own account aren't offered.
-- **+ New key…**: opens a name and value; **Save** adds the key to the Vault and selects it.
+- **+ New key…**: asks for a name and value. **Save** adds the key to the Vault and selects it.
 
-A reference to a key that was removed later shows as **(missing)** until you pick another. The server also refuses a deploy or save that names a key not in the Vault. The same picker is on the **Config** tab of a proxy model, as **API key**, next to **Context window**, which you can change there later.
+If a key is removed later, the reference shows as **(missing)** until you pick another. The server refuses a deploy or save that names a key that isn't in the Vault. The same picker appears on a proxy model's **Config** tab as **API key**, next to **Context window**, and you can change both there later.
 
 ## The model detail page
 
 ![A served model: its status, throughput and latency counters, deployment info, connected agents and model card](../../../../assets/screenshots/dev-models-detail.png)
 
-Deploying drops you on the model's detail page. The header shows the display name, a source badge, and a status pill: `Creating` (amber), `Serving` (green), `Stopped`, or `Error`; proxy models show a permanent `Proxy` pill. Next to the name, the pencil (**Rename**) edits it in place: press Enter or click away to save, Esc to cancel. Saving an empty name restores the old one. Renaming needs the editor role or higher: viewers can open **Rename**, but the save is refused. It changes only the display name. Action buttons live top-right: **Stop** / **Start** (or **Restart** after an error), **View job** (jumps to the serving job in the workload queue), and **Delete**. When a served model is up, a green **"Serving — ready to use"** banner offers to switch it on for an agent.
+After deploying, you land on the model's detail page. The header shows the display name, a source badge and a status pill: `Creating` (amber), `Serving` (green), `Stopped`, or `Error`. Proxy models always show a `Proxy` pill. The pencil next to the name (**Rename**) lets you edit it in place. Press Enter or click away to save, or Esc to cancel. Saving an empty name restores the old one. Renaming changes only the display name and needs the editor role or higher. Viewers can open **Rename**, but the save is refused. The action buttons sit top-right: **Stop** / **Start** (or **Restart** after an error), **View job** (jumps to the serving job in the workload queue) and **Delete**. Once a served model is up, a green **"Serving — ready to use"** banner offers to switch it on for an agent.
 
-Up to six tabs:
+The page has up to six tabs.
 
 ### Overview
 
 - **KPIs:** Throughput (tok/s), Avg Latency (ms), Queue Depth, Requests (24h), each with a sparkline.
-- **GPU Resources** (served models, while running): GPU-utilization and VRAM gauges, plus GPU type/count, VRAM used/total, tensor-parallel size, batch size. Shows "no GPU allocated" when stopped.
+- **GPU Resources** (served models, while running): GPU-utilization and VRAM gauges, plus GPU type/count, VRAM used/total, tensor-parallel size and batch size. Shows "no GPU allocated" when stopped.
 - **Deployment Info:** replicas (current / desired), engine, quantization, context window, namespace, uptime, error rate, last deploy, deployed-by.
 - **Connected Agents**, **Tokens (24h)** (input → output), and a **Model Card** (family, parameters, base, hub ref).
 
 ### Performance
 
-Period selector (**Last hour / Last 24h / Last 30d**) driving five KPIs — Tokens/sec, Avg Latency, Total Tokens, Requests, Success Rate — sparkline charts for throughput / latency / total tokens / requests, and a prompt-vs-completion token breakdown.
+A period selector (**Last hour / Last 24h / Last 30d**) controls five KPIs (Tokens/sec, Avg Latency, Total Tokens, Requests, Success Rate), sparkline charts for throughput / latency / total tokens / requests, and a breakdown of prompt versus completion tokens.
 
 ### Config
 
@@ -114,51 +114,51 @@ Period selector (**Last hour / Last 24h / Last 30d**) driving five KPIs — Toke
 The serving configuration. For **served** models it has three parts:
 
 - **Deployment configuration**
-  - **Compute** — pick a provider and instance offer (or a Modal GPU). `kubernetes` and `ssh` back-ends use pre-existing nodes and skip the offer picker.
-  - **Engine** — **vLLM** or **llama.cpp**. Modal serving is vLLM-only.
-- **Generation defaults** — presets (Default / Creative / Precise / Code) plus editable rows: temperature, topP, topK, maxTokens, repetitionPenalty, stopSequences.
-- **Serving parameters** — engine flags as key/value rows. vLLM seeds `max_model_len`, `tensor_parallel_size`, `gpu_memory_utilization`, `quantization`, `enforce_eager`, `attention_backend`, `reasoning_parser`, `tool_call_parser`; llama.cpp seeds `ctx_size`, `threads`, `reasoning_format`. You can add arbitrary parameters — each is passed to the serving command as `--kebab-cased-key`. On Modal, an extra card exposes snapshot mode (CPU+GPU / CPU / off), scale-to-zero window, startup timeout, and max concurrent requests per replica.
+  - **Compute**: pick a provider and instance offer (or a Modal GPU). `kubernetes` and `ssh` back-ends use pre-existing nodes and skip the offer picker.
+  - **Engine**: **vLLM** or **llama.cpp**. Modal serving is vLLM-only.
+- **Generation defaults**: presets (Default / Creative / Precise / Code) plus editable rows: temperature, topP, topK, maxTokens, repetitionPenalty, stopSequences.
+- **Serving parameters**: engine flags as key/value rows. vLLM starts with `max_model_len`, `tensor_parallel_size`, `gpu_memory_utilization`, `quantization`, `enforce_eager`, `attention_backend`, `reasoning_parser` and `tool_call_parser`. llama.cpp starts with `ctx_size`, `threads` and `reasoning_format`. You can add any parameter you like, and each is passed to the serving command as `--kebab-cased-key`. On Modal, an extra card exposes snapshot mode (CPU+GPU / CPU / off), the scale-to-zero window, the startup timeout, and max concurrent requests per replica.
 
-Start requires only **Engine** and **Compute**; quantization can stay unset. The yellow **"Required before serving"** note names the same two. Settings lock while the model is serving or starting: **Stop to edit**.
+To start, you only need **Engine** and **Compute**. Quantization can stay unset. The yellow **"Required before serving"** note names the same two. Settings are locked while the model is serving or starting: **Stop to edit**.
 
-**Proxy** models (OpenRouter / URL) have no compute or engine to configure — CONFIG only carries generation defaults and the endpoint/API-key serving fields, and it never locks.
+**Proxy** models (OpenRouter / URL) have no compute or engine to configure. CONFIG only has generation defaults and the endpoint/API-key serving fields, and it never locks.
 
 ### Conversations
 
-Sessions that used this model, filterable and searchable — useful for seeing the model against real production traffic.
+Sessions that used this model, which you can filter and search. It's a good way to see how the model handles real production traffic.
 
 ### Fine-tunes
 
-Served models only. Lists the fine-tuned models derived from this base — each row shows its training run, success rate, and status — with a **+ NEW FINE-TUNE** button to launch another training run from this base.
+Served models only. Lists the fine-tuned models built on this base, each with its training run, success rate and status. The **+ NEW FINE-TUNE** button launches another training run from this base.
 
 ### Playground
 
-Send prompts to the model right from the detail page. Proxy models work immediately; a served model has to be running first (otherwise you get a "start to test" prompt).
+Send prompts to the model right from the detail page. Proxy models work straight away. A served model has to be running first, or you'll see a "start to test" prompt.
 
 ## Starting a model
 
 ![The models list, filterable by source and status](../../../../assets/screenshots/dev-models-list.png)
 
-**Start** is disabled until CONFIG is complete — for served models that means an engine plus a GPU (or a `kubernetes`/`ssh`/llama.cpp setup where the GPU is resolved at schedule time). Then:
+**Start** stays disabled until CONFIG is complete. For served models, that means an engine plus a GPU (or a `kubernetes`/`ssh`/llama.cpp setup where the GPU is resolved at schedule time). Then:
 
 1. Click **Start** and confirm.
-2. The platform provisions compute on the selected backend — dstack (Kubernetes / cloud) or Modal.
-3. The model is downloaded, loaded, and exposed at an endpoint.
-4. Status moves `creating` → `serving`, usually 1–10 minutes (HF download + load can be slow, and it costs money while it runs).
+2. The platform provisions compute on the selected backend: dstack (Kubernetes / cloud) or Modal.
+3. The model is downloaded, loaded and exposed at an endpoint.
+4. The status moves from `creating` to `serving`, usually in 1–10 minutes. Downloading from HF and loading can be slow, and you pay while it runs.
 
-The endpoint then becomes available to your agents (via the agent's model selection) and to any skill that references it.
+The endpoint is then available to your agents (through each agent's model selection) and to any skill that references it.
 
 ## Stopping a model
 
-**Stop** drops the model's replicas to 0 and the endpoint stops responding. The model record is retained — **Start** again brings it back; cached model files mean it usually doesn't re-download.
+**Stop** drops the model's replicas to 0, and the endpoint stops responding. The model record is kept, so **Start** brings it back. Model files are cached, so it usually doesn't download again.
 
 ## Scaling replicas
 
-Studio has no replica control. The REST API stores a replica count: `POST /api/models/{id}/scale` with a `replicas` count (editor role or higher). It is refused (400) unless the model is serving, and it does not resize the running deployment: the new count takes effect the next time the model is stopped and started.
+Studio has no replica control. The REST API stores a replica count: `POST /api/models/{id}/scale` with a `replicas` count (editor role or higher). It's refused (400) unless the model is serving, and it doesn't resize the running deployment. The new count takes effect the next time the model is stopped and started.
 
 ## Connecting a model to an agent
 
-Open the agent → CONFIG → Model section and pick the model from the dropdown.
+Open the agent, go to CONFIG → Model, and pick the model from the dropdown.
 
 - New sessions use the new model.
 - In-progress sessions keep their old model (session-start freeze).
@@ -167,11 +167,11 @@ The **"Switch on for an agent →"** button on a serving model's banner takes yo
 
 ## Models for experts
 
-A served model can also back an **expert** — a skill (`type: expert`) the base LLM delegates to when a request matches its trigger. The expert runs its own mini agent loop on this model and hands the answer back, so you can drop an LLM that's specialised in one thing (a fine-tuned coder, a domain classifier) inside an ordinary agent. The expert references the model + its endpoint; it can't be activated until the model is actually serving. See [Skills & Experts](/develop/features/skills-and-experts/) for the expert setup.
+A served model can also power an **expert**: a skill (`type: expert`) that the base LLM hands work to when a request matches its trigger. The expert runs its own small agent loop on this model and passes the answer back. That way you can put an LLM that's specialised in one thing (a fine-tuned coder, a domain classifier) inside an ordinary agent. The expert references the model and its endpoint, and it can't be activated until the model is serving. See [Skills & Experts](/develop/features/skills-and-experts/) for the expert setup.
 
 ## BYO LLM
 
-If you run your own provider end-to-end (not Surogate-served models), enable **BYO LLM** in Settings → Billing. Your agents route LLM calls through your own provider and you pay them directly; Surogate charges only for platform usage. See [BYO LLM](/develop/features/byo-llm/).
+If you'd rather use your own provider for everything instead of Surogate-served models, enable **BYO LLM** in Settings → Billing. Your agents send LLM calls to your own provider and you pay them directly. Surogate charges only for platform usage. See [BYO LLM](/develop/features/byo-llm/).
 
 ## REST API
 
@@ -196,4 +196,4 @@ All routes are mounted at `/api/models`.
 
 ## What's next
 
-[Skills](/develop/features/skills-and-experts/) for how to reference a served or fine-tuned model from a skill. [Training](/develop/features/training/) for producing a fine-tuned model of your own.
+See [Skills](/develop/features/skills-and-experts/) to reference a served or fine-tuned model from a skill, and [Training](/develop/features/training/) to produce a fine-tuned model of your own.
