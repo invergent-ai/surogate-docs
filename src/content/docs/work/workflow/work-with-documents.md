@@ -9,7 +9,7 @@ This page walks through the common tasks. For what each part does in detail, see
 ## What you need
 
 - A chat in Studio's Work chat, the agent's own web app or [Surogate Desktop](/work/desktop/overview/).
-- The document editor on your platform. If an office file only offers a download, with *Preview not available. Download the file to open it.*, the editor is not available on this platform: ask your administrator.
+- The document editor on your platform. If an office file only offers a download, with the message *Preview not available. Download the file to open it.*, the editor isn't available on this platform. Ask your administrator.
 
 On Slack, Telegram, WhatsApp, Discord, Teams, a phone call or the website widget there is no document pane. The agent still makes and changes documents there, with scripts, and sends you the finished file (see [Files the agent builds with scripts](/work/tools/office-documents/#files-the-agent-builds-with-scripts)).
 
@@ -24,14 +24,14 @@ To bring in a document of your own, click **Upload files** on the **Files** tab,
 
 ## Ask the agent for a new document
 
-1. Say what you want, the kind of document and, if it matters, the file name and length:
+1. Say what you want: the kind of document and, if it matters, the file name and length. For example:
 
    > Draft a two-page project proposal in proposal.docx for moving our support team to a four-day week. The team is 12 people, the pilot starts on 2 March and runs for three months.
 
 2. The agent creates the file, and it opens beside the chat. It starts from a template of that kind (a report, a proposal, a budget, a pitch deck and so on) and fills one section, block of cells or slide at a time.
 3. When it is done, the agent says in one line what it did and what it drafted for you to check.
 
-Give the agent the facts: names, dates, figures. It does not make up specifics you did not give, so a section that needs them comes out shorter. A part you asked for but did not detail, such as the steps of a plan, it drafts as a proposal and tells you so. A new spreadsheet gets sample rows only when you gave no rows, and the agent says they are samples.
+Give the agent the facts: names, dates, figures. It does not make up specifics you did not give, so a section that needs them comes out shorter. If you ask for a part without detailing it, such as the steps of a plan, the agent drafts it as a proposal and tells you so. A new spreadsheet gets sample rows only when you gave no rows, and the agent says they are samples.
 
 ## Watch and steer the agent's edits
 
@@ -55,7 +55,7 @@ Your edits save as you work. If you are editing the very cells or slide the agen
 4. The agent posts *On it, I'll reply here when done.* in the thread, and your comment appears in the chat as your message.
 5. When it is done, the agent replies in the thread with the result and resolves the thread. If it cannot do it, it says why and leaves the thread open.
 
-You can mention the agent in a reply in an existing thread too. The agent is in the list only in a document you can edit, in a chat where it can edit documents live.
+You can mention the agent in a reply in an existing thread too. The agent appears in the list only when you can edit the document and you're in a chat where the agent can edit documents live.
 
 ## Review the agent's changes in Word
 
@@ -87,7 +87,7 @@ The file pane's header has three buttons:
 
 | You see | What to do |
 |---|---|
-| *Your latest changes could not be saved yet.* | Nothing at once: your edits are still in the editor, and the save is tried again. Keep the document open. If the notice stays, tell your administrator. |
+| *Your latest changes could not be saved yet.* | Nothing right away: your edits are still in the editor, and the save is tried again. Keep the document open. If the notice stays, tell your administrator. |
 | *Saving to your computer once it is back online.* | The file is on a computer that is offline. Start Surogate Desktop on it; the save lands when it is back. |
 | *Saving to your computer… If it asks, allow the save there.* | Allow the save in Surogate Desktop on that computer. |
 | *This document changed outside the editor. Your edits were saved to …* | The file changed some other way while it was open, for example in another app on your computer. Your edits are in the copy the notice names, beside the original, and the editor now shows the original as it is. Compare the two and keep what you need. |

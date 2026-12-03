@@ -2,9 +2,9 @@
 title: "CLI reference"
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/docs/reference/cli.md"
 sidebar:
-  order: 43
+  order: 91
 ---
-Surogate exposes a small CLI with subcommands for common workflows.
+Surogate has a small CLI, with one subcommand per workflow.
 
 ## Synopsis
 
@@ -18,7 +18,7 @@ If the YAML config file is missing, the CLI prints help and exits with a non-zer
 
 ### `sft`
 
-Supervised fine-tuning.
+Supervised fine-tuning. New to it? Start with [Quickstart: SFT](/engine/getting-started/quickstart-sft/).
 
 ```bash
 surogate sft examples/sft/qwen3/qwen3-lora-bf16.yaml
@@ -30,7 +30,7 @@ Options:
 
 ### `dpo`
 
-Offline Direct Preference Optimization on `{prompt, chosen, rejected}` pairs.
+Offline Direct Preference Optimization on `{prompt, chosen, rejected}` pairs. See [Quickstart: DPO](/engine/getting-started/quickstart-dpo/) and the [DPO settings](/engine/reference/config/#dpo-settings).
 
 ```bash
 surogate dpo path/to/config.yaml
@@ -42,8 +42,8 @@ Options:
 
 ### `grpo`
 
-GRPO RL training with the inference server and the trainer on **disjoint** GPU sets, communicating
-over the filesystem.
+GRPO RL training with the inference server and the trainer on separate (disjoint) GPU sets. They
+communicate over the filesystem. The [RL Training guide](/engine/guides/rl-training/#split-gpu-mode) explains the setup.
 
 ```bash
 surogate grpo --train examples/grpo/train.yaml --infer examples/grpo/infer.yaml --orch examples/grpo/orch.yaml \
@@ -65,19 +65,19 @@ Options:
 ### `grpo-colocate`
 
 Same three configs, but serving and training alternate on one GPU with a single
-resident copy of the base weights, shared between them.
+resident copy of the base weights, shared between them. See [Single-GPU GRPO](/engine/guides/rl-colocate/).
 
 ```bash
 surogate grpo-colocate --train examples/grpo/train.yaml --infer examples/grpo/infer.yaml --orch examples/grpo/orch.yaml
 ```
 
-Options: `--train`, `--infer`, `--orch` (all required). No GPU-assignment flags — the
-components share the visible GPU.
+Options: `--train`, `--infer`, `--orch` (all required). There are no GPU-assignment flags:
+the components share the visible GPU.
 
 ### `grpo-infer`
 
-Runs only the inference server. Use it for multi-node setups, or any case where each
-component should own its process. This is `surogate serve` with the LoRA hot-load admin routes the trainer broadcasts into.
+Runs only the inference server. Use it for multi-node setups, or whenever you want each
+component in its own process. This is `surogate serve` with the LoRA hot-load admin routes the trainer broadcasts into.
 
 ```bash
 CUDA_VISIBLE_DEVICES=0 surogate grpo-infer infer.yaml
@@ -85,7 +85,7 @@ CUDA_VISIBLE_DEVICES=0 surogate grpo-infer infer.yaml
 
 ### `grpo-orch`
 
-Runs only the orchestrator: samples rollouts against the environments, scores them, and
+Runs only the orchestrator. It samples rollouts against the environments, scores them and
 writes batches to the transport.
 
 ```bash
@@ -94,8 +94,8 @@ surogate grpo-orch orch.yaml
 
 ### `grpo-train`
 
-Runs only the trainer: consumes batches, applies GRPO updates, and broadcasts weights.
-Resumes from the latest checkpoint in `checkpoint_dir` automatically — see
+Runs only the trainer. It consumes batches, applies GRPO updates and broadcasts weights.
+It resumes from the latest checkpoint in `checkpoint_dir` automatically; see
 [GRPO (RL) Settings](/engine/reference/config/#grpo-rl-settings).
 
 ```bash
@@ -104,7 +104,7 @@ CUDA_VISIBLE_DEVICES=1 surogate grpo-train train.yaml
 
 ### `pt`
 
-Pretraining.
+Pretraining. See [Quickstart: Pretraining](/engine/getting-started/quickstart-pretraining/).
 
 ```bash
 surogate pt examples/pt/qwen3.yaml
@@ -159,7 +159,7 @@ Options:
 - `--k <int>`: sparsity level / neighbor count for the approximation (default `64`)
 - `--device <device>`: device for the approximation solve (e.g. `cuda`)
 - `--trust-remote-code`: pass `--trust-remote-code` to `mergekit-tokensurgeon`
-- `--restore <manifest>`: reverse mode — path to a `transplant_manifest.json`; transplants the distilled model (given via `--student`) back to the original student tokenizer
+- `--restore <manifest>`: reverse mode, path to a `transplant_manifest.json`; transplants the distilled model (given via `--student`) back to the original student tokenizer
 
 ### `merge`
 
@@ -188,8 +188,8 @@ targets keep their exact bytes.
 
 ### `quantize`
 
-Quantize a checkpoint into a GGUF the engine serves. A downloaded model already is a GGUF and
-needs nothing; this is for a model trained here, which has none. It runs after `merge`.
+Quantize a checkpoint into a GGUF the engine can serve. A downloaded GGUF model needs
+nothing; this command is for a model you trained here, which has no GGUF yet. Run it after `merge`. [Serving models](/engine/inference/serving-models/) shows how to serve the result.
 
 ```bash
 surogate quantize \
@@ -199,8 +199,8 @@ surogate quantize \
 ```
 
 The quantisation arithmetic is llama.cpp's, in two passes: the checkpoint becomes a BF16 GGUF,
-which is then quantised to the requested type. The intermediate is deleted unless kept, and it
-is two bytes a parameter, so the space beside `--output` is checked first.
+which is then quantised to the requested type. The intermediate is deleted unless you keep it. It
+takes two bytes per parameter, so the command first checks there is room beside `--output`.
 
 Options:
 
@@ -221,5 +221,6 @@ Options:
 
 ## See also
 
-- [Config reference](/engine/reference/config/)
+- [Config reference](/engine/reference/config/): every option the YAML configs above accept
+- [Python API](/engine/reference/python-api/): drive the trainer from Python instead
 - [Back to docs index](/engine/)

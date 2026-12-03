@@ -4,16 +4,16 @@ sidebar:
   label: Quickstart for builders
 ---
 
-This page takes a project with no case types to a first case that a person works and closes. You build a small loan request: a case starts with an applicant and an amount, one person reviews it, and the review approves or declines it. It takes about twenty minutes.
+In about twenty minutes you go from a project with no case types to a first case that a person works and closes. You build a small loan request: each case starts with an applicant and an amount, one person reviews it, and the review approves or declines it.
 
-The pictures were taken in a demo project, so some of them show more than your screen will. Your project starts with an empty **Case types** page.
+The pictures come from a demo project, so some show more than your screen will. Your project starts with an empty **Case types** page.
 
 You need:
 
-- a Surogate account that is an **Owner** of a project in Studio. An **Editor** can do every step but step 2; ask an owner to do that one.
-- a work email for the person who will work the case. It can be your own: staff accounts are separate from Surogate accounts.
+- a Surogate account that is an **Owner** of a project in Studio. An **Editor** can do every step except step 2, so ask an owner to do that one.
+- a work email for the person who will work the case. It can be your own, because staff accounts are separate from Surogate accounts.
 
-[The quickstart for the business app](/keel/quickstart-business/) is for the people who work cases: it shows the business app's pages in more detail.
+If you are one of the people who work cases, [the quickstart for the business app](/keel/quickstart-business/) walks you through the business app's pages in more detail.
 
 ## 1. Sign in to Keel Builder
 
@@ -29,7 +29,7 @@ See [Sign in to Keel Builder](/keel/builder/sign-in/) if the app says you are no
 
 ## 2. Invite someone to work the case
 
-Cases are worked in the business app, by the project's staff. Make the first staff member a supervisor.
+The project's staff work cases in the business app. Make your first staff member a supervisor, so they can invite the rest of the team later.
 
 1. Open **Queues** in the left rail.
 2. Under **Supervisors**, press **Invite a supervisor**.
@@ -37,13 +37,13 @@ Cases are worked in the business app, by the project's staff. Make the first sta
 
    ![The Invite a supervisor dialog with an email and a name filled in](../../../assets/screenshots/keel-builder-invite-supervisor.png)
 
-4. The dialog answers with how the person signs in. For a new password account it says **Send *name* this link to set their password** and shows a **Set-password link**. Copy the link, then press **Done**. The link works once.
+4. The dialog tells you how the person signs in. For a new password account it says **Send *name* this link to set their password** and shows a **Set-password link**. Copy the link, then press **Done**. The link works only once, so send it straight to the person.
 
-If the project signs in with Google or GitHub, the dialog shows a **Sign-in link** instead. The person signs in there with the email you entered.
+If the project signs in with Google or GitHub, you get a **Sign-in link** instead. The person opens it and signs in with the email you entered.
 
-If the email already has an account the project can use, the dialog says so, for example that the person was on the staff already and is now a supervisor, or that they can sign in with the account they have. They sign in with that account.
+If the email already has an account the project can use, the dialog says so. It might tell you the person was already on the staff and is now a supervisor, or that they can sign in with the account they have. Either way, they sign in with that account.
 
-Inviting needs the project's business sign-in. If the dialog says **This project has no organisation to invite people into. Ask an administrator.** or **Invitations cannot reach the runtime now; try again shortly.**, you cannot go on with this quickstart until that is fixed. See [why someone cannot be invited](/keel/reference/faq/#why-can-someone-not-be-invited).
+Inviting depends on the project's business sign-in. If the dialog says **This project has no organisation to invite people into. Ask an administrator.** or **Invitations cannot reach the runtime now; try again shortly.**, you can't finish this quickstart until that is fixed. See [why someone cannot be invited](/keel/reference/faq/#why-can-someone-not-be-invited).
 
 ## 3. Create the case type
 
@@ -54,7 +54,9 @@ Inviting needs the project's business sign-in. If the dialog says **This project
 
 ![The New case type dialog: name Loan request, key loan-request, number prefix LR, draft A new draft](../../../assets/screenshots/keel-builder-new-case-type.png)
 
-The designer opens on the new case type, in the new draft. The page header says **Not published yet**, and a chip beside the **Ask the designer agent**, **Dry run** and **Review and publish** buttons names the draft. The case type has one stage, **First stage**. Every change you make from now on is saved to the draft a moment after you make it: the line beside the chip says **Saving…**, then **Saved**.
+The designer opens on your new case type, in the new draft. The page header says **Not published yet**, and a chip beside the **Ask the designer agent**, **Dry run** and **Review and publish** buttons names the draft. The case type starts with one stage, **First stage**.
+
+From now on, every change saves to the draft a moment after you make it. You'll see **Saving…** beside the chip, then **Saved**.
 
 ![The designer for a new case type: one stage, First stage, with an Add step button](../../../assets/screenshots/keel-builder-new-draft-designer.png)
 
@@ -76,7 +78,7 @@ The designer opens on the new case type, in the new draft. The page header says 
 
    ![The Data tab with the three fields, and which start form asks for each](../../../assets/screenshots/keel-builder-data-fields.png)
 
-Required fields are what a case must start with: the business app's start form asks for them.
+A case can't start without its required fields, so the business app's start form asks for them.
 
 ## 5. Add the review step
 
@@ -118,17 +120,17 @@ Fill in the panel:
 
    ![The Outcomes tab with Approve closing the case as Approved and Decline closing it as Declined](../../../assets/screenshots/keel-builder-step-outcomes.png)
 
-Close the panel. The card shows who it is assigned to and where each outcome leads.
+Close the panel. The card now shows who the step is assigned to and where each outcome leads.
 
 ![The Workflow tab: stage Review with one person step, Approve closing as Approved and Decline closing as Declined](../../../assets/screenshots/keel-builder-workflow-loan-request.png)
 
 ## 6. Dry run
 
-Press **Dry run** in the page header. The panel says **Checking the draft…**, then **No problems. Every scenario passed.** This draft has no scenarios yet, so it says **0 scenarios played**.
+A dry run checks the draft before anyone depends on it. Press **Dry run** in the page header. The panel says **Checking the draft…**, then **No problems. Every scenario passed.** Your draft has no scenarios yet, so it also says **0 scenarios played**.
 
 ![The dry run result: No problems, 0 scenarios played, and a Run again button](../../../assets/screenshots/keel-builder-dry-run.png)
 
-If it lists problems instead, each one links to its place in the designer. Fix them and press **Run again**. See [Dry run and publish](/keel/builder/publish/).
+If it lists problems instead, each one links to the place in the designer that needs fixing. Fix them and press **Run again**. See [Dry run and publish](/keel/builder/publish/).
 
 ## 7. Publish
 
@@ -140,17 +142,17 @@ If it lists problems instead, each one links to its place in the designer. Fix t
 
    ![The Checks at the bottom of the Review and publish page: No problems](../../../assets/screenshots/keel-builder-review-checks.png)
 
-The page says **Published** with the draft's title. Press **Open the business app** to go to the project's Work page there, or copy the address from Keel Builder's **Settings** page.
+The page says **Published** with the draft's title. Press **Open the business app** to go to the project's Work page there. You can also copy the business app's address from Keel Builder's **Settings** page.
 
 ![The page after publishing: Published, the draft's title, and the buttons Open the business app and Back to case types](../../../assets/screenshots/keel-builder-published.png)
 
-The case type now has version 1. It shows on the **Case types** page, and people can start cases of it.
+Your case type now has version 1. It shows on the **Case types** page, and people can start cases of it.
 
 ![The Case types page with the new case type published as version 1](../../../assets/screenshots/keel-builder-case-types-two.png)
 
 ## 8. Start a case
 
-The person you invited does this part, in the business app. If they have not signed in yet, they open the set-password link, enter a **Password**, repeat it in **Repeat the password**, and press **Set password**. The app signs them in and opens **Work**.
+The person you invited does this part, in the business app. If they haven't signed in yet, they open the set-password link, enter a **Password**, type it again in **Repeat the password**, and press **Set password**. The app signs them in and opens **Work**.
 
 1. Open **Cases** and press **New case**.
 2. Pick **Loan request**. Fill in **Applicant** and **Amount**, then press **Start**.
@@ -161,7 +163,7 @@ The case opens. The breadcrumb shows its number, `LR-000001`, and the stage bar 
 
 ![The new case: the stage bar on Review, the card Your task, Review the request, with the choice Approve or Decline, and the case's data](../../../assets/screenshots/keel-business-loan-case-started.png)
 
-The step is also in the person's **Work** page, under **Needs me**, because the step is assigned to them.
+Because the step is assigned to them, it also shows on their **Work** page, under **Needs me**.
 
 ![The Work page of the person who was picked: Review the request in Needs me, with Open case on the right](../../../assets/screenshots/keel-business-work-needs-me.png)
 
@@ -179,7 +181,7 @@ The card goes away and the page says **This case is closed.**
 
 ![The closed case: This case is closed, and the review note in the case's data](../../../assets/screenshots/keel-business-loan-case-closed.png)
 
-Open **History** in the side panel to see the step, who did it and its outcome. The side panel's first tab, **Case agent**, is a chat with the project's case agent about the case.
+Open **History** in the side panel to see the step, who did it and its outcome. The side panel's first tab, **Case agent**, lets you chat with the project's case agent about this case.
 
 ![The History tab: You finished Review the request with the outcome Approve, and You started the case](../../../assets/screenshots/keel-business-loan-case-history.png)
 

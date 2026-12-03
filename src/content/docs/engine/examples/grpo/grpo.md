@@ -2,21 +2,23 @@
 title: "GRPO training"
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/docs/examples/grpo/grpo.md"
 sidebar:
-  order: 36
+  order: 84
 ---
-The maintained example trains Qwen3-0.6B with the local `markdown-table-qa` reward
-environment. The same configs support split GPUs or one shared GPU:
+The maintained example trains Qwen3-0.6B with reinforcement learning against the local
+`markdown-table-qa` reward environment. The same configs run on separate GPUs for
+inference and training, or on one shared GPU:
 
 ```bash
 surogate grpo --train examples/grpo/train.yaml --infer examples/grpo/infer.yaml \
   --orch examples/grpo/orch.yaml --infer-gpus 0 --trainer-gpus 1
 ```
 
-See [the GRPO example](/engine/examples/recipes/grpo/) for colocation,
-separate-process launches, evaluation, metrics and resume. Additional workflows
-cover [RULER judge rewards](/engine/examples/recipes/ruler/) and
+[The GRPO example](/engine/examples/recipes/grpo/) covers colocation,
+separate-process launches, evaluation, metrics and resume. Other workflows cover [RULER judge rewards](/engine/examples/recipes/ruler/) and
 [multi-turn on-policy distillation](/engine/examples/recipes/turnopd/).
 
-The [reverse-text SFT recipe](https://github.com/invergent-ai/surogate/blob/main/examples/sft/reverse-text-qwen3.yaml) is an
-independent demonstration of split prompt/completion columns and automatic adapter
-merging; it is not a prerequisite for this GRPO task.
+The [reverse-text SFT recipe](https://github.com/invergent-ai/surogate/blob/main/examples/sft/reverse-text-qwen3.yaml) is a
+separate demonstration of split prompt/completion columns and automatic adapter
+merging; you don't need it for this GRPO task.
+
+Next: [RL Training (GRPO)](/engine/guides/rl-training/) explains the three-part architecture and each launch mode.

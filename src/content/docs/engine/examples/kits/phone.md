@@ -2,7 +2,7 @@
 title: "Phone actions: requests to function calls"
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/docs/examples/kits/phone.md"
 sidebar:
-  order: 39
+  order: 87
 ---
 Qwen3.5-0.8B learns to turn a phone request ("turn on the flashlight and show me the
 library on the map") into the exact function calls a phone would run. 20 GRPO steps on
@@ -21,12 +21,12 @@ and the request and answers with tool calls.
 
 **Reward:** 1 when the ordered list of function names and the ordered list of
 arguments both equal the gold answer, else 0. This is the exact-match rule from
-Google's own notebook for this dataset. Nothing for a half-right answer.
+Google's own notebook for this dataset. A half-right answer scores nothing.
 
 ## Can the base model do it?
 
-Mostly. It picks the right tool 74.2% of the time with every argument right. Where it
-fails is the second half of a two-part request, and arguments it shortens or shifts.
+Mostly. 74.2% of the time it picks the right tool and gets every argument right. It
+fails on the second half of two-part requests, and on arguments it shortens or shifts.
 
 ## Run it
 
@@ -49,7 +49,7 @@ About 60 minutes to step 20 on one L40S. The run evaluates before step 0 and at 
 | After 40 steps (a longer run) | 83.8% |
 
 Greedy decoding, the same prompt and budget as training, one run. Training on to step
-40 did not help: keep step 20.
+40 did not help, so keep step 20.
 
 We checked the result outside the engine too. On the first 48 held-out requests,
 plain `transformers` + `peft` scores the base model 72.9% and the step-20 adapter
@@ -100,3 +100,5 @@ adapter loaded at runtime ([runtime adapters](/engine/inference/serving-models/)
 - Dates are relative to the date in the dataset's system prompt, as in the data.
 - Exact match is strict: an argument with an extra word counts as wrong.
 - One run, one seed. Expect a point or two of variance between runs.
+
+Next: compare the other [GRPO kits](/engine/examples/kits/), or read [RL Environments](/engine/guides/rl-environments/) to build a reward of your own.

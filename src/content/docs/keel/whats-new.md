@@ -5,27 +5,27 @@ sidebar:
   label: What's new
 ---
 
-What changed in Surogate Keel, newest first, with a link to the page that explains each change.
+Here is what changed in Surogate Keel, newest first. Each change links to the page that explains it.
 
 ## November 17, 2026: Surogate Keel 0.16.1
 
 ### Keel Builder inside Surogate Portal
 
-- **Build workflows from the portal.** When your organisation runs Surogate Portal, its console can open Keel Builder in its **Workflows** section, signed in with the portal and with the role the portal gives you. See [Signing in from a portal](/keel/builder/sign-in/#signing-in-from-a-portal) and the portal's [Workflows](/portal/console/workflows/).
-- **Clone a process.** **Clone** on a process's row makes a new process from an existing one, saved in a draft. See [Clone a process](/keel/builder/processes/#clone-a-process).
+- **Build workflows from the portal.** If your organisation runs Surogate Portal, its console can open Keel Builder in its **Workflows** section. The portal signs you in and gives you your role. See [Signing in from a portal](/keel/builder/sign-in/#signing-in-from-a-portal) and the portal's [Workflows](/portal/console/workflows/).
+- **Clone a process.** Press **Clone** on a process's row to start a new process from an existing one, saved in a draft. See [Clone a process](/keel/builder/processes/#clone-a-process).
 
 ## November 5, 2026: Surogate Keel 0.13.0
 
 ### A form designer
 
-Lay out a step's form in the builder's **Forms** tab: fields, panels, columns, tabs, text, and fields shown only on a condition, with a preview. The business app shows the form as you laid it out, and publishing refuses a form that cannot work. See [The Forms tab](/keel/builder/forms/).
+You can now lay out a step's form in the builder's **Forms** tab, with a live preview. Arrange fields in panels, columns and tabs, add text, and show some fields only when a condition holds. The business app shows the form exactly as you laid it out, and publishing refuses a form that cannot work. See [The Forms tab](/keel/builder/forms/).
 
 ## November 3, 2026: Surogate Keel 0.12.6
 
 Covers 0.12.4 to 0.12.6.
 
-- **Send a case file to another system.** A system step can send a file a field holds, as it is when the call goes out. See [Steps](/keel/builder/steps/).
-- **A document on the full screen**, from an open case.
+- **Send a case file to another system.** A system step can send the file a field holds, as it stands when the call goes out. See [Steps](/keel/builder/steps/).
+- **View a document full screen** from an open case.
 - **See agents at a glance.** Cards show when an agent is working an item and when it has raised its hand.
 
 ## November 2, 2026: Surogate Keel 0.12.0
@@ -34,18 +34,18 @@ Covers 0.12.4 to 0.12.6.
 
 - **Describe it.** Start a new process by describing it, and the [designer agent](/keel/builder/designer-agent/#processes) drafts the drawing. See [Describe it](/keel/builder/processes/#describe-it).
 - **Ask the designer on a process's page.** It reads, edits and checks the process in your draft. See [Asking the designer agent](/keel/builder/processes/#asking-the-designer-agent).
-- **Lay out the diagram** in one click, including files brought from another modeller. See [Laying out the diagram](/keel/builder/processes/#laying-out-the-diagram).
+- **Lay out the diagram** in one click, even for files brought from another modeller. See [Laying out the diagram](/keel/builder/processes/#laying-out-the-diagram).
 
 ### Documents from Surogate DMS
 
-Cases and processes show the DMS documents they hold, and people can add or remove one from the page. A connection can act as the person who did the step. See [DMS documents](/keel/business/open-process/#dms-documents), [The acting person](/keel/builder/connections/#the-acting-person) and the [mortgage pre-approval example](/keel/examples/mortgage-pre-approval/).
+Cases and processes show the DMS documents they hold, and people can add or remove documents from the page. A connection can also act as the person who did the step. See [DMS documents](/keel/business/open-process/#dms-documents), [The acting person](/keel/builder/connections/#the-acting-person) and the [mortgage pre-approval example](/keel/examples/mortgage-pre-approval/).
 
 ## November 1, 2026: Surogate Keel 0.11.0
 
 ### More of BPMN
 
 - **Do a task for each item**, all at once or one after another. See [Doing a task several times](/keel/processes/#doing-a-task-several-times).
-- **Event subprocesses**, started by a timer, a message or an error, interrupting or not, and **messages and signals** that processes send and wait for. See [When something goes wrong, or changes](/keel/processes/#when-something-goes-wrong-or-changes).
+- **Event subprocesses**, started by a timer, a message or an error, which either interrupt or don't. Plus **messages and signals** that processes send and wait for. See [When something goes wrong, or changes](/keel/processes/#when-something-goes-wrong-or-changes).
 - **Move running instances to the current version**, from an instance's page or the builder's Versions tab. See [Move to the current version](/keel/business/open-process/#move-to-the-current-version) and [Moving the instances of an older version](/keel/builder/processes/#moving-the-instances-of-an-older-version).
 
 ### Figures and an agent for processes
@@ -61,7 +61,7 @@ Cases and processes show the DMS documents they hold, and people can add or remo
 Keel now runs [BPMN processes](/keel/processes/) as well as case types.
 
 - **Draw a process** in the builder's modeller, or [bring a BPMN file](/keel/processes/#bring-a-bpmn-file-from-another-modeller) from another modeller, then check and publish it. See [Processes](/keel/builder/processes/).
-- **Tasks people work** land in Keel's queues, with goals and deadlines that escalate. Business rule tasks, inclusive gateways and call activities run too. See [What a process can do](/keel/processes/#what-a-process-can-do).
+- **Tasks for people** land in Keel's queues, with goals and deadlines that escalate. Business rule tasks, inclusive gateways and call activities run too. See [What a process can do](/keel/processes/#what-a-process-can-do).
 - **Agents work process tasks**, alone or drafting for a person, and a process can call another system. See [Calling other things](/keel/processes/#calling-other-things).
 - **Cases and processes start each other**, and each page links to the other.
 - **The business app's Processes page**: find, start, follow, retry and cancel instances. See [Processes](/keel/business/processes/) and [An open process](/keel/business/open-process/).
@@ -72,9 +72,9 @@ Covers 0.8.0 to 0.9.0.
 
 ### Reaching people
 
-- **Email notices**, batched per queue, and the invitation email. See [Your settings](/keel/business/settings/).
+- **Email notices**, batched per queue, plus the invitation email. See [Your settings](/keel/business/settings/).
 - **Delegate while away.** Set an absence and hand your items to a colleague until you are back. See [Delegate while away](/keel/business/work/#delegate-while-away).
-- **Follow cases and see Updates**, and mention staff in a case. See [Updates](/keel/business/work/#updates).
+- **Follow cases and see Updates**, and mention colleagues in a case. See [Updates](/keel/business/work/#updates).
 
 ### Building
 
@@ -86,16 +86,16 @@ Covers 0.8.0 to 0.9.0.
 
 Covers 0.3.0 to 0.7.2.
 
-- **The Agents page.** How each agent did over a period, its sessions and **Export for audit**. See [The Agents page](/keel/builder/agents/).
+- **The Agents page.** See how each agent did over a period, read its sessions, and use **Export for audit**. See [The Agents page](/keel/builder/agents/).
 - **Why agents raise their hands.** Reasons are grouped on **Hands raised**, and **Propose a rule** has the designer agent draft a rule that answers the question. See [Hands raised](/keel/builder/agents/#hands-raised).
-- **The Knowledge page**: what each knowledge base is used for, and where the policy is silent, with draft policy text. See [Knowledge](/keel/builder/knowledge/).
+- **The Knowledge page**: what each knowledge base is used for, and where the policy is silent, with suggested policy text. See [Knowledge](/keel/builder/knowledge/).
 - **The Overview for supervisors**: figures, where cases wait and what needs attention. See [The Overview](/keel/business/overview/).
 
 ## October 25, 2026: Surogate Keel 0.2.1
 
 ### Keel Builder and the business app
 
-[Surogate Keel](/keel/) runs business processes as cases: builders define case types of stages, steps, decisions and rules, and people and agents work cases of them.
+[Surogate Keel](/keel/) runs business processes as cases. Builders define case types made of stages, steps, decisions and rules, and people and agents work the cases.
 
 - **Keel Builder**, for builders: [case types and drafts](/keel/builder/case-types/), [dry runs and publishing](/keel/builder/publish/), [moving running cases](/keel/builder/versions/) to a new version, [rules and calendars](/keel/builder/rules/) and [queues](/keel/builder/queues/).
 - **Keel**, the business app, for staff and supervisors: [the Work page](/keel/business/work/), [cases](/keel/business/cases/), [working with agents](/keel/business/agents/), [Watch](/keel/business/watch/) and [the Team page](/keel/business/supervisors/).

@@ -2,7 +2,7 @@
 title: "Basic tensor annotation"
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/docs/about/dsl.md"
 sidebar:
-  order: 47
+  order: 95
 ---
 ---
 title: "DSL Language"
@@ -30,7 +30,7 @@ title: "DSL Language"
 
 ### 1.1 Purpose
 
-The Module DSL is a Python decorator-based domain-specific language for defining neural network architectures with explicit computation graphs. It compiles to a JSON IR that targets Surogate's high-performance C++/CUDA execution engine.
+The Module DSL lets you define neural network architectures in Python, with decorators and explicit computation graphs. It compiles to a JSON IR that Surogate's C++/CUDA execution engine runs. For where it sits in the engine, see [How Surogate Works](/engine/about/how-it-works/).
 
 ### 1.2 Design Goals
 
@@ -328,7 +328,7 @@ class LlamaAttention:
 
 ## 5. Block Definitions
 
-Blocks are modules representing transformer layers with activation slot declarations.
+Blocks are modules that represent transformer layers and declare their activation slots.
 
 ### 5.1 Block Structure
 
@@ -530,7 +530,7 @@ class Qwen3Model:
 
 ## 7. Primitive Definitions
 
-Primitives wrap CUDA kernels with type-safe signatures.
+Primitives wrap CUDA kernels in type-safe signatures.
 
 ### 7.1 Basic Primitive
 
@@ -588,7 +588,7 @@ The DSL provides registered `@primitive` operations:
 
 ## 8. Graph Builder API
 
-The `graph()` context manager provides a fluent API for building computation graphs.
+The `graph()` context manager gives you a fluent API for building computation graphs.
 
 ### 8.1 Basic Usage
 
@@ -921,7 +921,7 @@ experts_gate_up = stack_experts(
 
 ## 10. Activation Slots
 
-Activation slots pre-declare tensor buffers for forward/backward passes, eliminating hardcoded tensor-to-slot mappings in the C++ runtime.
+Activation slots declare the tensor buffers for the forward and backward passes up front, so the C++ runtime needs no hardcoded tensor-to-slot mappings.
 
 ### 10.1 Activation Class
 
@@ -1275,3 +1275,5 @@ surogate/dsl/
 └── models/              # @model definitions (Qwen3Model, LlamaModel, etc.)
 ```
 
+
+Next: [Automatic Differentiation](/engine/about/automatic-differentiation/) explains how backward graphs are derived from these forward graphs.

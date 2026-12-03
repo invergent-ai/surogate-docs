@@ -3,7 +3,7 @@ title: Personalization
 description: Segments in segments/<id>.yaml, sites that remember pages, and a placement's audience, as the site's configuration writes them.
 ---
 
-What these do is on [Personalization](/portal/sites/personalization/).
+This page shows how the site's configuration writes segments, page history and audiences. For what each one does, read [Personalization](/portal/sites/personalization/).
 
 ## A segment's file
 
@@ -16,14 +16,14 @@ rules:
   - field: { key: city, is: equals, value: Cluj }
 ```
 
-- `match` is `all` (when left out) or `any`; `rules` 1 to 20, each one key:
+- `match` is `all` (the default) or `any`. `rules` holds 1 to 20 rules, each with one key:
   - `signedIn: true | false`
-  - `group: <name>`, `role: administrator`, `organization: <A/B>` (members of A/B and of everything under it)
-  - `field: { key, is, value }`: `is` is `equals`, `not`, `contains` (text, email, phone), `above`, `below` (number, date), `set`, `unset` (no `value`); `value` is of the field's type (`YYYY-MM-DD` for dates)
-  - `visited: { site, path, views, days }`: the page `path` of `site`, or any page under it, visited at least `views` times (1 to 1000, 1 when left out) in the last `days` (1 to 395, 30 when left out)
+  - `group: <name>`, `role: administrator`, `organization: <A/B>` (members of A/B and of every unit under it)
+  - `field: { key, is, value }`: `is` is `equals`, `not`, `contains` (for text, email and phone), `above`, `below` (for number and date), `set` or `unset` (these take no `value`). `value` has the field's type, with `YYYY-MM-DD` for dates.
+  - `visited: { site, path, views, days }`: the person visited the page `path` of `site`, or any page under it, at least `views` times (1 to 1000, default 1) in the last `days` days (1 to 395, default 30).
   - `language: ro | en`
   - `device: mobile | tablet | desktop`
-- At most 100 segments. A field rule names a field of `users/fields.yaml`.
+- You can have at most 100 segments. A field rule names a field from `users/fields.yaml`.
 
 ## A site that remembers pages
 
@@ -32,7 +32,7 @@ rules:
 personalization: { history: true }
 ```
 
-A `visited` rule names a site with `history: true` and one of its pages' paths.
+A `visited` rule must name a site with `history: true`, and the path of one of that site's pages.
 
 ## Recommended pages
 
@@ -45,7 +45,7 @@ A `visited` rule names a site with `history: true` and one of its pages' paths.
     title: { ro: Pentru tine, en: For you }    # Recommended for you when left out
 ```
 
-Only on a site with `personalization: { history: true }`; otherwise `recommendations_preference` with reason `history_off`. Other reasons: `unknown_key`, `limit`, `title`.
+The widget works only on a site with `personalization: { history: true }`. Anywhere else, loading fails with `recommendations_preference` and the reason `history_off`. The other reasons are `unknown_key`, `limit` and `title`.
 
 ## A placement's audience
 
@@ -64,10 +64,10 @@ regions:
       blocks: [...]
 ```
 
-- `segments`: 1 to 10 segment ids; `except: true` shows the placement to viewers in none of them.
-- Pages and page templates only. A group's audience and its blocks' own both apply.
+- `segments`: 1 to 10 segment ids. With `except: true`, the placement shows only to viewers who are in none of them.
+- Audiences work on pages and page templates only. When a group has an audience and its blocks have their own, both apply.
 
 ## Load checks
 
-- A segment's problems are `segment` with a reason: `name`, `match`, `rules`, `rule`, `unknown_field`, `visited_site` (no such site), `visited_history_off` (the site does not remember pages), `visited_page` (no such page on it).
-- A placement naming a segment that does not exist: `unknown_segment`. More than 100 segments: `too_many_segments`.
+- A problem in a segment is reported as `segment` with a reason: `name`, `match`, `rules`, `rule`, `unknown_field`, `visited_site` (no such site), `visited_history_off` (the site doesn't remember pages) or `visited_page` (no such page on that site).
+- A placement that names a segment that doesn't exist gives `unknown_segment`. More than 100 segments gives `too_many_segments`.

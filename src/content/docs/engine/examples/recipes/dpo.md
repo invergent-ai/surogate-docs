@@ -6,21 +6,22 @@ sidebar:
 ---
 
 <!-- From examples/dpo/README.md in the engine repo; configs and scripts it names are linked on GitHub. -->
-[qwen3.yaml](https://github.com/invergent-ai/surogate/blob/main/examples/dpo/qwen3.yaml) teaches Qwen3-0.6B to prefer corrected grammar using the
-eight local [pairs](https://github.com/invergent-ai/surogate/blob/main/examples/dpo/pairs.jsonl). These rows demonstrate the format and are too
-small for a production fine-tune.
+DPO trains a model to prefer one answer over another from pairs of examples.
+[qwen3.yaml](https://github.com/invergent-ai/surogate/blob/main/examples/dpo/qwen3.yaml) teaches Qwen3-0.6B to prefer corrected grammar from the
+eight local [pairs](https://github.com/invergent-ai/surogate/blob/main/examples/dpo/pairs.jsonl). These rows show the format; they are far too few
+for a production fine-tune.
 
 ```bash
 surogate dpo examples/dpo/qwen3.yaml
 ```
 
 The reference is the frozen starting policy, evaluated inline. Only the adapter
-is trained; adapter weights and gradients use FP32 to preserve the small preference
-signal. Each pair occupies two rows, so `per_device_train_batch_size` must be even.
-`span_mask: true` restricts the loss to differing token spans in these minimal pairs.
-DPO performs its own pair packing; generic SFT packing is disabled.
+trains, and its weights and gradients use FP32 so the small preference signal isn't
+lost. Each pair takes two rows, so `per_device_train_batch_size` must be even.
+`span_mask: true` limits the loss to the token spans that differ in these minimal
+pairs. DPO packs pairs itself, so generic SFT packing is disabled.
 
-To try **reference-free preference training**, copy this config, choose a different
+To try reference-free preference training, copy this config, choose a different
 output directory and replace its `loss` block with:
 
 ```yaml
@@ -33,16 +34,18 @@ loss:
   span_mask: false
 ```
 
-This skips the reference forward and optimizes a length-normalized likelihood gap.
-`target_margin` requires `reference_free: true`. Length normalization is useful
-when your real chosen/rejected answers differ substantially in length.
+This skips the reference forward pass and optimizes a length-normalized likelihood
+gap. `target_margin` requires `reference_free: true`. Length normalization helps
+when your real chosen and rejected answers differ a lot in length.
 
 Data can come from JSONL, JSON, CSV, parquet or a Hugging Face dataset. Map custom
-columns using `prompt_field`, `chosen_field`, `rejected_field`, and optionally
-`enable_thinking_field`. A prompt may be text or chat messages. Replace the tiny
-fixture with real preferences before extending the run.
+columns with `prompt_field`, `chosen_field`, `rejected_field`, and optionally
+`enable_thinking_field` (see the [preference format](/engine/guides/datasets/)).
+A prompt may be text or chat messages. Replace the tiny fixture with real preferences
+before you run longer.
 
-DPO saves periodic `step_XXXXXXXX` checkpoints and a `final_adapter` directory:
+DPO saves periodic `step_XXXXXXXX` checkpoints and a `final_adapter` directory. To
+merge the adapter and serve the result:
 
 ```bash
 surogate merge --base-model Qwen/Qwen3-0.6B \
@@ -50,4 +53,4 @@ surogate merge --base-model Qwen/Qwen3-0.6B \
 surogate serve ./outputs/dpo/merged
 ```
 
-For more details, see [DPO](/engine/getting-started/quickstart-dpo/).
+Next: the [DPO quickstart](/engine/getting-started/quickstart-dpo/) walks through a run step by step and explains the loss options.

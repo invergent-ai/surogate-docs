@@ -4,7 +4,7 @@ sidebar:
   label: Glossary
 ---
 
-Every Keel term in one place. [Concepts](/keel/concepts/) explains how they fit together.
+Every Keel term in one place, each in a line or two. For how they fit together, read [Concepts](/keel/concepts/).
 
 | Term | Definition |
 |---|---|
@@ -19,14 +19,14 @@ Every Keel term in one place. [Concepts](/keel/concepts/) explains how they fit 
 | **Calendar** | A project's working days, working hours, holidays and time zone. A case type can use one. |
 | **Case** | One running instance of a case type version, with its data, files and history. |
 | **Case agent** | The project's helper that answers a person's questions about one case or one process instance, and fills in their form when they ask. It never submits. |
-| **Case event** | A named signal another system sends to a case. A wait for it moves on; otherwise the case type's event of that name fires. |
+| **Case event** | A named signal another system sends to a case. If the case is waiting for it, the wait moves on. Otherwise the case type's event of that name fires. |
 | **Case number** | The case type's number prefix and a count, such as `LR-000001`. |
-| **Case type** | The definition of one kind of case: its fields, stages, flows, forms and settings. Versioned. |
+| **Case type** | The definition of one kind of case, such as a loan request: its fields, stages, flows, forms and settings. Each publish gives it a new version. |
 | **Check** | A condition a step's result must meet, with the message people see when it does not. |
-| **Claim** | Taking an unclaimed item from one of your queues, so it is yours. |
+| **Claim** | Taking an unclaimed item from one of your queues, so it becomes yours. |
 | **Condition** | An expression in CEL over the case's fields, used by checks, decisions, rules, waits and optional actions. |
 | **Connection** | Another system a case type's system steps call: its base URL, authentication and credential. |
-| **Credential** | The secret a connection sends. Set on the published connection, never shown again. |
+| **Credential** | The secret a connection sends. You set it on the published connection, and it is never shown again. |
 | **Decision** | A node that picks a branch from conditions over the case's data. |
 | **Delegate** | Handing an item you hold to someone else on the staff, or to an agent. |
 | **Designer agent** | The project's helper that drafts case types and processes with a builder in Keel Builder, in the open draft. It never publishes. |
@@ -36,7 +36,7 @@ Every Keel term in one place. [Concepts](/keel/concepts/) explains how they fit 
 | **Escalation** | An item that opens in a queue when a service level's deadline passes. The step stays with whoever works it. |
 | **Field** | One piece of a case's data, with a name, a label and a type. |
 | **Flow** | The nodes of a stage and how its outcomes connect them. |
-| **Form** | What a person fills to start a case or complete a step, made from fields and laid out on the Forms tab. |
+| **Form** | What a person fills in to start a case or complete a step, made from fields and laid out on the Forms tab. |
 | **Get next** | The button that gives you the first item of Needs me, or else the next unclaimed item of your queues. |
 | **Helper** | One of the two agents Keel sets up for each project: the case agent and the designer agent. A helper never works a step or a work item. |
 | **Instance** | One run of a BPMN process version, numbered `P-000001` and up in its project. It runs on the version it started on until it is moved to the process's current version. |
@@ -73,7 +73,7 @@ Every Keel term in one place. [Concepts](/keel/concepts/) explains how they fit 
 | **Staff** | The people of a project who sign in to the business app. |
 | **Stage** | A phase of a case. A case is always in one stage. |
 | **Step** | Work in a stage, done by its performer, which ends with an outcome. |
-| **Stuck timer** | A process instance's timer whose firing failed. It is never fired again; the instance shows why, and a supervisor cancels the instance. |
+| **Stuck timer** | A process instance's timer whose firing failed. Keel never fires it again. The instance shows why, and a supervisor cancels the instance. |
 | **Supervisor** | Staff who also run the Team page, read the Overview and move cases by hand. |
 | **Version** | One published state of a case type. A case stays on the version it started on unless it is moved. |
 | **Vote** | A step decided when enough members of a queue choose the same outcome. |

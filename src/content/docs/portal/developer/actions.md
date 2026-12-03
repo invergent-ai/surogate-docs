@@ -3,19 +3,20 @@ title: Actions
 description: The keys of an action list, its expressions, and each type of action with what it takes.
 ---
 
-The configuration behind [Actions](/portal/sites/actions/). That page covers what people see when a form's actions run, and what an action does, can reach and cannot.
+This is the configuration behind [Actions](/portal/sites/actions/). That page covers what people see when a form's actions run, and what an action can and can't do or reach.
 
 ## An action list
 
-An action list is written under a form's `actions`; a flow, a job and an endpoint have lists of their own. Every action has a `type`, and may also have:
-- `description`: a note for whoever reads the file;
-- `condition`: an expression that must be true for the action to run;
-- `onSuccess`: actions run after it succeeds;
-- `onError`: actions run when it fails; the list then goes on;
-- `then: stop`: the run ends after this action; `then: continue` lets a `message` or `redirect` go on;
+You write an action list under a form's `actions`. Flows, jobs and endpoints each have lists of their own. Every action has a `type`, and can also have:
+
+- `description`: a note for whoever reads the file.
+- `condition`: an expression that must be true for the action to run.
+- `onSuccess`: actions to run after it succeeds.
+- `onError`: actions to run when it fails. The list then carries on.
+- `then: stop`: end the run after this action. `then: continue` lets the run carry on after a `message` or `redirect`.
 - `errorMessage`: what the person is told if the run fails at this action, in each language.
 
-A form's actions sit in its file, `forms/<id>.yaml`, under `actions`, in the list for the moment they run (`submitted`, once the form is sent and kept):
+A form's actions go in its file, `forms/<id>.yaml`, under `actions`, in the list named after the moment they run. `submitted` runs once the form has been sent and saved:
 
 ```yaml
 actions:
@@ -32,13 +33,13 @@ actions:
         en: "Request {{ vars.reference }} was received."
 ```
 
-- `set` works out `reference` from the year and the form's `county` field, and keeps it in `vars`.
-- `log` writes a line in the run's log.
-- `message` tells the person the request was received, with the reference put in, in each language, and ends the run.
+- `set` builds `reference` from the year and the form's `county` field, and keeps it in `vars`.
+- `log` writes a line to the run's log.
+- `message` tells the person, in their language, that the request was received, including the reference. It also ends the run.
 
 ## Expressions
 
-Values are worked out with [CEL](https://cel.dev), the expression language Keel uses too. An expression can read:
+Values are calculated with [CEL](https://cel.dev), the same expression language Keel uses. An expression can read:
 
 | Name | What it holds |
 |---|---|
@@ -50,11 +51,11 @@ Values are worked out with [CEL](https://cel.dev), the expression language Keel 
 | `vars` | The values earlier actions set |
 | `values` | The portal's [named values](/portal/sites/values/), as `values.<name>` |
 
-Whole numbers are integers, the others decimals; the two mix in arithmetic, so `form.price * 1.19` works whatever was typed. Reading a field that was not sent is an error; check it first with `has(form.phone)`. A name that is not in the table above is refused when the file is saved. Beside CEL's own functions there are `replace(text, a, b)`, `urlEncode(text)`, `slice(list or text, from, to)`, `sort(list)`, `round`, `floor` and `ceil`.
+Whole numbers are integers and everything else is a decimal. You can mix the two in arithmetic, so `form.price * 1.19` works whatever the person typed. Reading a field that wasn't sent is an error, so check it first with `has(form.phone)`. Any name not in the table above is refused when the file is saved. On top of CEL's own functions, you also get `replace(text, a, b)`, `urlEncode(text)`, `slice(list or text, from, to)`, `sort(list)`, `round`, `floor` and `ceil`.
 
 ## The actions
 
-Extensions add more: the [script and program actions](/portal/developer/executor/), the [portal administration actions](/portal/developer/portal-actions/), the [document actions](/portal/developer/document-actions/) make and read PDF, Word, Excel and CSV files and barcode images, and the [file management actions](/portal/developer/file-management/) copy, move and rename files and make and unpack ZIP archives.
+Extensions add more. There are [script and program actions](/portal/developer/executor/) and [portal administration actions](/portal/developer/portal-actions/). The [document actions](/portal/developer/document-actions/) make and read PDF, Word, Excel and CSV files and barcode images. The [file management actions](/portal/developer/file-management/) copy, move and rename files, and make and unpack ZIP archives.
 
 | Type | What it does | Takes |
 |---|---|---|
@@ -89,19 +90,19 @@ Extensions add more: the [script and program actions](/portal/developer/executor
 | `writeFile` | Writes a file | `folder`, `name`, `content`, `encoding` (`text`, `base64`, or `dataUrl` to [save a signature](/portal/sites/form-fields/#save-a-signature-as-a-file)) |
 | `deleteFile` | Deletes a file | `folder`, `name` |
 
-A `redirect` goes to a page of the same site, or to another https site the form names under `redirects`.
+A `redirect` can go to a page on the same site, or to another https site that the form lists under `redirects`.
 
 ## Ask an agent
 
 `askAgent` asks one of the agents in `agents.yaml` (an agent with its key) and keeps the answer. To ask from a job, see [Ask an agent from a job](#ask-an-agent-from-a-job).
 
-- `task`: `chat` (when left out) answers the prompt; `summary` summarizes it; `article` writes a knowledge-base article from it, with a title and sections. The answer comes in the prompt's language.
-- `prompt`: an expression giving the words, up to 50,000 characters.
+- `task`: `chat` (the default) answers the prompt, `summary` summarizes it, and `article` turns it into a knowledge-base article with a title and sections. The answer comes back in the prompt's language.
+- `prompt`: an expression that gives the text, up to 50,000 characters.
 - `into`: where the answer is kept, as `{ text }`.
 
 ## Ask an agent from a job
 
-In a job (`jobs/<id>.yaml`):
+Here it is in a job (`jobs/<id>.yaml`):
 
 ```yaml
 trigger:
@@ -122,15 +123,15 @@ actions:
     values: { summary: vars.summary.text }
 ```
 
-- `agent`: an agent `agents.yaml` names.
-- `task`, `prompt` and `into` are described under [Ask an agent](#ask-an-agent).
+- `agent`: an agent named in `agents.yaml`.
+- `task`, `prompt` and `into` work as described under [Ask an agent](#ask-an-agent).
 - `updateRecord` writes the answer into the request's `summary` field.
 
 ## Write a file
 
-The file actions work on a folder of the portal's files, one written in `content/folders/`.
+The file actions work on one of the portal's folders, defined in `content/folders/`.
 
-In an action list, here a form's:
+Here's one in a form's action list:
 
 ```yaml
 - type: writeFile
@@ -139,9 +140,9 @@ In an action list, here a form's:
   content: '"From " + form.name + ": " + form.message'
 ```
 
-- `folder`: a folder of the portal's files, one written in `content/folders/`.
-- `name`: an expression giving the file's name, such as `request-<the submission's id>.txt`.
-- `content`: an expression giving the text written.
+- `folder`: one of the portal's folders, defined in `content/folders/`.
+- `name`: an expression that gives the file's name, such as `request-<the submission's id>.txt`.
+- `content`: an expression that gives the text to write.
 
 ## Records
 
@@ -155,11 +156,11 @@ These actions work on the records of a [data model](/portal/sites/data-models/):
 | `getRecord` | Reads one record | `model`, `id`, `into` |
 | `findRecords` | Finds records by filterable fields | `model`, `where` (field: expression), `sort`, `limit` (at most 100), `into` |
 
-A flow's test uses its own records: `records: { <model>: [ { ... } ] }`.
+A flow's test brings its own records: `records: { <model>: [ { ... } ] }`.
 
 ## UI actions
 
-A form's actions can tell the page what to do once everything else is done. These do not end the run, and at most 10 count:
+A form's actions can tell the page what to do once everything else has finished. These don't end the run, and at most 10 of them count:
 
 | Type | What the page does | Takes |
 |---|---|---|
@@ -169,20 +170,20 @@ A form's actions can tell the page what to do once everything else is done. Thes
 | `closeFormPopup` | Closes the [pop-up window](/portal/developer/layouts/#a-pop-up-window) of the form that ran it | `reload`: `none` (the default), `page` or `listing` |
 | `closePopup` | Closes the pop-up window the form is in | `popup`: the id of a pop-up window block, none for the window the form is in; `reload` as above |
 
-A close action closes its window once the run ends. `reload` then reloads nothing (`none`), the page (`page`), or the listings on the page (`listing`: they ask their rows again, with no page load).
+A close action closes its window once the run ends. `reload` then reloads nothing (`none`), the whole page (`page`), or just the listings on the page (`listing`, which fetch their rows again without reloading the page).
 
-- The form tells the page which window it is in when it is sent: `popup: "window:<id>"` for a form in a pop-up window block, and `popup: "form:<id>"` for a form in a window of its own (opened by its own button, or by a listing's Add or Edit). A form sent from anywhere else has none.
-- In a form that is in no such window, both actions do nothing, say so in the run's log, and leave the page's answer without them. `closePopup` with a `popup` that is not the window the form is in closes nothing.
-- A `popup` that no page of a site that offers the form has as a pop-up window block is refused (`unknown_popup`).
-- Like the other UI actions, they do not end the run, count among the 10, and are refused in flows. A `redirect` wins over them.
+- When the form is sent, it tells the page which window it's in: `popup: "window:<id>"` for a form in a pop-up window block, and `popup: "form:<id>"` for a form in its own window (opened by its own button, or by a listing's Add or Edit). A form sent from anywhere else sends neither.
+- If the form isn't in one of these windows, both actions do nothing. They note this in the run's log and are left out of the page's answer. `closePopup` with a `popup` that isn't the form's own window closes nothing.
+- A `popup` is refused (`unknown_popup`) if no page on any site offering the form has a pop-up window block with that id.
+- Like the other UI actions, these don't end the run, count toward the 10, and are refused in flows. A `redirect` takes priority over them.
 
 ## When something fails
 
-Inside `onError`, `vars.error.message` says what went wrong.
+Inside `onError`, `vars.error.message` tells you what went wrong.
 
 ## An app's action
 
-In a form, flow, job or endpoint:
+You can call an app's action from a form, flow, job or endpoint:
 
 ```yaml
 - type: appAction
@@ -197,5 +198,5 @@ In a form, flow, job or endpoint:
 
 - `app` and `action`: the approved app and the action its manifest declares.
 - `inputs`, `connector` and `into` are described under [App actions](/portal/sites/actions/#app-actions).
-- `connector` names a connector of the app's type, when the action needs one: an administrator sets its credentials under **Connectors**.
-- `vars.sent` holds the action's outputs.
+- `connector` names a connector of the app's type, if the action needs one. An administrator sets its credentials under **Connectors**.
+- Afterwards, `vars.sent` holds the action's outputs.

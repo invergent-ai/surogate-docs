@@ -2,13 +2,16 @@
 title: "Qwen3 LoRA"
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/docs/examples/sft/qwen3-lora.md"
 sidebar:
-  order: 33
+  order: 81
 ---
 ```bash
 surogate sft examples/sft/qwen3/qwen3-lora-bf16.yaml
 ```
 
 The [maintained config](https://github.com/invergent-ai/surogate/blob/main/examples/sft/qwen3/qwen3-lora-bf16.yaml) trains a
-rank-16 BF16-compute LoRA adapter on Romanian math instructions. See the
-[training examples](/engine/examples/recipes/training/) for full fine-tuning,
+rank-16 LoRA adapter with BF16 compute on Romanian math instructions.
+[Configuration](/engine/guides/configuration/) walks through this file key by key.
+The [training examples](/engine/examples/recipes/training/) cover full fine-tuning,
 adapter continuation, checkpoint resume, multi-GPU execution and monitoring.
+
+Next: [Qwen3 QLoRA](/engine/examples/sft/qwen3-qlora/) trains the same model with a quantized base to save memory.

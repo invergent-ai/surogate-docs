@@ -3,15 +3,15 @@ title: Wikis and knowledge bases
 description: Give a site a wiki its people write together, or a knowledge base its editors keep, with each article's history and a search.
 ---
 
-The portal's wiki widget is a wiki: articles linked to one another by name, each with its history. As a knowledge base, the site's editors keep its articles in a tree, and readers say whether an article helped them.
+A wiki gives your site articles that link to one another by name, each with its own history. Set it up as a knowledge base instead, and the site's editors keep the articles in a tree while readers say whether each one helped.
 
 ## What people see
 
-The wiki opens on its first article. Above every article are the ways around the wiki: **Front page**, **All articles**, **Recent changes**, **New article** and a search box. Below the text are who changed it last, its **History** and, for those who write, **Edit**:
+The wiki opens on its first article. Above every article you'll find the ways around the wiki: **Front page**, **All articles**, **Recent changes**, **New article** and a search box. Below the text you see who changed it last, its **History** and, if you can write, **Edit**:
 
 ![A wiki's front page: Front page, All articles, Recent changes, New article and Search the wiki above the article "Welcome to the town wiki", with links to two articles, the articles below it, and who last changed it, with History and Edit.](../../../../assets/screenshots/portal-wiki-front.png)
 
-An article that sits under another shows a link to the article above, and its text in the wiki's small markup:
+An article that sits under another links to its parent article. Its text is written in the wiki's small markup:
 
 ![The article "Rubbish collection": two headings, a numbered list, a link to another article, who changed it last, and the buttons Protect and Delete the article for the site's editors.](../../../../assets/screenshots/portal-wiki-article.png)
 
@@ -19,31 +19,33 @@ An article that sits under another shows a link to the article above, and its te
 
 ![All articles: "Welcome to the town wiki" with the articles "Parking permits" and "Rubbish collection" under it.](../../../../assets/screenshots/portal-wiki-index.png)
 
-Those who write edit an article in a form, with the markup shown under the text:
+Writers edit an article in a form, with a guide to the markup under the text:
 
 ![The form Edit: Rubbish collection: its Title, the article it sits under, the Text in the markup, a note for what changed, and the Save button.](../../../../assets/screenshots/portal-wiki-edit.png)
 
 ## Place a wiki
 
-A wiki is a widget placed on a page. On [Pages](/portal/console/pages/#the-portals-widgets), add **Wiki** with **Add a widget…**, then set its settings in its row:
+A wiki is a widget you place on a page. On [Pages](/portal/console/pages/#the-portals-widgets), add **Wiki** with **Add a widget…**, then adjust its settings in its row:
 
-- **Kind**: **Wiki**, or **Knowledge base**. A wiki unless you choose otherwise.
-- **Who writes**: **Everyone who sees it**, which means everyone signed in who may [see the widget](/portal/sites/permissions/), or **The site's editors**. A knowledge base is always written by the site's editors, so the row does not ask.
-- **Home article**: the article the wiki opens on, by its address: `home`, unless you name another.
+- **Kind**: **Wiki** (the default) or **Knowledge base**.
+- **Who writes**: **Everyone who sees it**, meaning everyone signed in who may [see the widget](/portal/sites/permissions/), or **The site's editors**. A knowledge base is always written by the site's editors, so this setting doesn't appear for one.
+- **Home article**: the address of the article the wiki opens on. It's `home` unless you name another.
 
 Developers: see [Developer: Wikis and knowledge bases](/portal/developer/wiki/#a-wiki-on-a-page).
 
-Each wiki widget is a wiki of its own. Its articles belong to the widget: moving it to another page, or giving it another name in the site's configuration, leaves them behind, and they come back if it returns. A page with a wiki is made for each person and never kept in a cache.
+Each wiki widget is a separate wiki, and its articles belong to the widget. If you move it to another page or rename it in the site's configuration, its articles stay behind. They come back if the widget returns. A page with a wiki is built separately for each person and never cached.
 
 ## Read and find
 
-The wiki opens on its first article. Above every article, **Front page**, **All articles** (the articles as a tree, each under the one it belongs to), **Recent changes** (the latest 50 saves) and **Search the wiki**, which finds articles by the words of their titles and texts, with or without accents.
+The wiki opens on its first article. Above every article are **Front page**, **All articles** (the articles as a tree, each under the one it belongs to), **Recent changes** (the latest 50 saves) and **Search the wiki**. Search finds articles by the words in their titles and texts, with or without accents.
 
-An article shows its text, the articles below it, who changed it last and when, and its **History**: every version kept, each of which can be read.
+An article shows its text, the articles below it, who changed it last and when, and its **History**, where you can read every version kept.
 
 ## Write
 
-Those who write see **Edit** on an article and **New article** above the wiki; following a link to an article that does not exist yet offers **Write this article**. An article has a title of up to 200 characters, a text of up to 50,000, and may sit under another article, at most ten levels deep. Its address is the name it was linked by, lower case, with hyphens for spaces and without accents: `[[Întrebări frecvente]]` is the article `intrebari-frecvente`. A new article written from **New article** takes the address you type, or one made from its title. An article's address cannot be changed later.
+Writers see **Edit** on an article and **New article** above the wiki. If you follow a link to an article that doesn't exist yet, you're offered **Write this article**.
+
+An article has a title of up to 200 characters and a text of up to 50,000. It can sit under another article, up to ten levels deep. Its address is the name it was linked by, in lower case, with hyphens for spaces and no accents: `[[Întrebări frecvente]]` becomes the article `intrebari-frecvente`. An article started from **New article** takes the address you type, or one made from its title. You can't change an article's address later.
 
 The text is written in a small markup:
 
@@ -57,24 +59,28 @@ The text is written in a small markup:
 | `[text](https://example.ro)` | a link to a web page, an e-mail (`mailto:`) or a page of the site (`/…`) |
 | `[[Another article]]`, `[[another-article\|text]]` | a link to another article; one that does not exist yet is marked |
 
-Nothing else is markup: HTML shows as text.
+Nothing else counts as markup, so HTML shows as plain text.
 
-When two people edit the same article and the second saves after the first, the second save is refused: their text is kept as their draft, and the form opens again with it and with the text now saved, so they can bring the two together. Any save the wiki refuses keeps the text the same way, for a week. A draft opens whenever its writer edits the article again, marked as their unsaved draft; saving it over a version newer than the one it was written on is refused again, and **Discard the draft** lets it go.
+If two people edit the same article, the second save is refused. Their text is kept as a draft, and the form reopens with both their draft and the text now saved, so they can bring the two together. Any refused save keeps your text the same way, for a week.
 
-A version can be brought back from the history, as a new version; when the article it sat under is gone, it comes back where the article is now. Each person saves at most 30 times an hour; a wiki holds at most 2,000 articles, and each keeps its newest 50 versions.
+Your draft opens whenever you edit the article again, marked as your unsaved draft. Saving it over a version newer than the one you started from is refused again. **Discard the draft** throws it away.
+
+You can bring back a version from the history, and it's saved as a new version. If the article it sat under is gone, it comes back where the article is now.
+
+Each person can save up to 30 times an hour. A wiki holds at most 2,000 articles, and each article keeps its newest 50 versions.
 
 ## Look after a wiki
 
-On a wiki its members write, an article people save shows at once: there is no review first. The site's editors watch **Recent changes**, and:
+On a wiki its members write, saved changes go live at once, with no review first. The site's editors keep an eye on **Recent changes** and can:
 
-- **Protect** an article, so only the site's editors change it;
-- bring back an earlier version, or **Remove this version's text** from the history (its title goes too), when a version must not stay readable;
-- **Delete the article**, with its history, once they tick that they know it goes; the articles under it move up.
+- **Protect** an article, so only the site's editors can change it;
+- bring back an earlier version, or **Remove this version's text** from the history (its title goes too) when a version must not stay readable;
+- **Delete the article** with its history, after ticking a box to confirm. The articles under it move up a level.
 
 ## Knowledge bases
 
-A knowledge base is a wiki its site's editors write, its articles arranged in a tree. Under each article, readers signed in answer **Did this article help you?** with yes or no; each reader's last answer counts once, and the editors see the counts.
+A knowledge base is a wiki written by the site's editors, with its articles arranged in a tree. Under each article, signed-in readers can answer **Did this article help you?** with yes or no. Only each reader's latest answer counts, and editors see the totals.
 
 ## What happens to them later
 
-When a person is erased from the portal, the articles and versions they saved stay, as the wiki's shared text, without their name and without the notes they wrote; their answers to "Did this article help you?" go. The versions they saved are part of what they get when they ask for their data.
+When a person is erased from the portal, the articles and versions they saved stay as part of the wiki's shared text, without their name or the notes they wrote. Their answers to "Did this article help you?" are removed. If they ask for their data, they get the versions they saved.

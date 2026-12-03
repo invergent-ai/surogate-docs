@@ -2,26 +2,26 @@
 title: Goals (`/goal`)
 ---
 
-`/goal` is a slash command you type in the chat composer. Use it when the agent should **keep working until a specific outcome is reached** — not just answer one question.
+`/goal` is a slash command you type in the chat composer. Use it when you want the agent to **keep working until it reaches a specific outcome**, rather than answer one question and stop.
 
 ## The basic shape
 
 ![The Missions page tracks the goals and missions an agent is working toward](../../../../assets/screenshots/work-missions.png)
 
-In any chat session:
+In any chat session, type:
 
 ```
 /goal Fix every failing test in tests/ and report the command that passes
 ```
 
-Press Enter. The agent:
+Press Enter. Then:
 
-1. Saves the goal on the session.
-2. Starts working on it as if you'd asked normally.
-3. After each final response, a **separate evaluator LLM** reads the response and decides: did this satisfy the goal?
-4. If not, the evaluator's feedback becomes the next prompt and the agent keeps going.
+1. The agent saves the goal on the session.
+2. It starts working on it as if you'd asked normally.
+3. After each final response, a **separate evaluator LLM** reads the response and decides whether it satisfies the goal.
+4. If it doesn't, the evaluator's feedback becomes the next prompt and the agent keeps going.
 
-Up to 20 iterations by default. Then it stops.
+By default this repeats for up to 20 iterations, then stops.
 
 ## Adding a rubric (recommended)
 
@@ -38,22 +38,22 @@ Rubric:
 - Final response names the generated file
 ```
 
-Write rubrics as **observable outcomes**. Bad: "try hard to test everything." Good: "the final response includes the passing pytest command."
+Write rubric items as **observable outcomes**, things the evaluator can check in the response. Bad: "try hard to test everything." Good: "the final response includes the passing pytest command."
 
 ## Verdicts
 
-After every assistant turn the evaluator returns one of:
+After every assistant turn, the evaluator returns one of these verdicts:
 
 | Verdict | What happens |
 |---|---|
-| `satisfied` | Goal stops. The rubric is met (with concrete evidence). |
-| `needs_revision` | Continuation queued. Iteration count bumps. |
-| `blocked` | Goal stops. The agent says it needs external input it can't get. |
-| `failed` | Goal stops. The rubric is unreachable. |
+| `satisfied` | The goal stops. The rubric is met, with concrete evidence. |
+| `needs_revision` | Another turn is queued and the iteration count goes up by one. |
+| `blocked` | The goal stops. The agent says it needs outside input it can't get. |
+| `failed` | The goal stops. The rubric can't be met. |
 
-The evaluator is instructed to require **concrete evidence** — a file excerpt, an output line, a test command result — before saying `satisfied`. Generic claims like "all requirements met" trigger `needs_revision` and the agent keeps working.
+The evaluator is told to require **concrete evidence**, such as a file excerpt, an output line or a test command result, before it says `satisfied`. A vague claim like "all requirements met" gets `needs_revision`, and the agent keeps working.
 
-If the evaluator itself fails — a provider error, or a verdict that comes back empty or unreadable — the goal falls back to `needs_revision` and the agent keeps going, so one blip never ends a run early. After three unreadable verdicts in a row the goal pauses itself; `/goal resume` restarts it.
+If the evaluator itself fails (a provider error, or a verdict that comes back empty or unreadable), the goal falls back to `needs_revision` and the agent carries on, so a single hiccup never ends a run early. After three unreadable verdicts in a row, the goal pauses itself. `/goal resume` starts it again.
 
 ## Controlling a running goal
 
@@ -64,23 +64,23 @@ If the evaluator itself fails — a provider error, or a verdict that comes back
 /goal clear         # Remove the goal.
 ```
 
-Only **one goal** can be active per session. While active, sending `/goal <new text>` is rejected — pause or clear first.
+Each session can have only **one goal** at a time. While a goal is active, sending `/goal <new text>` is rejected. Pause or clear the current goal first.
 
-A session is allowed only **one evaluator loop**, so `/goal` and `/mission` can't both run in the same chat — and the block works both ways: starting a `/goal` while a mission is active or paused is refused, and starting a [`/mission`](/work/tools/missions/) while a goal is set — active *or* paused — is refused too. Clear the goal (`/goal clear`) or cancel the mission (`/mission cancel`) before starting the other — or start it in a new chat.
+A session also allows only **one evaluator loop**, so `/goal` and `/mission` can't both run in the same chat. The block works both ways. You can't start a `/goal` while a mission is active or paused, and you can't start a [`/mission`](/work/tools/missions/) while a goal is set, whether it is active *or* paused. To switch, clear the goal (`/goal clear`) or cancel the mission (`/mission cancel`) first, or start the other one in a new chat.
 
 ## Iteration budget
 
-Default: 20 turns. When exhausted, status becomes `max_iterations_reached`. Use `/goal resume` to give it more turns, or `/goal clear` to stop.
+The default is 20 turns. When they run out, the status becomes `max_iterations_reached`. Use `/goal resume` to give it more turns, or `/goal clear` to stop.
 
 ## When NOT to use `/goal`
 
-- One-shot questions ("what's the refund policy?") — `/goal` adds overhead with no benefit.
-- Exploration ("help me brainstorm names") — no fixed outcome to evaluate against.
-- Work you want to steer manually each turn — `/goal` keeps the agent autonomous.
+- One-off questions ("what's the refund policy?"): `/goal` adds overhead for no benefit.
+- Exploration ("help me brainstorm names"): there is no fixed outcome to judge against.
+- Work you want to steer yourself turn by turn: `/goal` keeps the agent working on its own.
 
 ## `/loop` — for recurring work
 
-A close cousin. `/loop` schedules a prompt to run on a recurring basis:
+`/loop` is a close relative of `/goal`. It schedules a prompt to run again and again:
 
 ```
 /loop 5m /babysit-prs             # every 5 minutes, run the babysit-prs skill
@@ -89,10 +89,10 @@ A close cousin. `/loop` schedules a prompt to run on a recurring basis:
 /loop check queue health           # no interval = dynamic, agent picks
 ```
 
-- Fixed interval → expires after 3 days
-- Dynamic (no interval) → agent picks delay between 60s and 1h after each run → expires after 7 days
+- With a fixed interval, the loop expires after 3 days.
+- With no interval (dynamic), the agent picks a delay of between 60s and 1h after each run, and the loop expires after 7 days.
 
-Manage with `/loop list` and `/loop cancel <id>`.
+Manage your loops with `/loop list` and `/loop cancel <id>`.
 
 ## What's next
 

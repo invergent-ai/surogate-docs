@@ -4,7 +4,7 @@ sidebar:
   label: Scan the incoming mail
 ---
 
-Andrei Ionescu scans two registered letters, a filled form, a petition and an invitation in one stack. The DMS cuts the stack, reads the form, and a flow files each part by its rules. The example is for staff.
+Andrei Ionescu scans two registered letters, a filled form, a petition and an invitation in one stack. The DMS cuts the stack, reads the form, and a flow files each part by its rules. This example is for staff.
 
 The pictures were taken in a demo city hall, Example City Hall, with made-up people and documents.
 
@@ -17,7 +17,7 @@ The pictures were taken in a demo city hall, Example City Hall, with made-up peo
 | The flow Incoming mail, switched on by Elena Marin, the administrator | Cuts the stack by its codes, reads the form with a template, and files each part by its rules |
 | Ioana Dobre, urban planning inspector | Opens the application in **Building permits 2026** |
 
-Elena has already made the channel **Registry Office scanner**, the template **Building permit application** and the flow **Incoming mail**. See [Capture channels](/dms/admin/capture-channels/), [Capture templates](/dms/admin/capture-templates/) and [Capture flows](/dms/admin/capture-flows/). [Quickstart for capture](/dms/quickstart-capture/) shows how a channel and a flow are made.
+Elena has already made the channel **Registry Office scanner**, the template **Building permit application** and the flow **Incoming mail**. See [Capture channels](/dms/admin/capture-channels/), [Capture templates](/dms/admin/capture-templates/) and [Capture flows](/dms/admin/capture-flows/). [Quickstart for capture](/dms/quickstart-capture/) shows how to make a channel and a flow.
 
 ## 1. Register the letters and print their labels
 
@@ -46,7 +46,7 @@ The stack has nine pages. A label starts a part for its letter and links it to t
 
 ## 3. The scanner sends the stack
 
-Andrei puts the stack in the scanner and scans it to one PDF. The scanner writes the file into its folder on the shared drive. When the DMS next reads the folder, it takes the file. The capture is in **Capture** › **To process**, with the channel **Registry Office scanner**, nine pages and no title, and it goes through its steps.
+Andrei puts the stack in the scanner and scans it to one PDF. The scanner writes the file into its folder on the shared drive. The next time the DMS reads the folder, it picks up the file. The capture appears in **Capture** › **To process**, with the channel **Registry Office scanner**, nine pages and no title, and works through its steps.
 
 ## 4. The codes cut the stack
 
@@ -67,7 +67,7 @@ Part 3 shows **Template: Building permit application, version 4** and the fields
 
 ![The page of part 3 with the zone of the handwritten date marked](../../../../assets/screenshots/dms-capture-ex-handwriting.png)
 
-The machine read it right. A part with a handwritten field waits until a person has typed the field, so Andrei types the date over, writing it as 05.11.2026 instead of 5.11.2026, and leaves the box. Then he chooses **Try again** on the capture.
+The machine read it correctly. A part with a handwritten field waits until a person has typed the field, so Andrei types the date over, writing it as 05.11.2026 instead of 5.11.2026, and leaves the box. Then he chooses **Try again** on the capture.
 
 ## 6. Choose a folder for the invitation
 
@@ -75,15 +75,15 @@ The capture stops again, this time with "No rule of the flow Incoming mail fits 
 
 ![Part 5, which no rule takes: the card says Otherwise: a person chooses, with a folder chosen and not saved yet](../../../../assets/screenshots/dms-capture-attention.png)
 
-Andrei chooses the **Folder** **General Secretariat** on part 5 and chooses **Save**. The page says "Save the correction before filing the part." until he has saved. Then he chooses **Try again** on the capture.
+On part 5, Andrei sets the **Folder** to **General Secretariat** and chooses **Save**. The page says "Save the correction before filing the part." until he has saved. Then he chooses **Try again** on the capture.
 
 ## 7. Fill in what the petition needs
 
-The flow now tries to file the parts, and part 4 stops it: the capture says "Part 4 could not be filed" and gives the reason. The rule **Petitions** chose the folder and the title of the petition, but a rule here gives no data, and the type **Petition** asks for the petitioner and the date it was received. On part 4, Andrei fills in the **Petitioner**, Dan Sorescu, and **Received on**, 5 Nov 2026, chooses **Save**, and then **File**, which files that part as him. He chooses **Try again** on the capture so that the flow files the rest.
+The flow now tries to file the parts, and part 4 stops it: the capture says "Part 4 could not be filed" and gives the reason. The rule **Petitions** chose the folder and the title of the petition, but a rule here supplies no data, and the type **Petition** asks for the petitioner and the date it was received. On part 4, Andrei fills in the **Petitioner**, Dan Sorescu, and **Received on**, 5 Nov 2026, chooses **Save**, and then **File**, which files that part as him. He chooses **Try again** on the capture so that the flow files the rest.
 
 ## 8. The flow files the rest
 
-The flow files the other parts by its rules, as Elena, who switched it on. The page says "Filed as 5 documents."
+The flow files the other parts by its rules, acting as Elena, who switched it on. The page says "Filed as 5 documents."
 
 ![The evening capture after filing: Filed as 5 documents, with its pages and the parts they made](../../../../assets/screenshots/dms-capture-ex-filed.png)
 
@@ -106,7 +106,7 @@ When your institution has Keel, a **Keel** step at the end of the flow starts a 
 
 ## What to take from the example
 
-- Labels and separator sheets let one scan hold several documents. The DMS cuts them, and a person does not have to.
+- Labels and separator sheets let one scan hold several documents. The DMS cuts them apart, so nobody has to do it by hand.
 - A label links a letter to its registration and files it in the register's folder.
 - A template reads the form, and a person checks what a machine read from handwriting.
-- Rules file what they know. A part no rule takes waits for a person to choose its folder, data a rule cannot give is filled in by a person, and the flow goes on from there.
+- Rules file the parts they know. When no rule takes a part, it waits for a person to choose its folder. When a rule cannot supply the data a type needs, a person fills it in. Then the flow carries on.

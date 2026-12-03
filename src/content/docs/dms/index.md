@@ -4,9 +4,9 @@ sidebar:
   label: Welcome
 ---
 
-Surogate DMS keeps your institution's documents in one place: you file them, find them, have them signed and approved, and hand them to the archive when their time comes. This guide is for the people who use it and the people who administer it.
+Surogate DMS keeps your institution's documents in one place: you file them, find them, have them signed and approved, and hand them to the archive when their time comes. This guide is for everyone who works in it, and for the people who set it up.
 
-The pictures were taken in a demo city hall, Example City Hall, with made-up people and documents. Your institution has its own address for the DMS: ask your administrator for it.
+The screenshots come from Example City Hall, a demo institution with made-up people and documents. Your institution has its own address for the DMS, so ask your administrator for it.
 
 ## Who uses what
 
@@ -19,17 +19,17 @@ The pictures were taken in a demo city hall, Example City Hall, with made-up peo
 | An electronic archivist | The **Archive** section: **Selection**, **Handover**, **Overview** | [The Archive overview](/dms/archive/overview/) |
 | An auditor or the data protection officer | **Audit log**, **Personal data** | [The audit log](/dms/admin/audit-log/) |
 
-What you see depends on your roles. The sidebar shows only the pages you may open, so a colleague may see more or fewer entries than you do.
+What you see depends on your roles. The sidebar lists only the pages you may open, so a colleague's sidebar may be longer or shorter than yours.
 
 ![A staff member's My desk: what waits for the person, the documents filed in the last 14 days and the favorites](../../../assets/screenshots/dms-desk-staff.png)
 
 ## How a document moves
 
-1. Someone **uploads** a file into a folder of the library and gives it a type, or the file is **captured**: it comes from a scanner, a mailbox, a printer or a phone, and is cut into documents and filed.
-2. The person fills in its **metadata** and **validates** it.
-3. Where the work asks for it, a colleague signs it, and a person with the right to approve **approves** and **publishes** it.
-4. When it is no longer in use, an archivist **archives** it. An archived document is read only.
-5. The folder it lives in carries a **retention term** from the nomenclator. When the term ends, the dosar goes through a **selection**, and permanent dosare are **handed over** to the National Archives.
+1. Someone **uploads** a file into a library folder and gives it a type. Or the file is **captured**: it arrives from a scanner, a mailbox, a printer or a phone, and the DMS cuts it into documents and files them.
+2. Someone fills in its **metadata** and **validates** it.
+3. If the work calls for it, a colleague signs it, and someone with the right to approve **approves** and **publishes** it.
+4. Once nobody works on it any more, an archivist **archives** it. An archived document is read only.
+5. Its folder carries a **retention term** from the nomenclator. When the term ends, the dosar goes through a **selection**, and the dosare kept permanently are **handed over** to the National Archives.
 
 ![The Archive overview: terms ending by year, how long documents are kept and the nomenclator in force](../../../assets/screenshots/dms-archive-overview.png)
 

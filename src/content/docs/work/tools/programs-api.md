@@ -2,18 +2,18 @@
 title: Programs API and webhooks
 ---
 
-Your own software can work with an agent's [Programs](/work/tools/programs/): enrol people into a journey, change or end their follow-up, read the steps they got and their answers, read escalations, and hear about each of these as it happens through one signed webhook. People you reach only inside your own app can be followed too: their steps are handed to your app, and your app reports back.
+Your own software can work with an agent's [Programs](/work/tools/programs/). It can enrol people into a journey, change or end their follow-up, read the steps they got and their answers, and read escalations. One signed webhook tells it about each of these as it happens. You can even follow people you only reach inside your own app: their steps are handed to your app, and your app reports back.
 
 ## Keys and access
 
-The Programs API uses the agent's own API keys, the same ones its OpenAI-compatible API takes ([how keys work](/work/channels/web/#keys)).
+The Programs API uses the agent's own API keys, the same ones its OpenAI-compatible API accepts ([how keys work](/work/channels/web/#keys)).
 
 1. Open the agent → **Publish** → **Channels** → the **Web chat & API** row under **Live** → **API access**.
-2. Create a key there if you have none (it is shown once).
+2. Create a key there if you don't have one yet (it is shown only once).
 3. Scroll to **Programs API** and set the key's scope:
 
    - **Endpoint** shows the **Base URL**, `https://<your Studio host>/api/v1/agents/<agentId>`, and a `curl` example.
-   - **What each key may do** sets, per key: **No access to journeys**, **Read people, steps and escalations** (`journeys:read`), or **Read, enroll and change people** (`journeys:write`, which includes read). A key with no access keeps working on the chat API only.
+   - **What each key may do** sets the scope for each key: **No access to journeys**, **Read people, steps and escalations** (`journeys:read`), or **Read, enroll and change people** (`journeys:write`, which includes read). A key with no access still works on the chat API.
    - **Webhook**, below.
 
 Send the key as a Bearer token:
@@ -31,7 +31,7 @@ curl https://<your Studio host>/api/v1/agents/<agentId>/journeys \
 
 ## Naming a person
 
-In a request body, name a person by **exactly one** of:
+In a request body, identify a person with **exactly one** of these fields:
 
 | Field | Value |
 |---|---|
@@ -41,7 +41,7 @@ In a request body, name a person by **exactly one** of:
 | `telegram` | Their Telegram chat id (they must have started the bot). |
 | `api` | Your own id for someone you reach only through your app, e.g. `ext-42`. |
 
-In a path, use the user id, or `phone:+40…`, `slack:U…`, `telegram:123`, `api:ext-42`.
+In a path, use the user id or one of `phone:+40…`, `slack:U…`, `telegram:123`, `api:ext-42`.
 
 ## Endpoints
 
@@ -56,7 +56,7 @@ All paths are under the Base URL.
 | `PATCH /enrollments/{person}/{journey}` | write | Change it: `status` (`active`, `paused`, `ended`) with `status_reason`, `anchor_date`, `anchor_approximate`, `phase`, `timezone`, `preferred_channel`. |
 | `GET /steps` | read | Steps sent, oldest first, filtered by `since`, `journey` and `person`, paged. |
 | `GET /escalations` | read | Escalations, filtered by `since` and `state` (`open` or `resolved`), paged. |
-| `POST /messages/{message_id}/status` | write | Your app reports a message's `status`: `delivered`, `read` or `failed` (with `error`). Answers `200` with `message_id`, `status` and `tracked`; `409` only in the first minute after delivery, while the platform catches up — retry then. |
+| `POST /messages/{message_id}/status` | write | Your app reports a message's `status`: `delivered`, `read` or `failed` (with `error`). Answers `200` with `message_id`, `status` and `tracked`; `409` only in the first minute after delivery, while the platform catches up; if you get one, retry. |
 | `POST /people/{person}/messages` | write | Your app passes on the person's reply: `text`, optional `in_reply_to` and `form`. |
 
 Paged lists return `{"items": [...], "next_cursor": "..."}`; pass `next_cursor` back as `cursor` until it is `null`. The OpenAPI schema lists these under the tag *journeys public API*.
@@ -79,16 +79,16 @@ curl -X POST https://<your Studio host>/api/v1/agents/<agentId>/enrollments \
 
 - `journey` is the journey's key (its slug), as shown under its name on the Journeys tab.
 - `anchor_date` is day 0. A step on day -1 goes out the day before it.
-- `consent.granted` must be `true`: enrolling records that **you** collected the person's consent to be contacted, on each handle you give, with your key and `consent.text` as the record.
-- A handle the agent does not know yet makes a new person of this agent. Enrolling someone again updates their enrollment and makes it active.
+- `consent.granted` must be `true`. Enrolling records that **you** collected the person's consent to be contacted on each handle you give, with your key and `consent.text` as the record.
+- A handle the agent doesn't know yet creates a new person on this agent. Enrolling someone again updates their enrollment and makes it active.
 - `contacts` (up to 10) links people who answer for them, as confirmed contacts.
-- Everything is checked before anything is written: a refused enrolment (an unknown timezone, a preferred channel they cannot be reached on, a team member as the person) creates no person, contact or consent.
+- Everything is checked before anything is written. A refused enrollment (an unknown timezone, a preferred channel they can't be reached on, a team member as the person) creates no person, contact or consent.
 
-The response is the enrollment: the person with their handles, the journey, `status`, `anchor_date`, `day` (negative before the anchor), `timezone`, `preferred_channel`, `current_step`, `next_send_at`, `last_reply_at` and `enrolled_by` (`api` for an enrolment made through this API).
+The response is the enrollment: the person with their handles, the journey, `status`, `anchor_date`, `day` (negative before the anchor), `timezone`, `preferred_channel`, `current_step`, `next_send_at`, `last_reply_at` and `enrolled_by` (`api` for an enrollment made through this API).
 
 ### A step
 
-Each step sent (one per recipient) reads:
+Each step sent (one per recipient) looks like this:
 
 ```json
 {
@@ -106,7 +106,7 @@ Each step sent (one per recipient) reads:
 
 ## Webhook
 
-Under **Web chat & API → API access → Programs API → Webhook**, give an HTTPS **URL** on a public address, tick the **Events** you want (all by default), and **Turn on the webhook**. The **signing secret** (`whsec_…`) is shown **once**, in that response; copy it before you click **I've saved it**. Afterwards you can **Send a test** (a `ping` event), **Rotate secret** (the old one stops signing at once), untick **Send events** to pause, or **Remove** it. **Recent deliveries** lists each post with its status, HTTP answer and tries; a failed one has **Retry now** (except a `message.deliver`, which has already gone to the person another way).
+Under **Web chat & API → API access → Programs API → Webhook**, enter an HTTPS **URL** on a public address, tick the **Events** you want (all are ticked by default), and click **Turn on the webhook**. The **signing secret** (`whsec_…`) is shown **once**, right then, so copy it before you click **I've saved it**. After that you can **Send a test** (a `ping` event), **Rotate secret** (the old one stops signing at once), untick **Send events** to pause, or **Remove** the webhook. **Recent deliveries** lists each post with its status, HTTP answer and number of tries. A failed one has **Retry now**, except a `message.deliver`, which has already reached the person another way.
 
 | Event | Sent when |
 |---|---|
@@ -126,13 +126,13 @@ Each post is a JSON body:
           "step": { … }}}
 ```
 
-`data` carries `person` plus `enrollment`, `step` or `escalation` depending on the event. Events are read from the moment the webhook is created (looking back at most 14 days).
+`data` carries `person`, plus `enrollment`, `step` or `escalation` depending on the event. Events are read from the moment the webhook is created (looking back at most 14 days).
 
 A `2xx` answer means delivered. Anything else is retried after **30 s, 2 min, 10 min, 1 h and 6 h**, then marked failed. Delivery records are kept 30 days.
 
 ### Verifying a post
 
-Every post carries:
+Every post carries these headers:
 
 | Header | Value |
 |---|---|
@@ -141,7 +141,7 @@ Every post carries:
 | `X-Surogate-Timestamp` | Unix seconds when it was signed. |
 | `X-Surogate-Signature` | `v1=` followed by the hex HMAC-SHA256 of `"{timestamp}."` + the raw body, keyed with your secret. |
 
-Check the signature on the raw body, refuse timestamps older than five minutes, and ignore an `id` you have already handled:
+Check the signature against the raw body, refuse timestamps older than five minutes, and ignore any `id` you have already handled:
 
 ```python
 import hashlib, hmac, time
@@ -161,12 +161,12 @@ def verify(secret: str, headers: dict, raw_body: bytes) -> bool:
 A person enrolled with an `api` handle is reached through your app instead of a messaging channel:
 
 1. When the agent writes to them (a step, an alert, a message from the team), your webhook gets a `message.deliver` event whose `data` holds the `text`, the `external_id` (your id), the kind (`step`, `alert`, `message` or `form`) and a `message_id`.
-2. Show it in your app, then report what happened: `POST /messages/{message_id}/status` with `delivered`, `read` or `failed`. A failed message moves the step to the person's next channel, if they have one.
-3. When they answer, `POST /people/api:<your id>/messages` with their `text` (and `form` answers, if any). It answers the step waiting for them and wakes the agent. The same rules apply as on any other channel: a bare STOP opts them out of messages through your app, and an answer to a question the agent asked is taken as the answer. A message the safety screen refuses is answered `422` with the reason. A reply from someone who would need a plan on a [monetized](/work/monetize/#people-you-bring-in-never-need-a-plan) agent is kept but not answered, and you get `402` with a `code` and the business's `notice` to show them; people you enrolled never need one.
+2. Show it in your app, then report back: `POST /messages/{message_id}/status` with `delivered`, `read` or `failed`. A failed message moves the step to the person's next channel, if they have one.
+3. When they answer, `POST /people/api:<your id>/messages` with their `text` (and `form` answers, if any). It answers the step waiting for them and wakes the agent. The same rules apply as on any other channel: a bare STOP opts them out of messages through your app, and a reply to a question the agent asked counts as the answer. If the safety screen refuses a message, you get `422` with the reason. On a [monetized](/work/monetize/#people-you-bring-in-never-need-a-plan) agent, a reply from someone who would need a plan is kept but not answered, and you get `402` with a `code` and the business's `notice` to show them. People you enrolled never need a plan.
 
-If your webhook stays unreachable after its retries, the message is failed and the step tries the person's other channels. Removing the webhook, switching it off, or unticking `message.deliver` does the same for messages still waiting, so the agent tries the person's other channels. Other events wait until the webhook is on again.
+If your webhook is still unreachable after its retries, the message is marked failed and the step tries the person's other channels. Removing the webhook, switching it off, or unticking `message.deliver` does the same for any messages still waiting. Other events wait until the webhook is on again.
 
 ## What's next
 
-- [Programs](/work/tools/programs/) — journeys, steps and the People tab.
+- [Programs](/work/tools/programs/): journeys, steps and the People tab.
 - [Team and escalations](/work/tools/programs-team/).

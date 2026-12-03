@@ -3,85 +3,85 @@ title: Keel
 description: Connect the portal to Surogate Keel, and show each person their open work there.
 ---
 
-Surogate Keel runs the institution's cases and processes. Connected, the portal shows each person signed in the work Keel holds for them, and links each item to it in Keel.
+Surogate Keel runs your institution's cases and processes. Once you connect it, the portal shows each signed-in person the work waiting for them in Keel, with a link to each item.
 
 ## What people see
 
-A person signed in sees, on a page of the portal, the work Keel holds for them, and a supervisor of the Keel project sees its headline figures. Each item links to Keel's business app. Visitors see a prompt to sign in. The sections below say who sees what, and what happens when Keel does not answer.
+On a page of the portal, a signed-in person sees the work Keel holds for them, and a supervisor of the Keel project sees the project's headline figures. Each item links to Keel's business app. Visitors are asked to sign in. The sections below explain who sees what, and what happens when Keel doesn't answer.
 
 ## Connect Keel
 
-The portal's configuration names your Keel. It gives:
+To connect Keel, the portal needs to know:
 
 - Keel's API address. Inside the same cluster, its service address works too.
-- The Keel project whose work the portal shows, by its id.
-- Keel's business app, where an item's link goes.
-- How long the portal waits for Keel, from 1,000 to 10,000 ms; 3,000 when none is given.
+- The id of the Keel project whose work the portal shows.
+- Keel's business app, where each item's link goes.
+- How long the portal waits for Keel: 1,000 to 10,000 ms, or 3,000 if you set nothing.
 
 Set these under **Integrations → Keel** in the console: see [Integrations](/portal/console/integrations/#keel). Developers: see [Developer: Keel](/portal/developer/keel/#connect-keel-in-keelyaml).
 
-Keel must trust the portal. Its administrator adds the portal's **issuer**, shown on the Keel page under **What it needs from the portal**, with the project, to Keel's trusted portals. Keel then finds each person among its staff by their email: the email they have in the portal must be the one they have in Keel.
+Keel also has to trust the portal. Keel's administrator adds the portal's **issuer** (shown on the Keel page under **What it needs from the portal**), together with the project, to Keel's trusted portals. Keel then finds each person among its staff by email, so the email a person has in the portal must match the one they have in Keel.
 
 ## Workflows in the console
 
-The portal's console can open Keel's builder in its own **Workflows** section, with the same sign-in, people and roles, and say who works in Keel and who may change and start each workflow. See [Workflows](/portal/console/workflows/).
+The console can open Keel's builder in its own **Workflows** section, with the same sign-in, people and roles. There you can also say who works in Keel, and who may change and start each workflow. See [Workflows](/portal/console/workflows/).
 
 ## My work
 
-The portal's My work widget is placed on a page. On [Pages](/portal/console/pages/#the-portals-widgets), add **My work** with **Add a widget…**, then set **Tasks shown** in its row. Until the portal is connected to Keel, the widget is listed as **needs Keel** and cannot be added. Developers: see [Developer: Keel](/portal/developer/keel/#my-work-on-a-page).
+My work is a widget you place on a page. On [Pages](/portal/console/pages/#the-portals-widgets), add **My work** with **Add a widget…**, then set **Tasks shown** in its row. Until the portal is connected to Keel, the widget is listed as **needs Keel** and can't be added. Developers: see [Developer: Keel](/portal/developer/keel/#my-work-on-a-page).
 
-A person signed in sees their open work: each step of a case or task of a process that waits on them, with its number, the step, its due time and whether it is on track, past its goal or late. **Tasks shown** sets how many items the widget shows: 1 to 50; 10 when none is set. Each item opens in Keel's business app, which asks the person to sign in there if they have not.
+A signed-in person sees their open work: each case step or process task waiting on them, with its number, the step, its due time, and whether it is on track, past its goal or late. **Tasks shown** sets how many items the widget lists: 1 to 50, or 10 if you set nothing. Each item opens in Keel's business app, which asks the person to sign in there if they haven't yet.
 
-- **Visitors** see a prompt to sign in.
-- **Someone Keel does not know as staff** sees that they do not work in Keel.
-- **When Keel does not answer**, the rest of the page shows as usual, and the widget says the work cannot be read now.
-- **An administrator seeing the portal as someone else** does not see that person's work.
+- **Visitors** are asked to sign in.
+- **Someone Keel doesn't know as staff** is told they don't work in Keel.
+- **When Keel does not answer**, the rest of the page shows as usual, and the widget says the work can't be read right now.
+- **An administrator seeing the portal as someone else** doesn't see that person's work.
 
-A page with the widget is made for each person: it is never kept in a cache and shown to someone else. The portal checks the widget when the site's configuration is published: placed on a portal that names no Keel, it is refused.
+A page with this widget is built for each person, and never cached and shown to someone else. The portal checks the widget when the site's configuration is published: on a portal with no Keel connected, it is refused.
 
 ## The overview
 
-The portal's Keel overview widget is placed on a page, such as a dashboard for the people who supervise the project. On [Pages](/portal/console/pages/#the-portals-widgets), add **Work overview** with **Add a widget…**, then set **Days looked back** in its row. Like **My work**, it needs Keel. Developers: see [Developer: Keel](/portal/developer/keel/#the-overview-on-a-page).
+The Keel overview is another widget for a page, such as a dashboard for the people who supervise the project. On [Pages](/portal/console/pages/#the-portals-widgets), add **Work overview** with **Add a widget…**, then set **Days looked back** in its row. Like **My work**, it needs Keel. Developers: see [Developer: Keel](/portal/developer/keel/#the-overview-on-a-page).
 
-A supervisor of the Keel project sees its headline figures over the last **Days looked back** (1 to 92; 30 when none is set):
+A supervisor of the Keel project sees its headline figures over the number of days set in **Days looked back** (1 to 92, or 30 if you set nothing):
 
 - the open cases, and in how many case types;
-- the cases decided, against the same number of days before;
-- the median time from a case's start to its decision, against before;
+- the cases decided, compared with the same number of days before;
+- the median time from a case's start to its decision, compared with before;
 - the cases past their deadline;
-- of the open cases, how many are on time, due within a day, and with no deadline.
+- of the open cases, how many are on time, how many are due within a day, and how many have no deadline.
 
-A link opens Keel's own overview for the same days, with more: by case type, where cases wait, and what needs attention.
+A link opens Keel's own overview for the same days, with more detail: by case type, where cases are waiting, and what needs attention.
 
-- **Only supervisors** see the figures. Others of the project's staff see that the overview is for its supervisors. Someone Keel does not know as staff sees that they do not work in Keel. Visitors see a prompt to sign in.
-- **When Keel does not answer**, the rest of the page shows as usual, and the widget says the overview cannot be read now. My work is not held back by it.
-- **The figures are a minute old at most.** The portal asks Keel again a minute after it last asked for that person; someone who stops being a supervisor may see the figures for that minute.
-- **On a dashboard**, the widget is placed by the site. People may move it or take it off their own dashboard, but cannot add it from the dashboard's offers.
+- **Only supervisors** see the figures. Other staff on the project are told the overview is for supervisors. Someone Keel doesn't know as staff is told they don't work in Keel. Visitors are asked to sign in.
+- **When Keel does not answer**, the rest of the page shows as usual, and the widget says the overview can't be read right now. My work isn't held up by it.
+- **The figures are a minute old at most.** The portal asks Keel again a minute after it last asked for that person, so someone who stops being a supervisor may still see the figures for up to that minute.
+- **On a dashboard**, the site places the widget. People can move it or remove it from their own dashboard, but can't add it from the dashboard's list of widgets on offer.
 
-A page with the widget is never kept in a cache. Placed on a portal that names no Keel, the widget is refused.
+A page with this widget is never cached. On a portal with no Keel connected, the widget is refused.
 
 ## Start cases from the portal
 
-A form, a job or an endpoint can start a Keel case or process, or tell Keel something, with four [actions](/portal/sites/actions/):
+Forms, jobs and endpoints can start a Keel case or process, or tell Keel something, with four [actions](/portal/sites/actions/):
 
 - **Start a case** of a Keel case type.
 - **Start a process.**
-- **Send a message:** it goes to the processes waiting for it with a key.
+- **Send a message:** it goes to the processes waiting for it with a given key.
 - **Send a signal:** it goes to every process waiting for it.
 
-A case type or a process is named by the key Keel gives it, without spaces. A message or signal is named as the process waits for it, and a message also carries the key it waits with. They are under **Calls** in **Add an action** of any action list; a public form offers no message or signal, since anyone could send it. Developers: see [Developer: Keel](/portal/developer/keel/#start-a-case-from-a-form).
+You name a case type or a process by the key Keel gives it, without spaces. You name a message or signal the way the process waits for it, and a message also carries the key it waits with. You'll find these actions under **Calls** in **Add an action** in any action list. A public form doesn't offer messages or signals, since anyone could send them. Developers: see [Developer: Keel](/portal/developer/keel/#start-a-case-from-a-form).
 
-The portal keeps what Keel answered: the case's or process's id and number, how many processes a message reached, or how many a signal is on its way to.
+The portal keeps Keel's answer: the case's or process's id and number, how many processes a message reached, or how many processes a signal is on its way to.
 
-- **Keel's key:** the people who send a form are rarely Keel's staff, so these actions use Keel's key for the project. Add it as a secret [connector](/portal/sites/connectors/), set its value under **Connectors**, and name that connector in the site's configuration as Keel's key; no other action may use it. The key is kept for the Keel the configuration names: change its API address or project, and set the key again. See [Developer: Keel](/portal/developer/keel/#connect-keel-in-keelyaml).
-- **Once each:** a job that runs again for the same event starts nothing twice in Keel: Keel answers with what it did the first time, even if values in the run changed meanwhile. The portal tells each call apart by where the action is in the list and how many times it has run there. In a loop over a list that may change between runs, the action names the item, such as the item's id, to tell calls apart. A person who sends a form again makes a new submission, and a new case.
-- **When Keel refuses:** the action fails with Keel's reason, such as an unknown case type, and the list's error handling reads it. A form whose Keel call fails keeps its submission, with no case. A call that took too long may still have been done: check Keel before sending again. A message no process waits for reaches none, and the run goes on.
-- **Forms anyone may send** start cases, but never signal Keel or send it messages, nor do the endpoints and flows they call: those move processes others started. Runs without a person signed in call Keel at most 200 times an hour.
-- **Where:** in a form, job or endpoint that may change records, never in a GET endpoint or one anyone may call. A run takes at most 10 of them.
+- **Keel's key:** the people who send a form are rarely Keel staff, so these actions use Keel's key for the project. Add it as a secret [connector](/portal/sites/connectors/), set its value under **Connectors**, and name that connector in the site's configuration as Keel's key. No other action may use it. The key belongs to the Keel the configuration names, so if you change Keel's API address or project, set the key again. See [Developer: Keel](/portal/developer/keel/#connect-keel-in-keelyaml).
+- **Once each:** if a job runs again for the same event, nothing is started twice in Keel. Keel answers with what it did the first time, even if values in the run have changed since. The portal tells calls apart by the action's place in the list and how many times it has run there. In a loop over a list that may change between runs, have the action name the item (for example, by the item's id) so calls can be told apart. A person who sends a form again makes a new submission, and so a new case.
+- **When Keel refuses:** the action fails with Keel's reason, such as an unknown case type, and the list's error handling picks it up. A form whose Keel call fails keeps its submission, without a case. A call that took too long may still have gone through, so check Keel before sending again. A message that no process is waiting for reaches nothing, and the run carries on.
+- **Forms anyone may send** can start cases, but they never signal Keel or send it messages, and neither do the endpoints and flows they call, because those would move processes other people started. Runs without a signed-in person can call Keel at most 200 times an hour.
+- **Where:** in a form, job or endpoint that may change records. Never in a GET endpoint or one anyone may call. A run can use at most 10 of these actions.
 
 ## When something happens in Keel
 
-A [job](/portal/sites/jobs/) can run each time something happens in the Keel project: a case opened, entered a stage, closed or reopened, or a process started, ended or was cancelled. For example, a job can mail the person who asked when their case closes. The form that started the case keeps its id in a record of a [data model](/portal/sites/data-models/) whose case id field can be filtered on, so the job can find it. Build the job on the [Jobs](/portal/sites/jobs/) page, with **When** set to an event of Keel; Keel's service key is set under **Integrations → Keel**. Developers: see [Developer: Keel](/portal/developer/keel/#a-job-that-mails-the-person-when-a-case-closes).
+A [job](/portal/sites/jobs/) can run every time something happens in the Keel project: a case is opened, enters a stage, is closed or reopened, or a process starts, ends or is cancelled. For example, a job can email the person who made a request when their case closes. For that, the form that started the case saves the case id in a record of a [data model](/portal/sites/data-models/) whose case id field can be filtered on, so the job can find the record. Build the job on the [Jobs](/portal/sites/jobs/) page, with **When** set to a Keel event. Keel's service key is set under **Integrations → Keel**. Developers: see [Developer: Keel](/portal/developer/keel/#a-job-that-mails-the-person-when-a-case-closes).
 
 | Event | When | What the run also reads |
 |---|---|---|
@@ -95,9 +95,9 @@ A [job](/portal/sites/jobs/) can run each time something happens in the Keel pro
 
 The names the configuration gives these events are in [Developer: Keel](/portal/developer/keel/#keels-events-in-a-job).
 
-- **What the run reads:** the event, which case or process it is about (its id, number, type and version), and when it happened. The stage, the resolution and the status are left out when Keel gives none. Keel's events never hold a case's data: keep what you need in a record, as above. One case's own events come in order.
-- **Which:** a job names one or more events. It can narrow them to some case types and processes; without that, all of them.
-- **Keel's key:** the portal reads Keel's events with Keel's key for the project, as for starting cases. Without Keel's key named in the site's configuration, the job is refused.
-- **Once each:** each event runs each job that takes it once, a few seconds after it happens, in the order Keel recorded them. A job that starts cases of the kind it runs on would run itself again: the portal refuses one whose case opened (or process started) event takes a type its own actions start. A loop it cannot see, through an endpoint the job calls or between two jobs, ends on its own: the events of a case or process a job started start jobs one step further along a chain, and a chain ends after three, as chains of record changes do.
-- **When the portal cannot read Keel:** it tries again, waiting longer each time, and loses nothing. **Jobs** in the console shows when Keel's events were last read, or what went wrong. If Keel has deleted old events the portal had not read yet, the portal reads on from then, and **Jobs** says when: those events are lost. Take Keel's key away and name it again later, and the portal reads on from then too. Keel keeps them a month unless set otherwise.
-- **Also as events:** each one is also sent to [apps and webhooks](/portal/sites/apps/) as a portal event. A webhook that takes every event gets these too.
+- **What the run reads:** the event, which case or process it is about (its id, number, type and version), and when it happened. The stage, the resolution and the status are left out when Keel doesn't give them. Keel's events never carry a case's data, so keep what you need in a record, as described above. Events for any one case arrive in order.
+- **Which:** a job names one or more events. It can narrow them to certain case types and processes. Otherwise it takes all of them.
+- **Keel's key:** the portal reads Keel's events with Keel's key for the project, just as when starting cases. If no Keel key is named in the site's configuration, the job is refused.
+- **Once each:** each event runs each job that takes it exactly once, a few seconds after it happens, in the order Keel recorded the events. A job that starts cases of the same kind it runs on would trigger itself again, so the portal refuses a job whose case opened (or process started) event takes a type its own actions start. A loop the portal can't see, through an endpoint the job calls or between two jobs, stops on its own. Events of a case or process a job started trigger jobs one step further along a chain, and a chain ends after three steps, just like chains of record changes.
+- **When the portal cannot read Keel:** it tries again, waiting longer each time, and loses nothing. **Jobs** in the console shows when Keel's events were last read, or what went wrong. If Keel has already deleted old events the portal hadn't read yet, the portal carries on from that point, and **Jobs** shows when that happened: those events are lost. The same goes if you remove Keel's key and name it again later: the portal carries on from then. Keel keeps events for a month unless set otherwise.
+- **Also as events:** each Keel event is also sent to [apps and webhooks](/portal/sites/apps/) as a portal event. A webhook that takes every event gets these too.

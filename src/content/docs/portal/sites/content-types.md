@@ -3,7 +3,7 @@ title: Content types
 description: Define the kinds of content a portal's sites hold, their fields, and how each entry looks on a page.
 ---
 
-A content type says what a kind of entry holds, such as a news item's headline, date and text. The people who edit a site write entries in the console's [Content](/portal/console/content/) page; pages show them with the content widget.
+A content type describes what one kind of entry holds, such as a news item's headline, date and text. Your site's editors write entries on the console's [Content](/portal/console/content/) page, and pages show them with the content widget.
 
 ## What people see
 
@@ -11,11 +11,11 @@ A content type says what a kind of entry holds, such as a news item's headline, 
 
 ![The Content page filtered to the News type: six published entries, each with its address and Edit, and the tags in use.](../../../../assets/screenshots/portal-content-types-entries.png)
 
-An entry's form is built from the type's fields: the headline and the summary once for each language, a day for the date, a choice for the kind, and so on. Fields marked with a star must be filled in to publish.
+An entry's form is built from the type's fields: the headline and summary once for each language, a day for the date, a choice for the kind, and so on. You must fill in the fields marked with a star before you can publish.
 
 ![A news entry open in the console: the address, the headline in Romanian and in English, the date, the kind and the summary, with its history on the right.](../../../../assets/screenshots/portal-content-types-editor.png)
 
-**Visitors** see the published entries on the site's pages. A list shows each entry as the type's template says, and each entry has a page of its own:
+**Visitors** see the published entries on the site's pages. A list shows each entry the way the type's template says, and each entry has its own page:
 
 ![The news page of a site: a list of entries, each with its date, its kind, its headline as a link and its summary.](../../../../assets/screenshots/portal-news-list.png)
 
@@ -25,13 +25,13 @@ Administrators can also build the types in the console, on [Content types](/port
 
 ## A content type
 
-A content type is shared by all the sites of the portal. Administrators build content types in the console, on [Content types](/portal/console/content-types/).
+All the portal's sites share its content types. Administrators build them in the console, on [Content types](/portal/console/content-types/).
 
-- A content type has a name, and each of its fields a label, in Romanian and English.
+- A content type has a name, and each of its fields has a label, in Romanian and English.
 - Its **Title** is the text field that names an entry in lists.
-- A field's id is lower-case letters, digits and hyphens. A field marked as **Must be filled in to publish** must be filled in, in every language, to publish.
+- A field's id uses lower-case letters, digits and hyphens. A field marked **Must be filled in to publish** has to be filled in, in every language, before the entry can be published.
 - A portal has at most 100 content types, each with at most 50 fields.
-- A content type can be a [blog](/portal/sites/blogs/): its entries are posts, each by the person who wrote it. Tick **A blog** in the console's builder. Developers: see [Developer: Content types](/portal/developer/content-types/#a-content-types-file).
+- A content type can be a [blog](/portal/sites/blogs/), whose entries are posts, each by the person who wrote it. Tick **A blog** in the console's builder. Developers: see [Developer: Content types](/portal/developer/content-types/#a-content-types-file).
 
 ## Field types
 
@@ -47,88 +47,88 @@ A content type is shared by all the sites of the portal. Administrators build co
 | Image | an image's address and what it shows | yes |
 | Choice from a list | one of the field's options | no |
 
-A text, link or image field can be made the same in every language: untick **Written in each language** in the builder.
+To make a text, link or image field the same in every language, untick **Written in each language** in the builder.
 
 ## How an entry looks
 
-Without a template, an entry shows its title as a heading, then each other field.
+Without a template, an entry shows its title as a heading, followed by each of its other fields.
 
-A **template** places the fields in markup of your own, written under **Template** in the builder. It takes what a site's [layouts](/portal/sites/layouts/) take, and `<portal-field name="…"></portal-field>` where a field's value goes.
+A **template** places the fields in your own markup, which you write under **Template** in the builder. It accepts what a site's [layouts](/portal/sites/layouts/) accept, plus `<portal-field name="…"></portal-field>` wherever a field's value goes.
 
-A rich text field holds paragraphs and other blocks. It stands directly in a block such as a `div` or a `section`, never inside a paragraph or a heading.
+A rich text field holds paragraphs and other blocks, so put it directly in a block such as a `div` or a `section`, never inside a paragraph or a heading.
 
-When the site has a [display page](#display-pages) for the type, `<portal-entry-link>` links what it holds to the entry's address; it takes a `class` and holds no other link. Without a display page it shows what it holds, unlinked. Without a template, the entry's title is the link.
+When the site has a [display page](#display-pages) for the type, `<portal-entry-link>` turns whatever it holds into a link to the entry's address. It takes a `class` and can't hold another link. Without a display page, it shows its contents unlinked. Without a template, the entry's title is the link.
 
-Each entry is an `article` with the class `portal-content`; a list of entries is a `div` with the class `portal-content-list`. Style them in the site's layout stylesheet.
+Each entry is an `article` with the class `portal-content`, and a list of entries is a `div` with the class `portal-content-list`. Style them in the site's layout stylesheet.
 
 ## Vocabularies
 
-A vocabulary sorts entries into categories, such as Topics or Area. It sorts the content types it names, or all of them, and lets an entry take one of its categories or several. Make and change them on [Vocabularies](/portal/console/vocabularies/). Developers: see [Developer: Content types](/portal/developer/content-types/#a-vocabularys-file).
+A vocabulary sorts entries into categories, such as Topics or Area. It applies to the content types it names, or to all of them, and lets an entry take one or several of its categories. Create and change vocabularies on [Vocabularies](/portal/console/vocabularies/). Developers: see [Developer: Content types](/portal/developer/content-types/#a-vocabularys-file).
 
-- Categories nest at most five levels deep, 500 per vocabulary; a portal has at most 20 vocabularies.
-- A category is named by its vocabulary and its id.
-- People choose an entry's categories, and type its tags, in the [content editor](/portal/console/content/#categories-and-tags).
-- Categories and tags sort and filter entries; pages do not show them yet.
+- Categories nest up to five levels deep, with up to 500 per vocabulary. A portal can have up to 20 vocabularies.
+- A category is identified by its vocabulary and its id.
+- Editors choose an entry's categories and type its tags in the [content editor](/portal/console/content/#categories-and-tags).
+- Categories and tags sort and filter entries. Pages don't display them yet.
 
 ## Libraries
 
-A library holds content shared by several sites, such as announcements every site of a city hall shows. Its own editors write its entries; pages of the sites it serves show them. A library serves the sites it names, or every site. Make and change them on [Libraries](/portal/console/libraries/). Developers: see [Developer: Content types](/portal/developer/content-types/#a-librarys-file).
+A library holds content that several sites share, such as announcements that every one of a city hall's sites shows. The library's own editors write its entries, and the pages of the sites it serves show them. A library serves the sites it names, or every site. Create and change libraries on [Libraries](/portal/console/libraries/). Developers: see [Developer: Content types](/portal/developer/content-types/#a-librarys-file).
 
-- Who edits a library: the people and groups it names as editors, those given it on [Access](/portal/console/access/), and the administrators. A site's editors do not, unless named.
-- A library's entries are written in the portal's languages, Romanian and English. A site shows them in its own languages, falling back to its main one.
-- A site the portal no longer has is forgotten. A library left with no site serves none.
-- Removing a library keeps its entries out of reach; making a library again under the same id brings them back, published ones included.
-- At most 20 libraries.
+- A library is edited by the people and groups it names as editors, those given access on [Access](/portal/console/access/), and administrators. A site's editors can't edit it unless they're named.
+- A library's entries are written in the portal's languages, Romanian and English. A site shows them in its own languages, falling back to its main language.
+- If the portal no longer has a site, the library forgets it. A library left with no sites serves none.
+- Removing a library puts its entries out of reach. Creating a library again with the same id brings them back, published ones included.
+- A portal can have up to 20 libraries.
 
 ## Collections
 
-A collection names a set of entries once, for pages and for apps: a hand-picked list, or a saved query. They are made under **Site → Collections** in the console: **New collection**, or **Edit** on one.
+A collection is a named set of entries that pages and apps can reuse: either a hand-picked list or a saved query. You make them in the console under **Site → Collections**, with **New collection**, or **Edit** on an existing one.
 
 ![The Collections page: the collection Recent news, marked public, of the type stiri on the site primaria, by a query, with Edit and New collection.](../../../../assets/screenshots/portal-collections-console.png)
 
 ![The collection editor: the collection stiri-recente, its name in each language, the content type News, the shelf Demo City Hall, and the latest entries by a query: any category, newest first, 5 of them.](../../../../assets/screenshots/portal-collection-edit.png)
 
-- **Content type** and **Shelf**: the type of its entries, and the site or library they are on.
-- **Entries**: **The latest, by a query**, or **Hand-picked**. Switching keeps the other for when you switch back; only the one chosen is saved.
+- **Content type** and **Shelf**: the type of its entries, and the site or library they're on.
+- **Entries**: **The latest, by a query**, or **Hand-picked**. If you switch, the other choice is kept in case you switch back, but only the one selected is saved.
 - **Public**: anyone may read it through the read address below.
-- Removing a collection, or changing its shelf, that a page or a named value still needs is refused, and the console lists what needs it.
+- If a page or a named value still needs a collection, you can't remove it or change its shelf. The console lists what needs it.
 
 Developers: see [Developer: Content types](/portal/developer/content-types/#a-collections-file).
 
-- A hand-picked collection names up to 50 entries by their address, each once, in the order picked. Find them by a word of their title or address; only published entries are offered. An entry not published, or no longer on the shelf, is said as such, and left out until it is.
-- A query works as a content list's: a category (with the categories under it), a tag, the order (newest first unless chosen) and how many (10 unless chosen, up to 50).
-- A page shows a collection with **Add a collection…** in the [page editor](/portal/console/content/#show-content-on-a-page), on its own site or a site its library serves. It takes the collection and nothing else.
-- At most 100 collections.
+- A hand-picked collection names up to 50 entries by their address, each once, in the order you pick them. Find entries by a word from their title or address; only published entries are offered. An entry that's unpublished or no longer on the shelf is marked as such and left out until it's back.
+- A query works like a content list's: a category (including the categories under it), a tag, the order (newest first by default) and how many (10 by default, up to 50).
+- To show a collection on a page, use **Add a collection…** in the [page editor](/portal/console/content/#show-content-on-a-page), on the collection's own site or a site its library serves. You only choose the collection; there's nothing else to set.
+- A portal can have up to 100 collections.
 
 ### Reading a collection
 
-Apps and other consumers read a collection's published entries from an address of the portal, in the language they ask for, or the site's main one. Categories and tags come as they are.
+Apps and other consumers can read a collection's published entries from an address on the portal, in the language they ask for or the site's main language. Categories and tags come as they are.
 
 - A **public** collection answers anyone, unless visitors may not view its site. Answers may be kept for a minute.
-- The people who edit its site or library can always read it: signed in, or with a token given the content scope. A collection that is not public answers only them.
-- Anyone else is told there is no such collection.
-- The address has no cross-origin access: call it from a server, or from a page of the same portal.
-- Being public decides only who reads this address; pages show a collection as they show any content.
+- The people who edit its site or library can always read it, either signed in or with a token that has the content scope. A collection that isn't public answers only them.
+- Anyone else is told there's no such collection.
+- The address doesn't allow cross-origin access, so call it from a server or from a page on the same portal.
+- Being public only decides who may read this address. Pages show a collection the same way they show any content.
 
 Developers: see [Developer: Content types](/portal/developer/content-types/#reading-a-collection).
 
 ## Show it on a page
 
-In the [page editor](/portal/console/pages/), **Add content…** shows a site's published entries of one type: a list of the newest, one entry, or a library's entries; **Add a collection…** shows a [collection](#collections). See [Show content on a page](/portal/console/content/#show-content-on-a-page) for the choices.
+In the [page editor](/portal/console/pages/), **Add content…** shows a site's published entries of one type: a list of the newest, a single entry, or a library's entries. **Add a collection…** shows a [collection](#collections). For all the options, see [Show content on a page](/portal/console/content/#show-content-on-a-page).
 
-- A list shows 1 to 50 entries, 10 unless said, newest first, oldest first, or by title. With a category it shows only the entries in that category or one under it, and with a tag only those with the tag; both together show the entries that have both.
+- A list shows 1 to 50 entries (10 by default), newest first, oldest first or by title. With a category, it shows only entries in that category or one below it. With a tag, only entries with that tag. With both, only entries that have both.
 - An entry is chosen by its address.
-- With **From**, the entries of a library replace the site's own, on a site the library serves.
+- With **From**, a library's entries replace the site's own, on a site the library serves.
 
-A value that no longer fits its field, after the type changed, is left out rather than breaking the page.
+If the type changes and a value no longer fits its field, the value is left out so the page doesn't break.
 
 ## Display pages
 
-A page gives each published entry of a type its own address. Administrators make one in the console's page editor, under **One entry at a time**.
+A display page gives each published entry of a type its own address. Administrators make one in the console's page editor, under **One entry at a time**.
 
-- An entry is at the page's address followed by its own: `/stire/program-de-iarna`, `/en/stire/program-de-iarna`. The page's own address shows nothing.
-- **The entry shown here** shows the entry the address names; with **Part of the entry**, only that field. These placements go only on a display page, or in a page template.
-- The page takes the entry's title. In the portal's own look the entry then leaves its title out, since the page's heading says it.
-- The home page and a dashboard cannot be display pages. A site has one per type and library. The sitemap lists every published entry's address of a display page visitors may see.
+- An entry's address is the page's address followed by the entry's own: `/stire/program-de-iarna`, `/en/stire/program-de-iarna`. The page's own address on its own shows nothing.
+- **The entry shown here** shows the entry the address names, and **Part of the entry** shows just one of its fields. These placements only work on a display page or in a page template.
+- The page takes the entry's title. In the portal's own look, the entry then leaves out its title, since the page heading already shows it.
+- The home page and dashboards can't be display pages. A site has one display page per type and library. The sitemap lists the address of every published entry on a display page that visitors may see.
 
 See [Display pages](/portal/console/pages/#display-pages) in the console.

@@ -3,8 +3,8 @@ title: Guides
 description: The user guides the portal shows, where each applies and how it starts.
 ---
 
-**Guides** lists the portal's [user guides](/portal/sites/guides/) for administrators: each guide's name, how it starts (when asked for, or on the first visit), its number of steps, and the sites and pages it applies to. To see one, open one of its pages with `?guide=<id>` at the end of its address.
+**Guides** is where administrators see the portal's [user guides](/portal/sites/guides/). For each guide you get its name, how it starts (when someone asks for it, or on their first visit), how many steps it has, and the sites and pages it applies to. To try one out, open one of its pages and add `?guide=<id>` to the end of the address.
 
-**New guide** makes a guide and **Edit** on a guide changes it: where it shows, how it starts and its steps, each pointing at a block of its pages. See [Write a guide](/portal/sites/guides/#write-a-guide). A portal has at most 50 guides; at 50, **New guide** is off.
+Press **New guide** to make a guide, or **Edit** on an existing one to change it. Either way you choose where it shows, how it starts and what its steps are, with each step pointing at a block on one of its pages. [Write a guide](/portal/sites/guides/#write-a-guide) walks through it. A portal can have up to 50 guides. Once you reach 50, **New guide** is turned off.
 
-A guide that is saved but not running, because of a problem, is listed apart, under **Guides not running**, with **Edit** to open it and see why.
+If a guide is saved but can't run because of a problem, it appears in its own list, **Guides not running**. Press **Edit** to open it and see what's wrong.

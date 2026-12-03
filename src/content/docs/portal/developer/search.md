@@ -3,11 +3,11 @@ title: Search
 description: The search widget in a page's file, the DMS section, search.yaml, and the call from an app.
 ---
 
-The configuration behind [Search](/portal/sites/search/). That page covers what a site's search finds, how words match, and who finds what.
+This page is the configuration behind [Search](/portal/sites/search/). That page covers what a site's search finds, how words match, and who finds what.
 
 ## A search box on a page
 
-In a page's file, the search box is the portal's `search` widget (`sites/<site>/pages/<page>.yaml`):
+To put a search box on a page, add the portal's `search` widget to the page's file (`sites/<site>/pages/<page>.yaml`):
 
 ```yaml
 - id: search
@@ -16,11 +16,11 @@ In a page's file, the search box is the portal's `search` widget (`sites/<site>/
   preferences: { limit: 10 }
 ```
 
-- `limit`: how many results a page of results shows, from 1 to 50 (10 when left out).
+- `limit`: how many results each page of results shows, from 1 to 50. The default is 10.
 
 ## Documents of the DMS in the search box
 
-A search box shows the documents of the [DMS](/portal/sites/documents/) that match, beside the site's own results, when it has `documents`. In a region of a page's file:
+Give the widget `documents` and the search box also shows matching documents from the [DMS](/portal/sites/documents/), next to the site's own results. In a region of a page's file:
 
 ```yaml
 regions:
@@ -33,11 +33,11 @@ regions:
         documents: { limit: 5 }
 ```
 
-- `documents.limit`: how many of the DMS's documents the section shows, 1 to 10; 5 when left out.
+- `documents.limit`: how many DMS documents the section shows, from 1 to 10. The default is 5.
 
 ## Tune search in `search.yaml`
 
-Administrators set the same on the console's [Search](/portal/console/search/) page. In the site's files it is `sites/<site>/search.yaml`:
+Administrators can set all of this on the console's [Search](/portal/console/search/) page. In the site's files, it lives in `sites/<site>/search.yaml`:
 
 ```yaml
 weights: { title: 3, body: 1 }
@@ -50,19 +50,19 @@ fuzzy: true
 wildcard: false
 ```
 
-- `weights`: how much a word found in a title counts against one found in the text, each from 1 to 10; the portal's own are 3 and 1.
-- `synonyms`: for each language, groups of words or phrases that mean the same, separated by commas.
-- `pinned`: for a search (`query`), up to five addresses (`paths`) shown first, in that order.
-- `exclude`: `paths` to leave out, where `/intern/*` leaves out `/intern` and everything under it, and content `types` search never finds. `roles` leaves out, for the people of a role (its code), more pages, `types` (`files` for all files) and `folders` of files; a person with several roles finds what any of them finds, and the role `user` counts for visitors and people with no other role.
-- `fuzzy`: a word with a typo counts; on by default.
-- `wildcard`: a word ending in `*` finds every word it starts, with three letters at least; off by default.
+- `weights`: how much a word found in a title counts compared with one found in the text, each from 1 to 10. The portal's defaults are 3 and 1.
+- `synonyms`: for each language, groups of words or phrases that mean the same thing, separated by commas.
+- `pinned`: for a given search (`query`), up to five addresses (`paths`) that show first, in the order you list them.
+- `exclude`: what search never finds. `paths` lists addresses to leave out, where `/intern/*` leaves out `/intern` and everything under it. `types` lists content types to leave out. `roles` hides more from the people of one role (named by its code): extra pages, `types` (`files` means all files) and `folders` of files. A person with several roles finds what any of them finds. The role `user` applies to visitors and to people with no other role.
+- `fuzzy`: a word with a typo still matches. On by default.
+- `wildcard`: a word ending in `*` finds every word that starts with it, as long as it has at least three letters. Off by default.
 
 ## From an app
 
-An app's backend searches a site through the SDK, as a visitor finds it:
+An app's backend can search a site through the SDK. It finds what a visitor would find:
 
 ```ts
 const found = await portal.search({ q: "taxe locale", site: "main", locale: "ro" });
 ```
 
-Each result has a `title`, a `url` on the portal's address, the `kind` and, for content, its `type`; the `snippet` is escaped HTML with the words found in `<mark>`. An app's searches are not counted in [what people search for](/portal/console/search/#what-people-search-for).
+Each result has a `title`, a `url` on the portal's address, a `kind` and, for content, its `type`. The `snippet` is escaped HTML, with the matched words wrapped in `<mark>`. Searches from apps don't count towards [what people search for](/portal/console/search/#what-people-search-for).

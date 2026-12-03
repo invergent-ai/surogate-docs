@@ -3,18 +3,19 @@ title: Simulate
 description: Keep named groups of made-up people, run them against your agent on its real channels, and fix what failed before anyone real sees it.
 ---
 
-**Simulate** lets you try an agent on made-up people before real customers reach it. Each person writes to the agent through the same channel setup real customers use: its identity, skills, knowledge, tools, and on WhatsApp its forms and team alerts. Nobody real is ever written to. Each person checks one thing, and when the run is over you see who passed and what to change for the ones who did not.
+**Simulate** lets you try an agent on made-up people before real customers reach it. Each person writes to the agent through the same channel setup real customers use: its identity, skills, knowledge, tools, and on WhatsApp its forms and team alerts. Nobody real is ever written to. Each person checks one thing. When the run is over you see who passed, and what to change for the ones who didn't.
 
-Open it from **Simulate** under the agent in the Work sidebar. Anyone in the project can look; only editors can start a run. It is not offered on system agents such as the Copilot.
+Open it from **Simulate** under the agent in the Work sidebar. Anyone in the project can look, but only editors can start a run. Simulate isn't offered on system agents such as the Copilot.
+
 ## Simulations
 
-A simulation is a named group of made-up people. It is kept, so you can run the same people again after every change and see if it got better.
+A simulation is a named group of made-up people. It's saved, so you can run the same people again after every change and see whether things got better.
 
-The **Simulations** tab lists them. Each row shows who is in it, the channels, and how the last run went: **Running, 3 of 7 done** while it runs, then for example **6/7 passed**. Anyone who failed has a red ring around their picture. A run is graded on its own as soon as everyone is done; you don't have to open it.
+The **Simulations** tab lists them. Each row shows who is in it, the channels, and how the last run went: **Running, 3 of 7 done** while it runs, then for example **6/7 passed**. Anyone who failed has a red ring around their picture. A run is graded automatically as soon as everyone is done, so you don't have to open it.
 
 ![The Simulations tab: two simulations with the people in them, their channels and their last result](../../../../assets/screenshots/work-simulate-list.png)
 
-Click a row to see everyone in it: who they are, what they check, and **Passed** or **Failed** with the judge's reason. Below are all its runs. From there, **Edit people**, **Open last run** (**Watch it** while it runs) or **Run** it again.
+Click a row to see everyone in it: who they are, what they check, and **Passed** or **Failed** with the judge's reason. All its runs are listed below. From there you can **Edit people**, **Open last run** (**Watch it** while it runs) or **Run** it again.
 
 ![One simulation open: each person's check and result, with the reason for the one that failed](../../../../assets/screenshots/work-simulate-details.png)
 
@@ -35,43 +36,43 @@ Each person is a card:
 
 If the agent has a [team](/work/tools/programs-team/), team members can be people too, with their real rights, on chat channels. For example: "Ioana, nurse. Checks: is refused when she asks for a patient's full phone number."
 
-Everything is kept as you go; there is no save button. Click the name to rename it. **Run with N people** at the top starts it. Autopilot plays every person on every channel, including your website. The one exception is a voice call: you speak as the person.
+Everything is saved as you go, so there's no save button. Click the name to rename it. **Run with N people** at the top starts it. Autopilot plays every person on every channel, including your website. The one exception is a voice call: you speak as the person.
 
 ![A new simulation: the channels picked and the people suggested, each with what they check](../../../../assets/screenshots/work-simulate-people.png)
 
 ## Watch it run
 
-The run opens straight away. The left side lists everyone, with where they are: about to write, waiting for the agent, the agent is writing, done.
+The run opens straight away. The left side lists everyone and where they've got to: about to write, waiting for the agent, the agent is writing, or done.
 
 The middle shows the selected person in their real app: WhatsApp, Telegram, Slack, Teams, Discord, your website, or a phone.
 
-- **Autopilot / You** switches who writes as that person. Switch back to Autopilot and it carries on from where the conversation is. When Autopilot is done with someone, **Carry on** lets it keep going.
+- **Autopilot / You** switches who writes as that person. Switch back to Autopilot and it picks up wherever the conversation is. When Autopilot is done with someone, **Carry on** lets it keep going.
 - **Send the next step now** shows on anyone enrolled in a [Program](/work/tools/programs-team/). Program check-ins reach simulated people only this way.
 - **End now** stops the whole simulation.
 
-You can leave the page and come back; it keeps going. **Simulate** at the top takes you back to the simulation it came from.
+You can leave the page and come back, and the run keeps going. **Simulate** at the top takes you back to the simulation it came from.
 
 ![A run: the people on the left and one patient's WhatsApp chat with the agent](../../../../assets/screenshots/work-simulate-run.png)
 
-A run ends on its own when everyone is done. Autopilot stops a person when they got what they came for, when they would give up, or when the agent stays silent for three minutes after its last turn. A person stops after 20 messages, and a run after 30 minutes.
+A run ends on its own when everyone is done. Autopilot stops a person when they've got what they came for, when they would give up, or when the agent stays silent for three minutes after its last turn. A person stops after 20 messages, and a run after 30 minutes.
 
 ## Results and fixes
 
 When everyone is done, the top of the run says how it went, for example **6 of 7 passed**. Each person shows what they checked, and **Passed** or **Failed** with one sentence on why. **Show the message** scrolls the chat to where it went wrong.
 
-For each failure there is a change that would fix it, shown as before and after. It changes the identity, a skill, or a note in a knowledge base.
+For each failure you get a change that would fix it, shown as before and after. The change goes to the identity, a skill, or a note in a knowledge base.
 
 - **Apply** makes the change. **Skip** leaves it. **Write the change** drafts it again.
 - **Apply all N fixes** applies every change you did not skip.
 - A change takes effect on the agent's next conversation, real ones included. A team problem, such as the wrong person being alerted, is fixed on the [Team](/work/tools/programs-team/) tab of Programs.
 
-**Check again with the N who failed** runs only those people again, with the same check and channel. They show ✗ → ✓ against the earlier run, so you see which changes held. A change that did not hold needs other wording or another part.
+**Check again with the N who failed** runs only those people again, with the same check and channel. They show ✗ → ✓ against the earlier run, so you can see which changes held. A change that didn't hold needs different wording, or a change somewhere else.
 
 Something the agent rightly schedules for later, such as a check-in at 19:00, is not a failure.
 
 ## Learned and History
 
-**Learned** lists every change made from a simulation, the check it fixed, and when. **Undo** puts the identity or skill back as it was, or removes the knowledge note. If the text was edited after the change, undo it where it was edited.
+**Learned** lists every change made from a simulation, the check it fixed, and when. **Undo** puts the identity or skill back as it was, or removes the knowledge note. If the text was edited after the change, undo it in the place where it was edited.
 
 **History** lists every run, newest first, with its score and the simulation it belongs to. Click one to open it.
 
@@ -82,7 +83,7 @@ Simulated people write to the agent the way real ones do, but nothing real is to
 - Tools that only read, such as a lookup, run for real.
 - Tools that change something are not run. The agent gets a plausible answer, and the trace says what it would have done, for example "would have sent an email to ... (not sent)".
 - Simulated people never show up in Users, Sessions or Programs, and never reach your webhooks.
-- A run ends itself, and is deleted after 90 days.
+- A run ends by itself, and is deleted after 90 days.
 
 ## Ask the Copilot
 

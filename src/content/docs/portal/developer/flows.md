@@ -3,26 +3,26 @@ title: Logic flows
 description: The files of a logic flow, its contract and its tests, and how an action list calls a flow.
 ---
 
-The configuration behind [Logic flows](/portal/sites/flows/). That page says what a flow is, how it is called and tested, and what administrators see in the console.
+This page is the configuration behind [Logic flows](/portal/sites/flows/). Go there for what a flow is, how you call and test one, and what administrators see in the console.
 
 ## A flow
 
-A flow lives in `flows/<id>.yaml`. The id is lower-case letters, digits and hyphens. See [A flow's file](#a-flows-file).
+A flow lives in `flows/<id>.yaml`, where the id uses lower-case letters, digits and hyphens. See [A flow's file](#a-flows-file) for a full example.
 
-**Inputs and outputs** are names with a type: `text`, `number`, `integer`, `boolean`, `list`, `object` or `any`. Add `optional: true` when one may be left out. A flow has at most 32 of each.
+**Inputs and outputs** are names with a type: `text`, `number`, `integer`, `boolean`, `list`, `object` or `any`. Add `optional: true` to one that can be left out. A flow can have up to 32 of each.
 
-**Steps** have names, and the flow begins at `start`. A step is one of:
+**Steps** have names, and the flow begins at the one `start` names. Each step is one of:
 - `actions`: runs an action list, then goes to `next`;
-- `decide`: goes to the first `when` whose `if` holds, else to `otherwise`;
-- `end`: gives the outputs, each worked out with an expression.
+- `decide`: goes to the first `when` whose `if` is true, or to `otherwise` if none is;
+- `end`: returns the outputs, each worked out with an expression.
 
-A flow has at most 100 steps. Every step must be reachable from the start, and an end must be reachable. Each end sets every output that is not optional.
+A flow can have up to 100 steps. Every step must be reachable from the start, and at least one end must be reachable. Each end sets every output that isn't optional.
 
-Expressions in a flow read `inputs`, `user`, `site`, `locale`, `now`, `vars` and [named values](/portal/sites/values/) as `values.<name>`. A flow cannot tell the person something, send them elsewhere, or stop its caller's run; only the list that calls it can.
+Expressions in a flow can read `inputs`, `user`, `site`, `locale`, `now`, `vars`, and [named values](/portal/sites/values/) as `values.<name>`. A flow can't show the person a message, send them elsewhere or stop its caller's run. Only the action list that calls it can do those things.
 
 ## A flow's file
 
-In `flows/<id>.yaml`, here `flows/price-with-vat.yaml`, with its tests at the end:
+Here is `flows/price-with-vat.yaml`, with its tests at the end:
 
 ```yaml
 name:
@@ -66,14 +66,14 @@ tests:
 ```
 
 - `name`: the flow's name, in both languages.
-- `inputs` and `outputs`: names with a `type`; `optional: true` for an input that may be left out.
+- `inputs` and `outputs`: names with a `type`. Add `optional: true` to an input that can be left out.
 - `start`: the step the flow begins at.
-- `steps`: each by its name, with a `type` of `actions`, `decide` or `end`. A `decide` step has `when` (each with `if` and `go`) and `otherwise`; an `actions` step has `actions` and `next`; an `end` step has `outputs`.
+- `steps`: each under its name, with a `type` of `actions`, `decide` or `end`. A `decide` step has `when` (each with `if` and `go`) and `otherwise`. An `actions` step has `actions` and `next`. An `end` step has `outputs`.
 - `tests`: each with a `name`, its `inputs` and what it expects.
 
 ## Call a flow
 
-An action list calls a flow with `callFlow` (see [Call a flow from an action list](#call-a-flow-from-an-action-list)). The outputs land in `vars.<into>`. The inputs are checked against the flow's types when the call runs. If the flow fails, the calling action fails with the message `Flow <id>: …`, and its `onError` can catch it. Flows can call other flows, at most 8 deep. A flow's steps count toward the run's 10 seconds and 10,000 steps.
+An action list calls a flow with `callFlow` (see [Call a flow from an action list](#call-a-flow-from-an-action-list)), and the outputs land in `vars.<into>`. When the call runs, the portal checks the inputs against the flow's types. If the flow fails, the calling action fails with the message `Flow <id>: …`, which its `onError` can catch. Flows can call other flows, up to 8 deep. A flow's steps count toward the run's limit of 10 seconds and 10,000 steps.
 
 ## Call a flow from an action list
 
@@ -97,9 +97,9 @@ In an action list, such as a form's `actions`:
 
 ## Contracts
 
-A contract is a shared set of inputs and outputs, in `contracts/<id>.yaml` (see [A contract](#a-contract)).
+A contract is a shared set of inputs and outputs, kept in `contracts/<id>.yaml` (see [A contract](#a-contract)).
 
-A flow that says `implements: pricing` takes the contract's inputs and outputs, and does not write its own. A caller can then pick one of the contract's flows with an expression: `pick` gives a flow's id. If no such flow implements the contract, the action fails, and no other flow runs.
+A flow that says `implements: pricing` takes the contract's inputs and outputs and doesn't write its own. A caller can then choose among the contract's flows with an expression: `pick` gives a flow's id. If the flow it names doesn't implement the contract, the action fails and no other flow runs in its place.
 
 ## A contract
 
@@ -115,7 +115,7 @@ outputs:
   total: { type: number }
 ```
 
-A flow takes the contract's inputs and outputs by saying `implements: pricing`, and a caller picks one of the contract's flows with an expression:
+A caller picks one of the contract's flows with an expression:
 
 ```yaml
 - type: callFlow
@@ -131,13 +131,17 @@ A flow takes the contract's inputs and outputs by saying `implements: pricing`, 
 
 ## Tests
 
-A flow carries its own tests, at most 50. Each test has a `name`, the `inputs` to run with, and what it expects:
-- `expect: { outputs: { … } }`: each listed output must be exactly this;
+A flow carries its own tests, up to 50. Each test has a `name`, the `inputs` to run with, and what it expects:
+- `expect: { outputs: { … } }`: each listed output must match exactly;
 - `expect: { fails: true }`: the flow must fail.
 
-A test can also give a `user`, with `id`, `name`, `email` and `roles`, for a flow that reads the person. A test never reaches out: its `mocks` answer the flow's web calls, and its emails are listed, never sent ([In tests](/portal/sites/connectors/#in-tests)). It never touches the portal's files or content either:
-- `files: { <folder>: { <name>: <text> } }` gives the test folders of its own;
-- `values: { <name>: <value> }` gives named values their value for the test;
-- a collection value the test does not give is left out. Every value the flow reads is worked out afresh for the test. A test that runs out of time fails, whatever it expects.
+For a flow that reads the person, a test can also give a `user`, with `id`, `name`, `email` and `roles`.
 
-Tests run from the console, under [Flows](/portal/console/flows/), and when you [check a site](/portal/developer/check-a-site/): each failing test is reported against its flow. Add `--no-flow-tests` to leave them out.
+A test never reaches outside the portal. Its `mocks` answer the flow's web calls, and its emails are listed, never sent ([In tests](/portal/sites/connectors/#in-tests)). It doesn't touch the portal's files or content either:
+- `files: { <folder>: { <name>: <text> } }` gives the test its own folders;
+- `values: { <name>: <value> }` sets named values for the test;
+- a collection value the test doesn't give is left out.
+
+Every value the flow reads is worked out afresh for the test. A test that runs out of time fails, whatever it expects.
+
+Tests run from the console, under [Flows](/portal/console/flows/), and whenever you [check a site](/portal/developer/check-a-site/), which reports each failing test against its flow. Add `--no-flow-tests` to skip them.

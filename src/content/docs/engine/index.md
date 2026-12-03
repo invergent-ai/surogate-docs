@@ -2,7 +2,53 @@
 title: "Surogate Engine"
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/docs/index.md"
 ---
-## Getting Started
+Surogate Engine trains and serves language models on your own NVIDIA GPUs. It is written in C++ and CUDA, so one tool takes you from a first fine-tune on a single card to a model answering many people at once, in BF16, FP8, NVFP4 or GGUF.
+
+You describe a run in one YAML file and start it with one command, such as `surogate sft config.yaml`. The same engine then serves the result behind an OpenAI-compatible API.
+
+## Start here
+
+| You want to | Start with |
+|---|---|
+| Install it and check your GPU | [Installation](/engine/getting-started/installation/), then [Compatibility](/engine/appendix/compatibility/) |
+| Pick the right kind of training | [Training modes](/engine/getting-started/training-modes/): SFT, pretraining, DPO, GRPO and distillation side by side |
+| Teach a model new behaviour from examples | [Quickstart: SFT](/engine/getting-started/quickstart-sft/) |
+| Teach a model to prefer better answers | [Quickstart: DPO](/engine/getting-started/quickstart-dpo/) |
+| Train a model against a reward, with reinforcement learning | [Quickstart: GRPO](/engine/getting-started/quickstart-grpo/), then the [GRPO kits](/engine/examples/kits/) |
+| Train a model from scratch | [Quickstart: pretraining](/engine/getting-started/quickstart-pretraining/) |
+| Serve a model you trained | [Serving models](/engine/inference/serving-models/) |
+
+## Learn by doing
+
+The [GRPO kits](/engine/examples/kits/) are the fastest way to see what the engine does. Each kit teaches a 0.8B model one job on one GPU in about an hour or less, and scores the model before and after on questions it never trained on:
+
+- [Countdown](/engine/examples/kits/countdown/): reach a target number with arithmetic, reasoning step by step.
+- [Phone actions](/engine/examples/kits/phone/): turn a request into the right function calls.
+- [Policy guard](/engine/examples/kits/guard/): decide whether a message breaks a written policy.
+- [Document extraction](/engine/examples/kits/extract/): fill the JSON a schema asks for from a document.
+
+For other models and methods, the [examples library](/engine/examples/) has ready configs for Qwen3 with LoRA and QLoRA, a Qwen3 MoE model, pretraining and GRPO, and the recipes cover DPO, distillation, serving and more.
+
+## Find your way
+
+| When you need to | Read |
+|---|---|
+| Write a config and prepare data | [Configuration](/engine/guides/configuration/), [Datasets](/engine/guides/datasets/) |
+| Train with less memory | [LoRA and QLoRA](/engine/guides/qlora/), [Precision](/engine/guides/precision-and-recipes/), [Fit in memory](/engine/guides/memory/), [Offloading](/engine/guides/offloading/) |
+| Go faster or bigger | [Speed](/engine/guides/performance/), [Multiple GPUs](/engine/guides/multi-gpu/), [Multiple machines](/engine/guides/multi-node/), [Pipeline parallelism](/engine/guides/dispatch-pp/) |
+| Train special models | [Mixture-of-experts](/engine/guides/moe/), [Long context](/engine/guides/long-context/), [MiniCPM5 and Spark-X2.5](/engine/guides/minicpm5-spark/), [Distillation](/engine/guides/distillation/) |
+| Do reinforcement learning | [GRPO training](/engine/guides/rl-training/), [Environments and rewards](/engine/guides/rl-environments/), [GRPO on one GPU](/engine/guides/rl-colocate/) |
+| Watch a run and fix it | [Metrics](/engine/guides/metrics/), [Debugging](/engine/guides/debugging/) |
+| Serve and call a model | [Inference](/engine/inference/), [Command line](/engine/inference/cli/), [OpenAI-compatible API](/engine/inference/api/) |
+| Look up a setting | [Config options](/engine/reference/config/), [CLI](/engine/reference/cli/), [Python API](/engine/reference/python-api/) |
+| Understand how it works inside | [How it works](/engine/about/how-it-works/), [the model DSL](/engine/about/dsl/), [automatic differentiation](/engine/about/automatic-differentiation/), [adaptive training](/engine/about/adaptive-training/) |
+| Check a number or a word | [Benchmarks](/engine/reference/benchmarks/), [Glossary](/engine/appendix/glossary/), [FAQ](/engine/appendix/faq/), [Release notes](/engine/appendix/release-notes/) |
+
+## All pages
+
+The full list, in reading order.
+
+### Getting started
 
 - [Installation](/engine/getting-started/installation/)
 - [Training Modes](/engine/getting-started/training-modes/)
@@ -11,7 +57,7 @@ editUrl: "https://github.com/invergent-ai/surogate/edit/main/docs/index.md"
 - [Quickstart: RL Training (GRPO)](/engine/getting-started/quickstart-grpo/)
 - [Quickstart: Preference Fine-Tuning (DPO)](/engine/getting-started/quickstart-dpo/)
 
-## User Guides
+### User guides
 
 - [Configuration](/engine/guides/configuration/)
 - [Datasets](/engine/guides/datasets/)
@@ -34,14 +80,14 @@ editUrl: "https://github.com/invergent-ai/surogate/edit/main/docs/index.md"
 - [Training Metrics & Monitoring](/engine/guides/metrics/)
 - [Debugging Training Issues](/engine/guides/debugging/)
 
-## Inference & Serving
+### Inference and serving
 
 - [Overview](/engine/inference/)
 - [Serving Models](/engine/inference/serving-models/)
 - [Inference CLI](/engine/inference/cli/)
 - [OpenAI-compatible API](/engine/inference/api/)
 
-## Examples
+### Examples
 
 - [Examples Library](/engine/examples/)
 - [Qwen 3 Pre-training (PT)](/engine/examples/pt/qwen3/)
@@ -55,21 +101,21 @@ editUrl: "https://github.com/invergent-ai/surogate/edit/main/docs/index.md"
   - [Policy Guard](/engine/examples/kits/guard/)
   - [Countdown](/engine/examples/kits/countdown/)
 
-## Technical Reference
+### Technical reference
 
 - [Configuration Reference](/engine/reference/config/)
 - [CLI Reference](/engine/reference/cli/)
 - [Python API](/engine/reference/python-api/)
 - [Benchmarks](/engine/reference/benchmarks/)
 
-## About
+### About
 
 - [How Surogate Works](/engine/about/how-it-works/)
 - [Python DSL](/engine/about/dsl/)
 - [Automatic Differentiation](/engine/about/automatic-differentiation/)
 - [Adaptive Training](/engine/about/adaptive-training/)
 
-## Appendix
+### Appendix
 
 - [Compatibility](/engine/appendix/compatibility/)
 - [FAQ](/engine/appendix/faq/)

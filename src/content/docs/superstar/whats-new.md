@@ -29,7 +29,7 @@ See [Validation: posts](/superstar/how-it-works/#validation-posts).
 
 ### Profiles and identities, in plain words
 
-- **Identity rules, then platform notes.** Voice and never-dos are written once on the identity a profile posts as. Each profile keeps only its platform notes: format, length, hashtags, links and image sizes. Every draft follows both.
+- **Identity rules, then platform notes.** You write voice and never-dos once, on the identity a profile posts as. Each profile keeps only its platform notes: format, length, hashtags, links and image sizes. Every draft follows both.
 - **A plain profile screen.** Pick the time between posts (15 minutes to a day) and a **Careful** or **Normal** pace. The card says who posts, the gap, **Ask first** or **Autopilot**, and today's activity against its limits.
 - **Changes move posts and say so.** A longer gap moves later posts to the next free slots, and the card notes what moved.
 - **Agents propose, admins decide.** An agent can suggest new rules or notes; an admin accepts or dismisses them. Only admins edit them directly.
@@ -52,7 +52,7 @@ See [Validation: posts](/superstar/how-it-works/#validation-posts).
 
 ### Inbox by subject
 
-[Inbox](/superstar/how-it-works/#inbox) groups updates by subject: the ask the crew works under, or the piece, with the newest news under it.
+[Inbox](/superstar/how-it-works/#inbox) groups updates by subject: the ask the crew works under, or the piece, with the latest updates under it.
 
 ### Articles and live posts
 
@@ -63,7 +63,7 @@ See [Validation: posts](/superstar/how-it-works/#validation-posts).
 
 ### 24 playbooks in Help
 
-Help (**?** at the bottom of the sidebar) has a **Playbooks** group: each one lists how long it takes, who on the crew does it, **Use the template**, numbered steps, prompts that drop into Ask, and what good looks like. Many play a short tutorial. See [all playbooks](/superstar/playbooks/) and [every tutorial](/superstar/tutorials/).
+Help (**?** at the bottom of the sidebar) has a **Playbooks** group: each one lists how long it takes, who on the crew does it, **Use the template**, numbered steps, prompts that drop into Ask, and what good looks like. Many also include a short tutorial. See [all playbooks](/superstar/playbooks/) and [every tutorial](/superstar/tutorials/).
 
 Six playbooks are new: [prepare for a first meeting](/superstar/playbooks/meeting-brief/), [get deals from partners](/superstar/playbooks/partner-referrals/), [follow a champion to their new company](/superstar/playbooks/former-champion/), [learn why you won or lost](/superstar/playbooks/win-loss/), [turn happy customers into references](/superstar/playbooks/reviews-references/) and [answer everyone who replied to your posts](/superstar/playbooks/answer-replies/).
 
@@ -88,11 +88,11 @@ Every agent's panel offers starters for its own job. Click an agent's name on a 
 - **Shared across workspaces.** Connections, profiles, websites, shared mailboxes and calendars belong to the team, and each is used in every workspace or in the ones you choose.
 - **The crew in every workspace.** A new workspace brings the crew in by default.
 - **Agents can do what a teammate does** with tables (columns, options, views, rows) and pages (sections, blocks, trash). Sending, validating, credentials and access stay with people.
-- **One piece, many versions.** A piece across X, LinkedIn, an article, an email and a newsletter shows as cards, with **Add a version**, empty or drafted by an agent.
+- **One piece, many versions.** A piece that runs across X, LinkedIn, an article, an email and a newsletter shows as cards, with **Add a version**, empty or drafted by an agent.
 
 ## November 16, 2026: Setup in steps and one calendar
 
-- **A new workspace in steps.** Start empty or like another workspace, tick what comes over (crew, profiles, connections, shared mail and calendars, sections), and name it.
+- **A new workspace in steps.** Start empty or from another workspace, tick what comes over (crew, profiles, connections, shared mail and calendars, sections), and name it.
 - **Credentials in one place.** One page for Connections, Profiles, Mail and Calendars. Add any number of mailboxes and calendars, private or shared.
 - **One calendar** for posts, emails and tasks, and anything on it can repeat.
 - **Everything opens.** Every calendar, board and timeline entry opens with a click, and **+** opens the new row.

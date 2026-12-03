@@ -3,26 +3,26 @@ title: Named values
 description: The file of a named value, its kinds, and the settings that say for whom it is kept and for how long.
 ---
 
-The configuration behind [Named values](/portal/sites/values/). That page says what a named value is, how long it is kept and what happens when it fails.
+This is the configuration behind [Named values](/portal/sites/values/). That page explains what a named value is, how long it's kept and what happens when it fails.
 
 ## A value
 
-A value lives in `values/<name>.yaml`. The file's name is the value's name: letters, digits and `_`, starting with a lower-case letter. See [A value's file](#a-values-file).
+Each value lives in its own file, `values/<name>.yaml`, and the file name is the value's name. Use letters, digits and `_`, and start with a lower-case letter. See [A value's file](#a-values-file).
 
-A value is one of:
+A value is one of these kinds:
 - `value`: an expression;
-- `flow`: a flow's outputs, with `flow: { id, inputs }`. Read one output as `values.<name>.<output>`.
-- `http`: what a service answers, with `http: { connector, path, query }`.
-  - It is a GET through a web [connector](/portal/sites/connectors/).
-  - The value is the answer's body.
-  - An answer that is not 2xx fails it.
-  - A value kept for the whole portal or a site cannot use a connector that each person connects themselves.
+- `flow`: a flow's outputs, with `flow: { id, inputs }`. You read one output as `values.<name>.<output>`.
+- `http`: a service's answer, with `http: { connector, path, query }`.
+  - The portal sends a GET through a web [connector](/portal/sites/connectors/).
+  - The value is the body of the answer.
+  - Any answer other than 2xx makes the value fail.
+  - A value kept for the whole portal or for a site can't use a connector that each person connects with their own account.
 - `collection`: the published entries of a content collection, with `collection: <id>`.
-  - Each entry is `id`, `slug` and `values`.
-  - It is read before the list runs, and is as fresh as the value's `ttl`.
-  - Only a public collection that visitors may read can be a value, since a value may reach anyone. Each entry's values are shown in the run's language.
+  - Each entry has `id`, `slug` and `values`.
+  - It's read before the action list runs, and is only as fresh as the value's `ttl`.
+  - Only a public collection that visitors may read can be a value, because a value may reach anyone. Each entry's values come in the run's language.
 
-A value never reaches the portal's files: a value kept for others must not hold what only some people may read.
+A value never reaches the portal's files. A value kept for other people must not hold anything that only some people may read.
 
 ## A value's file
 
@@ -37,14 +37,14 @@ ttl: 3600
 value: "1.19"
 ```
 
-- `name`: the value's name in the console, in both languages.
-- `cache`: for whom the value is kept: `install`, `site`, `user` or `none`. See [How long it is kept](#how-long-it-is-kept).
-- `ttl`: how many seconds it is kept, 1 to 86,400; 300 when left out.
-- `value`: an expression; or `flow`, `http` or `collection`, as listed under [A value](#a-value).
+- `name`: what the console calls the value, in both languages.
+- `cache`: who the value is kept for: `install`, `site`, `user` or `none`. See [How long it is kept](#how-long-it-is-kept).
+- `ttl`: how many seconds it's kept, from 1 to 86,400. Defaults to 300.
+- `value`: an expression. Use `flow`, `http` or `collection` instead for the other kinds listed under [A value](#a-value).
 
 ## How long it is kept
 
-`cache` says for whom a value is kept, and `ttl` how many seconds (1 to 86,400; 300 when left out):
+`cache` sets who a value is kept for, and `ttl` sets for how many seconds (1 to 86,400, with 300 as the default):
 
 | `cache` | Kept for | Its expression may read |
 |---|---|---|
@@ -53,12 +53,12 @@ value: "1.19"
 | `user` | Each signed-in person | as above, and `user` and `user` values |
 | `none` | Nobody: worked out every time | everything above |
 
-A value is kept per language too. A value kept for a site or the whole portal never sees the person, even inside a flow it calls: what it keeps is the same for everyone. A value cannot read a value kept for fewer people than it is, and values cannot read each other in a circle. The portal refuses either when the file is saved. A `user` value is never kept for visitors.
+Values are also kept separately for each language. A value kept for a site or the whole portal never sees who's asking, even inside a flow it calls, because what it keeps is the same for everyone. A value can't read another value that is kept for fewer people than itself, and values can't read each other in a loop. The portal refuses either one when you save the file. A `user` value is never kept for visitors.
 
-Kept values start afresh whenever the portal's files change.
+All kept values start fresh whenever the portal's files change.
 
 ## When a value fails
 
-Every value a list can reach is worked out before the list runs, each after the values it reads. A value that fails is left out, and the run's log says why. Reading it is then the action's error, which its `onError` can catch.
+Before an action list runs, the portal works out every value the list can reach, each one after the values it reads. A value that fails is left out, and the run's log says why. Any action that then reads it gets an error, which the action's `onError` can catch.
 
-Values are read as `values.<name>`. Any other way, such as `values["name"]`, is refused when the file is saved.
+Read values as `values.<name>`. Any other form, such as `values["name"]`, is refused when you save the file.

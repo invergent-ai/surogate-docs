@@ -3,15 +3,15 @@ title: Notifications
 description: The sendNotification action of a form or a job, and the notifications widget on a page, key by key.
 ---
 
-The configuration behind [Notifications](/portal/sites/notifications/). That page covers where people find their notifications, whom one goes to and the limits.
+This is the configuration behind [Notifications](/portal/sites/notifications/). That page covers where people find their notifications, who receives them and the limits.
 
 ## The action
 
-The `sendNotification` action sends one, from a [form](/portal/sites/forms/)'s actions or a [job](/portal/sites/jobs/). It says whom it goes to, a title, some words and a page to open: see [A form's message, to the clerks](/portal/developer/notifications/#a-forms-message-to-the-clerks). Like `email`, it is sent once the run ends well: a run that fails tells no one, and neither does its `onError` list.
+The `sendNotification` action sends a notification from a [form](/portal/sites/forms/)'s actions or from a [job](/portal/sites/jobs/). You give it the recipients, a title, a message and a page to open: see [A form's message, to the clerks](/portal/developer/notifications/#a-forms-message-to-the-clerks). Like `email`, it's only sent once the run finishes successfully. If the run fails, nobody is notified, and that includes the run's `onError` list.
 
 ## A form's message, to the clerks
 
-In a form's actions (`forms/<id>.yaml`, under `actions`), or a job's:
+In a form's actions (`forms/<id>.yaml`, under `actions`), or in a job's:
 
 ```yaml
 - type: sendNotification
@@ -21,12 +21,12 @@ In a form's actions (`forms/<id>.yaml`, under `actions`), or a job's:
   link: "'/cereri'"
 ```
 
-Each value is an [expression](/portal/sites/actions/): the outer quotes are the file's, the inner `'…'` are text, and `form.name` is what the person typed in the form's `name` field.
+Each value is an [expression](/portal/sites/actions/). The outer quotes belong to the file, the inner `'…'` are text, and `form.name` is whatever the person typed in the form's `name` field.
 
-- `to`: whom it goes to, as one name or a list: a person's id, their email, or `group:` and a group's id.
+- `to`: who receives it, as a single recipient or a list. Each one is a person's id, their email, or `group:` followed by a group's id.
 - `title`: the title, up to 200 characters.
-- `body`: the words, up to 2,000 characters. Optional.
-- `link`: a page of the portal, a path such as `/cereri/42` or `/_portal/admin/proposals`. A link to another site is refused when the portal checks the files, and passed by when it is made as the run goes. Optional.
+- `body`: the message, up to 2,000 characters. Optional.
+- `link`: a page of the portal, as a path such as `/cereri/42` or `/_portal/admin/proposals`. Optional. A link to another site is refused when the portal checks the files; if the link is only worked out during the run, it's left out instead.
 
 ## An agent's answer, as a notification
 
@@ -48,7 +48,7 @@ actions:
 
 ## The widget on a page
 
-In a page's file (`sites/<site>/pages/<page>.yaml`), or in a layout region every page has:
+Add it to a page's file (`sites/<site>/pages/<page>.yaml`), or to a layout region that every page has:
 
 ```yaml
 regions:
@@ -59,6 +59,6 @@ regions:
       preferences: { limit: 5 }
 ```
 
-- `limit`: how many of the newest it shows, 1 to 20; 5 when left out.
+- `limit`: how many of the newest notifications it shows, from 1 to 20. Defaults to 5.
 
-A page with the widget is made for each person and never kept in a cache.
+A page with this widget is built for each person and is never cached.

@@ -4,132 +4,136 @@ sidebar:
   label: Team page (supervisors)
 ---
 
-Supervisors run the people side of a project. The **Team** page shows "Who works this project: its staff, its queues and its agents." From it, supervisors invite and remove staff, staff the queues with people and agents, turn agents off and on, and set authority limits. Supervisors also reassign work items and move cases by hand, and read the [Overview](/keel/business/overview/): how the project is doing.
+As a supervisor, you run the people side of a project. You do most of it on the **Team** page: "Who works this project: its staff, its queues and its agents." From it, you invite and remove staff, put people and agents in queues, turn agents off and on, and set authority limits. You can also reassign work items, move cases by hand, and check how the project is doing on the [Overview](/keel/business/overview/).
 
-The project's owners appoint the first supervisors in Keel Builder (see [Supervisors](/keel/builder/queues/#supervisors)). Staff who are not supervisors have no **Team** row; a link to the page shows "Only the project's supervisors see the team."
+The project's owners appoint the first supervisors in Keel Builder (see [Supervisors](/keel/builder/queues/#supervisors)). Staff who aren't supervisors have no **Team** row in the left rail, and a link to the page shows "Only the project's supervisors see the team."
 
 ## Staff
 
-The **Staff** tab lists the project's staff: each person's **Name**, marked **Supervisor** where they are one, the **Queues** they work, and their **Authority limits**, or **None**.
+The **Staff** tab lists everyone on the project's staff: each person's **Name** (marked **Supervisor** if they are one), the **Queues** they work, and their **Authority limits**, or **None**.
 
 ![The Staff tab of the Team page: five people with their queues and authority limits, Set absence, Limits and Remove on each row, and Add from the organisation above the list.](../../../../assets/screenshots/keel-business-team-staff.png)
 
 ### Add someone
 
-Two ways:
+There are two ways to bring someone onto the staff:
 
-- **Add from the organisation**: for someone who already has a work account in the project's organisation. Search by name and pick them; people already on the staff show dimmed. Keel says *name* **is on the staff.**
+- **Add from the organisation**, for someone who already has a work account in the project's organisation. Search by name and pick them. People already on the staff show dimmed. Keel confirms with *name* **is on the staff.**
 
   ![Add from the organisation open: a Type a name field and "Type at least two letters of a name."](../../../../assets/screenshots/keel-business-add-from-organisation.png)
 
-- **Invite staff**, in the page header: for anyone, by email. "Add a person to this project's staff by their work email." Enter the **Email** and **Name**, then press **Invite**.
+- **Invite staff**, in the page header, for anyone, by email. "Add a person to this project's staff by their work email." Enter the **Email** and **Name**, then press **Invite**.
 
   ![The Invite staff dialog: Email and Name filled in, with Cancel and Invite.](../../../../assets/screenshots/keel-business-invite-staff.png)
 
-The invitation's answer says how the person signs in, and gives a link to send them when there is one. Where Keel sends email, it emails the person the link itself and says so, for example **Keel emailed *name* a link to set their password. If it does not reach them, send them this one.**, and the link is still shown to copy:
+Keel then tells you how the person signs in, and gives you a link to send them, if there is one. Where Keel sends email, it emails the link to the person itself and tells you so, for example **Keel emailed *name* a link to set their password. If it does not reach them, send them this one.** The link is still shown for you to copy. The answer is one of these:
 
 - **Send *name* this link to set their password.** A new password account gets a set-password link. "It works once, until" the time shown.
 - ***Name* signs in with** Google, GitHub or a password, **using** their email, with a sign-in link, when the project signs in that way.
 - ***Name* is already on the staff.**
 - ***Name* can sign in with the account they have.**, with a sign-in link. It adds: "If they have never set a password, their home organisation must invite them again to send a set-password link."
 
-Press **Copy** to copy the link, then **Done**. The dialog shows the link only this once.
+Press **Copy** to copy the link, then **Done**. The dialog shows the link only this once, so copy it before you close.
 
-Invitations can be refused; see [Queues and supervisors](/keel/builder/queues/#invite-someone-new) for the messages.
+An invitation can be refused; see [Queues and supervisors](/keel/builder/queues/#invite-someone-new) for the messages.
 
 ### Absences
 
-A person who will be away hands their work on from the [Work page](/keel/business/work/#delegate-while-away). A supervisor can do the same for anyone on the staff, from their row on the **Staff** tab:
+People who'll be away usually hand their work on themselves, from the [Work page](/keel/business/work/#delegate-while-away). When someone is off sick and can't, you can do it for them, from their row on the **Staff** tab:
 
-- **Set absence** on a row opens **Set an absence for** the person's name: "While *name* is away, their items and the new ones that reach them go to a colleague, or back to their queues." Pick **Return their items to the queue** or a colleague under **People**; you are offered, and the person is not. Pick a day under **Back on** or leave it empty. The dialog says what would move and what would stay before you press **Set absence**, as it does for a person's own. Keel says, for example, **Mihai Ionescu is away. 1 item went back to its queue.**
+- **Set absence** on a row opens **Set an absence for** the person's name: "While *name* is away, their items and the new ones that reach them go to a colleague, or back to their queues." Pick **Return their items to the queue** or a colleague under **People**. You're offered as a colleague; the absent person isn't. Pick a day under **Back on**, or leave it empty. Before you press **Set absence**, the dialog previews what would move and what would stay, just as it does when people set their own. Keel then confirms, for example **Mihai Ionescu is away. 1 item went back to its queue.**
 
   ![The Set an absence for Laura Constantin dialog: Return their items to the queue, four colleagues under People, and Back on.](../../../../assets/screenshots/keel-business-set-absence.png)
 
-- A person who is away shows beneath their name, such as `Out, back on 3 Nov · 2 items went to you`, or `Out until they end it`. Their row offers **End absence** instead: "End *name*'s absence?" "New items reach them again. What went to you stays with you." Keel says "*Name*'s absence has ended."
+- A person who's away has a line beneath their name, such as `Out, back on 3 Nov · 2 items went to you`, or `Out until they end it`. Their row offers **End absence** instead. Keel asks "End *name*'s absence?" and explains "New items reach them again. What went to you stays with you." Then it confirms: "*Name*'s absence has ended."
 
-When some of a person's items cannot move, because they have no queue to return to or the substitute may not do their step, they stay with the person. Every other supervisor of the project then finds a notice in **Needs me**, "*Name* is away: *n* items stayed with them", listing them, so one of them can [reassign](/keel/business/work/#reassign-an-item) the items. An absence is refused when items would stay and the project has no other supervisor to see them: "Some items cannot return to a queue and the project has no other supervisor to see them: choose a substitute, or ask a builder to name a supervisor."
+Some items can't move: they have no queue to return to, or the substitute isn't allowed to do that step. Those stay with the absent person. Every other supervisor of the project then gets a notice in **Needs me**, "*Name* is away: *n* items stayed with them", listing the items, so one of you can [reassign](/keel/business/work/#reassign-an-item) them. If items would stay and the project has no other supervisor to see them, Keel refuses the absence: "Some items cannot return to a queue and the project has no other supervisor to see them: choose a substitute, or ask a builder to name a supervisor."
 
 ### Remove someone
 
-Press **Remove** on their row. If they were away, their absence ends. Keel asks **Remove *name* from the staff?**: "They leave the project's queues and lose their authority limits." A supervisor's row has no **Remove**; under the list, the tab says "The project's builders appoint and demote supervisors." Ask an owner to demote them first.
+Press **Remove** on their row. Keel asks **Remove *name* from the staff?**: "They leave the project's queues and lose their authority limits." If they were away, their absence ends.
+
+You can't remove a supervisor: their row has no **Remove**, and under the list the tab says "The project's builders appoint and demote supervisors." Ask an owner to demote them first.
 
 ## Queues and members
 
-The **Queues** tab lists the project's queues in the order Keel serves them. Above them, **Load by queue** draws how many items wait in each queue, the fullest first; a queue with items past their deadline says how many are late, such as `3, 1 late`. Under the bars: "Get next serves the queue with the lowest priority number first."
+The **Queues** tab lists the project's queues in the order Keel serves them. Above them, **Load by queue** charts how many items wait in each queue, fullest first, so you can spot where help is needed. A queue with items past their deadline says how many are late, such as `3, 1 late`. Under the bars: "Get next serves the queue with the lowest priority number first."
 
-Each queue shows its name, its serving order in words, such as "Get next serves votes first, then the nearest deadline.", its priority, such as `Priority 10`, and who works it. "Serving order and priority are set by the project's builders."
+Each queue shows its name, its serving order in words (such as "Get next serves votes first, then the nearest deadline."), its priority (such as `Priority 10`) and who works it. "Serving order and priority are set by the project's builders."
 
 ![The Queues tab: Load by queue, then the Committee and Underwriting queues with their serving order, priority, members and Add a member.](../../../../assets/screenshots/keel-business-team-queues.png)
 
 - Each member shows by name, with a mark for a person or an agent. Press × beside a member to take them out of the queue.
-- Pick someone from **Add a member** to add them: the staff under **People**, and the agents under **Agents**. Agents a supervisor turned off are not offered, and neither are the project's helpers. When everyone is a member already, it says "Everyone on the staff works this queue."
+- To add someone, pick them from **Add a member**: staff are under **People**, agents under **Agents**. Agents a supervisor turned off aren't offered, and neither are the project's helpers. When everyone is already a member, it says "Everyone on the staff works this queue."
 
-An agent added to a queue takes the queue's waiting items at once, in its serving order, and new ones as they come. See [Agents in queues and as delegates](/keel/business/agents/#agents-in-queues-and-as-delegates).
+An agent you add to a queue starts taking its waiting items straight away, in the queue's serving order, and picks up new ones as they arrive. See [Agents in queues and as delegates](/keel/business/agents/#agents-in-queues-and-as-delegates).
 
-A queue no one works says "No one works this queue yet." Its work waits there until someone joins.
+A queue with no members says "No one works this queue yet." Its work waits there until someone joins.
 
-From a team queue on the Work page, **Queue settings** opens the same members for that queue.
+You can also manage a queue's members from the Work page: **Queue settings** on a team queue opens the same list for that queue.
 
 With no queues, the tab says **This project has no queues yet**: "The project's builders define its queues."
 
 ## Agents
 
-The **Agents** tab lists the agents the project's case types and [processes](/keel/processes/) use, each with whether it **Works its steps**, and its **Authority limits**.
+The **Agents** tab lists the agents the project's case types and [processes](/keel/processes/) use. Each shows whether it **Works its steps**, and its **Authority limits**.
 
 ![The Agents tab: three agents, each with its Works its steps switch on, its authority limits and Limits.](../../../../assets/screenshots/keel-business-team-agents.png)
 
-- Turning the switch off asks **Turn off *agent*?**: "People work each of its steps that opens from now on." Its new steps go to people in the queue that gets its questions; steps it already works carry on. So do the tasks of a process: each that starts from then on goes to people in the queue named for the agent's questions, and a task an agent drafts for a person is the person's to work alone. It is no longer offered as a queue member, a delegate or a Reassign target. The row then reads **Off since** the date, with who turned it off.
-- Turning it on applies at once.
+If an agent misbehaves, or you just want people on its work for a while, turn it off:
+
+- Turning the switch off asks **Turn off *agent*?**: "People work each of its steps that opens from now on." Its new steps go to people in the queue that gets its questions, and steps it's already working carry on. Process tasks work the same way: each one that starts from then on goes to people in the queue named for the agent's questions, and a task the agent drafts for a person becomes the person's to work alone. The agent is no longer offered as a queue member, a delegate or a Reassign target. The row then reads **Off since** the date, with who turned it off.
+- Turning it back on takes effect at once.
 
 With no agents, the tab says **No case type or process of this project uses an agent**.
 
 ## Authority limits
 
-An authority limit is the most a person or an agent may approve in a **scope**, such as `lending`. A step with an authority check, or a process's task with one, refuses anyone whose limit in its scope is lower than the amount, and anyone with no limit there.
+An authority limit is the most a person or an agent may approve in a **scope**, such as `lending`. A step or process task with an authority check refuses anyone whose limit in its scope is lower than the amount, and anyone with no limit there at all.
 
-Press **Limits** on a person's row on the **Staff** tab, or on an agent's row on the **Agents** tab. The dialog, **Authority limits of *name***, says "The most *name* may approve in each scope. A change applies at once."
+To set limits, press **Limits** on a person's row on the **Staff** tab, or on an agent's row on the **Agents** tab. The dialog, **Authority limits of *name***, says "The most *name* may approve in each scope. A change applies at once."
 
 ![The Authority limits of Laura Constantin dialog: one limit held, Underwriting · 1,000,000, with Clear, and Set a limit with Scope and Amount.](../../../../assets/screenshots/keel-business-authority-limits.png)
 
-- Each limit held is listed with **Clear**. Clearing asks first: "*Name* may then approve nothing in *scope*."
-- Under **Set a limit**, pick the **Scope** and type the **Amount**, then press **Set limit**. The scopes are those the project's published case types check; each says which step checks it, such as "Checked by Approve the loan in Loan request". An amount is zero or more, with at most six decimal places.
+- Each limit the person holds is listed with **Clear**. Keel checks before clearing: "*Name* may then approve nothing in *scope*."
+- Under **Set a limit**, pick the **Scope**, type the **Amount** and press **Set limit**. The scopes on offer are the ones the project's published case types check, and each says which step checks it, such as "Checked by Approve the loan in Loan request". An amount is zero or more, with at most six decimal places.
 
-A limit held in a scope no published case type checks now says "No published case type checks it now." If no case type checks any scope yet, the dialog says "No published case type checks an authority limit yet."
+A limit in a scope that no published case type checks any more says "No published case type checks it now." If no case type checks any scope yet, the dialog says "No published case type checks an authority limit yet."
 
 ## Reassign an item
 
-A supervisor can give any open work item but a vote to someone on the staff or to an agent, whoever holds it now. Open the item on the Work page and press **Reassign**. See [Reassign an item](/keel/business/work/#reassign-an-item).
+You can give any open work item except a vote to someone on the staff or to an agent, whoever holds it now. Open the item on the Work page and press **Reassign**. See [Reassign an item](/keel/business/work/#reassign-an-item).
 
 ## Move a case by hand
 
-A supervisor can move a case to any stage, or to a step of a stage, with a reason. Use it when a case is stuck, or went somewhere it should not have.
+When a case is stuck, or went somewhere it shouldn't have, you can move it to any stage, or to a step of a stage. You give a reason, and Keel keeps it.
 
 1. Open the case and press **More actions**, then **Move by hand…**.
 2. Under **Move to**, pick where the case goes: **From the start of** a stage, or one of the stage's steps, votes or waits.
 3. Type the **Reason**. It is required: "Say why the case moves."
 4. Press **Move case**.
 
-"The case leaves its open steps and goes where you pick. The move and your reason are kept in its history." Keel says **Moved to** the place you picked.
+"The case leaves its open steps and goes where you pick. The move and your reason are kept in its history." Keel confirms with **Moved to** and the place you picked.
 
-**Move by hand…** is offered on open cases. Steps on a parallel path are not offered, since a case moved onto one would wait at the join for paths no move opens. If a move would leave the case with nothing to do, Keel refuses it and says why.
+**Move by hand…** is offered on open cases only. Steps on a parallel path aren't offered, because a case moved onto one would wait at the join for paths no move opens. If a move would leave the case with nothing to do, Keel refuses it and tells you why.
 
 ## Retry a process's incident and cancel a process
 
-A [BPMN process](/keel/processes/)'s instance can need a supervisor: an agent task whose agent failed for good, a call to a system that failed for good, or a timer that could not fire. The **Processes** page finds them under its **Needs a supervisor** tab, and the instance's page shows them first, under **Needs a supervisor**.
+Sometimes a [BPMN process](/keel/processes/)'s instance needs a supervisor: an agent failed a task for good, a call to a system failed for good, or a timer couldn't fire. You'll find these instances on the **Processes** page, under its **Needs a supervisor** tab. The instance's own page shows the problem first, under **Needs a supervisor**.
 
-- **Retry** starts the task again. A call that may have reached its system before it failed asks first: "Its call may have reached *system* before it failed. A retry calls *system* again." Check the system, then press **Retry**.
-- **More actions** on a running instance has **Move to version 3…**, when its process has a newer version than the one the instance runs, and **Cancel the process…**. **Move to version 3…** checks whether the instance can carry over to the new version and, if it can, moves it: see [Move to the current version](/keel/business/open-process/#move-to-the-current-version). **Cancel the process…** asks for a **Reason**, which Keel keeps in the instance's history, and withdraws everything still open in the process. It is the way out of a timer that could not fire.
+- **Retry** starts the task again. If the failed call may have reached its system, Keel checks first: "Its call may have reached *system* before it failed. A retry calls *system* again." Check the system, then press **Retry**.
+- **More actions** on a running instance has **Cancel the process…**, plus **Move to version 3…** when the process has a newer version than the one the instance runs. **Move to version 3…** checks whether the instance can carry over to the new version and, if it can, moves it: see [Move to the current version](/keel/business/open-process/#move-to-the-current-version). **Cancel the process…** asks for a **Reason**, which Keel keeps in the instance's history, and withdraws everything still open in the process. It's the way out when a timer couldn't fire.
 
 See [An open process](/keel/business/open-process/).
 
 ## What else supervisors see
 
-- The [Overview](/keel/business/overview/), after **Team** in the left rail: figures, what needs attention, case types and where cases wait. Its **Open the agents** link opens the **Agents** tab above.
-- **Queue settings** on each team queue of the Work page.
+- The [Overview](/keel/business/overview/), after **Team** in the left rail: figures, what needs attention, case types and where cases wait. Its **Open the agents** link opens the **Agents** tab described above.
+- **Queue settings** on each team queue on the Work page.
 - **Reassign** on open work items, except votes.
-- **Open Keel Builder** in the bar at the bottom of the left rail, to open the project in Keel Builder. Using it needs a Surogate account that is a member of the project.
-- Everything staff see: supervisors work cases like anyone else.
+- **Open Keel Builder**, in the bar at the bottom of the left rail, which opens the project in Keel Builder. To use it, you need a Surogate account that's a member of the project.
+- Everything staff see. Supervisors work cases like anyone else.
 
 ## What staff who are not supervisors see
 
-Staff see the **Work**, **Cases** and **Processes** pages, start cases and processes, work the steps given to them or their queues, answer agents' questions, delegate and return their items, message agents and watch sessions. They do not see the Team page, the Overview, **Queue settings**, **Reassign**, **Move by hand…**, **Open Keel Builder**, **Retry**, **Move to version…** or **Cancel the process…** on a process, or its **Needs a supervisor** card.
+Staff see the **Work**, **Cases** and **Processes** pages. They start cases and processes, work the steps given to them or their queues, answer agents' questions, delegate and return their items, message agents and watch sessions. They don't see the Team page, the Overview, **Queue settings**, **Reassign**, **Move by hand…** or **Open Keel Builder**. On a process, they don't see **Retry**, **Move to version…**, **Cancel the process…** or the **Needs a supervisor** card.

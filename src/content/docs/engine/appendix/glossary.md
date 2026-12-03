@@ -2,9 +2,9 @@
 title: "Glossary"
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/docs/appendix/glossary.md"
 sidebar:
-  order: 52
+  order: 100
 ---
-The terms these docs use, grouped by topic. Each one links to the page that explains it in full.
+New to some of the vocabulary? This page defines the terms the docs use, grouped by topic. Each entry links to the page that covers it in full.
 
 ## Training methods
 
@@ -66,4 +66,6 @@ The terms these docs use, grouped by topic. Each one links to the page that expl
 | **DFlash** | A drafter model for speculative decoding, run with `--spec`. | [Serving CLI](/engine/inference/cli/) |
 | **KV cache** | The attention keys and values kept for every token in flight. Its size decides how many requests and how much context fit; FP8 halves it. | [Serving models](/engine/inference/serving-models/) |
 | **MTP** | Multi-token prediction: extra heads that propose the next few tokens, used for speculative decoding by models that ship them. | [Serving CLI](/engine/inference/cli/) |
-| **Speculative decoding** | A fast drafter proposes several tokens and the model checks them in one pass, keeping the ones it agrees with. Same output, fewer passes. | [Serving CLI](/engine/inference/cli/) |
+| **Speculative decoding** | A fast drafter proposes several tokens and the model checks them in one pass, keeping the ones it agrees with. The output is the same, with fewer passes. | [Serving CLI](/engine/inference/cli/) |
+
+Next: [Training Modes](/engine/getting-started/training-modes/) puts the training methods above side by side, and the [Configuration Reference](/engine/reference/config/) lists every config key.

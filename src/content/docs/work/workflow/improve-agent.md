@@ -2,15 +2,15 @@
 title: Improve your agent
 ---
 
-Start from the signal: the agent's **Metrics** tab ([Configure → Metrics](/work/workflow/configure-agent/#metrics)) shows error rate, latency, and a **Conversations — last 7 days** card whose **Flagged** count (a policy denial, a crash, or a thumbs-down) is the fastest pointer to the sessions worth triaging.
+Start with the evidence. The agent's **Metrics** tab ([Configure → Metrics](/work/workflow/configure-agent/#metrics)) shows its error rate, its latency, and a **Conversations, last 7 days** card. That card's **Flagged** count (a policy denial, a crash, or a thumbs-down) is the fastest way to find the sessions worth a closer look.
 
-Three levers, in increasing order of effort:
+Then you have three levers, from least to most effort:
 
 ![The Metrics tab, where the Flagged count points at the sessions worth triaging](../../../../assets/screenshots/work-metrics-cards.png)
 
-1. **Mark sessions** — 👍 / 👎 the ones that matter
-2. **Attach the right resources** — skills, KBs, or MCP servers for the gaps you're seeing
-3. **Edit the persona** — SOUL.md changes how the agent behaves in every conversation
+1. **Mark sessions**: give the ones that matter a 👍 or 👎
+2. **Attach the right resources**: skills, KBs, or MCP servers to fill the gaps you're seeing
+3. **Edit the persona**: SOUL.md changes how the agent behaves in every conversation
 
 ## 1. Mark sessions
 
@@ -23,19 +23,19 @@ In the THREAD view of any session, hover an assistant turn and click 👍 or �
 | 👍 | Training-data candidate, regression-test reference, evaluation positive |
 | 👎 | Triage queue, evaluation negative, **excluded from fine-tuning datasets** |
 
-Worth doing even if you're not training experts yet — it's free annotation now, valuable signal later.
+It's worth doing even if you aren't training experts yet. The marks cost you nothing now and give you labelled data later.
 
 ## 2. Attach the right resources
 
-Most "agent gave the wrong answer" problems are a missing skill or a missing fact in a KB.
+Most "the agent gave the wrong answer" problems come down to a missing skill or a fact missing from a KB.
 
-- **Wrong facts** → add KB sources covering the gap. See [Knowledge bases](/work/library/knowledge-bases/).
-- **Wrong procedure or format** → write a skill. See [Skills](/work/library/skills/).
-- **Can't reach an external system** → add an MCP server with appropriate Vault credentials. See [MCP servers](/work/library/mcp-servers/).
+- **Wrong facts**: add KB sources that cover the gap. See [Knowledge bases](/work/library/knowledge-bases/).
+- **Wrong procedure or format**: write a skill. See [Skills](/work/library/skills/).
+- **Can't reach an external system**: add an MCP server with the right Vault credentials. See [MCP servers](/work/library/mcp-servers/).
 
 ## 3. Edit the persona (SOUL.md)
 
-If the tone is off, the agent crosses boundaries it shouldn't, or it makes claims it can't back up — fix SOUL.md in the agent's CONFIG tab.
+If the tone is off, the agent crosses lines it shouldn't, or it makes claims it can't back up, fix SOUL.md in the agent's CONFIG tab.
 
 ```markdown
 # Acme Support Agent
@@ -59,22 +59,22 @@ Tone: warm, concise, technically literate. Avoid corporate boilerplate.
 When in doubt, say "Let me get a human on this" and call the `escalate` skill.
 ```
 
-Saved changes apply to **new sessions only**. In-progress sessions keep their old persona — policies are frozen at session start, by design.
+Saved changes apply to **new sessions only**. Sessions already in progress keep their old persona, because policies are frozen at session start by design.
 
-**Don't put procedures in SOUL.md.** "When asked X, do Y, Z, then W" is a skill, not an identity. Rule of thumb: SOUL.md is *what* the agent is; skills are *how* it does specific tasks.
+**Don't put procedures in SOUL.md.** "When asked X, do Y, Z, then W" belongs in a skill. A good rule of thumb: SOUL.md is *what* the agent is, and skills are *how* it does specific tasks.
 
 ## When the agent is genuinely stuck
 
-Three escalating options, only when something's actually broken:
+Use these only when something is actually broken. Each one goes further than the last:
 
-1. **`/clear`** in the composer — wipes the conversation context and destroys the sandbox. Session row stays; the agent starts fresh.
-2. **STOP → START** at the agent level. STOP lets work already in progress finish and refuses new sessions and new messages; START lets them in again. It restarts nothing, since agents run on the shared runtime, so use STOP to take the agent offline while you fix it.
-3. **DELETE → re-deploy** — slug is preserved, everything else resets.
+1. **`/clear`** in the composer wipes the conversation context and destroys the sandbox. The session row stays, and the agent starts fresh.
+2. **STOP → START** at the agent level. STOP lets work already in progress finish, then refuses new sessions and new messages. START lets them in again. Neither restarts anything, since agents run on the shared runtime, so use STOP to take the agent offline while you fix it.
+3. **DELETE → re-deploy** keeps the slug and resets everything else.
 
 ## Verifying changes
 
-To try a change on made-up customers before real ones see it, run them through [Simulate](/work/workflow/simulate/): it reviews each run and can make the fix for you.
+To try a change on made-up customers before real ones see it, use [Simulate](/work/workflow/simulate/). It reviews each run and can make the fix for you.
 
-Start a new session, ask the same question that produced a 👎 in the past, compare. Don't continue an old session — it'll keep the old config.
+Then start a new session, ask the same question that earned a 👎 before, and compare the answers. Don't continue an old session, because it keeps the old config.
 
-For systematic regression checking, collect the 👎 sessions into a dataset and score a benchmark against it — see [Regression testing](/develop/loop/observe/#regression-testing).
+For systematic regression checking, collect the 👎 sessions into a dataset and score a benchmark against it. See [Regression testing](/develop/loop/observe/#regression-testing).

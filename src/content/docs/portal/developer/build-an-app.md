@@ -3,7 +3,7 @@ title: Build an app
 description: Start an app from a working one, check what the portal sends it, send events, and type its code against its manifest.
 ---
 
-An app for the portal is a program of your own that serves a manifest, widgets and, if it needs them, events and hooks. [Apps on a page](/portal/developer/apps/) describes what the portal asks of an app. This page shows how to build one with the portal's developer kit: a starting app and a library, `@invergent/portal-app-sdk`, that does the checks for you.
+A portal app is your own program. It serves a manifest and widgets, plus events and hooks if it needs them. [Apps on a page](/portal/developer/apps/) describes what the portal expects from an app. This page shows you how to build one with the portal's developer kit: a starter app, and a library, `@invergent/portal-app-sdk`, that handles the checks for you.
 
 ## Start from a working app
 
@@ -14,29 +14,29 @@ bun install
 bun test
 ```
 
-The folder must be new or empty. The app's id is the folder's name, unless `--id` says otherwise: lower-case letters, digits and hyphens, starting with a letter.
+The folder must be new or empty. The app's id is the folder's name, unless you pass `--id`. Either way it uses lower-case letters, digits and hyphens, and starts with a letter.
 
-The new app has:
+Here's what you get:
 
-- `portal-app.json`, its manifest: a **Greeting** widget its server renders, a **Counter** widget that runs in the browser, a `user.validate` hook, an event it sends and two it takes;
-- `server.ts`, which serves the manifest, the greeting, the counter's script and the hook, and takes the `welcome` event;
-- `src/widget.ts`, the counter, a web component;
+- `portal-app.json`, the manifest: a **Greeting** widget rendered by the app's server, a **Counter** widget that runs in the browser, a `user.validate` hook, one event the app sends and two it receives;
+- `server.ts`, which serves the manifest, the greeting, the counter's script and the hook, and receives the `welcome` event;
+- `src/widget.ts`, the counter, written as a web component;
 - `hooks/validate.wat`, the hook's source, and `hooks/validate.wasm`, built from it (`bun run build:hook`);
 - `src/portal-types.ts`, the types of the manifest's preferences and events;
-- `portal-config/apps/<id>.yaml`, the file that names the app in the site's files;
-- its own tests.
+- `portal-config/apps/<id>.yaml`, the file that adds the app to the site's files;
+- a set of tests.
 
-To see it on a portal:
+To see it running on a portal:
 
-1. Start it with the tenant's **Issuer** and **Keys** from the console's [Apps](/portal/console/apps/#for-the-apps-developers) page. Its README says how.
-2. Copy `portal-config/apps/<id>.yaml` into the site's files, under `apps/`, with the address where the app serves its manifest. Place its widgets on a page.
-3. Sync, then [approve](/portal/console/apps/) the app on the console.
+1. Start it with the tenant's **Issuer** and **Keys**, which you'll find on the console's [Apps](/portal/console/apps/#for-the-apps-developers) page. The app's README explains how.
+2. Copy `portal-config/apps/<id>.yaml` into the site's files, under `apps/`, and set the address where the app serves its manifest. Place its widgets on a page.
+3. Sync, then [approve](/portal/console/apps/) the app in the console.
 
-On your own machine, [Develop locally](/portal/developer/develop-locally/) does steps 2 and 3's sync for you, again on every change.
+On your own machine, [Develop locally](/portal/developer/develop-locally/) handles step 2 and the sync in step 3 for you, and repeats them on every change.
 
 ## Check what the portal sends
 
-Every request the portal sends an app carries a token. Check it before you trust the body:
+Every request the portal sends to your app carries a token. Check it before you trust the body:
 
 ```ts
 import { PortalRequestError, portalVerifier } from "@invergent/portal-app-sdk/server";
@@ -54,17 +54,17 @@ const { claims, json } = await portal.verify(request, { kind: "fragment" });
 const event = await portal.verify(request, { kind: "event", receiver: "welcome" });
 ```
 
-- `verify` takes the request as it came in, or its headers and its exact body. It checks the portal's signature, the token's type, the tenant, the app, its lifetime, and that the token signs this very body. For an event it also checks the receiver and the delivery's id.
-- It answers the token's `claims` and the body as `json`. Otherwise it throws `PortalRequestError`, whose `reason` says what did not match; answer `401`.
-- The issuer and the keys' address come from the app's own configuration, never from the request. For an app used by several tenants, give `issuer` a list, or a function that decides.
-- Make one verifier and keep it: it keeps the portal's keys for a few minutes, and fetches them again when the portal starts using a new one.
-- An event can arrive more than once. `claims.delivery` is the same on each try: drop a delivery you already handled.
+- `verify` takes the request as it arrived, or its headers and exact body. It checks the portal's signature, the token's type, the tenant, the app and its lifetime, and confirms that the token signs this exact body. For an event, it also checks the receiver and the delivery's id.
+- On success it returns the token's `claims` and the body as `json`. Otherwise it throws `PortalRequestError`, whose `reason` says what didn't match. Answer with `401`.
+- The issuer and the address of the keys come from the app's own configuration, never from the request. If several tenants use the app, give `issuer` a list, or a function that decides.
+- Create one verifier and reuse it. It keeps the portal's keys for a few minutes, and fetches them again when the portal starts using a new one.
+- An event can arrive more than once. `claims.delivery` stays the same on every try, so skip any delivery you've already handled.
 
 The library runs on Bun, Node 20 and later, Deno and edge workers.
 
 ### Webhooks for any service
 
-A service that takes events at a [webhook](/portal/console/events/#webhooks) checks them with the webhook's secret:
+Any service that receives events at a [webhook](/portal/console/events/#webhooks) checks them with the webhook's secret:
 
 ```ts
 import { verifyWebhook } from "@invergent/portal-app-sdk/server";
@@ -72,7 +72,7 @@ import { verifyWebhook } from "@invergent/portal-app-sdk/server";
 const { id, json } = await verifyWebhook({ secret, headers: request.headers, body: await request.text() });
 ```
 
-It refuses a body that is not the one signed, and a delivery more than five minutes from now.
+It refuses a body that isn't the one that was signed, and a delivery timestamped more than five minutes away from now.
 
 ## Send events from the app's server
 
@@ -94,10 +94,10 @@ await portal.publishEvent({
 });
 ```
 
-- The client is one of a [service account](/portal/console/service-accounts/)'s, with **Publish events**, and the app ticked under **Publish events as**. `actingPerson` needs **Act for a person**.
+- The client belongs to a [service account](/portal/console/service-accounts/) that has **Publish events**, with the app ticked under **Publish events as**. `actingPerson` also needs **Act for a person**.
 - `portalUrl` is an address of the tenant the events are for.
 - The client keeps its token and asks for a new one before it expires.
-- When the portal refuses, `publishEvent` throws `PublishError`, with the portal's `code`: for example `event_not_declared` for an event the manifest does not declare, or declares as sent in the browser.
+- If the portal refuses, `publishEvent` throws `PublishError` with the portal's `code`. For example, you get `event_not_declared` for an event the manifest doesn't declare, or declares as sent from the browser.
 
 ## Write a web component
 
@@ -122,16 +122,16 @@ class Counter extends PortalElement<Preferences["counter"]> {
 customElements.define("my-app-counter", Counter);
 ```
 
-- `this.props` holds what the portal rendered into the widget: its placement, preferences, mode, window state, language and, when the app may see them, the person.
-- `this.emit` sends one of the app's browser events. It goes only where an administrator [wired](/portal/console/events/) it; with no wire on the page, it goes nowhere.
-- `onPortalEvent` receives the events wired to the widget. Any script on the page could send one: check what it says before acting on it.
+- `this.props` holds what the portal rendered into the widget: its placement, preferences, mode, window state, language and, if the app is allowed to see them, the person.
+- `this.emit` sends one of the app's browser events. It only goes where an administrator has [wired](/portal/console/events/) it. If nothing on the page is wired to it, it goes nowhere.
+- `onPortalEvent` receives the events wired to the widget. Any script on the page could send one, so check what it says before acting on it.
 - `propsOf`, `emit` and `onEvent` do the same for any element, without the base class.
 
-Style the widget with the colours and fonts the page sets from the site's design, such as `var(--foreground)`, `var(--primary)` and `var(--font-body)`, so it looks like whichever site it is placed on. See [Give a site its look](/portal/developer/design/#for-apps).
+Style the widget with the colours and fonts the page sets from the site's design, such as `var(--foreground)`, `var(--primary)` and `var(--font-body)`. That way it matches whichever site it's placed on. See [Give a site its look](/portal/developer/design/#for-apps).
 
 ## Let the person pick a DMS document
 
-On a portal connected to [the DMS](/portal/sites/documents/), a widget can let the person pick one of the documents the DMS lets them see:
+On a portal connected to [the DMS](/portal/sites/documents/), a widget can let the person pick any document the DMS lets them see:
 
 ```ts
 import { pickDocument } from "@invergent/portal-app-sdk/browser";
@@ -142,15 +142,15 @@ if (picked) {
 }
 ```
 
-- A dialog shows the person's DMS folders and the documents in the one they open, 50 at a time, and a search of the DMS. The portal reads everything as the person, so they see only what the DMS lets them see.
+- A dialog shows the person's DMS folders, the documents in the folder they open (50 at a time), and a search box for the DMS. The portal reads everything as the person, so they only see what the DMS lets them see.
 - `folder` opens the dialog on that folder. Without it, the dialog starts at the folder tree.
-- `pickDocument` resolves with the document picked, or `null` when the person closes the dialog. Opening another picker closes the first, with `null`.
+- `pickDocument` resolves with the picked document, or with `null` if the person closes the dialog. Opening another picker closes the first one, which resolves with `null`.
 - `picked.download` downloads the file through the portal. It works in the person's browser, not from the app's server. `picked.href` opens the document in the DMS.
-- The dialog speaks the page's language, Romanian or English. Its class is `portal-picker`, for the site's styles.
+- The dialog uses the page's language, Romanian or English. Its class is `portal-picker`, so the site's styles can target it.
 
 ## Form fields and options
 
-An app can add to the portal's forms: a field type it draws itself, such as a signature pad, and option lists for a form's selects, read from its backend. Declare them in the manifest:
+An app can extend the portal's forms in two ways: with a field type it draws itself, such as a signature pad, and with option lists for a form's selects, read from the app's backend. Declare both in the manifest:
 
 ```json
 "forms": {
@@ -168,15 +168,15 @@ An app can add to the portal's forms: a field type it draws itself, such as a si
 }
 ```
 
-**A field** is a web component on the app's own origin. The form draws its tag, and sets its `value` property to what was entered so far. When the person changes it, the element dispatches a `change` event with `detail: { value }`. The value is a text (`maxLength`, 10,000 unless said), a number (`minimum`, `maximum`) or `true`/`false`, as `value` declares. The portal refuses anything else when the form is sent.
+**A field** is a web component served from the app's own origin. The form draws its tag and sets its `value` property to whatever has been entered so far. When the person changes it, the element dispatches a `change` event with `detail: { value }`. Depending on what `value` declares, the value is text (`maxLength`, 10,000 unless you set it), a number (`minimum`, `maximum`) or `true`/`false`. The portal refuses anything else when the form is sent.
 
-**Options** are asked of the app's server by the portal, never by the browser. The portal POSTs `{ tenant, site, locale, form, field, person? }`, signed as a `portal-options+jwt` token. Check it with `verify(request, { kind: "options" })`; the claims name the site, the form and the field, and `sub` the person when the app may see them. Answer with `{ "options": [{ "label": "Iași", "value": "is" }] }`: 1 to 500 options, each label and value 1 to 200 characters, no value twice. The portal keeps the answer a minute for the same person and field. A choice is checked against the list the portal fetched when the form is sent.
+**Options** are requested from the app's server by the portal, never by the browser. The portal POSTs `{ tenant, site, locale, form, field, person? }`, signed as a `portal-options+jwt` token. Check it with `verify(request, { kind: "options" })`. The claims name the site, the form and the field, and `sub` names the person if the app may see them. Answer with `{ "options": [{ "label": "Iași", "value": "is" }] }`: 1 to 500 options, each label and value 1 to 200 characters, with no value repeated. The portal keeps the answer for a minute for the same person and field. When the form is sent, the person's choice is checked against the list the portal fetched.
 
-While the app is not approved, forms that use its fields or options are not offered. Forms place them in their file; see [Forms](/portal/sites/forms/#fields-from-apps).
+Until the app is approved, forms that use its fields or options aren't offered. Forms place them in their own file: see [Forms](/portal/sites/forms/#fields-from-apps).
 
 ## Actions
 
-An app can give the portal's action lists actions its server runs, such as sending an SMS. Declare each with what it takes and what it answers:
+An app can add actions to the portal's action lists, run by the app's server, such as sending an SMS. Declare each action with what it takes and what it returns:
 
 ```json
 "actions": {
@@ -195,13 +195,13 @@ An app can give the portal's action lists actions its server runs, such as sendi
 }
 ```
 
-The portal POSTs `{ call, tenant, site, locale, action, depth, inputs, person?, credentials? }` to the action's URL, signed as a `portal-action+jwt` token. Check it with `verify(request, { kind: "action", action: "send" })`: it refuses a token for another action, and the same call a second time. It remembers calls in its own process; when the app runs as several copies, give the verifier a `seen` store they share. Answer `{ "outputs": { "id": "m-1" } }`, as the outputs say, within the timeout (at most 10 seconds) and 256 KB. Inputs and outputs are flat: texts, numbers and yes or no, no lists. `person` is there when the app may see the person, without their portal fields.
+The portal POSTs `{ call, tenant, site, locale, action, depth, inputs, person?, credentials? }` to the action's URL, signed as a `portal-action+jwt` token. Check it with `verify(request, { kind: "action", action: "send" })`. It refuses a token meant for another action, and refuses the same call a second time. It remembers calls inside its own process, so if the app runs as several copies, give the verifier a shared `seen` store. Answer with `{ "outputs": { "id": "m-1" } }`, shaped as the outputs declare, within the timeout (at most 10 seconds) and within 256 KB. Inputs and outputs are flat: text, numbers and yes or no, but no lists. `person` is included when the app may see the person, without their portal fields.
 
-A site's lists call it with `appAction`; see [Actions](/portal/sites/actions/#app-actions).
+A site's action lists call it with `appAction`: see [Actions](/portal/sites/actions/#app-actions).
 
 ## Connector types
 
-An action that needs an account at another service, such as an SMS gateway's key, names a connector type of the app:
+If an action needs an account at another service, such as an SMS gateway's key, it names one of the app's connector types:
 
 ```json
 "connectors": {
@@ -209,20 +209,20 @@ An action that needs an account at another service, such as an SMS gateway's key
 }
 ```
 
-An administrator makes a connector of that type and sets its fields in the console. Each call of an action that names the type gets them as `credentials`. They are sent only to your app, over https unless your app runs on the same machine, and only while the connector still names your app and type at the same address.
+An administrator creates a connector of that type and fills in its fields in the console. Every call to an action that names the type receives them as `credentials`. They're only ever sent to your app, over https unless your app runs on the same machine, and only while the connector still names your app and type at the same address.
 
 ## Start jobs
 
-The events your server publishes (those without `browser: true`) can start a site's [jobs](/portal/sites/jobs/#when-an-app-sends-an-event). Publish as in [Send events from the app's server](#send-events-from-the-apps-server); each event starts each job that waits for it once. When you publish an event while answering an action call, pass the call's `depth` (`publishEvent({ ..., depth })`): a job that calls your action, which sends the event that starts the job again, then stops after three rounds instead of running forever.
+The events your server publishes (those without `browser: true`) can start a site's [jobs](/portal/sites/jobs/#when-an-app-sends-an-event). Publish them as shown in [Send events from the app's server](#send-events-from-the-apps-server). Each event starts every job waiting for it, once. If you publish an event while answering an action call, pass along the call's `depth` (`publishEvent({ ..., depth })`). Then, if a job calls your action, and your action sends the event that starts the same job again, the loop stops after three rounds instead of running forever.
 
 ## Types from the manifest
 
-`src/portal-types.ts` gives each widget's preferences, each event's payload and the person their own type, so the editor and the compiler hold the code to the manifest. A field that is required, or has a default, is always there.
+`src/portal-types.ts` gives each widget's preferences, each event's payload and the person their own types, so your editor and compiler keep the code in line with the manifest. A field that is required, or has a default, is never missing.
 
-After a change to the manifest and a sync, write the types again from what the portal took:
+After you change the manifest and sync, write the types again from what the portal accepted:
 
 ```sh
 portal apps types my-app --out src/portal-types.ts
 ```
 
-It needs a token that may read the tenant.
+This needs a token that can read the tenant.

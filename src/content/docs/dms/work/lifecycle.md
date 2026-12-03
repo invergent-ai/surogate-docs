@@ -4,7 +4,7 @@ sidebar:
   label: Lifecycle
 ---
 
-For everyone: the five states a document passes through, the button for each step and who holds it. A person moves a document on by hand; nothing routes it to someone.
+For everyone: the five states a document passes through, the button for each step and who holds it. Each step is taken by a person; the DMS does not route documents to anyone.
 
 ## The states
 
@@ -16,7 +16,7 @@ For everyone: the five states a document passes through, the button for each ste
 | **Published** | Released for use. Its content is fixed. |
 | **Archived** | Closed. Its content, metadata and place are fixed; people can still comment on it. |
 
-The card **Life of the document** on the document page shows the state, what the next step is and how long the document is kept.
+The **Life of the document** card on the document page shows the current state, the next step and how long the document is kept.
 
 ![Life of the document: a draft, with Validate offered](../../../../assets/screenshots/dms-lifecycle-card.png)
 
@@ -30,20 +30,20 @@ The card **Life of the document** on the document page shows the state, what the
 | Approved or Published | Archived | **Archive** | Electronic archivist, Archive administrator |
 | Validated, Approved or Published | Draft | **Reopen** | Electronic archivist, Archive administrator |
 
-The last column lists the built-in roles; your administrator may have changed them or made others, such as an Approver who validates, approves and publishes. You see only the buttons you may use, and a step cannot be skipped. A role can be limited to a unit, to some document types or to some states.
+The last column lists the built-in roles. Your administrator may have changed them or added others, such as an Approver who validates, approves and publishes. You only see the buttons you are allowed to use, and you cannot skip a step. A role can be limited to one unit, to certain document types or to certain states.
 
 ![The Approve button offered to the Secretary General on a signed contract](../../../../assets/screenshots/dms-lifecycle-approve.png)
 
 ## Rules for every step
 
 - You must be able to read the document, and it must not be checked out.
-- **Validate** needs a type and its required fields. The page says what is missing.
-- **Archive** asks "Archive the document?" first and warns that an archived document becomes read-only. It also needs the document's file to have passed its reception, which the **Archive** tab of the document shows.
-- If a colleague moved the document first, the step is refused and the page reloads with the buttons that fit.
+- **Validate** needs a type and all of that type's required fields. The page tells you what is missing.
+- **Archive** first asks "Archive the document?" and warns that an archived document becomes read-only. The document's file must also have passed its reception, which you can see on the document's **Archive** tab.
+- If a colleague moved the document on before you, your step is refused and the page reloads with the buttons that now apply.
 
 ![The confirmation before a document is archived](../../../../assets/screenshots/dms-lifecycle-archive.png)
 
-Every change of state is written to the **History** tab and to the audit log.
+Every change of state is recorded in the **History** tab and in the audit log.
 
 ## What each state allows
 

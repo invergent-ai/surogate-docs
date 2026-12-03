@@ -6,10 +6,11 @@ sidebar:
 ---
 
 <!-- From examples/serve/README.md in the engine repo; configs and scripts it names are linked on GitHub. -->
-Run commands from the repository root with Surogate installed (source builds need
-`make serve-build`). [launch.sh](https://github.com/invergent-ai/surogate/blob/main/examples/serve/launch.sh) starts one foreground process; stop it
-before starting another scenario on the same port. [client.py](https://github.com/invergent-ai/surogate/blob/main/examples/serve/client.py) uses the
-Python standard library and sends requests to an already-running server.
+These scripts let you try each serving feature with one command. Run them from the
+repository root with Surogate installed (a source build needs `make serve-build` first).
+[launch.sh](https://github.com/invergent-ai/surogate/blob/main/examples/serve/launch.sh) starts one server in the foreground; stop it before you start
+another scenario on the same port. [client.py](https://github.com/invergent-ai/surogate/blob/main/examples/serve/client.py) sends requests to a running
+server and needs only the Python standard library.
 
 ```bash
 bash examples/serve/launch.sh chat
@@ -19,11 +20,11 @@ python examples/serve/client.py stream
 python examples/serve/client.py tools
 ```
 
-`MODEL` selects a Hugging Face repo, local safetensors directory, or local GGUF.
-For split GGUFs, pass the first shard and keep all shards together. Prepared caches
-retain references to the source GGUF: keep those source files in place.
-`PORT` changes the port. Generation scenarios serve the name `demo`.
-Additional arguments pass through to `surogate serve`.
+`MODEL` picks a Hugging Face repo, a local safetensors directory or a local GGUF.
+For a split GGUF, pass the first shard and keep all the shards in one directory. The
+prepared cache points back at the source GGUF, so leave those files where they are.
+`PORT` changes the port, and generation scenarios serve the model as `demo`. Any other
+arguments go straight to `surogate serve`.
 
 ## Launch recipes
 
@@ -42,9 +43,10 @@ Additional arguments pass through to `surogate serve`.
 | `generate` | One-shot generation with answer on stdout | Qwen3-0.6B; no HTTP server |
 | `embeddings` | EmbeddingGemma on GPU or CPU | Set `MODEL` to GGUF and `FRONTEND` to its tokenizer directory |
 
-Hardware and checkpoint formats vary by family. See the repository's
-[model coverage](/engine/inference/) and [CLI reference](/engine/inference/cli/).
-The launch defaults are illustrative resource budgets, not capacity guarantees.
+Supported hardware and checkpoint formats differ by model family; see
+[model coverage](/engine/inference/) and the [CLI reference](/engine/inference/cli/).
+The launch defaults are example resource budgets. They don't promise that a given
+workload fits.
 
 ### Checkpoint formats and placement
 
@@ -59,9 +61,10 @@ MODEL=./models/large-moe.gguf bash examples/serve/launch.sh moe --devices 0,1
 bash examples/serve/launch.sh multi-gpu
 ```
 
-Whole-layer offload still computes on the GPU. MoE CPU sharing applies to offloaded
-experts. `--host-expert-bank q4` trades host precision for RAM; `--expert-slots N`
-sets an explicit cache size that must hold at least one layer's experts.
+Whole-layer offload keeps the weights in host RAM but still computes on the GPU. MoE
+CPU sharing applies only to offloaded experts. `--host-expert-bank q4` saves RAM at the
+cost of host precision. `--expert-slots N` sets the expert cache size yourself; it must
+hold at least one layer's experts.
 
 ### Runtime adapters and merged models
 
@@ -74,10 +77,11 @@ python examples/serve/client.py unload-lora
 python examples/serve/client.py load-lora --adapter "$(pwd)/outputs/training/runtime-lora"
 ```
 
-Adapter paths refer to the server's filesystem. Wait for an adapter's requests to
-finish before unloading. The runtime example uses attention projections; broader
-adapter support depends on the family and weight format. For a standalone model,
-merge any supported training adapter, then optionally quantize it:
+Adapter paths are paths on the server's filesystem. Let an adapter's requests finish
+before you unload it. The runtime example trains attention projections; which other
+modules work depends on the family and weight format. To get a standalone model,
+[merge](/engine/reference/cli/#merge) any supported training adapter, and
+[quantize](/engine/reference/cli/#quantize) it if you like:
 
 ```bash
 surogate merge --base-model Qwen/Qwen3-0.6B \
@@ -87,14 +91,14 @@ surogate quantize --model ./outputs/serve/merged \
 MODEL=./outputs/serve/merged-Q4_K_M.gguf bash examples/serve/launch.sh chat
 ```
 
-`quantize` uses the packaged llama.cpp converter/quantizer. Source builds need the
-quantizer target; allow disk space for an intermediate BF16 GGUF. A merged
-safetensors directory can also be served directly.
+`quantize` uses the bundled llama.cpp converter and quantizer. A source build needs
+the quantizer target, and you need disk space for an intermediate BF16 GGUF. You can
+also serve the merged safetensors directory as it is.
 
 ### Multiple models and sleep
 
-Prepare the second model once by starting it with `surogate serve Qwen/Qwen3.5-0.8B`,
-then stop that process and copy the printed cache path into `SECOND_MODEL`:
+Prepare the second model once: start it with `surogate serve Qwen/Qwen3.5-0.8B`, stop
+that process, and copy the cache path it printed into `SECOND_MODEL`:
 
 ```bash
 SECOND_MODEL=/absolute/path/to/prepared-small.sinfer bash examples/serve/launch.sh multi-model
@@ -104,11 +108,12 @@ python examples/serve/client.py wake --model small
 python examples/serve/client.py status
 ```
 
-Additional models currently require prepared `.sinfer` files. Both models use one
-GPU. `--enable-sleep-mode` keeps sleeping model state in system RAM. A multi-model
-server wakes a model on demand; a single-model server requires an explicit wake.
-For a fixed KV reservation, use `--no-elastic-kv` and specify `kv-tokens=N` for every
-additional model instead of shared elastic KV.
+For now, every model after the first must be a prepared `.sinfer` file (see
+[serving several models](/engine/inference/cli/#serving-several-models-from-one-process)). Both models
+share one GPU. `--enable-sleep-mode` keeps a sleeping model's state in system RAM. A
+multi-model server wakes a model when a request arrives for it; a single-model server
+waits for an explicit wake. If you want a fixed KV reservation in place of shared
+elastic KV, use `--no-elastic-kv` and give every additional model `kv-tokens=N`.
 
 ### Speculation
 
@@ -118,13 +123,14 @@ MODEL=./models/checkpoint-with-mtp bash examples/serve/launch.sh mtp
 MODEL=./models/checkpoint-with-mtp bash examples/serve/launch.sh mtp --devices 0,1
 ```
 
-MTP needs actual draft weights; community exports may omit them. When the prepared model
-also carries a reduced draft vocabulary, MTP drafts with it by default; `--full-head-draft`
-drafts with the full output head instead. Compare with and without speculation at the
-concurrency you expect to serve.
+MTP needs the checkpoint's draft weights, and community exports sometimes leave them
+out. If the prepared model also carries a reduced draft vocabulary, MTP drafts with it by
+default; `--full-head-draft` drafts with the full output head instead. [Speculation](/engine/inference/cli/#speculative-decoding)
+doesn't always pay off, so measure with and without it at the concurrency you expect to serve.
 
-DFlash preparation is an advanced source-checkout workflow. Supply a compatible
-Qwen3.5/3.6 MoE target and DFlash drafter checkpoint; both must already be downloaded:
+Preparing a DFlash pair is an advanced workflow that needs a source checkout. You
+supply a compatible Qwen3.5/3.6 MoE target and a DFlash drafter checkpoint, both
+already downloaded:
 
 ```bash
 python -m surogate.serve.convert.qwen3_5_moe.convert \
@@ -133,8 +139,9 @@ python -m surogate.serve.convert.qwen3_5_moe.convert \
 MODEL=./outputs/target-dflash.sinfer bash examples/serve/launch.sh dflash
 ```
 
-The `.sinfer` input here is an internal prepared artifact. DFlash requires a single
-GPU, BF16 KV and no vision. Ordinary model preparation does not add a drafter.
+The `.sinfer` file here is Surogate's internal prepared artifact. This DFlash scenario
+needs a single GPU, BF16 KV and no vision. Ordinary model preparation never adds a
+drafter.
 
 ### Images, video, and embeddings
 
@@ -144,9 +151,9 @@ python examples/serve/client.py image --media ./photo.jpg
 python examples/serve/client.py video --media ./clip.mp4
 ```
 
-The client sends local files as base64 data URIs; URLs also work. Large media can
-exceed the request or media budgets. Vision coverage depends on the family;
-Qwen3-VL GGUF and Qwen3-VL-MoE are currently unsupported.
+The client sends local files as base64 data URIs; URLs work too. Very large media can
+go over the request or media budgets. Vision support depends on the family;
+Qwen3-VL GGUF and Qwen3-VL-MoE are not supported yet.
 
 ```bash
 MODEL=./models/embeddinggemma-300M-Q8_0.gguf FRONTEND=./models/embeddinggemma-300m \
@@ -158,12 +165,12 @@ MODEL=./models/embeddinggemma-300M-Q8_0.gguf FRONTEND=./models/embeddinggemma-30
   bash examples/serve/launch.sh embeddings
 ```
 
-The embeddings process is separate from generation. `FRONTEND` supplies
-`tokenizer.model` and `tokenizer_config.json` for preparation.
+The embeddings server is a separate process from generation. `FRONTEND` points at the
+directory with `tokenizer.model` and `tokenizer_config.json`, which preparation reads.
 
 ## API examples
 
-With `launch.sh chat` running, choose any client command:
+With `launch.sh chat` running, try any of these client commands:
 
 | Command | Request behavior |
 |---|---|
@@ -184,17 +191,19 @@ python examples/serve/client.py anthropic
 python examples/serve/client.py tokens
 ```
 
-Responses requests are stateless: keep conversation history in the client and include it
-in each request. Background execution and compaction are unsupported. See the
-[API guide](/engine/inference/api/) for structured output, token scores and other options.
+Responses requests are stateless, so the client keeps the conversation history and sends
+it with each request. Background execution and compaction are not supported. The
+[API guide](/engine/inference/api/) covers structured output, token scores and the
+other options.
 
-For authentication, export the same `SUROGATE_API_KEY` in server and client terminals.
-The launch script passes it as `--api-key`; the client sends a bearer header. To keep the key out
-of the server's command line, which every local user can read, put it in a file readable only by
-you and export `SUROGATE_API_KEY_FILE` instead. The script then passes `--api-key-file`.
-`--host 0.0.0.0` enables remote access and `--cors` enables browser cross-origin access.
-`/health` remains unauthenticated. Inspect `outputs/serve/requests.jsonl` after the
-concurrent scenario; `/metrics` and `/kv_stats` expose throughput and memory use.
+To turn on authentication, export the same `SUROGATE_API_KEY` in the server and client
+terminals. The launch script passes it as `--api-key`, and the client sends it as a bearer
+header. Every local user can read the server's command line, so to keep the key off it, put
+the key in a file only you can read and export `SUROGATE_API_KEY_FILE` instead; the script
+then passes `--api-key-file`. `--host 0.0.0.0` allows remote access and `--cors` allows
+cross-origin requests from browsers. `/health` never asks for the key. After the concurrent
+scenario, look at `outputs/serve/requests.jsonl`; `/metrics` and `/kv_stats` show
+throughput and memory use.
 
 ```bash
 bash examples/serve/launch.sh chat --enable-sleep-mode --preserve-thinking
@@ -203,6 +212,10 @@ python examples/serve/client.py wake
 bash examples/serve/launch.sh generate > answer.txt
 ```
 
-Use `--enforce-eager` (server) or `--no-cuda-graph` (one-shot) when investigating CUDA
-graph behavior. The complete set of flags is available through
-`surogate serve --engine-help` and its `--generate` / `--embed` variants.
+When you're investigating CUDA graph behavior, use `--enforce-eager` (server) or
+`--no-cuda-graph` (one-shot). `surogate serve --engine-help` lists every flag,
+and its `--generate` / `--embed` variants list the flags for those modes.
+
+Next: [Serving models](/engine/inference/serving-models/) walks through real deployments
+(NVFP4, offload, several GPUs), and the [CLI reference](/engine/inference/cli/) explains
+each flag these scripts pass.

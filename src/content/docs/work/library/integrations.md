@@ -2,41 +2,41 @@
 title: Integrations
 ---
 
-The **Integrations** page connects third-party services (via Composio) to an agent, so it can use tools like Gmail, Slack, GitHub, and more.
+The **Integrations** page lets your agent use the apps you already work in, such as Gmail, Slack and GitHub. Surogate connects them through Composio, so you sign in once and the agent gets the tools.
 
-Open it at `/work/agents/<agentId>/integrations`, reached from the agent's chat: click the **Connect your accounts** strip under the message box. The strip shows only when the agent has integrations assigned. The page header reads "Integrations" with the subtitle "Connect third-party services to enhance your agent's capabilities." A **Back** link returns you to the chat.
+To open it, go to the agent's chat and click the **Connect your accounts** strip under the message box. The strip only appears when the agent has integrations assigned. The page lives at `/work/agents/<agentId>/integrations`. Its header reads "Integrations", with the subtitle "Connect third-party services to enhance your agent's capabilities." The **Back** link takes you back to the chat.
 
 ## Layout
 
-- **Search box** — "Search integrations…" filters the list by name.
-- **Category sections** — available toolkits are grouped under headings (the toolkit's category, or "Other").
-- **Toolkit rows** — one row per integration, each with an expand toggle, a logo (or a letter fallback), the name, and a **Connect** / **Disconnect** button.
+- **Search box**: type in "Search integrations…" to filter the list by name.
+- **Category sections**: toolkits are grouped under headings, one per category. Anything without a category goes under "Other".
+- **Toolkit rows**: one row per integration, with an expand toggle, a logo (or its first letter if there is no logo), the name, and a **Connect** / **Disconnect** button.
 
-Expanding a row shows its description and an auth-mode badge — **API Key** or **OAuth** — depending on how the toolkit authenticates.
+Expand a row to see its description and an auth-mode badge, **API Key** or **OAuth**, which tells you how that toolkit signs in.
 
 ## Connecting a tool
 
 ![The Composio toolkit catalog, filtered by search](../../../../assets/screenshots/work-toolkits-catalog.png)
 
 1. Open the **Integrations** page for the agent.
-2. Find the service (search or browse by category).
-3. Click **Connect** on its row. The button shows "Connecting" while it works.
-4. If the toolkit uses OAuth, a popup window opens for you to authorize with the provider. Complete the consent flow there.
-5. The page polls for the connection and, once the provider reports it as connected, closes the popup and marks the row **connected**. The button flips to **Disconnect**.
+2. Find the service, by searching or by browsing the categories.
+3. Click **Connect** on its row. The button reads "Connecting" while it works.
+4. If the toolkit uses OAuth, a popup opens. Sign in with the provider and approve access there.
+5. The page keeps checking until the provider reports the connection. Then it closes the popup, marks the row **connected**, and the button changes to **Disconnect**.
 
-The list also refreshes whenever you return focus to the window, so a connection completed in another tab is picked up automatically.
+The list also refreshes whenever you come back to the window, so a connection you finished in another tab shows up on its own.
 
 ## Disconnecting a tool
 
 1. Find the connected toolkit's row.
-2. Click **Disconnect** (it shows "Disconnecting" while it works).
-3. The row returns to the disconnected state and the button flips back to **Connect**.
+2. Click **Disconnect**. It reads "Disconnecting" while it works.
+3. The row goes back to disconnected and the button changes back to **Connect**.
 
 ## Errors
 
-If starting a connection or disconnecting fails, an inline error message appears near the top of the page (for example, "Failed to start the connection" or "Failed to disconnect"). Retry the action after resolving the underlying issue.
+If a connection fails to start, or a disconnect fails, an error message appears near the top of the page, for example "Failed to start the connection" or "Failed to disconnect". Fix the cause, then try again.
 
 ## Notes
 
-- Integrations are managed per agent — the connections you make here apply to the agent whose page you're on.
-- The catalog and connection state come from Composio through the agent runtime; if no integrations back end is configured for the agent, the page has nothing to show.
+- Integrations belong to one agent. The connections you make here apply only to the agent whose page you're on.
+- The catalog and connection state come from Composio through the agent runtime. If the agent has no integrations back end configured, the page has nothing to show.

@@ -3,7 +3,7 @@ title: Reading web pages
 description: The fetchPage, cleanHtml, crawlSite, crawlBatch and removeCrawl actions, as the site's configuration writes them.
 ---
 
-What these do, and who may run them, are on [Reading web pages](/portal/sites/web-pages/).
+For what these actions do and who may run them, see [Reading web pages](/portal/sites/web-pages/).
 
 ## The actions
 
@@ -38,12 +38,12 @@ What these do, and who may run them, are on [Reading web pages](/portal/sites/we
   crawl: city-news
 ```
 
-- `fetchPage` keeps `{ok: true, url, status, title, description, image, published, text, html, links, truncated}`, or `{ok: false, url, status, error}`, with `blocked: true` when robots.txt keeps the portal out and `retry: true` when trying later may work. `html` holds the main content's first blocks up to 64 KB, with `truncated: true` when more was left out; `links` are the page's absolute addresses.
+- `fetchPage` keeps `{ok: true, url, status, title, description, image, published, text, html, links, truncated}`, or `{ok: false, url, status, error}`. A failure adds `blocked: true` when robots.txt keeps the portal out, and `retry: true` when trying later may work. `html` holds the first blocks of the main content, up to 64 KB, with `truncated: true` if more was left out. `links` are the page's absolute addresses.
 - `cleanHtml` keeps `{title, text, html, truncated}`.
-- `crawlSite` keeps `{crawl, pages}` (the pages queued); `crawlBatch` keeps `{pages: [{url, title, description, image, published, text, html, truncated}], left}` and needs `into`; `removeCrawl` keeps `{done}`.
-- `crawl` is lower-case letters, digits and hyphens, written as it is. `paths` is a list of 1 to 20 paths starting with `/` (`["/"]` unless given); `maxPages` 1 to 1,000 (200 unless given); `recrawlHours` 1 to 720; `size` 1 to 5 (5 unless given).
+- `crawlSite` keeps `{crawl, pages}`, with `pages` telling you what it queued. `crawlBatch` keeps `{pages: [{url, title, description, image, published, text, html, truncated}], left}` and needs `into`. `removeCrawl` keeps `{done}`.
+- `crawl` is a name of lower-case letters, digits and hyphens, written literally (not as an expression). `paths` is a list of 1 to 20 paths starting with `/` (default `["/"]`). `maxPages` is 1 to 1,000 (default 200), `recrawlHours` 1 to 720, and `size` 1 to 5 (default 5).
 
-A job reading a site every 15 minutes, as a person who may read it (without `runAs`, a job acts as a visitor and reads nothing):
+Here's a job that reads a site every 15 minutes, running as a person allowed to read it. Without `runAs`, a job acts as a visitor and reads nothing:
 
 ```yaml
 # jobs/city-news.yaml
@@ -72,5 +72,5 @@ actions:
 
 ## Load checks
 
-- A form with `public: true`, or an endpoint with `access: public` or a `cache`, may not use them: `crawler_public`.
-- A job not started by time (`every`, `at`, `daily`, `cron`) may not `fetchPage`, `crawlSite` or `crawlBatch`, in its actions, its `onError` and the endpoints and flows they reach: `crawler_untrusted`.
+- A form with `public: true`, or an endpoint with `access: public` or a `cache`, can't use these actions: `crawler_public`.
+- A job that isn't started on a schedule (`every`, `at`, `daily`, `cron`) can't use `fetchPage`, `crawlSite` or `crawlBatch`, whether in its actions, its `onError`, or the endpoints and flows they reach: `crawler_untrusted`.

@@ -2,11 +2,13 @@
 title: "Examples library"
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/docs/examples/index.md"
 sidebar:
-  order: 31
+  order: 79
 ---
-The [repository example index](/engine/examples/recipes/) maps training and serving
-features to maintained configs, launch scripts, and API clients. Run commands from
-the repository root after installing Surogate.
+Every feature in Surogate has a maintained example you can run and copy. The
+[repository example index](/engine/examples/recipes/) maps training and serving
+features to their configs, launch scripts and API clients. Install Surogate first
+(see [Installation](/engine/getting-started/installation/)), then run the commands from
+the repository root.
 
 | Workflow | Examples |
 |---|---|
@@ -27,6 +29,8 @@ surogate dpo examples/dpo/qwen3.yaml
 bash examples/serve/launch.sh chat
 ```
 
-For every supported workflow and its prerequisites, use the
-[feature map](/engine/examples/recipes/#feature-map). Benchmark fixtures are maintained
-separately from user-facing examples.
+For every supported workflow and what it needs, see the
+[feature map](/engine/examples/recipes/#feature-map). Benchmark fixtures are kept
+separate from these user-facing examples.
+
+Next: [Configuration](/engine/guides/configuration/) explains how an example config is put together, so you can adapt one to your model and data.

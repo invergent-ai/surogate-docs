@@ -3,7 +3,7 @@ title: Files in Google Drive
 description: The googledrive connector and the googleDriveList, googleDriveUpload, googleDriveDownload, googleDocFromTemplate, googleDriveShare and googleDriveDelete actions, as the site's configuration writes them.
 ---
 
-What these do, and who may run them, are on [Files in Google Drive](/portal/sites/google-drive/).
+This page shows how the site's configuration writes the connector and its actions. For what they do and who may run them, see [Files in Google Drive](/portal/sites/google-drive/).
 
 ## The connector
 
@@ -23,9 +23,9 @@ signIn: account
 clientId: 123456789012-abc123def456ghi789.apps.googleusercontent.com
 ```
 
-- `signIn` is `serviceAccount` (credential `serviceAccountKey`) or `account` (credentials `clientSecret` and `refreshToken`, set only by **Connect**).
-- `subject` (a service account only, optional) is the Workspace user it acts as. `clientId` (an account only) is the OAuth client's id.
-- `timeoutMs` is at most 60,000 (30,000 when left out). `baseUrl`, `auth`, `test` and `perUser` are not taken.
+- `signIn` is `serviceAccount` (its credential is `serviceAccountKey`) or `account` (its credentials are `clientSecret` and `refreshToken`, and only **Connect** sets them).
+- `subject` is optional and only for a service account: the Workspace user it acts as. `clientId`, only for an account, is the OAuth client's id.
+- `timeoutMs` is at most 60,000, and 30,000 if you leave it out. This connector doesn't accept `baseUrl`, `auth`, `test` or `perUser`.
 
 ## The actions
 
@@ -69,14 +69,14 @@ clientId: 123456789012-abc123def456ghi789.apps.googleusercontent.com
   fileId: vars.doc.id
 ```
 
-- `folderId`, `toFolderId` and `templateId` are written as they are: a Drive id (10 to 200 letters, digits, `-` and `_`), or `root` for a folder. `fileId`, `name`, `toName`, `nameContains`, `max` and `email` are expressions.
+- `folderId`, `toFolderId` and `templateId` are literal values: a Drive id (10 to 200 letters, digits, `-` and `_`), or `root` for a folder. `fileId`, `name`, `toName`, `nameContains`, `max` and `email` are expressions.
 - `googleDriveList` keeps `{files: [{id, name, mimeType, size, modifiedTime, webViewLink, folder}], more}`; `googleDriveUpload` keeps `{id, name, webViewLink}`; `googleDriveDownload` keeps `{id, name, mimeType, size}`; `googleDocFromTemplate` keeps `{id, name, webViewLink, missing}`; `googleDriveShare` keeps `{id}`; `googleDriveDelete` keeps nothing.
-- `convert` and `replace` are `true` or `false`, never both `true`. `as` is `pdf`, `docx`, `odt`, `txt` (a Doc), `pdf`, `xlsx`, `ods`, `csv` (a Sheet) or `pdf`, `pptx`, `odp`, `txt` (Slides); the portal file's name ends with it.
-- `googleDriveShare` takes `email` or `anyone: true`, one of the two; `role` is `reader`, `commenter` or `writer` (not with `anyone`); `notify` (with `email`) is `true` unless written `false`.
-- `values` names at most 50 placeholders: letters, digits, `.`, `-` and `_`, as the template writes them between `{{` and `}}`.
+- `convert` and `replace` are `true` or `false`, and can't both be `true`. `as` is `pdf`, `docx`, `odt` or `txt` for a Doc; `pdf`, `xlsx`, `ods` or `csv` for a Sheet; and `pdf`, `pptx`, `odp` or `txt` for Slides. The portal file's name ends with that extension.
+- `googleDriveShare` takes either `email` or `anyone: true`, never both. `role` is `reader`, `commenter` or `writer`, and doesn't go with `anyone`. `notify` (with `email`) is `true` unless you write `false`.
+- `values` names at most 50 placeholders, spelled as the template writes them between `{{` and `}}`: letters, digits, `.`, `-` and `_`.
 
 ## Load checks
 
-- A form with `public: true`, or an endpoint with `access: public` or a `cache`, may not use them: `google_drive_public`.
-- A job not started by time (`every`, `at`, `daily`, `cron`) may not `googleDriveShare`, `googleDriveDelete` or `googleDriveUpload` with `replace: true`, in its actions, its `onError` and the endpoints and flows they reach: `google_drive_untrusted`.
-- A `googleDriveShare` with both `email` and `anyone`, or neither: `share`.
+- A form with `public: true`, or an endpoint with `access: public` or a `cache`, can't use these actions: `google_drive_public`.
+- A job that isn't started by time (`every`, `at`, `daily`, `cron`) can't run `googleDriveShare`, `googleDriveDelete`, or `googleDriveUpload` with `replace: true`. That holds for its actions, its `onError`, and the endpoints and flows they reach: `google_drive_untrusted`.
+- A `googleDriveShare` with both `email` and `anyone`, or with neither: `share`.

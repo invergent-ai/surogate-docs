@@ -3,7 +3,7 @@ title: Develop locally
 description: Run the portal on your own machine, see every change to a site or an app at once, and test against a throwaway portal.
 ---
 
-You can build a customer's portal on your own machine before anything reaches a shared environment. The portal starts in a few seconds in Docker. A command keeps it in step with your files, and the open pages reload when they change. Your tests can start a portal of their own.
+You can build a customer's portal on your own machine before anything reaches a shared environment. The portal starts in a few seconds in Docker, one command keeps it in step with your files, and any open page reloads when its files change. Your tests can even start a portal of their own.
 
 ## Start the portal
 
@@ -13,16 +13,16 @@ You need Docker and Bun. In the portal's repository:
 bun deploy/local/up.ts
 ```
 
-- The first run makes the portal's secrets and an administrator, and keeps them in `deploy/local/.env`. That file is never committed.
+- The first run creates the portal's secrets and an administrator, and saves them in `deploy/local/.env`. That file is never committed.
 - It prints the console's address, the administrator's email, and the line to paste into your terminal for `portal dev`.
-- The portal is ready about two seconds after it starts. The first run also builds it, which takes longer.
-- To use other ports, set them in `deploy/local/.env` before the first run; the repository's README names them.
+- The portal is ready about two seconds after it starts. The first run also builds it, so that one takes longer.
+- If you need other ports, set them in `deploy/local/.env` before the first run. The repository's README lists them.
 
-`bun deploy/local/down.ts` stops it. `bun deploy/local/down.ts --wipe` also removes its data and the secrets it made, keeping the ports you set, so the next start is a fresh portal.
+To stop it, run `bun deploy/local/down.ts`. Add `--wipe` (`bun deploy/local/down.ts --wipe`) to also remove its data and the secrets it made. The ports you set are kept, and the next start gives you a fresh portal.
 
-This portal runs in **dev mode**: it takes your files directly, and its pages reload when they change. It answers on your machine only. Dev mode is only for your own machine; a real install never runs in it.
+This portal runs in **dev mode**: it reads your files directly, its pages reload when they change, and it only answers on your machine. Dev mode is for your own machine alone. A real install never runs in it.
 
-Apps you are building run on your machine too. The portal and your browser both reach them at `http://localhost:<port>`. Name them that way in the site's files, as `create-portal-app` already does.
+The apps you're building run on your machine too. The portal and your browser both reach them at `http://localhost:<port>`, so use that address in the site's files. `create-portal-app` already does.
 
 ## Keep it in step with your files
 
@@ -30,25 +30,25 @@ Apps you are building run on your machine too. The portal and your browser both 
 portal dev ./portal-config --watch ../my-app --types my-app=../my-app/src/portal-types.ts
 ```
 
-- `portal dev` sends the folder's files, then makes its sites if they are missing, at the portal's address: the first at `/` while nothing else is there, the others at `/<site>`.
-- It prints whether the portal took the files or which file and field to fix. Files the portal refuses never replace what works.
-- Then it watches the folder and each `--watch` folder. On every save it sends the files again and the open pages reload. A burst of saves sends them once.
+- `portal dev` sends the folder's files to the portal, then creates any sites that are missing. The first site goes at `/` if nothing else is there, and the others at `/<site>`.
+- It tells you whether the portal accepted the files, or which file and field to fix. Files the portal refuses never replace a version that works.
+- Then it watches the folder and each `--watch` folder. Every time you save, it sends the files again and the open pages reload. A quick burst of saves is sent only once.
 - A change in an app's folder brings in the app's new manifest and hook modules. A rebuilt hook takes effect a few seconds later.
-- `--types` writes an app's types again after each change, so your editor checks the code against what the portal took.
-- `--once` sends the files once and stops, for a script.
+- `--types` rewrites an app's types after each change, so your editor checks your code against what the portal accepted.
+- `--once` sends the files once and stops, which is handy in a script.
 - Press Ctrl-C to stop.
 
-A new app made with [`create-portal-app`](/portal/developer/build-an-app/#start-from-a-working-app) has a `portal-config` folder with a small site that shows its two widgets. Start there:
+A new app made with [`create-portal-app`](/portal/developer/build-an-app/#start-from-a-working-app) comes with a `portal-config` folder holding a small site that shows its two widgets. That's a good place to start:
 
 ```sh
 portal dev ./portal-config --watch . --types my-app=src/portal-types.ts
 ```
 
-Then [approve](/portal/console/apps/) the app on the console once, and open the portal's address.
+Then [approve](/portal/console/apps/) the app in the console (you only do this once) and open the portal's address.
 
 ## Test against a throwaway portal
 
-`@invergent/portal-testing` starts a portal of its own for your tests, with your config and the people you name. It removes it after.
+`@invergent/portal-testing` starts a portal just for your tests, with your config and the people you name, and removes it afterwards.
 
 ```ts
 import { startPortal } from "@invergent/portal-testing";
@@ -64,11 +64,11 @@ const people = await portal.request("GET", "/_portal/api/tenant/users");
 await portal.stop();
 ```
 
-- It needs Docker, and takes about ten seconds to start.
-- It runs the portal image your setup names. Until the portal's images are published, build one with `bun deploy/local/up.ts` in the portal's repository and name it, as the package's README says.
-- `portal.url` is its address. `portal.token` is a token of its administrator. `portal.request` calls it with that token.
-- `portal.upload(files)` changes its config mid-test.
-- Apps your tests run on `localhost` are reachable from it.
-- If a test run is killed, `pruneTestPortals()` removes what it left behind.
+- It needs Docker and takes about ten seconds to start.
+- It runs the portal image your setup names. Until the portal's images are published, build one with `bun deploy/local/up.ts` in the portal's repository and name it as the package's README explains.
+- `portal.url` is its address, `portal.token` is a token for its administrator, and `portal.request` calls the portal with that token.
+- `portal.upload(files)` changes its config in the middle of a test.
+- It can reach apps your tests run on `localhost`.
+- If a test run gets killed, `pruneTestPortals()` cleans up whatever it left behind.
 
-Before you push, [check the site](/portal/developer/check-a-site/): the same portal renders every page and checks it.
+Before you push, [check the site](/portal/developer/check-a-site/). The same kind of portal renders every page and checks it.

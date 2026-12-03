@@ -4,7 +4,7 @@ sidebar:
   label: Selection and handover
 ---
 
-Carmen Pavel, an archivist, closes an old dosar, selects the dosare whose term has ended, issues the proces-verbal and schedules the deletion. She then hands a permanent dosar over to the National Archives. The example is for archivists.
+Carmen Pavel, an archivist, closes an old dosar, selects the dosare whose term has ended, issues the proces-verbal and schedules the deletion. She then hands a permanent dosar over to the National Archives. This example is for archivists.
 
 The pictures were taken in a demo city hall, Example City Hall, with made-up people and documents.
 
@@ -12,7 +12,7 @@ The pictures were taken in a demo city hall, Example City Hall, with made-up peo
 
 ### 1. Close the dosar
 
-A dosar that spans several years is closed by hand. Carmen opens the dosar **Invoices 2014**, chooses **Folder actions** › **Close the dosar** and types the **Year in which the dosar ends**, 2014. From then on the dosar takes in and gives out no documents, and its retention term runs from the year after.
+A dosar that spans several years is closed by hand. Carmen opens the dosar **Invoices 2014**, chooses **Folder actions** › **Close the dosar** and types the **Year in which the dosar ends**, 2014. From then on, no documents go into or out of the dosar, and its retention term runs from the following year.
 
 ![Closing the dosar Invoices 2014, with the year in which it ends](../../../../assets/screenshots/dms-dosar-close.png)
 
@@ -22,7 +22,7 @@ Under **Archive** › **Selection**, the **Term ended** tab lists the closed dos
 
 ![The Term ended tab of Selection: closed dosare whose retention term has ended](../../../../assets/screenshots/dms-selection-term-ended.png)
 
-Pressing **Start a selection** makes a proposal that holds the dosare listed.
+Press **Start a selection** to make a proposal that holds the listed dosare.
 
 ### 3. Work the proposal
 
@@ -38,13 +38,13 @@ The proposal lists each dosar with its entry, years, term and size. For each one
 
 ### 5. Send it and record the answer
 
-**Mark as sent** records the day the proces-verbal went to the National Archives and a registration number. When the answer comes, **Record the answer**: confirmed in full, in part or refused, the answer's number and date, who answered and the scanned document.
+**Mark as sent** records the day the proces-verbal went to the National Archives and a registration number. When the answer arrives, press **Record the answer** and enter it: confirmed in full, in part or refused, the answer's number and date, who answered and the scanned document.
 
 ![The Record the answer dialog: number, date, who answered and the scanned document](../../../../assets/screenshots/dms-selection-answer.png)
 
 ### 6. Schedule the deletion
 
-For a confirmed answer the page says how many documents will be deleted for good and asks you to type the proces-verbal's number. **Schedule the deletion** starts a delay of seven days, during which **Cancel the deletion** is available.
+Once the answer is confirmed, the page says how many documents will be deleted for good and asks you to type the proces-verbal's number. **Schedule the deletion** starts a delay of seven days, during which **Cancel the deletion** is available.
 
 ![Scheduling the deletion: the number of the proces-verbal typed to confirm](../../../../assets/screenshots/dms-selection-schedule.png)
 
@@ -58,23 +58,23 @@ Under **Archive** › **Handover**, the **Permanent dosare** tab lists the perma
 
 ![Permanent dosare: Mayor's orders 1995, due in 2025](../../../../assets/screenshots/dms-handover-permanent.png)
 
-Carmen ticks the dosar and presses **Start a handover**. The proposal checks the dosare and tells her what to know before the handover.
+Carmen ticks the dosar and presses **Start a handover**. The proposal checks the dosare and tells her anything she should know before the handover.
 
 ![The handover proposal with the dosar and Prepare the package](../../../../assets/screenshots/dms-handover-proposal.png)
 
 ### 8. Prepare the package
 
-**Prepare the package** asks who hands over, the recipient and who approves. The DMS draws up the handover proces-verbal with the inventory and makes the transfer package; this takes from a few minutes to a few hours, and you can close the page.
+**Prepare the package** asks who hands over, the recipient and who approves. The DMS draws up the handover proces-verbal with the inventory and makes the transfer package. This takes anywhere from a few minutes to a few hours, and you can close the page meanwhile.
 
 ![The Prepare the package dialog](../../../../assets/screenshots/dms-handover-prepare.png)
 
-When it is done the page shows "Package ready", with **Download the package** and **Record the confirmation**.
+When it's done, the page shows "Package ready", with **Download the package** and **Record the confirmation**.
 
 ![The handover ready: the proces-verbal, the transfer package and Record the confirmation](../../../../assets/screenshots/dms-handover-ready.png)
 
 ### 9. Record the confirmation
 
-When the National Archives confirm, Carmen presses **Record the confirmation**: received in full, in part or refused, the signed proces-verbal's number and date, who received and its scan.
+When the National Archives confirm, Carmen presses **Record the confirmation**: received in full, in part or refused, the signed proces-verbal's number and date, who received it, and a scan of it.
 
 ![The Record the confirmation dialog](../../../../assets/screenshots/dms-handover-confirm.png)
 

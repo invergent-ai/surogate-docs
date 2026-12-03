@@ -3,9 +3,9 @@ title: File management actions
 description: The settings of the actions that copy, move and rename files, read their details, resize images, make and unpack ZIP archives, and exchange files with a server.
 ---
 
-The configuration behind [File management actions](/portal/sites/file-management/). That page says what each action does for people, who may use it and its limits.
+This page is the configuration behind [File management actions](/portal/sites/file-management/). That page explains what each action does for people, who can use it, and its limits.
 
-These go in an action list: a form's `actions` (`forms/<id>.yaml`), a flow, an endpoint or a job.
+You use these actions in an action list: a form's `actions` (`forms/<id>.yaml`), a flow, an endpoint or a job.
 
 ## Copy, move and rename a file
 
@@ -15,11 +15,11 @@ These go in an action list: a form's `actions` (`forms/<id>.yaml`), a flow, an e
 | `moveFile` | Writes the copy, then removes the file it came from | `folder`, `name`, `toFolder`, `toName`, `replace` |
 | `renameFile` | Gives a file another name in its folder | `folder`, `name`, `toName`, `replace` |
 
-- `name` and `toName` are expressions; `folder` and `toFolder` name folders.
-- A file keeps its extension: a PDF copied as `report.txt` fails with "A file keeps its extension: .pdf.".
-- A file already there under `toName` makes the action fail with "A file of that name is already there.", unless `replace: true`. Only someone who edits the folder may replace a file.
-- Copying a file onto itself, or renaming it to the name it has, fails with "The file already has this name.".
-- When a move has written the copy but cannot remove the file it came from, it fails and says so. Both files are then there; remove the old one by hand.
+- `name` and `toName` are expressions. `folder` and `toFolder` name folders.
+- A file always keeps its extension. Copying a PDF as `report.txt` fails with "A file keeps its extension: .pdf.".
+- If a file called `toName` already exists, the action fails with "A file of that name is already there.", unless you set `replace: true`. Only someone who can edit the folder may replace a file.
+- Copying a file onto itself, or renaming it to its current name, fails with "The file already has this name.".
+- If a move writes the copy but can't remove the original, it fails and says so. You then have both files, so remove the old one by hand.
 
 ## A file moved where it belongs
 
@@ -44,11 +44,11 @@ A file renamed in its folder, replacing one of that name:
   replace: true
 ```
 
-- `replace: true`: a file already named `final.pdf` is replaced.
+- `replace: true`: if a file named `final.pdf` already exists, it is replaced.
 
 ## Read a file's details
 
-`fileInfo` keeps a file's details in `vars.<into>` as `{ folder, name, size, type }`: its size in bytes and the type it is served as, such as `application/pdf`. When there is no such file it keeps `null`, so an action list can check whether a file is there before it makes one (see [The details of a file](#the-details-of-a-file)).
+`fileInfo` puts a file's details in `vars.<into>` as `{ folder, name, size, type }`: its size in bytes and the type it is served as, such as `application/pdf`. If there's no such file, it puts `null` there instead. That lets an action list check whether a file exists before it makes one (see [The details of a file](#the-details-of-a-file)).
 
 ## The details of a file
 
@@ -65,20 +65,20 @@ A file renamed in its folder, replacing one of that name:
   toName: vars.report.name
 ```
 
-- `into`: where the details are kept, or `null` when there is no such file.
-- The copy is made only when the report is there.
+- `into`: where the details go, or `null` if there is no such file.
+- The copy is made only if the report exists.
 
 ## Images
 
 `resizeImage` makes a resized copy of an image, such as a small preview of a photo someone uploaded (see [A thumbnail of an uploaded photo](#a-thumbnail-of-an-uploaded-photo)):
 
-- `width` and `height`: whole numbers from 1 to 4000, as expressions; at least one of them.
-- `fit`: `inside` (when left out) keeps the proportions within the width and height; `cover` fills them, cropping the middle; `contain` fits the whole image and pads the rest, white for a JPEG, transparent otherwise.
-- `toName`: its extension decides the format: `.jpg`, `.jpeg`, `.png`, `.webp` or `.avif`.
-- A copy is never larger than the image itself, and it is turned the right way up. When the width and height make a box larger than the image, the box shrinks whole, keeping its shape.
-- JPEG, PNG, WebP, AVIF and still GIF images are resized. An animated image, an image of more than 40 million pixels (16 million for AVIF), or any other file fails, saying why.
+- `width` and `height`: whole numbers from 1 to 4000, as expressions. Give at least one of them.
+- `fit`: `inside` (the default) keeps the proportions within the width and height. `cover` fills the box, cropping from the middle. `contain` fits the whole image and pads the rest, white for a JPEG and transparent for other formats.
+- `toName`: its extension sets the format: `.jpg`, `.jpeg`, `.png`, `.webp` or `.avif`.
+- The copy is never larger than the original, and it is turned the right way up. If the width and height make a box larger than the image, the box shrinks as a whole and keeps its shape.
+- You can resize JPEG, PNG, WebP, AVIF and still GIF images. An animated image, an image over 40 million pixels (16 million for AVIF), or any other file fails with a message saying why.
 
-`imageInfo` keeps an image's `{ width, height, format }` in `vars.<into>`, turned the right way up, or `null` when the file is not such an image or is not there.
+`imageInfo` puts an image's `{ width, height, format }` in `vars.<into>`, measured the right way up. If the file isn't one of these images or doesn't exist, it puts `null`.
 
 ## A thumbnail of an uploaded photo
 
@@ -93,13 +93,13 @@ A file renamed in its folder, replacing one of that name:
   fit: cover
 ```
 
-- `width` and `height`: the box, here a square of 320 pixels.
-- `fit: cover`: the photo fills the square, its middle kept.
+- `width` and `height`: the box, here a 320-pixel square.
+- `fit: cover`: the photo fills the square, keeping its middle.
 - `toName`: a `.webp` name makes a WebP image.
 
 ## Files on a server
 
-These actions exchange files with an FTP, FTPS or SFTP server, through a [file server connector](/portal/sites/connectors/#file-servers):
+These actions exchange files with an FTP, FTPS or SFTP server through a [file server connector](/portal/sites/connectors/#file-servers):
 
 | Type | What it does | Takes |
 |---|---|---|
@@ -108,12 +108,12 @@ These actions exchange files with an FTP, FTPS or SFTP server, through a [file s
 | `ftpList` | Lists a directory of the server | `connector`, `remoteDir`, `into` |
 | `ftpDelete` | Removes a file on the server | `connector`, `remotePath` |
 
-- `remoteDir` and `remotePath` are expressions, under the connector's directory: names separated by `/`, never `.` or `..`. A path going above the directory fails before the server is reached.
-- `ftpUpload` refuses a name the server already has, before sending anything, unless `replace: true`. A file is sent under a temporary name and renamed when whole, so whoever reads the server never sees half a file.
-- `ftpList` keeps a list of `{ name, size, directory, modified }`, at most 1,000 entries; `modified` is a date when the server gives one plainly, else `null`.
-- `ftpDownload` of an empty file fails: the portal keeps no empty file.
-- `ftpDelete` of a file that is not there is no error.
-- The server's own messages are never shown: a failure says what went wrong in the portal's words, such as "The server refused the username, password or key."
+- `remoteDir` and `remotePath` are expressions, relative to the connector's directory: names separated by `/`, never `.` or `..`. A path that climbs above the directory fails before the server is contacted.
+- If the server already has a file with one of the names, `ftpUpload` refuses before sending anything, unless you set `replace: true`. Each file is sent under a temporary name and renamed once complete, so anyone reading the server never sees half a file.
+- `ftpList` returns a list of `{ name, size, directory, modified }`, at most 1,000 entries. `modified` is a date when the server gives one clearly, and `null` otherwise.
+- `ftpDownload` of an empty file fails, because the portal never keeps empty files.
+- `ftpDelete` of a file that isn't there is not an error.
+- The server's own messages are never shown. A failure says what went wrong in the portal's words, such as "The server refused the username, password or key."
 
 ## Files sent to a server and fetched from it
 
@@ -133,7 +133,7 @@ These actions exchange files with an FTP, FTPS or SFTP server, through a [file s
 - `connector`: a file server connector.
 - `names`: the files of `folder` to send.
 - `remoteDir`: where they go, under the connector's directory.
-- `remotePath`: the file to fetch, and `toFolder` and `toName`: where it is kept.
+- `remotePath`: the file to fetch. `toFolder` and `toName`: where it is saved.
 
 ## ZIP archives
 
@@ -143,10 +143,10 @@ These actions exchange files with an FTP, FTPS or SFTP server, through a [file s
 | `zipNames` | Lists the files in an archive | `folder`, `name`, `into` |
 | `unzipFile` | Writes each file of an archive into a folder | `folder`, `name`, `toFolder`, `into` (optional), `replace` |
 
-- An archive holds 1 to 100 files. Its name ends in `.zip`.
-- `zipNames` keeps a list of `{ name, size }`, each name as the archive holds it, with its folders.
-- `unzipFile` keeps the names it wrote in `vars.<into>`, in the archive's order.
-- Without `replace: true`, a file already there makes the whole archive fail.
+- An archive holds 1 to 100 files, and its name ends in `.zip`.
+- `zipNames` returns a list of `{ name, size }`, with each name as it appears in the archive, folders included.
+- `unzipFile` puts the names it wrote in `vars.<into>`, in the archive's order.
+- Without `replace: true`, a single file that already exists makes the whole archive fail.
 
 ## An archive packed and unpacked
 
@@ -157,8 +157,8 @@ These actions exchange files with an FTP, FTPS or SFTP server, through a [file s
   toName: '"rapoarte-" + vars.month + ".zip"'
 ```
 
-- `names` is left out, so every file of `reports` is packed.
-- `toFolder` and `toName`: where the archive is kept.
+- `names` is left out, so every file in `reports` is packed.
+- `toFolder` and `toName`: where the archive is saved.
 
 ```yaml
 - type: unzipFile
@@ -174,8 +174,8 @@ These actions exchange files with an FTP, FTPS or SFTP server, through a [file s
 
 ## Who may do what
 
-An action that changes files changes the portal, so a GET or public [endpoint](/portal/sites/endpoints/) cannot use it. `fileInfo`, `zipNames` and `imageInfo` only read, and can be used anywhere. The actions on a server all reach another computer, so none of them is in a GET or public endpoint, `ftpList` included.
+An action that changes files changes the portal, so a GET or public [endpoint](/portal/sites/endpoints/) can't use it. `fileInfo`, `zipNames` and `imageInfo` only read, so you can use them anywhere. The server actions all reach another computer, so none of them works in a GET or public endpoint, not even `ftpList`.
 
 ## Limits
 
-- A file sent or fetched is at most 10 MB; one `ftpUpload` sends 50 MB at most.
+- Each file you send or fetch can be up to 10 MB. A single `ftpUpload` sends at most 50 MB.

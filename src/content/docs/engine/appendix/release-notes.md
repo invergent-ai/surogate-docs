@@ -2,9 +2,9 @@
 title: "Release notes"
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/docs/appendix/release-notes.md"
 sidebar:
-  order: 53
+  order: 101
 ---
-What changed in each Surogate Engine release, newest first.
+Here is what changed in each Surogate Engine release, newest first.
 
 The full list of changes in every release is on the [GitHub Releases](https://github.com/invergent-ai/surogate/releases) page.
 
@@ -12,7 +12,7 @@ The full list of changes in every release is on the [GitHub Releases](https://gi
 
 ### Four one-GPU recipes, with measured before and after
 
-[GRPO kits](/engine/examples/kits/) each teach a small model one job with GRPO on a single GPU, and score the untouched model first on a held-out set, so the before and after come out of the run itself.
+Each [GRPO kit](/engine/examples/kits/) teaches a small model one job with GRPO on a single GPU. It first scores the untouched model on a held-out set, so the run itself measures the before and after.
 
 - **Four kits**: [countdown](/engine/examples/kits/countdown/) (arithmetic reasoning), [phone](/engine/examples/kits/phone/) (phone requests to function calls), [guard](/engine/examples/kits/guard/) (checking a message against a written policy) and [extract](/engine/examples/kits/extract/) (filling a JSON schema from a document).
 - **Make your own.** Each kit is a task, a reward and three configs; [Make your own kit](/engine/examples/kits/#make-your-own-kit) shows how to start from one.
@@ -51,7 +51,7 @@ The full list of changes in every release is on the [GitHub Releases](https://gi
 
 ### Conversations resume from host memory
 
-**Host prefix cache** (1.5.12). `--prefix-cache-host-gb N` keeps conversations the KV cache gives back in host RAM, so a long agent conversation resumes with a copy instead of a fresh prefill. See [Host prefix cache](/engine/inference/cli/#host-prefix-cache).
+**Host prefix cache** (1.5.12). `--prefix-cache-host-gb N` keeps conversations evicted from the KV cache in host RAM, so a long agent conversation resumes with a copy instead of a fresh prefill. See [Host prefix cache](/engine/inference/cli/#host-prefix-cache).
 
 ### Distillation and adapters
 
@@ -163,3 +163,5 @@ Covers 1.3.0 and 1.4.0.
 - **Dispatch pipeline parallelism for GRPO**, with turn-aware rollout budgeting. See [Dispatch Pipeline Parallelism](/engine/guides/dispatch-pp/#grpo-steps).
 - **Long sequences in chunks.** Train sequences far longer than activation memory allows, with exact gradients (`sequence_chunks`). See the [configuration reference](/engine/reference/config/).
 - **Preference datasets** (`{prompt, chosen, rejected}`) for offline DPO. See [Datasets](/engine/guides/datasets/).
+
+Next: [Installation](/engine/getting-started/installation/) covers installing the current wheel, and [Compatibility](/engine/appendix/compatibility/) lists the CUDA and driver versions it needs.

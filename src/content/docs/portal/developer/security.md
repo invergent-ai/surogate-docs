@@ -3,7 +3,7 @@ title: RSA keys and DKIM checks
 description: The generateRsaKeys and verifyDkim actions, and a web connector signing in as a Google Cloud service account, as the site's configuration writes them.
 ---
 
-What these do, and their limits, are on [RSA keys and DKIM checks](/portal/sites/security/) and [Connectors: Google APIs](/portal/sites/connectors/#google-apis).
+This page shows how the site's configuration writes these actions. For what they do and their limits, see [RSA keys and DKIM checks](/portal/sites/security/) and [Connectors: Google APIs](/portal/sites/connectors/#google-apis).
 
 ## Make a key pair
 
@@ -14,7 +14,7 @@ What these do, and their limits, are on [RSA keys and DKIM checks](/portal/sites
   into: keys
 ```
 
-`keepIn` names a secret connector (`kind: secret`) where the private key is sealed. `into` keeps `{publicKey, dkimRecord}`. `bits` is an expression: 2048, 3072 or 4096; 2048 when left out.
+`keepIn` names a secret connector (`kind: secret`) where the private key is sealed away. `into` receives `{publicKey, dkimRecord}`. `bits` is an expression that gives 2048, 3072 or 4096. Leave it out and you get 2048.
 
 ## Check a DKIM record
 
@@ -26,9 +26,9 @@ What these do, and their limits, are on [RSA keys and DKIM checks](/portal/sites
   into: dkim
 ```
 
-`into` keeps `{found, records, revoked, matches, record}`; `matches` is null without `publicKey`.
+`into` receives `{found, records, revoked, matches, record}`. If you don't give a `publicKey`, `matches` is null.
 
-A form with `public: true`, or an endpoint with `access: public` or a `cache`, may not use either: `security_public`.
+Neither action is allowed in a form with `public: true`, or in an endpoint with `access: public` or a `cache`. The portal refuses it with `security_public`.
 
 ## A Google service account connector
 
@@ -45,9 +45,12 @@ auth:
   subject: ana@primaria.ro
 ```
 
-- `baseUrl`: https on `googleapis.com`. `scopes`: 1 to 20. `subject`: optional, the Workspace person it acts as. `perUser` is not taken.
-- A connector with a `subject` is never called from what anyone may reach: `google_public`.
-- Its credential is `serviceAccountKey`, the key's JSON file, set in the console.
+- `baseUrl` must be https on `googleapis.com`.
+- `scopes` holds 1 to 20 scopes.
+- `subject` is optional: the Workspace person the connector acts as.
+- `perUser` isn't accepted here.
+- A connector with a `subject` can never be called from anything everyone can reach. The portal refuses that with `google_public`.
+- Its credential is `serviceAccountKey`, the key's JSON file, which you set in the console.
 
 ## Encrypt and decrypt
 
@@ -74,5 +77,11 @@ auth:
   into: mesaj
 ```
 
-`connector` is a reference, never an expression. AES output is base64 of `IV(12) ‖ ciphertext ‖ tag(16)`. RSA is OAEP with SHA-256. `rsaEncrypt` takes `connector` or `publicKey`, one of the two. `aesDecrypt` and `rsaDecrypt` are refused in a public form or endpoint, and take an optional `who`, an expression for a list of up to 20 principals (`"['group:HR', 'user:ana@example.ro']"`) that alone may read the text. What they return is replaced by `[sensibil]` in the run's log, in its errors and in the outcome kept in the history.
+A few rules apply to all four:
+
+- `connector` is a reference, never an expression.
+- AES output is the base64 of `IV(12) ‖ ciphertext ‖ tag(16)`. RSA uses OAEP with SHA-256.
+- `rsaEncrypt` takes either `connector` or `publicKey`, not both.
+- `aesDecrypt` and `rsaDecrypt` are refused in a public form or endpoint. They take an optional `who`: an expression for a list of up to 20 principals (`"['group:HR', 'user:ana@example.ro']"`). Only those principals may read the text.
+- The decrypted text never shows up in plain form afterwards. The portal replaces it with `[sensibil]` in the run's log, in its errors and in the outcome kept in the history.
 

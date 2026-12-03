@@ -3,31 +3,31 @@ title: Folders
 description: Make the folders that keep the portal's files, say who may download and edit them, and choose where their files are kept, in the console.
 ---
 
-A [folder](/portal/console/files/#folders) keeps documents and images that pages, forms and content link to. **Folders** makes and changes them, and **Files** keeps what is in them. Every save is a [version](/portal/console/versions/) you can undo.
+A [folder](/portal/console/files/#folders) holds the documents and images that your pages, forms and content link to. You make and change folders on **Folders**, and you manage what's inside them on **Files**. Every save is a [version](/portal/console/versions/), so you can always undo it.
 
-**Folders** is for administrators, on a portal whose site files the portal keeps. It is in the menu after **Libraries**. Developers: see [Developer: Files](/portal/developer/files/).
+**Folders** is for administrators, on a portal that keeps its own site files. You'll find it in the menu after **Libraries**. If you're a developer, see [Developer: Files](/portal/developer/files/).
 
 ![The Folders page: each folder with its name, its id, whether anyone downloads its files, where they are kept, and the New folder button.](../../../../assets/screenshots/portal-folders-list.png)
 
 ## The list
 
-Each folder shows its name, its id, and two facts about it:
+Each folder shows its name and id, plus two things worth knowing at a glance:
 
-- who may download its files: **Anyone downloads**, or **Only those it lets see**;
-- where its files are kept: **Kept by the portal**, or **In the bucket** and the connector's name.
+- who can download its files: **Anyone downloads**, or **Only those it lets see**
+- where its files are kept: **Kept by the portal**, or **In the bucket** followed by the connector's name
 
-**Edit** opens a folder. A folder written in a way the console cannot edit is marked **Cannot be read**. **Remove folder** is the only thing offered for it.
+Press **Edit** to open a folder. If a folder was written in a way the console can't edit, it's marked **Cannot be read**, and the only thing you can do with it is **Remove folder**.
 
-A portal has at most 50 folders. When it has 50, **New folder** is off, and the page says: "The portal has its 50 folders, the most it keeps."
+A portal can have up to 50 folders. Once you reach 50, **New folder** is turned off and the page says: "The portal has its 50 folders, the most it keeps."
 
-On [Files](/portal/console/files/), administrators find **Folder settings** next to the folder selector. It opens the chosen folder here.
+On [Files](/portal/console/files/), administrators also see **Folder settings** next to the folder selector. It brings you here, to the folder you had chosen.
 
 ## Make a folder
 
 1. Press **New folder**.
-2. Type its **Name (ro)** and **Name (en)**, in Romanian and in English. Both are required.
-3. Its **Id** is made from the English name, and you can change it before the first save. It is fixed after that. An id is lower-case letters, digits and hyphens, starting with a letter, and no other folder may have it. The id `folders` is not available.
-4. Choose who may download its files and who edits it, as the next section says.
+2. Type its **Name (ro)** and **Name (en)**, in Romanian and in English. You need both.
+3. The **Id** is made from the English name. You can change it before the first save, but after that it's fixed. An id uses lower-case letters, digits and hyphens, starts with a letter, and must be unique among your folders. You can't use the id `folders`.
+4. Choose who can download its files and who edits it, as described in the next section.
 5. Choose where its files are kept, or leave them with the portal.
 6. Press **Save**.
 
@@ -37,47 +37,47 @@ On [Files](/portal/console/files/), administrators find **Folder settings** next
 
 ### Who may download
 
-- **Anyone may download its files**: tick it for a public folder. Anyone downloads its files, signed in or not.
-- **Who sees it**: a picker, the one described in [Choose who](/portal/sites/permissions/#choose-who). By default it is **Its editors only**. It says: "People must be signed in to see it." Add **Anyone signed in**, groups, organizations and people to let them open the files of a secure folder, or **Only editors and administrators**. **Everyone** is not offered: that is a public folder.
+- **Anyone may download its files**: tick this for a public folder. Anyone can then download its files, signed in or not.
+- **Who sees it**: the picker described in [Choose who](/portal/sites/permissions/#choose-who). It starts at **Its editors only** and reminds you: "People must be signed in to see it." To let people open the files of a secure folder, add **Anyone signed in**, groups, organizations or individual people, or choose **Only editors and administrators**. **Everyone** isn't offered here, because that's what a public folder is for.
 
-While **Anyone may download its files** is ticked, **Who sees it** is off, and it says: "Anyone downloads a public folder's files: who sees it is kept for when it is not public." What you chose stays, and applies again when the folder is no longer public.
+While **Anyone may download its files** is ticked, **Who sees it** is turned off and says: "Anyone downloads a public folder's files: who sees it is kept for when it is not public." Your choice isn't lost. It applies again as soon as the folder stops being public.
 
 ### Who edits it
 
-**Who edits it** is the same picker. By default it is **Administrators only**. Add the groups, organizations and people who may also keep the folder's files. They find **Files** in the menu.
+**Who edits it** uses the same picker and starts at **Administrators only**. Add the groups, organizations and people who should also manage the folder's files. They'll find **Files** in their menu.
 
-The picker says: "People given access on Access are kept apart, and not shown here." People given the folder on [Access](/portal/console/access/) are not listed in the picker, and saving the folder does not take them away.
+The picker notes: "People given access on Access are kept apart, and not shown here." So anyone you gave the folder to on [Access](/portal/console/access/) doesn't appear in the picker, and saving the folder doesn't remove them.
 
 ## Where its files are kept
 
-Under **Where its files are kept**, choose:
+Under **Where its files are kept**, choose one of:
 
 - **Kept by the portal**: the portal keeps the files itself. This is the default.
-- **In a bucket**: a bucket of an S3-compatible storage service keeps them. This needs a [bucket connector](/portal/sites/connectors/#buckets). When the portal has none, the choice is off and reads "In a bucket: the portal has no bucket connector yet".
+- **In a bucket**: the files live in a bucket on an S3-compatible storage service. You need a [bucket connector](/portal/sites/connectors/#buckets) for this. If the portal doesn't have one, the option is turned off and reads "In a bucket: the portal has no bucket connector yet".
 
 **In a bucket** asks for two things:
 
-- **Bucket connector**: choose one of the portal's bucket connectors. When its keys are not set, the page says: "This connector is not connected yet: the folder cannot be read until it is." Set its keys on [Connectors](/portal/console/connectors/).
-- **Prefix in the bucket**: where the folder's files are in the bucket. It is optional. When left empty, it is the folder's id and a slash, such as `archive/`. A prefix is lower-case letters, digits, hyphens, underscores and slashes, ending in a slash. Two folders never share one place of one bucket.
+- **Bucket connector**: pick one of the portal's bucket connectors. If its keys aren't set yet, the page warns you: "This connector is not connected yet: the folder cannot be read until it is." Set the keys on [Connectors](/portal/console/connectors/).
+- **Prefix in the bucket**: where in the bucket the folder's files go. It's optional. Leave it empty and the folder's id plus a slash is used, such as `archive/`. A prefix uses lower-case letters, digits, hyphens, underscores and slashes, and ends in a slash. Two folders can never share the same place in the same bucket.
 
-A folder that holds files keeps them where they are. The page says so: "A folder that holds files keeps them where they are: empty it before keeping it elsewhere." The portal refuses to keep such a folder in another place, or under another prefix, and says "The folder holds files, which would stay where they are kept now: move or remove them first." Move the files to another folder, or remove them, on [Files](/portal/console/files/#move-or-copy-a-file). A folder whose storage cannot be read can be changed or removed anyway: nothing in it can be seen.
+Files already in a folder stay where they are, and the page reminds you: "A folder that holds files keeps them where they are: empty it before keeping it elsewhere." If you try to move a folder that holds files to another place or prefix, the portal refuses with "The folder holds files, which would stay where they are kept now: move or remove them first." Move the files to another folder, or remove them, on [Files](/portal/console/files/#move-or-copy-a-file) first. One exception: if a folder's storage can't be read, you can change or remove the folder anyway, since nothing in it can be seen.
 
-How a folder kept in a bucket works is on [Files](/portal/console/files/#where-files-are-kept).
+[Files](/portal/console/files/#where-files-are-kept) explains how a folder kept in a bucket works.
 
 ## Removing
 
-**Remove folder** takes the folder away. It asks first: "Only an empty folder is removed. Forms and actions that name it must be changed first, and people given access to it on Access lose it."
+**Remove folder** takes the folder away. Before it does, it asks you to confirm: "Only an empty folder is removed. Forms and actions that name it must be changed first, and people given access to it on Access lose it."
 
-- A folder that holds files is not removed. The page says: "The folder holds files: move or remove them first."
-- A form or an action that names the folder must be changed first. The console lists them, and removes nothing until then.
-- People who were given the folder on **Access** lose it.
+- A folder that still holds files isn't removed. The page says: "The folder holds files: move or remove them first."
+- If a form or an action names the folder, change it first. The console lists them and removes nothing until you do.
+- Anyone who was given the folder on **Access** loses that access.
 
-The same holds for every way a change reaches the site: saving files, undoing or restoring a [version](/portal/console/versions/), and approving a [proposal](/portal/console/proposals/). A folder that holds files is never removed, and never kept elsewhere.
+These rules hold however a change reaches the site: saving files, undoing or restoring a [version](/portal/console/versions/), or approving a [proposal](/portal/console/proposals/). A folder that holds files is never removed and never moved elsewhere.
 
 ## When a save is refused
 
-The portal checks a folder before it keeps it. A problem is listed in words, such as another folder keeping its files in the same place of the bucket, and nothing is saved until it is put right.
+The portal checks a folder before saving it. If something is wrong, such as another folder keeping its files in the same place in the bucket, you'll see the problem described in words, and nothing is saved until you fix it.
 
-When someone else saved a change in the meantime, the console shows the newest version of the folder, and your changes to it are not kept. Make them again. A new folder is simply saved again.
+If someone else saved a change while you were editing, the console shows you the newest version of the folder, and your changes are lost. Make them again. For a new folder, just save it again.
 
-Comments written in a folder's file by hand are not kept when the console saves it.
+If someone wrote comments in the folder's file by hand, they're dropped when the console saves it.

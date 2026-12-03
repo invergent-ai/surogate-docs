@@ -3,7 +3,7 @@ title: Portal administration actions
 description: The createPage, updatePage, deletePage, loadPage, createSite, updateSite, deleteSite, loadSite, addBlock, updateBlock, removeBlock, loadBlockHtml, createFolder, setFolderAccess, deleteFolder, role and setPersonRoles actions, as the site's configuration writes them.
 ---
 
-What they do, who may run them, and their limits are on [Administering the portal from actions](/portal/sites/portal-actions/). Every key marked as an expression is CEL; sites, folders and roles named in a literal key are written as ids.
+This page shows how the site's configuration writes these actions. For what they do, who may run them and their limits, see [Administering the portal from actions](/portal/sites/portal-actions/). Every key marked as an expression is CEL. Where a literal key names sites, folders or roles, write their ids.
 
 ```yaml
 actions:
@@ -74,6 +74,7 @@ actions:
   - type: createRole     # id, name, description, rights; also updateRole and deleteRole (key role)
 ```
 
-- Keys written as expressions (`path`, `folder`, `block`, `role`, `email`, lists) are worked out at run time, so a run can name what an earlier step made; `site` is a literal id.
-- The changes are made on a working copy of the configuration's files, each checked as a save is, and written as one version at the end of a run that did not fail (`portal.via: action` in the version's data). A site's database rows (its address) are made just before the files are saved and undone if they cannot be.
-- A job with these actions needs `runAs` an administrator and must not start from anything but time; neither is allowed in a form anyone may send. The load actions may run anywhere and give only what the person may see: `loadSite` refuses a site the person may not see and leaves out the pages they may not, and `whoSees` is `null` in `loadSite` and `loadPage` unless the person is an administrator. They read the files kept from a moment ago while the site is at the same version.
+- Keys written as expressions (`path`, `folder`, `block`, `role`, `email`, lists) are worked out at run time, so a run can name something an earlier step made. `site` is a literal id.
+- The actions change a working copy of the configuration's files, and each change is checked just as a save would be. If the run doesn't fail, everything is written as one version at the end, with `portal.via: action` in the version's data. A site's database rows (its address) are made just before the files are saved, and undone if the files can't be saved.
+- A job that uses these actions needs an administrator as its `runAs`, and must be started by time and nothing else. None of these actions can go in a form that anyone may send.
+- The load actions can run anywhere, and they only return what the person may see. `loadSite` refuses a site the person can't see and leaves out the pages they can't see. In `loadSite` and `loadPage`, `whoSees` is `null` unless the person is an administrator. While the site stays at the same version, they read the files the portal kept from a moment ago.

@@ -4,73 +4,73 @@ sidebar:
   label: FAQ
 ---
 
-Answers to the questions the DMS's messages and empty screens raise.
+Short answers for when a message or an empty screen in the DMS leaves you wondering what happened.
 
 ## Signing in and seeing documents
 
 ### I signed in and I see no folder
-Your account exists but nobody has given you a role yet, or the role does not reach the folder. Ask your administrator for a grant. See [Roles and permissions](/dms/admin/roles/).
+Your account exists, but either nobody has given you a role yet or your role does not cover that folder. Ask your administrator for a grant. See [Roles and permissions](/dms/admin/roles/).
 
 ### Why is Upload missing?
-The **Upload** button shows only in folders where you may file documents, and not in a closed dosar. **Import** under **Documents** shows only to people who may file documents.
+You see the **Upload** button only in folders where you may file documents, and never in a closed dosar. Likewise, **Import** under **Documents** appears only for people who may file documents.
 
 ### Why is a page missing from my sidebar?
 The sidebar lists only the pages your roles allow. See [Sign in and find your way](/dms/work/sign-in/).
 
 ### The sign-in page says my account is deactivated
-An administrator deactivated it. Ask them to reactivate it. The other sign-in messages are in [Sign in and find your way](/dms/work/sign-in/).
+An administrator deactivated it, so ask them to turn it back on. The other sign-in messages are explained in [Sign in and find your way](/dms/work/sign-in/).
 
 ## Working with documents
 
 ### Why can I not validate this document?
-A document needs a type and its required fields before it can be validated. The page says what is missing.
+Before you can validate a document, it needs a type and every required field of that type. The page tells you what is missing.
 
 ### Why can I not edit or add a version?
-A document can be edited only while it is a draft or validated, and not while someone else has it checked out. See [The life of a document](/dms/work/lifecycle/).
+You can edit a document only while it is a draft or validated, and only if nobody else has it checked out. See [The life of a document](/dms/work/lifecycle/).
 
 ### Why can I not archive this document?
-Archiving needs the permission to archive, and the document's file must have passed its reception. A document that failed shows **Not accepted** and its **Archive** tab says why; an electronic archivist can accept it into the archive with a written reason.
+You need the permission to archive, and the document's file must have passed its reception check. A document that failed shows **Not accepted**, and its **Archive** tab says why. An electronic archivist can still accept it into the archive by writing down a reason.
 
 ### Why does a document ask me for a reason?
-It holds a category of personal data that asks for a reason for access. The reason goes into the audit log. See [Personal data](/dms/work/personal-data/).
+It holds a category of personal data that requires a reason for access. Whatever you write goes into the audit log. See [Personal data](/dms/work/personal-data/).
 
 ### Why do I not see a document in a search or a collection?
-You see only documents you may read. Documents with personal data need the permission **Access to documents with personal data**.
+Search and collections show only the documents you may read. To see documents with personal data, you also need the permission **Access to documents with personal data**.
 
 ## The registry
 
 ### I do not see the Registry section
-The section shows when you hold at least one of the permissions **Sees registrations**, **Registers documents**, **Cancels registrations** or **Manages the registers**. Ask your administrator for a grant. See [Registers and address lists](/dms/admin/registers/).
+The section appears once you hold at least one of these permissions: **Sees registrations**, **Registers documents**, **Cancels registrations** or **Manages the registers**. Ask your administrator for a grant. See [Registers and address lists](/dms/admin/registers/).
 
 ### Can I change a registration number?
-No. A number never changes and is never given to another registration, even when the registration is cancelled. When the kind, the register or the type is wrong, cancel the registration and register it again. See [Registering documents](/dms/work/registry/).
+No. A number never changes, and it is never reused for another registration, even after a cancellation. If the kind, the register or the type is wrong, cancel the registration and register the document again. See [Registering documents](/dms/work/registry/).
 
 ### Why does **Download with the number** give a message?
-Only a PDF that is not encrypted and has no signatures gets a numbered copy, because the stamp on the first page would break a signature. Download the original and the receipt instead.
+The DMS makes a numbered copy only of a PDF that is unencrypted and unsigned, because stamping the first page would break a signature. For other files, download the original and the receipt instead.
 
 ### Where do I see what is addressed to my unit?
-In **Registry** › **For my unit**. It lists the registrations addressed to the units where you hold a position in the org chart. See [Finding registrations](/dms/work/registry-lists/).
+In **Registry** › **For my unit**. It lists the registrations addressed to every unit where you hold a position in the org chart. See [Finding registrations](/dms/work/registry-lists/).
 
 ## Capture
 
 ### I do not see the Capture section
-**New capture** and **My captures** show when you hold **Uploads documents** somewhere, or **Process captures**. **To process**, **To validate** and **Separator sheets** show when you hold **Process captures**. Ask your administrator for a grant. See [Capturing documents](/dms/work/capture/).
+You see **New capture** and **My captures** if you hold **Uploads documents** somewhere, or **Process captures**. You see **To process**, **To validate** and **Separator sheets** only if you hold **Process captures**. Ask your administrator for a grant. See [Capturing documents](/dms/work/capture/).
 
 ### Why is To process empty or missing?
-It lists the captures of the channels of the units where you hold **Process captures** and **Access to documents with personal data** both. Ask your administrator for both in the unit of the channel. **To process** also lists the captures you sent or printed yourself, and **My captures** lists only those.
+It lists captures from the channels of units where you hold both **Process captures** and **Access to documents with personal data**. Ask your administrator for both, in the channel's unit. **To process** also lists the captures you sent or printed yourself, and **My captures** lists only those.
 
 ### Why did my scan not split?
-A PDF that carries a signature or is password protected is never cut. A sheet of a profile that was switched off stops the capture and says so. A channel with **Separators** off reads the sheets and cuts nothing. See [Separator sheets and registration labels](/dms/admin/separator-sheets/).
+There are three likely reasons. A signed or password-protected PDF is never cut. A sheet from a profile that has been switched off stops the capture, with a message saying so. And a channel with **Separators** off reads the sheets but cuts nothing. See [Separator sheets and registration labels](/dms/admin/separator-sheets/).
 
 ### Why does a capture wait?
-A sentence on the capture says what is wrong and what to do. See [Processing captures](/dms/work/capture-inbox/#when-a-capture-waits).
+Look at the capture: a sentence on it says what is wrong and what to do. See [Processing captures](/dms/work/capture-inbox/#when-a-capture-waits).
 
 ### Where are the captures of my printer?
-In **Capture** › **My captures**. A unit's printer sends its captures to **To process** instead.
+Your own printer's captures are in **Capture** › **My captures**. A unit's printer sends its captures to **To process** instead.
 
 ## What the DMS does not do
 
-The DMS does not offer these:
+A few things the DMS does not do:
 
 - editing the older Office formats (`.doc`, `.xls`, `.ppt`, `.odt`) in the browser, two people editing one file at once, and printing from the viewer;
 - deleting a single document: a document can be archived, and dosare are deleted together after a selection;
@@ -81,4 +81,4 @@ The DMS does not offer these:
 
 ## Pages for IT teams
 
-The page **API integration** under **Administration** is for the IT team that connects other systems to the DMS. It is not described in this guide. The page **Keel integration** is: see [Keel integration](/dms/admin/keel-integration/).
+The **API integration** page under **Administration** is for the IT team that connects other systems to the DMS, and this guide does not cover it. The **Keel integration** page is covered: see [Keel integration](/dms/admin/keel-integration/).

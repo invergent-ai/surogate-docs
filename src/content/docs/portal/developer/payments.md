@@ -3,7 +3,7 @@ title: Payments with Stripe
 description: The stripe connector, the stripeCheckout and stripeCall actions, and the stripe job trigger, as the site's configuration writes them.
 ---
 
-What these do, and their limits, are on [Payments with Stripe](/portal/sites/payments/).
+This page shows the configuration. For what each piece does, and its limits, see [Payments with Stripe](/portal/sites/payments/).
 
 ## A Stripe connector
 
@@ -15,7 +15,7 @@ kind: stripe
 webhooks: true
 ```
 
-- `webhooks`: true when the connector hears Stripe's events at `/_portal/hooks/stripe/<connector>`. Its credentials are then `secretKey` and `webhookSecret`; otherwise `secretKey` only. Credentials are set in the console.
+- `webhooks`: set it to true if the connector should receive Stripe's events at `/_portal/hooks/stripe/<connector>`. Its credentials are then `secretKey` and `webhookSecret`. Without webhooks, it needs only `secretKey`. You set credentials in the console.
 
 ## Open a Checkout
 
@@ -34,8 +34,10 @@ webhooks: true
   to: vars.checkout.url
 ```
 
-- `mode`: `payment` or `subscription`. `items`, `successUrl`, `cancelUrl`: expressions. Optional: `customer` or `email`, `metadata`, `account`, `once`.
-- `into` keeps `{id, url}`.
+- `mode`: `payment` or `subscription`.
+- `items`, `successUrl` and `cancelUrl` are expressions.
+- Optional: `customer` or `email`, `metadata`, `account`, `once`.
+- `into` holds `{id, url}`, so the next step can send the person to the Checkout page.
 
 ## Call Stripe
 
@@ -48,7 +50,10 @@ webhooks: true
   into: refund
 ```
 
-- `method`: GET, POST or DELETE. `path`: under `/v1/`. `params`: a map, sent in Stripe's form (nested names in brackets). Optional: `account`, `once`, `into`.
+- `method`: GET, POST or DELETE.
+- `path`: anything under `/v1/`.
+- `params`: a map, sent in Stripe's form encoding (nested names go in brackets).
+- Optional: `account`, `once`, `into`.
 
 ## A job on Stripe's events
 
@@ -67,4 +72,5 @@ actions:
       paid: "true"
 ```
 
-- `on`: 1 to 50 event types, or `*`. The run reads `trigger.id`, `trigger.type`, `trigger.created`, `trigger.livemode`, `trigger.account` and `trigger.object`.
+- `on`: 1 to 50 event types, or `*` for all of them.
+- Each run can read `trigger.id`, `trigger.type`, `trigger.created`, `trigger.livemode`, `trigger.account` and `trigger.object`.

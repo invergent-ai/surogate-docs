@@ -3,13 +3,11 @@ title: Blogs
 description: A content type marked as a blog, the people who may blog, and the widgets that show posts.
 ---
 
-The configuration behind [Blogs](/portal/sites/blogs/). That page covers what people see, how bloggers write, and what each widget shows.
+This is the configuration behind [Blogs](/portal/sites/blogs/). That page covers what people see, how bloggers write, and what each widget shows.
 
 ## A blog type
 
-Mark a content type with `blog: true`. The console's content type builder keeps `blog: true` as the file says it; set it in the file.
-
-In the content type's file (`content/types/<id>.yaml`):
+To make a content type a blog, mark it with `blog: true` in the content type's file (`content/types/<id>.yaml`). The console's content type builder leaves `blog: true` as the file has it, so the file is where you set it.
 
 ```yaml
 name: { ro: Jurnal, en: Journal }
@@ -29,13 +27,11 @@ template: |
 ```
 
 - `blog: true` makes the type a blog.
-- `template` places the fields, and the two values only a blog post has: `_author` and `_published`.
+- `template` lays out the fields, plus the two values that only a blog post has: `_author` and `_published`.
 
 ## The bloggers
 
-A site, or a [library](/portal/sites/content-types/#libraries), names its bloggers under `permissions.blog`, as it names its [editors](/portal/sites/permissions/#bloggers).
-
-In `site.yaml`, or in a library's file (`content/libraries/<id>.yaml`):
+A site or a [library](/portal/sites/content-types/#libraries) names its bloggers under `permissions.blog`, the same way it names its [editors](/portal/sites/permissions/#bloggers). Put it in `site.yaml`, or in a library's file (`content/libraries/<id>.yaml`):
 
 ```yaml
 permissions:
@@ -43,8 +39,8 @@ permissions:
   blog: [group:Angajati]
 ```
 
-- `edit`: the site's editors, who see and change every post.
-- `blog`: the bloggers, who write their own posts.
+- `edit` lists the site's editors, who can see and change every post.
+- `blog` lists the bloggers, who write their own posts.
 
 ## A blog on a page
 
@@ -59,11 +55,11 @@ regions:
       preferences: { type: journal, limit: 10, summary: intro }
 ```
 
-- `type`: the blog type whose posts it shows.
-- `library`: a library this site may show, to show the library's posts rather than the site's own.
-- `limit`: how many posts it shows, newest first (1 to 50; 10 when left out).
-- `summary`: a text or textarea field of the type, shown under each post.
-- `image`: an image field of the type.
+- `type` is the blog type whose posts the widget shows.
+- `library` names a library this site may show. Set it to show that library's posts instead of the site's own.
+- `limit` is how many posts to show, newest first, from 1 to 50. Leave it out and you get 10.
+- `summary` is a text or textarea field of the type, shown under each post.
+- `image` is an image field of the type.
 
 ## Several blogs
 
@@ -76,8 +72,8 @@ In a region of a page's file:
   preferences: { from: [main, intranet, "@stiri"], limit: 20 }
 ```
 
-- `from`: the sites, and the libraries this site may show (as `@` and their id), whose posts it reads: 20 at most; this site when left out.
-- `limit`: how many posts it shows (1 to 50; 10 when left out).
+- `from` lists where the posts come from: sites, and libraries this site may show (written as `@` and the library's id). You can name 20 at most. Leave it out and the widget reads this site only.
+- `limit` is how many posts to show, from 1 to 50. Leave it out and you get 10.
 
 ## Who blogged lately
 
@@ -90,6 +86,6 @@ In a region of a page's file:
   preferences: { from: [main], days: 30, limit: 10, page: /blog }
 ```
 
-- `from` and `limit` as for `blogs`.
-- `days`: how far back it looks (1 to 365; 30 when left out).
-- `page`: a page of this site holding a `blog` widget; each name leads to that page with the person's posts. Pick a blog of the same type and site as the posts counted, or a name may lead to an empty list.
+- `from` and `limit` work as they do for `blogs`.
+- `days` is how far back the widget looks, from 1 to 365 days. Leave it out and you get 30.
+- `page` is a page of this site that holds a `blog` widget. Each name links to that page, showing the person's posts. Pick a blog of the same type and site as the posts being counted, or a name may lead to an empty list.
