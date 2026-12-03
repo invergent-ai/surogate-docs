@@ -29,6 +29,11 @@ function languageStrip() {
 // hrefs, canonical tags, sitemap entries and Pagefind results all agree on
 // GitHub Pages. Setting `build.format: 'file'` bakes `.html` into every one of
 // them. See specs/2026-07-30-docusaurus-to-starlight-design.md section 7.2.
+// Engine sidebar entries: [slug under engine/, label] pairs, and groups of them.
+const engineItems = (pairs) => pairs.map(([slug, label]) => (typeof slug === 'string' ? { slug: `engine/${slug}`, label } : slug));
+const engineGroups = (groups) =>
+  groups.map(([label, collapsed, items]) => ({ label, collapsed, items: items.map((i) => (Array.isArray(i) ? engineItems([i])[0] : i)) }));
+
 export default defineConfig({
   site: 'https://docs.surogate.ai',
   // Screenshots get visible captions from their alt text; a short opening paragraph becomes the lead.
@@ -560,12 +565,96 @@ export default defineConfig({
           label: 'Surogate Engine',
           link: '/engine/',
           items: [
-            'engine',
+            // Grouped by what the reader is trying to do, not by the engine repo's folders; page URLs keep the folders.
+            { label: 'Overview', slug: 'engine' },
             { label: "What's new", link: '/engine/appendix/release-notes/' },
-            ...[['Getting started', 'getting-started'], ['Examples and kits', 'examples'], ['Guides', 'guides'], ['Inference', 'inference'],
-              ['How it works', 'about'], ['Reference', 'reference'], ['Appendix', 'appendix']].map(([label, directory]) => ({
-              label, collapsed: directory !== 'getting-started' && directory !== 'examples', items: [{ autogenerate: { directory: `engine/${directory}` } }],
-            })),
+            ...engineGroups([
+              ['Get started', false, [
+                ['getting-started/installation', 'Install'],
+                ['getting-started/training-modes', 'Choose a training mode'],
+                ['getting-started/quickstart-sft', 'Quickstart: fine-tune (SFT)'],
+                ['getting-started/quickstart-dpo', 'Quickstart: preferences (DPO)'],
+                ['getting-started/quickstart-grpo', 'Quickstart: RL (GRPO)'],
+                ['getting-started/quickstart-pretraining', 'Quickstart: pretrain'],
+              ]],
+              ['Tutorials', false, [
+                ['examples', 'All examples'],
+                { label: 'GRPO kits', collapsed: false, items: engineItems([
+                  ['examples/kits', 'The four kits'],
+                  ['examples/kits/countdown', 'Countdown: reasoning'],
+                  ['examples/kits/phone', 'Phone actions: tool calls'],
+                  ['examples/kits/guard', 'Policy guard: classification'],
+                  ['examples/kits/extract', 'Extraction: text to JSON'],
+                ]) },
+                { label: 'Model walkthroughs', collapsed: true, items: engineItems([
+                  ['examples/sft/qwen3-lora', 'Qwen3 with LoRA'],
+                  ['examples/sft/qwen3-qlora', 'Qwen3 with QLoRA'],
+                  ['examples/sft/qwen3moe-lora', 'Qwen3 MoE with QLoRA'],
+                  ['examples/pt/qwen3', 'Pretrain Qwen3'],
+                  ['examples/grpo/grpo', 'GRPO end to end'],
+                  ['guides/minicpm5-spark', 'MiniCPM5 and Spark-X2.5'],
+                ]) },
+                { label: 'Recipes', collapsed: true, items: [{ autogenerate: { directory: 'engine/examples/recipes' } }] },
+              ]],
+              ['Train', true, [
+                ['guides/configuration', 'Config files'],
+                ['guides/datasets', 'Datasets'],
+                ['guides/qlora', 'LoRA and QLoRA'],
+                ['guides/precision-and-recipes', 'Precision'],
+                ['guides/optimizers', 'Optimizers'],
+                ['guides/distillation', 'Distillation'],
+                ['guides/moe', 'Mixture-of-experts models'],
+                ['guides/long-context', 'Long context'],
+              ]],
+              ['Reinforcement learning', true, [
+                ['guides/rl-training', 'GRPO training'],
+                ['guides/rl-environments', 'Environments and rewards'],
+                ['guides/rl-colocate', 'GRPO on one GPU'],
+              ]],
+              ['Scale and speed', true, [
+                ['guides/memory', 'Fit in memory'],
+                ['guides/offloading', 'Offloading'],
+                ['guides/performance', 'Speed'],
+                ['guides/multi-gpu', 'Multiple GPUs'],
+                ['guides/multi-node', 'Multiple machines'],
+                ['guides/dispatch-pp', 'Pipeline parallelism'],
+              ]],
+              ['Monitor and debug', true, [
+                ['guides/metrics', 'Metrics'],
+                ['guides/debugging', 'Debugging'],
+              ]],
+              ['Serve', true, [
+                ['inference', 'Overview'],
+                ['inference/serving-models', 'Serve a model'],
+                ['inference/cli', 'Command line'],
+                ['inference/api', 'OpenAI-compatible API'],
+                ['inference/decisions', 'Decisions API'],
+                ['inference/speech', 'Speech recognition'],
+                ['inference/tts', 'Text to speech'],
+                ['inference/cpu-kernels', 'Speech on CPU'],
+                ['inference/stt-cpu-kernels', 'Speech on CPU: measurements'],
+              ]],
+              ['Under the hood', true, [
+                ['about/how-it-works', 'How it works'],
+                ['about/adaptive-training', 'Adaptive training'],
+                ['about/automatic-differentiation', 'Automatic differentiation'],
+                ['about/dsl', 'Model DSL'],
+              ]],
+              ['Reference', true, [
+                ['reference/config', 'Config options'],
+                ['reference/cli', 'Command line'],
+                ['reference/python-api', 'Python API'],
+                ['reference/benchmarks', 'Benchmarks'],
+                ['reference/candidate-loss', 'Candidate-only loss'],
+                ['reference/glm-dsa-kernels', 'Sparse-attention kernels'],
+              ]],
+              ['Help', true, [
+                ['appendix/faq', 'FAQ'],
+                ['appendix/glossary', 'Glossary'],
+                ['appendix/compatibility', 'Compatibility'],
+                ['appendix/release-notes', 'Release notes'],
+              ]],
+            ]),
           ],
         },
         {

@@ -3,7 +3,10 @@
 
 const RULES = [
   [/^(welcome|overview|introduction|home)$|^surogate (engine|keel|dms|portal)$|^superstar$/i, 'house'],
-  [/quickstart|getting started|start here|first steps/i, 'rocket-launch'],
+  [/quickstart|get(ting)? started|start here|first steps/i, 'rocket-launch'],
+  [/reinforcement/i, 'target'],
+  [/^monitor/i, 'chart-line-up'],
+  [/under the hood/i, 'cpu'],
   [/what'?s new|release|changelog/i, 'sparkle'],
   [/copilot/i, 'sparkle'],
   [/example|kit|use case|playbook|recipe/i, 'flask'],
