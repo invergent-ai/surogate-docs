@@ -35,7 +35,7 @@ Most "the agent gave the wrong answer" problems come down to a missing skill or 
 
 ## 3. Edit the persona (SOUL.md)
 
-If the tone is off, the agent crosses lines it shouldn't, or it makes claims it can't back up, fix SOUL.md in the agent's CONFIG tab.
+If the tone is off, the agent crosses lines it shouldn't, or it makes claims it can't back up, fix SOUL.md under **Configure → Identity**.
 
 ```markdown
 # Acme Support Agent

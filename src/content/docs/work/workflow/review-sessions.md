@@ -134,7 +134,7 @@ Filter the Sessions list by any combination of these to slice your traffic howev
 
 Use **Copy session URL** on the THREAD tab to share a session with a teammate. Only people in your tenant can open it.
 
-Everything else is in Develop mode. **Dev → Sessions** adds a checkbox per row and an **Add to dataset** action that captures the selected transcripts into a dataset; the full event log is on that view's **METADATA** tab. See [Datasets](/develop/features/datasets/) for what to do with them.
+Everything else is in Develop mode. **Dev → Sessions** adds a checkbox per row and an **Add to dataset** action that captures the selected transcripts into a dataset; the full event log is on that view's **EVENTS** tab. See [Datasets](/develop/features/datasets/) for what to do with them.
 
 ## Sessions across channels
 
@@ -148,7 +148,7 @@ Click a person's name in a session to open their person panel (the same one User
 
 By default, sessions are kept **forever**, for compliance and training-data extraction. That is mostly free: the storage is dominated by event log rows.
 
-If you need to delete a session (a GDPR right-to-be-forgotten request, or your customer data lifecycle), use the trash icon beside it in the agent's session list, or the **METADATA** tab in Develop mode. This soft-deletes the row. For bulk deletes by date, ask your admin.
+If you need to delete a session (a GDPR right-to-be-forgotten request, or your customer data lifecycle), use the trash icon beside it in the agent's session list. This soft-deletes the row. For bulk deletes by date, ask your admin.
 
 ## What's next
 

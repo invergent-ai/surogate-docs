@@ -35,14 +35,14 @@ Files last as long as the session and survive sandbox restarts. They're cleared 
 
 ## What the agent can do
 
-Each agent has an allowlist of built-in tools, set in its CONFIG tab:
+Each agent has an allowlist of built-in tools, set in **Allowed tools** under **Configure → Governance** (left empty, every built-in tool is allowed):
 
 | Tool | Purpose |
 |---|---|
 | `kb_search_pages`, `kb_list_pages`, `kb_read_page` | Search, browse and read any KB attached to this agent |
 | `web_search`, `web_extract` | Research on the public web (Tavily / Exa) |
 | `read_file`, `write_file`, `patch` | Read and change workspace files |
-| `office_read`, `office_edit` | Read and edit Word documents, spreadsheets, presentations and PDFs live, in the editor beside the chat. You don't set these in CONFIG: the agent gets them in chats that have a file pane, where the platform offers the office editor |
+| `office_read`, `office_edit` | Read and edit Word documents, spreadsheets, presentations and PDFs live, in the editor beside the chat. You don't set these in **Allowed tools**: the agent gets them in chats that have a file pane, where the platform offers the office editor |
 | `terminal`, `process` | Run shell commands and code in the isolated sandbox |
 | `vision_analyze` | Analyze images |
 | `browser_*` | Drive a real Chromium browser, handing over to the user for login or MFA |
