@@ -17,7 +17,8 @@ function languageStrip() {
       preprocessMetadata: ({ codeBlock }) => {
         if (codeBlock.props.title) return;
         const lang = codeBlock.language;
-        codeBlock.props.title = lang && !['plaintext', 'txt', 'text'].includes(lang) ? lang : '\u00a0';
+        // A plain-text block gets no strip at all, rather than an empty one.
+        if (lang && !['plaintext', 'txt', 'text'].includes(lang)) codeBlock.props.title = lang;
       },
     },
   };

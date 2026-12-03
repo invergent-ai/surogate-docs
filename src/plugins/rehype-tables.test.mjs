@@ -40,3 +40,20 @@ test('running twice does not wrap twice', async () => {
   const once = await run(table(['A'], ['1']));
   assert.equal(await run(once), once);
 });
+
+test('an option row gets an id, a class and an anchor', async () => {
+  const out = await run(table(['Option', 'Default'], ['<code>run_name</code>', 'auto'], ['<code>--port</code>', '8080']));
+  assert.match(out, /<tr id="opt-run_name" class="opt"><td class="nowrap"><code>run_name<\/code><a href="#opt-run_name" class="opt-anchor" aria-label="Link to run_name">#<\/a>/);
+  assert.match(out, /<tr id="opt-port" class="opt">/);
+});
+
+test('the same option twice on a page gets distinct ids', async () => {
+  const out = await run(table(['Option'], ['<code>lr</code>']) + table(['Option'], ['<code>lr</code>']));
+  assert.match(out, /id="opt-lr"/);
+  assert.match(out, /id="opt-lr-2"/);
+});
+
+test('a first cell with prose is not an option', async () => {
+  const out = await run(table(['Kit'], ['<a href="aha">aha</a>'], ['Use <code>x</code> here']));
+  assert.doesNotMatch(out, /opt-/);
+});

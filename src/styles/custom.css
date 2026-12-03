@@ -223,6 +223,27 @@ header.header {
   color: var(--d-ink);
 }
 
+/* Option rows (rehype-tables): a "#" link that shows on hover, and the row a link points at, marked. */
+.sl-markdown-content .opt-anchor {
+  margin-inline-start: 0.4rem;
+  color: var(--d-muted);
+  font-weight: 400;
+  text-decoration: none;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+.sl-markdown-content tr.opt:hover .opt-anchor,
+.sl-markdown-content .opt-anchor:focus-visible {
+  opacity: 1;
+}
+.sl-markdown-content tr.opt {
+  scroll-margin-top: calc(var(--sl-nav-height) + 1.5rem);
+}
+.sl-markdown-content tr.opt:target {
+  background: color-mix(in srgb, var(--d-accent) 12%, transparent);
+  box-shadow: inset 3px 0 0 var(--d-accent);
+}
+
 /* Inline code */
 .sl-markdown-content :not(pre) > code {
   background: var(--d-codeinline);

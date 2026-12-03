@@ -3,6 +3,7 @@
 // and, on the right, the page's actions: copy it as Markdown, read it as Markdown, or hand it to ChatGPT or Claude.
 // The Markdown comes from src/pages/[...slug].md.ts.
 import Icon from './Icon.astro';
+import OptionFilter from './OptionFilter.astro';
 import { PRODUCT_HOME, PRODUCT_LABEL, TRACK_HOME, TRACK_LABEL, productFor, trackFor } from '../lib/product.mjs';
 
 const { id, entry } = Astro.locals.starlightRoute;
@@ -62,6 +63,7 @@ const actions = [
   </page-actions>
 </div>
 <h1 id="_top">{entry.data.title}</h1>
+<OptionFilter />
 
 <script>
   class PageActions extends HTMLElement {
