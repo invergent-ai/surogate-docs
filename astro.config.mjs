@@ -5,6 +5,7 @@ import starlightLlmsTxt from 'starlight-llms-txt';
 import starlightSidebarTopics from 'starlight-sidebar-topics';
 import rehypeFigure from './src/plugins/rehype-figure.mjs';
 import rehypeLead from './src/plugins/rehype-lead.mjs';
+import rehypeTables from './src/plugins/rehype-tables.mjs';
 import { PLAYBOOKS } from './src/data/superstar-playbooks.mjs';
 
 // Expressive Code shows a header strip only on titled blocks. Title every block
@@ -31,7 +32,7 @@ export default defineConfig({
   site: 'https://docs.surogate.ai',
   // Screenshots get visible captions from their alt text; a short opening paragraph becomes the lead.
   markdown: {
-    rehypePlugins: [rehypeFigure, rehypeLead],
+    rehypePlugins: [rehypeFigure, rehypeLead, rehypeTables],
   },
   // 13 /ops/* entries ported verbatim from the deleted docusaurus.config.js,
   // plus /search -- which was a real page under Algolia and sits in today's
@@ -332,6 +333,7 @@ export default defineConfig({
           link: '/keel/',
           items: [
             'keel',
+            'keel/whats-new',
             'keel/concepts',
             'keel/quickstart',
             'keel/quickstart-business',
@@ -405,6 +407,7 @@ export default defineConfig({
           link: '/dms/',
           items: [
             'dms',
+            'dms/whats-new',
             'dms/concepts',
             'dms/quickstart',
             'dms/quickstart-admin',
@@ -482,6 +485,7 @@ export default defineConfig({
           link: '/portal/',
           items: [
             'portal',
+            'portal/whats-new',
             'portal/quickstart',
             {
               label: 'The console',
@@ -554,6 +558,7 @@ export default defineConfig({
           link: '/engine/',
           items: [
             'engine',
+            { label: "What's new", link: '/engine/appendix/release-notes/' },
             ...[['Getting started', 'getting-started'], ['Examples and kits', 'examples'], ['Guides', 'guides'], ['Inference', 'inference'],
               ['How it works', 'about'], ['Reference', 'reference'], ['Appendix', 'appendix']].map(([label, directory]) => ({
               label, collapsed: directory !== 'getting-started' && directory !== 'examples', items: [{ autogenerate: { directory: `engine/${directory}` } }],
@@ -566,6 +571,7 @@ export default defineConfig({
           link: '/superstar/',
           items: [
             'superstar',
+            'superstar/whats-new',
             'superstar/quickstart',
             'superstar/how-it-works',
             'superstar/crew',

@@ -4,7 +4,7 @@ editUrl: "https://github.com/invergent-ai/surogate/edit/main/docs/examples/pt/qw
 sidebar:
   order: 32
 ---
-[The maintained pretraining examples](https://github.com/invergent-ai/surogate/blob/main/examples/pt/README.md) demonstrate
+[The maintained pretraining examples](/engine/examples/recipes/pt/) demonstrate
 random initialization with NorMuon and continued pretraining with AdamW 8-bit on raw text.
 
 ```bash

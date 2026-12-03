@@ -317,5 +317,5 @@ recipe: bf16
 
 - [Precision & recipes](/engine/guides/precision-and-recipes/)
 - [Config reference](/engine/reference/config/)
-- [Back to docs index](https://github.com/invergent-ai/surogate/blob/main/docs/index.mdx)
+- [Back to docs index](/engine/)
 

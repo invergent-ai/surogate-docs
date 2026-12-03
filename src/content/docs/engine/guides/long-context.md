@@ -127,7 +127,7 @@ CUDA_VISIBLE_DEVICES=7 python benchmarks/bench_glm_memory.py --tiled
 
 Model/optimizer state, KDA chunk states, residual streams, token permutations and
 sparse attention indices can still be substantial at long context. See
-[GLM limitations](https://github.com/invergent-ai/surogate/blob/main/examples/sft/glm/README.md) and [native-colocate](/engine/guides/rl-colocate/).
+[GLM limitations](/engine/examples/recipes/sft-glm/) and [native-colocate](/engine/guides/rl-colocate/).
 
 ## See also
 

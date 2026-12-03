@@ -191,5 +191,5 @@ zero_level: 1  # ZeRO optimization level (1, 2, or 3)
 
 - [Config reference](/engine/reference/config/)
 - [Memory](/engine/guides/memory/)
-- [Back to docs index](https://github.com/invergent-ai/surogate/blob/main/docs/index.mdx)
+- [Back to docs index](/engine/)
 

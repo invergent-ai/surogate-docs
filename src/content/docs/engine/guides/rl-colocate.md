@@ -18,7 +18,7 @@ This mode supports the training families below, excluding **Nemotron**, using
 - LFM2/LFM2.5, LFM2-MoE, Qwen3-VL, and LFM2-VL.
 - GPT-OSS and Laguna, when supplied as unquantized BF16 checkpoints.
 - GLM-5.3-Flash text, including sparse DSA and persistent decode state; see the
-  [tiny GLM fixture](https://github.com/invergent-ai/surogate/blob/main/examples/sft/glm/README.md) for tested settings and limitations.
+  [tiny GLM fixture](/engine/examples/recipes/sft-glm/) for tested settings and limitations.
 
 Multimodal checkpoints use **text prompts only**. Experimental training definitions
 such as DeepSeek-V4 and Flash-Next are not included.

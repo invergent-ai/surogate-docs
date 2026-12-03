@@ -237,4 +237,4 @@ For single-host runs, prefer `surogate grpo` (split GPUs) or `surogate grpo-colo
 - [Quickstart: SFT](/engine/getting-started/quickstart-sft/)
 - [Quickstart: Pretraining](/engine/getting-started/quickstart-pretraining/)
 - [Configuration](/engine/guides/configuration/)
-- [Back to docs index](https://github.com/invergent-ai/surogate/blob/main/docs/index.mdx)
+- [Back to docs index](/engine/)

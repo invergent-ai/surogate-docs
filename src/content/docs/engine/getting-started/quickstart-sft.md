@@ -250,4 +250,4 @@ serve the merged checkpoint at full precision.
 - [Serving models](/engine/inference/serving-models/)
 - [Quickstart: Pretraining](/engine/getting-started/quickstart-pretraining/)
 - [Configuration](/engine/guides/configuration/)
-- [Back to docs index](https://github.com/invergent-ai/surogate/blob/main/docs/index.mdx)
+- [Back to docs index](/engine/)

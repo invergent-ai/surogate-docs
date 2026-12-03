@@ -121,13 +121,17 @@ This is worthwhile when GPU memory is constrained and gradient accumulation amor
 
 ### QLoRA Mode
 
-**Note:** `offload_master` has no effect when using QLoRA. In QLoRA mode, base model weights are frozen and stored in quantized format. Only LoRA adapter weights are trainable, and these are small enough that offloading provides no significant benefit.
+:::note
+`offload_master` has no effect when using QLoRA. In QLoRA mode, base model weights are frozen and stored in quantized format. Only LoRA adapter weights are trainable, and these are small enough that offloading provides no significant benefit.
+:::
 
 ## Offloading Gradients (Multi-GPU only)
 
 When `offload_grads` is enabled, Surogate stores the persistent gradient shards in pinned CPU memory instead of GPU memory. This reduces GPU memory usage during training while maintaining gradient accumulation correctness.
 
-**Important:** `offload_grads` requires `shard_gradients=true` (ZeRO-2). It is not supported for unsharded gradients.
+:::note[Important]
+`offload_grads` requires `shard_gradients=true` (ZeRO-2). It is not supported for unsharded gradients.
+:::
 
 ### How Gradient Sharding Works (ZeRO-2)
 
@@ -219,7 +223,9 @@ When `offload_quants` is enabled (requires `persistent_quants`):
 
 ### QLoRA Mode
 
-**Note:** `persistent_quants` and `offload_quants` have no effect when using QLoRA (FP8 or FP4).
+:::note
+`persistent_quants` and `offload_quants` have no effect when using QLoRA (FP8 or FP4).
+:::
 
 ---
 
@@ -247,4 +253,4 @@ levers that help are the ones that move fewer bytes or overlap them better — s
 - [Multi-GPU](/engine/guides/multi-gpu/)
 - [Dispatch Pipeline Parallelism](/engine/guides/dispatch-pp/) — uses `offload_master` to stream the base weights per stage
 - [Config reference](/engine/reference/config/)
-- [Back to docs index](https://github.com/invergent-ai/surogate/blob/main/docs/index.mdx)
+- [Back to docs index](/engine/)

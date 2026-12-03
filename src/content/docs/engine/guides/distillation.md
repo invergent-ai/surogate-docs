@@ -264,4 +264,4 @@ A complete runnable config lives at [`examples/distillation/qwen3-kd.yaml`](http
 - [Datasets](/engine/guides/datasets/)
 - [Metrics](/engine/guides/metrics/)
 - [Config reference](/engine/reference/config/)
-- [Back to docs index](https://github.com/invergent-ai/surogate/blob/main/docs/index.mdx)
+- [Back to docs index](/engine/)

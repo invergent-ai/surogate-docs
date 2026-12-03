@@ -17,8 +17,3 @@ Start with:
 - Try [Offloading](/engine/guides/offloading/)
 - Consider [Precision & recipes](/engine/guides/precision-and-recipes/)
 
----
-
-## Back
-
-- [Back to docs index](https://github.com/invergent-ai/surogate/blob/main/docs/index.mdx)

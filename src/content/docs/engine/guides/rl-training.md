@@ -660,7 +660,7 @@ teacher_model:
 The orchestrator sends each sample's exact token ids to the teacher's `/v1/chat/completions/tokens` route with
 `prompt_logprobs: 0`, and reads every position's score by the id of the token there, so the teacher must share the
 student's tokenizer. Surogate's server provides that route. vLLM does not, so a vLLM teacher goes behind the small
-proxy in [examples/turnopd](https://github.com/invergent-ai/surogate/blob/main/examples/turnopd/README.md).
+proxy in [examples/turnopd](/engine/examples/recipes/turnopd/).
 
 #### A teacher per environment
 
@@ -1228,4 +1228,4 @@ Controls how many weight broadcasts can be in-flight simultaneously. Default: `1
 - [Multi-GPU Training](/engine/guides/multi-gpu/)
 - [Precision & Recipes](/engine/guides/precision-and-recipes/)
 - [Config reference](/engine/reference/config/)
-- [Back to docs index](https://github.com/invergent-ai/surogate/blob/main/docs/index.mdx)
+- [Back to docs index](/engine/)

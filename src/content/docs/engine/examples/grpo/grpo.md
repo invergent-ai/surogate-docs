@@ -12,10 +12,10 @@ surogate grpo --train examples/grpo/train.yaml --infer examples/grpo/infer.yaml 
   --orch examples/grpo/orch.yaml --infer-gpus 0 --trainer-gpus 1
 ```
 
-See [the GRPO example](https://github.com/invergent-ai/surogate/blob/main/examples/grpo/README.md) for colocation,
+See [the GRPO example](/engine/examples/recipes/grpo/) for colocation,
 separate-process launches, evaluation, metrics and resume. Additional workflows
-cover [RULER judge rewards](https://github.com/invergent-ai/surogate/blob/main/examples/ruler/README.md) and
-[multi-turn on-policy distillation](https://github.com/invergent-ai/surogate/blob/main/examples/turnopd/README.md).
+cover [RULER judge rewards](/engine/examples/recipes/ruler/) and
+[multi-turn on-policy distillation](/engine/examples/recipes/turnopd/).
 
 The [reverse-text SFT recipe](https://github.com/invergent-ai/surogate/blob/main/examples/sft/reverse-text-qwen3.yaml) is an
 independent demonstration of split prompt/completion columns and automatic adapter

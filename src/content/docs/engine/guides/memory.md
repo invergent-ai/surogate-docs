@@ -25,4 +25,4 @@ This guide collects the main knobs that affect GPU memory use.
 - [Offloading](/engine/guides/offloading/)
 - [Debugging](/engine/guides/debugging/)
 - [Config reference](/engine/reference/config/)
-- [Back to docs index](https://github.com/invergent-ai/surogate/blob/main/docs/index.mdx)
+- [Back to docs index](/engine/)

@@ -152,4 +152,4 @@ SUROGATE_DISABLE_CUFILE=1 surogate sft config.yaml
 
 - [Memory](/engine/guides/memory/)
 - [Config reference](/engine/reference/config/)
-- [Back to docs index](https://github.com/invergent-ai/surogate/blob/main/docs/index.mdx)
+- [Back to docs index](/engine/)

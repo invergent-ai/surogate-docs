@@ -55,4 +55,4 @@ The most complete API surface is documented in the generated typing stubs:
 
 - [CLI reference](/engine/reference/cli/)
 - [Config reference](/engine/reference/config/)
-- [Back to docs index](https://github.com/invergent-ai/surogate/blob/main/docs/index.mdx)
+- [Back to docs index](/engine/)

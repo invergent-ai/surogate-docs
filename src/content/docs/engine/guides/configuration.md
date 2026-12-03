@@ -37,4 +37,4 @@ For most runs you’ll edit:
 - [Config reference](/engine/reference/config/)
 - [Datasets](/engine/guides/datasets/)
 - [Knowledge Distillation](/engine/guides/distillation/)
-- [Back to docs index](https://github.com/invergent-ai/surogate/blob/main/docs/index.mdx)
+- [Back to docs index](/engine/)

@@ -147,7 +147,9 @@ router_z_loss_coef: 0.001    # Logit regularization (default: from model config,
 | Large batch training       | Keep default      | Keep default      | Usually stable                                                |
 | Small batch training       | Increase 2x       | Increase 2x       | More regularization helps with noisy gradients                |
 
-**Note:** Setting these values in the config overrides the model's default coefficients. Omit them to use the model's pre-configured values.
+:::note
+Setting these values in the config overrides the model's default coefficients. Omit them to use the model's pre-configured values.
+:::
 
 ## Hyperparameter Recommendations
 
@@ -235,7 +237,9 @@ Measures how evenly tokens are distributed across active experts, computed as `m
 - **JSON logs**: `moe_load_imbalance` field in step logs
 - **wandb/Aim**: `train/moe_load_imbalance`
 
-**Important:** The expected load imbalance depends heavily on the number of experts and top-k. With more experts, the most popular expert will naturally receive many more tokens than the average, even with a well-trained router. A single threshold does not apply across architectures.
+:::note[Important]
+The expected load imbalance depends heavily on the number of experts and top-k. With more experts, the most popular expert will naturally receive many more tokens than the average, even with a well-trained router. A single threshold does not apply across architectures.
+:::
 
 **Per-architecture expected ranges (pre-trained models with trained router):**
 

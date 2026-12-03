@@ -222,4 +222,4 @@ datasets:
 - [QLoRA](/engine/guides/qlora/)
 - [Knowledge Distillation](/engine/guides/distillation/)
 - [Config reference](/engine/reference/config/)
-- [Back to docs index](https://github.com/invergent-ai/surogate/blob/main/docs/index.mdx)
+- [Back to docs index](/engine/)

@@ -117,4 +117,4 @@ zero_level: 2
 - [Training modes: Pretraining vs Full Fine-Tuning vs LoRA](/engine/getting-started/training-modes/)
 - [Quickstart: SFT](/engine/getting-started/quickstart-sft/)
 - [Configuration](/engine/guides/configuration/)
-- [Back to docs index](https://github.com/invergent-ai/surogate/blob/main/docs/index.mdx)
+- [Back to docs index](/engine/)

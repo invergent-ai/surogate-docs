@@ -49,7 +49,7 @@ export function sidebarIcon(label, isGroup) {
   return isGroup ? 'ph:folder-simple' : 'ph:file-text';
 }
 
-const LABELS = { pt: 'Pretraining', sft: 'Fine-tuning (SFT)', dpo: 'Preferences (DPO)', grpo: 'RL (GRPO)', kits: 'GRPO kits', moe: 'MoE' };
+const LABELS = { pt: 'Pretraining', sft: 'Fine-tuning (SFT)', dpo: 'Preferences (DPO)', grpo: 'RL (GRPO)', kits: 'GRPO kits', moe: 'MoE', recipes: 'Recipes' };
 
 /** A readable label: the engine's folder names become words; anything else is kept as written. */
 export function sidebarLabel(label) {

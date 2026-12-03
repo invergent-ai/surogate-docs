@@ -10,5 +10,5 @@ surogate sft examples/sft/qwen3/qwen3-lora-bf16.yaml
 
 The [maintained config](https://github.com/invergent-ai/surogate/blob/main/examples/sft/qwen3/qwen3-lora-bf16.yaml) trains a
 rank-16 BF16-compute LoRA adapter on Romanian math instructions. See the
-[training examples](https://github.com/invergent-ai/surogate/blob/main/examples/training/README.md) for full fine-tuning,
+[training examples](/engine/examples/recipes/training/) for full fine-tuning,
 adapter continuation, checkpoint resume, multi-GPU execution and monitoring.

@@ -25,4 +25,4 @@ See the full schema and examples in the config reference.
 - [Config reference: datasets](/engine/reference/config/)
 - [Quickstart: SFT](/engine/getting-started/quickstart-sft/)
 - [Quickstart: DPO](/engine/getting-started/quickstart-dpo/)
-- [Back to docs index](https://github.com/invergent-ai/surogate/blob/main/docs/index.mdx)
+- [Back to docs index](/engine/)

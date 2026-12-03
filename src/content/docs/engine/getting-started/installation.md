@@ -92,4 +92,4 @@ surogate pt --help
 ## See also
 
 - [Quickstart: SFT](/engine/getting-started/quickstart-sft/)
-- [Back to docs index](https://github.com/invergent-ai/surogate/blob/main/docs/index.mdx)
+- [Back to docs index](/engine/)

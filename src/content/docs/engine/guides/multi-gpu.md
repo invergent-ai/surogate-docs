@@ -23,7 +23,9 @@ Surogate's ZeRO implementation (stages 1-3) combined with CPU offloading enables
 **💡 Extending Capacity with CPU Offloading:**
 Combine ZeRO with CPU offloading (`offload_optimizer`, `offload_master`, `offload_grads`, `offload_residual`) to train even larger models by using CPU RAM as overflow storage. This can extend capacity by 2-3x depending on your CPU RAM and PCIe bandwidth.
 
-**Note:** For models whose **base weights alone** exceed single-GPU memory, use [Dispatch Pipeline Parallelism (dispatch-PP)](/engine/guides/dispatch-pp/) — a model-parallel mode that streams the base weights from pinned CPU per stage and hands activations between GPUs through host memory, so it works on PCIe-only boxes without NVLink/P2P. (Classic tensor parallelism, which splits weights across GPUs during computation, would instead require fast GPU-to-GPU interconnect.)
+:::note
+For models whose **base weights alone** exceed single-GPU memory, use [Dispatch Pipeline Parallelism (dispatch-PP)](/engine/guides/dispatch-pp/) — a model-parallel mode that streams the base weights from pinned CPU per stage and hands activations between GPUs through host memory, so it works on PCIe-only boxes without NVLink/P2P. (Classic tensor parallelism, which splits weights across GPUs during computation, would instead require fast GPU-to-GPU interconnect.)
+:::
 
 ## Multi-Threading vs Multiprocessing
 
@@ -175,4 +177,4 @@ For fine-grained control over multi-GPU communication and memory:
 - [Dispatch Pipeline Parallelism](/engine/guides/dispatch-pp/) — for models whose base weights don't fit on one GPU (PCIe-only boxes)
 - [Offloading](/engine/guides/offloading/)
 - [Config reference](/engine/reference/config/)
-- [Back to docs index](https://github.com/invergent-ai/surogate/blob/main/docs/index.mdx)
+- [Back to docs index](/engine/)

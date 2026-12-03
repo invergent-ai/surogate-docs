@@ -41,12 +41,69 @@ function rewrite(body, rel, title) {
     const [target, hash = ''] = href.split('#');
     const resolved = path.normalize(path.join(dir, target));
     const anchor = hash ? '#' + hash : '';
-    if (resolved.startsWith('..')) { // outside docs/: the file on GitHub
-      return `[${text}](${GITHUB}${path.normalize(path.join('docs', resolved))}${anchor})`;
+    if (resolved.startsWith('..')) { // outside docs/: an example README is a page here, anything else the file on GitHub
+      const repoPath = path.normalize(path.join('docs', resolved));
+      const recipe = recipeRoute(repoPath);
+      if (recipe) return `[${text}](${recipe}${anchor})`;
+      return `[${text}](${GITHUB}${repoPath}${anchor})`;
     }
+    if (/^index\.mdx?$/.test(resolved)) return `[${text}](/engine/${anchor})`;
     if (target.endsWith('.md') && !SKIP.has(resolved.split(path.sep)[0])) return `[${text}](${route(resolved)}${anchor})`;
     return `[${text}](${GITHUB}docs/${resolved}${anchor})`;
   });
+}
+
+// The examples' READMEs become pages under /engine/examples/recipes/ (examples/README.md is the recipes index).
+// examples/kits/ already has its own pages in docs/examples/kits/.
+const EXAMPLES = path.join(SRC, 'examples');
+const RECIPE_SKIP = new Set(['kits']);
+function recipeRoute(repoPath) { // repo-relative path -> recipe page route, or null
+  const m = repoPath.match(/^examples\/(?:(.+)\/)?README\.md$/);
+  if (!m) return null;
+  if (m[1] && RECIPE_SKIP.has(m[1].split('/')[0])) return null;
+  return '/engine/examples/recipes/' + (m[1] ? m[1].replace(/\//g, '-') + '/' : '');
+}
+function rewriteRecipe(body, repoDir) { // links in a README: other READMEs are pages, the rest files on GitHub
+  return body.replace(/(!?)\[([^\]]*)\]\(([^)\s]+)\)/g, (all, bang, text, href) => {
+    if (/^(https?:|mailto:|#)/.test(href)) return all;
+    const [target, hash = ''] = href.split('#');
+    const repoPath = path.normalize(path.join(repoDir, target));
+    const anchor = hash ? '#' + hash : '';
+    if (repoPath.startsWith('docs/') && repoPath.endsWith('.md')) return `[${text}](${route(repoPath.slice(5))}${anchor})`;
+    const full = path.join(SRC, repoPath);
+    const isDir = fs.existsSync(full) && fs.statSync(full).isDirectory();
+    const readme = isDir ? path.join(repoPath, 'README.md') : repoPath;
+    const recipe = fs.existsSync(path.join(SRC, readme)) ? recipeRoute(readme) : null;
+    if (recipe) return `[${text}](${recipe}${anchor})`;
+    const kind = isDir ? 'tree' : 'blob';
+    return `${bang}[${text}](${GITHUB.replace('/blob/', `/${kind}/`)}${repoPath}${anchor})`;
+  });
+}
+
+// Bold "**Note:**" paragraphs and GitHub's "> [!NOTE]" blocks become Starlight asides; a closing "## Back" section
+// (a link to the docs index, for readers on GitHub) is dropped, since the site has its own navigation.
+const ASIDE = { note: ['note'], tip: ['tip'], important: ['note', 'Important'], warning: ['caution'], caution: ['caution'] };
+function asides(body) {
+  body = body.replace(/\n-{3,}\s*\n+## Back\s*\n[\s\S]*$/, '\n');
+  const lines = body.split('\n');
+  const out = [];
+  let fence = false;
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
+    if (/^\s*(```|~~~)/.test(line)) fence = !fence;
+    const gh = !fence && line.match(/^>\s*\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\]\s*$/);
+    const bold = !fence && line.match(/^\*\*(Note|Tip|Important|Warning|Caution)(?::\*\*|\*\*:)\s*(.*)$/);
+    if (!gh && !bold) { out.push(line); continue; }
+    const [kind, title] = ASIDE[(gh ? gh[1] : bold[1]).toLowerCase()];
+    const inner = [];
+    if (bold && bold[2]) inner.push(bold[2]);
+    let j = i + 1;
+    if (gh) for (; j < lines.length && /^>/.test(lines[j]); j++) inner.push(lines[j].replace(/^>\s?/, ''));
+    else for (; j < lines.length && lines[j].trim() !== ''; j++) inner.push(lines[j]);
+    out.push(`:::${kind}${title ? `[${title}]` : ''}`, ...inner, ':::');
+    i = j - 1;
+  }
+  return out.join('\n');
 }
 
 function demoteH1(body) { // the title is the page's only H1; later ones become H2 (not inside code blocks)
@@ -71,8 +128,31 @@ for (const file of walk(DOCS)) {
   const front = ['---', `title: ${JSON.stringify(title)}`,
     `editUrl: ${JSON.stringify(GITHUB.replace('/blob/', '/edit/') + 'docs/' + rel)}`,
     ...(order.has(rel) ? ['sidebar:', `  order: ${order.get(rel)}`] : []), '---', ''];
-  fs.writeFileSync(dest, front.join('\n') + demoteH1(rewrite(body, rel, m ? m[1].trim() : '')).trimStart());
+  fs.writeFileSync(dest, front.join('\n') + demoteH1(asides(rewrite(body, rel, m ? m[1].trim() : ''))).trimStart());
   pages++;
 }
+let recipes = 0;
+for (const file of fs.existsSync(EXAMPLES) ? walk(EXAMPLES) : []) {
+  if (path.basename(file) !== 'README.md') continue;
+  const repoPath = path.relative(SRC, file);
+  const routeTo = recipeRoute(repoPath);
+  if (!routeTo) continue;
+  const sub = routeTo.replace('/engine/examples/recipes/', '');
+  // Flat pages (sft/glm -> sft/glm.md is still /recipes/sft/glm/ but sits in the one Recipes group): a nested
+  // index.md would make a sidebar group per recipe.
+  const dest = path.join(OUT, 'examples', 'recipes', sub ? sub.replace(/\/$/, '') + '.md' : 'index.md');
+  const text = fs.readFileSync(file, 'utf8');
+  const m = text.match(/^#\s+(.+)\n/m);
+  const title = sub ? (m ? m[1].trim() : sub.replace(/\/$/, '')) : 'Recipes';
+  const body = m && text.trimStart().startsWith('#') ? text.replace(m[0], '') : text;
+  const front = ['---', `title: ${JSON.stringify(title)}`,
+    `editUrl: ${JSON.stringify(GITHUB.replace('/blob/', '/edit/') + repoPath)}`,
+    'sidebar:', `  order: ${sub ? 10 : 0}`, ...(sub ? [] : ['  label: "All recipes"']), '---', '',
+    `<!-- From ${repoPath} in the engine repo; configs and scripts it names are linked on GitHub. -->`, ''];
+  fs.mkdirSync(path.dirname(dest), { recursive: true });
+  fs.writeFileSync(dest, front.join('\n') + demoteH1(asides(rewriteRecipe(body, path.dirname(repoPath)))).trimStart());
+  recipes++;
+}
+console.log(`engine recipes: ${recipes} pages`);
 fs.writeFileSync(path.join(OUT, '.synced-from'), `invergent-ai/surogate docs/, synced by scripts/sync-engine-docs.mjs\n`);
 console.log(`engine docs: ${pages} pages -> ${path.relative(process.cwd(), OUT)}`);

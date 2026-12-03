@@ -17,4 +17,4 @@ The configs use `qlora_bnb`, `qlora_fp8`, or `qlora_fp4` with `lora: true`.
 requires Blackwell; check the [precision guide](/engine/guides/precision-and-recipes/)
 for GPU requirements. Already quantized FP8/NVFP4 checkpoints load directly and
 must not enable online quantization flags. See the
-[recipe index](https://github.com/invergent-ai/surogate/blob/main/examples/README.md#model-and-precision-recipes).
+[recipe index](/engine/examples/recipes/#model-and-precision-recipes).

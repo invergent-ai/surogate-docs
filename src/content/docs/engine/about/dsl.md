@@ -85,9 +85,10 @@ Param(Tensor["C", "D"])          # Class attribute style for parameters
 @save("x", "weight")             # Forward save list
 ```
 
-**Note**:
+:::note
 - `@save(...)` can be placed either above or below `@forward` (both orders work).
 - The compiled `forward.save` list is the union of decorator directives and any explicit `g.save(...)` calls in the `graph()` context (Section 8.14).
+:::
 
 ### 2.3 HuggingFace Decorators
 
@@ -131,8 +132,10 @@ Tensor["B", "T", "bf16"]                 # bfloat16 tensor
 Tensor["B", "T", "fp8_e4m3"]             # FP8 E4M3 tensor
 ```
 
-**Note**: Annotations typically use string dimensions (e.g., `"B"`, `"T"`, `"C"`) because Python evaluates type hints at class definition time before `self` is available.
+:::note
+Annotations typically use string dimensions (e.g., `"B"`, `"T"`, `"C"`) because Python evaluates type hints at class definition time before `self` is available.
 The implementation also accepts `Dim`, `DimExpr`, and integer dimensions inside `Tensor[...]`, but method annotations generally cannot reference `self` (e.g., `Tensor[self.C]` will not work).
+:::
 
 ### 3.2 Supported Dtypes
 
@@ -178,9 +181,10 @@ D = C // H  # DimExpr: computed dimension
 x_flat = g.view(x, shape=[B * T, self.C])
 ```
 
-**Important**:
+:::note[Important]
 - Annotations typically use strings: `Tensor["B", "T", "C"]` (string expressions like `"D // 2"` are allowed and preserved in the IR).
 - Graph operations can use `Dim` / `DimExpr` objects: `g.view(x, shape=[B * T, self.C])`.
+:::
 
 ### 3.5 Optional Types
 
@@ -276,7 +280,9 @@ Param(
 )
 ```
 
-**Note**: tied parameters (`ParamKind.TIED`) are currently only expressible via the method-style `@param` + `@tied_to(...)` decorators, not via the class-attribute `Param(...)` helper.
+:::note
+tied parameters (`ParamKind.TIED`) are currently only expressible via the method-style `@param` + `@tied_to(...)` decorators, not via the class-attribute `Param(...)` helper.
+:::
 
 ### 4.4 Abstract Modules
 
@@ -973,7 +979,9 @@ Gradient(
 | `temporary`  | Stack-allocated, freed after use       |
 | `shared`     | Shares memory with another slot        |
 
-**Note**: `memory_hint` is derived automatically from `save`, `share_policy`, and `shares_with`. `temporary` is reserved for future use.
+:::note
+`memory_hint` is derived automatically from `save`, `share_policy`, and `shares_with`. `temporary` is reserved for future use.
+:::
 
 ### 10.5 Share Policies
 

@@ -57,4 +57,4 @@ Fused RoPE is beneficial when:
 
 - [Multi-GPU](/engine/guides/multi-gpu/)
 - [Precision & recipes](/engine/guides/precision-and-recipes/)
-- [Back to docs index](https://github.com/invergent-ai/surogate/blob/main/docs/index.mdx)
+- [Back to docs index](/engine/)
