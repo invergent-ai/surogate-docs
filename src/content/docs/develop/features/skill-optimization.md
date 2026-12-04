@@ -81,7 +81,7 @@ The judge's and the optimizer's prompts are fitted to their model's context wind
 
 When the agent's own model call fails in test chats, the run ends **Failed**, naming the provider's error: at once when the provider refused the call (for example a blocked key), or after 3 chats in a row lost their call for a passing reason (for example the provider was busy). A chat that answered resets the count, and a chat that lost its call counts as a failure.
 
-A chat whose grading fails (the judge's call failed) is not scored: it counts neither as a pass nor as a failure. If every chat of a batch fails its grading, the run ends **Failed** with the judge's error. A chat the agent runtime refuses to start is skipped the same way; the run ends **Failed** only if no chat could start.
+A chat whose grading fails (the judge's call failed) is not scored: it counts neither as a pass nor as a failure. If no chat of a batch could be graded, the run ends **Failed** with the judge's error when the judge refused the call (for example a bad key) or failed on more than one chat; a single passing failure (a timeout) only leaves that chat unscored. A chat the agent runtime refuses to start is skipped the same way; the run ends **Failed** only if no chat could start.
 
 An answer from the task writer or the judge that stops at its token limit is asked for once more with more room (16,384 tokens). If it's cut off again, the run ends **Failed** with "The model's answer was cut off at 16384 tokens before it was complete", instead of going on with a partial or empty answer (for example "the task writer returned 0"). The task writer writes ten tasks per call, so a long task list isn't cut off.
 
