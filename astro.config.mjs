@@ -578,12 +578,13 @@ export default defineConfig({
                   ['examples/grpo/grpo', 'GRPO end to end'],
                 ] },
                 { label: 'GRPO kits', collapsed: true, items: [
-                  ['examples/kits', 'The five kits'],
+                  ['examples/kits', 'The six kits'],
                   ['examples/kits/countdown', 'Countdown: reasoning'],
                   ['examples/kits/phone', 'Phone actions: tool calls'],
                   ['examples/kits/guard', 'Policy guard: classification'],
                   ['examples/kits/extract', 'Extraction: text to JSON'],
                   ['examples/kits/mcp', 'MCP agent: tools over MCP'],
+                  ['examples/kits/research', 'Pocket researcher: search your documents'],
                 ] },
                 { label: 'Pretraining', collapsed: true, items: [
                   ['getting-started/quickstart-pretraining', 'Quickstart'],
