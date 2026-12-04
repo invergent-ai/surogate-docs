@@ -24,20 +24,20 @@ You start a run from a skill's **Optimize** dialog. It asks for:
 | **Edit budget** | Max edits per step (default 4). |
 | **Validation holdout** | Fraction of tasks held out to check each edit (default 0.2). At least 3 tasks are always held back, and at least 1 is left to train on. |
 | **Slow update** | Toggle (on by default). |
-| **Meta skill** | Toggle (on by default). |
+| **Meta skill** | Toggle (on by default). It writes the optimiser's notes at the end of each epoch for the next one, so it is skipped after the first and the last epoch. |
 | **Use the agent's soul and knowledge base** | Off by default. When ticked, the task writer, the judge and the optimiser see the agent's soul and the most relevant knowledge base excerpts, so tasks fit the team and the judge grades against the team's rules. Tick it when the agent's soul has rules the skill must follow. The skill's own stated scope (for example "chat only, no connected accounts") always wins over the soul's general rules. |
 
 The dialog fills in defaults from the server (`GET /api/skill-optimizations/defaults`).
 
 ### What to improve, and cases it must pass
 
-Under the accounts and files section, the switch **Add what to improve and cases it must pass** is off by default; a run with it off works exactly as before. When it's on, **Start optimization** becomes **Next**, which opens a second page with **Back** and **Start optimization**. Start stays disabled until the page has a brief or at least one case.
+Under the accounts and files section, the switch **Add what to improve and cases it must pass** is off by default; a run with it off works exactly as before. When it's on, **Start optimization** becomes **Next**, which opens a second page with **Back** and **Start optimization**. Start stays disabled until the page has a brief or at least one case, and while a case is open in its editor (the page says "Save or cancel the open case to start."). **Back** keeps everything on the second page, an open case editor and the last upload's skipped tests included.
 
 - **What should get better?** The skill's problems in plain sentences, typed or uploaded from a `.md` or `.txt` file. An uploaded file longer than the limit (8,000 characters) is refused with a message, and the text already there is kept. The task writer writes tasks, edge cases included, that test exactly these problems, and the optimiser gets the text on every call with the rule to fix the problems with real instructions, never by pasting the list into the skill. The judge never sees it: it grades against the reference answers and pass criteria.
-- **Cases it must pass.** **Add case** asks for a title, the request (the chat's first message), optional follow-up replies (each with a "When" note and the reply the simulated colleague sends) and the pass criteria, one per line. The replies are used in order, one per agent turn: a turn that ends gets the next reply as written; a question is answered with it as guidance. Once the replies are used up, the chat ends at the agent's next turn end (a question before that is still answered); a case with no replies ends at the agent's first turn end. So a case whose agent asks for a confirmation ("da") before it writes needs that reply added, or its chat ends before the write. Cases can be edited and removed. At most 10 cases per run. A case with a field over its limit (for example a pass criterion over 1,000 characters) is flagged in the list with the field and the limit, and Start stays disabled until it is edited or removed. If the run has cases but no test folder, the page notes "These cases run without files."
-- **Upload** a tests file in the `TESTE-GENERALE.md` format: `### Test <id>: <title>` headings, the prompt as the test's first block quote (with or without `**Prompt:**`, whatever the line before it says), replies as the block quotes after it, each after an instruction such as "When ... reply:" or "... send:", and `- [ ]` or `- [x]` pass items (ticks and the notes after an item, like "(yes, 17.11: ...)", are ignored). A block quote that follows another with only a blank line between continues it. Uploaded cases are checked against the same limits as typed ones. A test that continues another's chat ("same chat as A1", "same run as F2") is merged into that case: its replies become further turns and its pass items are added. In such a test, a first quote after a line ending "reply:" or "send:" is a reply. A test with neither a prompt nor such a link, or with no pass items, is skipped and listed with the reason. A sentence under a section heading, before its tests, of the form "Each passes only if ..." (or "Each test passes only if ...") is added as a pass item to every test in that section. Uploading a file again does not add its cases twice: a case with the same title and request as one already listed is left out. A file with no tests says "No tests found in that file."
+- **Cases it must pass.** **Add case** asks for a title, the request (the chat's first message), optional follow-up replies (each with a "When" note and the reply the simulated colleague sends) and the pass criteria, one per line. The replies are used in order, one per agent turn: a turn that ends gets the next reply as written. When the agent asks a question, the simulated colleague is shown the next reply and its "When" note and decides whether the question is that reply's moment: if it is, it answers with the reply and the reply is used up; if not (the agent first asks which file, say), it answers from the task and the reply waits for its moment. Once the replies are used up, the chat ends at the agent's next turn end (a question before that is still answered); a case with no replies ends at the agent's first turn end. So a case whose agent asks for a confirmation ("da") before it writes needs that reply added, or its chat ends before the write. Cases can be edited and removed. At most 10 cases per run. A case with a field over its limit (for example a pass criterion over 1,000 characters) is flagged in the list with the field and the limit, and Start stays disabled until it is edited or removed. If the run has cases but no test folder, the page notes "These cases run without files."
+- **Upload** a tests file in the `TESTE-GENERALE.md` format: `### Test <id>: <title>` headings, the prompt as the test's first block quote (with or without `**Prompt:**`, whatever the line before it says), replies as the block quotes after it, each after an instruction such as "When ... reply:" or "... send:", and `- [ ]` or `- [x]` pass items (ticks and the notes after an item, like "(yes, 17.11: ...)", are ignored). A block quote that follows another with only a blank line between continues it. Uploaded cases are checked against the same limits as typed ones. A test that continues another's chat ("same chat as A1", "same run as F2") is merged into that case: its replies become further turns and its pass items are added. In such a test, a first quote after a line ending "reply:" or "send:" is a reply. A test with neither a prompt nor such a link, or with no pass items, is skipped and listed with the reason. A sentence under a section heading, before its tests, of the form "Each passes only if ..." (or "Each test passes only if ...") is added as the last pass item of every test in that section, worded "Unless an item above says otherwise, it passes only if ...", so a test whose own item is the section's exception (E4 in `TESTE-GENERALE.md`, where asking is right) is judged by its own item. Uploading a file again does not add its cases twice: a case with the same title and request as one already listed is left out. A file with no tests says "No tests found in that file."
 
-In the `TESTE-GENERALE.md` file, the merged case A1 + A2 has one reply (A2's change), but its last pass item is checked after "da": add a "da" reply after it in the editor, or the chat ends before the agent writes the row and the case can't pass.
+In the `TESTE-GENERALE.md` file, the merged case A1 + A2 has two replies: A2's change ("La observații pune „comandă 4417”.") and then "da", so the chat lasts until the agent writes the row and its last pass item can be checked. No reply needs adding in the editor.
 
 During the run:
 
@@ -52,6 +52,8 @@ During the run:
 **Run again with this config** brings the brief and the cases back. The **Config** pop-up shows "What should get better" (cut to three lines; click it to see all of it) and the number of must-pass cases, and the runs list tags such a run with **Brief** and **N must-pass**. The runs list gets only the number of cases (`must_pass_count`); the run's own page loads the cases.
 
 The tasks are phrased the way a real user would ask, without restating the skill's rules. About a third are edge cases: missing information, an unclear request, another language, or something just outside the skill where the right move is to ask or say no.
+
+A run has at most 8 test chats going at once; the others wait for a free place. This keeps a run inside one model endpoint's limits.
 
 Click **START OPTIMIZATION**. An edit is accepted when it passes more of the held-back tasks than the current skill, or passes the same ones with a clearly better quality score (at least 0.05 higher on average). An edit that fails a held-back task the current skill passes is never accepted. If the skill isn't attached to the chosen agent, the run is rejected and you see the error.
 
@@ -73,13 +75,21 @@ Terminal states are `completed`, `failed`, and `cancelled`.
 
 ### When model calls fail
 
-Passing errors from the optimizer, judge or task writer (rate limits, timeouts, server errors) are retried with backoff; the optimizer waits up to about a minute and honours the provider's `Retry-After`. If the calls still fail, or the provider refuses them (for example a blocked or wrong API key), the run ends **Failed** with the provider's error message. It never ends as **Completed** after a failure like that.
+Passing errors from the optimizer, judge or task writer (rate limits, timeouts, server errors) are retried with backoff; the optimizer waits up to about a minute in all, counting the time the failed calls took, and honours the provider's `Retry-After`. If the calls still fail, or the provider refuses them (for example a blocked or wrong API key), the run ends **Failed** with the provider's error message. It never ends as **Completed** after a failure like that.
 
-A failed run keeps the steps and candidates it recorded, and the best score found so far, so you can still inspect them on its run page. Its candidates can't be applied: fix the cause and use **Run again with this config**. A slow update or meta skill whose call fails for another reason than a key or permission problem (for example a prompt too long for the model) is skipped and the run goes on.
+The judge's and the optimizer's prompts are fitted to their model's context window, which the run reads from the model's endpoint when it starts (32,768 tokens when the endpoint doesn't say). A long chat keeps its end and leaves out the middle, so a chat with many tool calls can't overflow the model.
+
+When the agent's own model call fails in test chats, the run ends **Failed**, naming the provider's error: at once when the provider refused the call (for example a blocked key), or after 3 chats in a row lost their call for a passing reason (for example the provider was busy). A chat that answered resets the count, and a chat that lost its call counts as a failure.
+
+A chat whose grading fails (the judge's call failed) is not scored: it counts neither as a pass nor as a failure. If every chat of a batch fails its grading, the run ends **Failed** with the judge's error. A chat the agent runtime refuses to start is skipped the same way; the run ends **Failed** only if no chat could start.
+
+An answer from the task writer or the judge that stops at its token limit is asked for once more with more room (16,384 tokens). If it's cut off again, the run ends **Failed** with "The model's answer was cut off at 16384 tokens before it was complete", instead of going on with a partial or empty answer (for example "the task writer returned 0"). The task writer writes ten tasks per call, so a long task list isn't cut off.
+
+A failed run keeps the steps and candidates it recorded, and the best score found so far, so you can still inspect them on its run page, and its test chats still running are paused. An edit its gate accepted before it stopped can still be applied (the confirmation says it skipped the final check); otherwise fix the cause and use **Run again with this config**. A slow update or meta skill whose call fails for another reason than a key or permission problem (for example a prompt too long for the model) is skipped and the run goes on.
 
 ### Header
 
-Shows the current status, the score summary **baseline → best**, and the **delta**. The **Config** button opens how the run was set up: agent, skill version, soul and knowledge base, models, accounts and test folder, tasks and how many were held back, and the training settings. Values that differ from the defaults are shown in orange with "default: X". **Run again with this config** opens the Optimize dialog filled in with them. The **APPLY BEST CANDIDATE** button is enabled only once the run is `completed` and a best candidate exists.
+Shows the current status, the score summary **baseline → best**, and the **delta**. The **Config** button opens how the run was set up: agent, skill version, soul and knowledge base, models, accounts and test folder, tasks and how many were held back, and the training settings. Values that differ from the defaults are shown in orange with "default: X". **Run again with this config** opens the Optimize dialog filled in with them. The **APPLY BEST CANDIDATE** button is enabled once the run has ended with a best candidate: any best candidate of a `completed` run, or an accepted one of a `failed` or `cancelled` run (whose confirmation says it was checked only on the held-back tasks, not in a final check).
 
 ### Candidate list (left)
 
@@ -94,11 +104,15 @@ For the selected candidate:
 
 ## Applying the best candidate
 
-Click **APPLY BEST CANDIDATE** on a completed run. Failed and cancelled runs can't be applied; the API answers `409` for them. A confirmation dialog shows the diff of the best candidate against the baseline and warns:
+Click **APPLY BEST CANDIDATE** on a run that has ended. For a completed run that is its best candidate. A failed or cancelled run can be applied only if its gate accepted an edit before it stopped: the best accepted one is applied, and the confirmation says it was checked only on the held-back tasks, at that step, not in the final check. Otherwise the API answers `409`. A confirmation dialog shows the diff of the best candidate against the baseline and warns:
 
 > This overwrites the live SKILL.md and republishes every agent that uses it.
 
 Confirm to write the skill and republish the agents that use it. If you cancel, the live skill stays as it was.
+
+## Deleting a run
+
+**Delete run** on the page of a run that has ended removes the run for good: its steps, candidates, scores and test chats. Its test copies are deleted first. If a test copy or a test chat can't be deleted, the run is kept so you can try again. The skill isn't changed, even if you applied a candidate from the run.
 
 ## REST API
 
@@ -112,3 +126,4 @@ Confirm to write the skill and republish the agents that use it. If you cancel, 
 | `GET` | `/api/skill-optimizations/runs/{runId}/rollouts` | Rollouts |
 | `POST` | `/api/skill-optimizations/runs/{runId}/cancel` | Cancel |
 | `POST` | `/api/skill-optimizations/runs/{runId}/apply-best` | Apply best candidate |
+| `DELETE` | `/api/skill-optimizations/runs/{runId}` | Delete a run that has ended, with its test copies and chats (`409` while it's going, or when a copy or chat can't be deleted) |
