@@ -38,7 +38,7 @@ These are the project's agents that may start a case of this type. You pick them
 
 ## Document types
 
-These are the DMS document types the case type takes, by the names the DMS gives them, such as `Contract` or `Invoice`. Type a name in **Document type** and press **Add type**; a chip with a remove button shows each one. A name is added once, whatever its capitals or the spaces round it, and a case type takes up to 50. With none, the section says "It takes every type.", and nothing is refused.
+These are the DMS document types the case type takes, by the names the DMS gives them, such as `Contract` or `Invoice`. Type a name in the box that says **Name a document type** and press **Add type**; a chip with a remove button shows each one. A name is added once, whatever its capitals or the spaces round it, and a case type takes up to 50. With none, the section says "It takes every type.", and nothing is refused.
 
 With a list, a document of another type cannot be linked to a case of this type, and a case cannot start from the DMS with one. See [DMS documents](/keel/business/open-case/#dms-documents). A document the DMS gives no type is refused too. The DMS has to tell Keel the document's type when it starts a case; ask whoever sets up the DMS to send it.
 
