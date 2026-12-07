@@ -60,9 +60,9 @@ If you follow a link to an item that has left the list, the pane says so: "This 
 
 ### Start work
 
-Taking an item and beginning to work on it are two moments. When you hold a step you have not begun, the pane shows **Start work**. Press it to mark that you began: Keel says **Work started.** and the pane shows **Started** with the time, beside **Taken**, the time you took the item from its queue. An item that was given to you when it opened has no **Taken**.
+Taking an item and beginning to work on it are two moments. When you hold a step you have not begun, the pane shows **Start work**. Press it to mark that you began: Keel says **Work started.** and the pane shows **Started** with the time, and **Waited to start**, how long the item waited from its opening (**Since**) until you began. **Received**, above them, is the time the item came to you: you took it from its queue, or someone handed it to you. An item that was given to you when it opened has no **Received**. Once the step is done, the pane also shows **Worked for**, the time from your start to its end.
 
-The two times are what the [Overview](/keel/business/overview/#figures) reports as **Waited to start** and **Worked for**, and a supervisor reads them for each task of a process on its [figures](/keel/business/processes/#figures-supervisors). A step you hold but never mark as started is left out of those two figures. If you return the step to its queue or hand it to someone else, the start goes with you: the next holder has not begun. Your administrator can make taking an item from a queue start the work too, so that **Start work** has nothing left to mark there.
+The same two spans are what the [Overview](/keel/business/overview/#figures) reports, as medians, as **Waited to start** and **Worked for**, and a supervisor reads them for each task of a process on its [figures](/keel/business/processes/#figures-supervisors). A step you hold but never mark as started is left out of those two figures. If you return the step to its queue or hand it to someone else, the start goes with you: the next holder has not begun. Your administrator can make taking an item from a queue start the work too, so that **Start work** has nothing left to mark there.
 
 Only a step shows **Start work**: not a vote, an agent's question or an escalation, and not an item an agent holds.
 
