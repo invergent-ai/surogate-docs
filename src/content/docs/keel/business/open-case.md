@@ -44,7 +44,7 @@ The card shows the step's form: the fields the step writes, and the choice of **
 
 For a vote, choose your vote and press **Submit vote**. You vote once. The step ends as soon as one choice has the votes it needs.
 
-A file field has an upload. The file joins the case's files the moment you add it, and the field holds it. If someone has the file you're replacing open, the upload says "Someone has this file open. Add it again once everyone has closed it."
+A file field has an upload. The file joins the case's files the moment you add it, and the field holds it. If someone has the file you're replacing open, the upload says "Someone has this file open. Add it again once everyone has closed it." If the field takes only some kinds of file, a file of another kind is refused, and Keel lists what the step takes, such as "The step's file fields take only these file types: .pdf, image/*".
 
 If Keel refuses your submission, the reason shows beside the field it concerns, or above the form. See [When Keel refuses](#when-keel-refuses).
 
@@ -140,6 +140,8 @@ To link a document:
 ![The Add a DMS document dialog, empty: "Type at least two characters."](../../../../assets/screenshots/keel-business-dms-picker.png)
 
 To unlink a document, press **Remove** under it. Keel asks "Remove *title* from this case?" and reminds you "The document stays in the DMS." Press **Remove**. The DMS has the last word: if it doesn't allow the change, Keel says "The DMS does not let you do this with this document."
+
+If the case type takes only some document types, the DMS document you add must be one of them. Otherwise Keel links nothing and says what the document is and what the case takes, such as "This document has the type Memo, and the flow takes only these types: Contract, Invoice." A document the DMS gives no type is refused the same way.
 
 ### When the DMS refuses or does not answer
 
