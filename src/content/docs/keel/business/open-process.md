@@ -15,6 +15,7 @@ Keel records each time someone opens an instance.
 - A breadcrumb: **Processes** / the instance number.
 - The process's name, with the number, the version and the start date under it, such as `P-000001 · v1 · started 20 Oct`.
 - The status: **Running**, **Completed**, **Ended**, **Failed** or **Cancelled**. A failed instance says which error ended it and where: "Ended in error *code* at *place*."
+- A red **Rejected** label, when a task ended with an outcome the builder marked as a rejection. A line below the header says which task and outcome, as "Rejected: Review the loan ended with Decline", with the time. The label goes when that task is taken up again or ends with another outcome, and stays on an instance that ends right after the rejection. The same label also sits beside each of the instance's [DMS documents](#dms-documents).
 - For supervisors, on a running instance, **More actions**. It holds **Cancel the process…**, and **Move to version 3…** when the process has a newer version than the one the instance runs. See [Move to the current version](#move-to-the-current-version) and [Cancel a process](#cancel-a-process).
 
 If a case started the instance, **Started by** names the case above everything else. If a process called it, **Called by** names the calling instance, such as `P-000001 · Loan decision`.
