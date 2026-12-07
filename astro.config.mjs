@@ -346,7 +346,11 @@ export default defineConfig({
             {
               label: 'Examples',
               collapsed: true,
-              items: ['keel/examples/mortgage-pre-approval', 'keel/examples/ad-hoc-circuit'],
+              items: [
+                'keel/examples/mortgage-pre-approval',
+                'keel/examples/ad-hoc-circuit',
+                'keel/examples/external-sync',
+              ],
             },
             {
               label: 'Keel Builder',
