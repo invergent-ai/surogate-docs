@@ -21,6 +21,7 @@ Some tools can't be taken away by an agent's allow or deny list. A project's coo
 | `patch` | Apply a unified diff or V4A patch |
 | `search_files` | Regex across workspace files |
 | `list_files` | Directory listing, optionally recursive |
+| `fetch_cloud_file` | Copy a OneDrive or SharePoint file into the chat's workspace (up to 50 MB), then read it with `read_file`. Uses the agent's own connection (in a test chat, the accounts chosen for the run) and policy (a call its policy would send for approval is refused, not asked); never overwrites a file; offered to agents whose connected accounts go through Composio (in a test chat, only when OneDrive or SharePoint is among its chosen accounts); without a OneDrive or SharePoint connection, a call fails with the provider's error |
 
 `read_file` handles more than text. It parses `.pdf`, Word (`.doc` / `.docx` / `.docm`), Excel (`.xls` / `.xlsx` / `.xlsm`), PowerPoint (`.ppt` / `.pptx` / `.pptm`), OpenDocument (`.odt` / `.ods` / `.odp`) and `.rtf` to text itself, and a vision model describes image files. Call `read_file` on those paths directly. There's no need to shell out to `pdftotext` or pip-install a parser through `terminal`. Plan around two limits: `limit` defaults to 500 lines and caps at 2000, and a single read over roughly 100K characters is rejected outright (an operator can change this default). Page through large files with `offset` / `limit`.
 
