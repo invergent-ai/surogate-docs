@@ -165,6 +165,8 @@ If the process's file has no drawing, the card says "This process's file has no 
 
 The diagram shows only names and places. It never shows a condition, a check, a connection, or an agent's tools or knowledge.
 
+**Export image**, on the right of the card's tabs while the **Diagram** tab is open, saves the drawing as a picture: **SVG image**, or **PNG image** at twice the size. The picture shows the whole diagram as the card draws it, with each element coloured by how far the instance got, in dark lines on a white ground, whatever theme you use. It is saved under the process's name, such as `loan-review.svg`. It is not offered on the **List** tab, or when the process's file has no drawing.
+
 ## Process details: Data and History
 
 The side panel sits beside the tasks on a wide screen and under them on a phone. It has three tabs: **Process agent**, **Data** and **History**. The instance opens on **Data**. The address keeps the tab, so you can share a link that opens on **History** or **Process agent**.

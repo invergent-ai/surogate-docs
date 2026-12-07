@@ -82,7 +82,7 @@ The page's header shows the process's name and, under it, its published version,
 
 On the right of the header, the [draft bar](/keel/builder/drafts/)'s chip comes first, showing **Published** or the draft's title. After it come the buttons:
 
-- Everyone sees **Download**.
+- Everyone sees **Download** and **Export image**.
 - Editors and owners also see **Upload a file**.
 - With no draft open, editors and owners see **Change the diagram**.
 - **Ask the designer agent** shows in a draft, or on the current version when no draft is open. It is not offered at a phone's width.
@@ -112,6 +112,17 @@ Once the file is saved, a message confirms it with the file's name, such as `Upl
 
 - In a draft, you get the draft's file, saved as `<key>.bpmn`. Any change to the diagram that is waiting to be saved is saved first. If it cannot be, a message says `Not saved:` and why, and nothing is downloaded.
 - For a published version, you get that version's file, saved as `<key>-v<version>.bpmn`, such as `loan-review-v2.bpmn`.
+
+### Export image
+
+**Export image** saves the drawing as a picture, to put in a document or a presentation. Choose **SVG image** for a picture that stays sharp at any size, or **PNG image** for an ordinary picture file, twice the size of the drawing.
+
+- The picture is of the file the page shows. In a draft, a change you have just made to the diagram is in it, even before it is saved.
+- It is saved as `<key>.svg` or `<key>.png`, or `<key>-v<version>.svg` for a published version, such as `loan-review-v2.png`.
+- It shows the whole diagram, in dark lines on a white ground, whatever theme you use. It has no selection, no problem marks and none of the editing tools.
+- The button waits while the picture is made, so a second press does not save a second file. If the picture cannot be made, a message says so and nothing is saved.
+
+**Export image** is offered on the **Diagram** tab once the file has been read and has a drawing. It is dimmed while the file is being read, when the file has no diagram layout, and, outside a draft, on the process's other tabs.
 
 A file Keel Builder cannot draw still downloads like any other. If Keel refuses, a message says why and nothing is saved.
 
