@@ -126,6 +126,12 @@ Sometimes a [BPMN process](/keel/processes/)'s instance needs a supervisor: an a
 
 See [An open process](/keel/business/open-process/).
 
+## History
+
+The **History** tab shows what the project's people and agents did: the work they closed and the votes they cast, newest first, a page at a time, with each one's outcome and who did it. It starts with everyone's; open the list that reads **Everyone** and pick a person or an agent to see theirs alone. **From**, **To**, **All flows** and **Outcome** narrow it as they do on the Work page's [**My history**](/keel/business/work/#your-history). An item several people voted on has a row for each of them.
+
+**Export** offers a **CSV file** and an **Excel file** of what the tab shows with its filters, up to 50,000 rows, named `history-` and the day. The file has one row for each entry: when it was done, who did it and whether that was a person or an agent, whether it is a step, a vote or a raised hand, the number, the case type or process, its version and title, the step, the outcome, the queue, when the work was received and begun, and the service level. Times in the file are in UTC, not in your time zone. A history of more than 50,000 rows is refused with "The export holds more than 50,000 rows; narrow the filters." and nothing is saved. Keel records each case or process in the file as exported by you.
+
 ## What else supervisors see
 
 - The [Overview](/keel/business/overview/), after **Team** in the left rail: figures, what needs attention, case types and where cases wait. Its **Open the agents** link opens the **Agents** tab described above.

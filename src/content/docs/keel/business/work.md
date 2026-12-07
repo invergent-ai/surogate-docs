@@ -27,6 +27,8 @@ On a phone, the lists come first, and an item opens on its own screen with **Bac
 | **I delegated** | Open items you handed to someone else, until they are done. | Nearest deadline first |
 | **Done today** | What you did since midnight, in your time zone. | Most recent first |
 
+**Done today** is only today. For everything you did, press **History**, beside the page's other buttons: see [Your history](#your-history).
+
 Each list shows its count in the column. **Updates** shows how many are new, such as `8 new`. The **Work** row in the left rail carries a badge with the **Needs me** count: items and open notices together.
 
 Unclaimed work in your queues stays out of **Needs me** until you take it. You'll find it in your [team queues](/keel/business/queues/), or you can press **Get next**.
@@ -100,6 +102,18 @@ Press **Send answer**. "Your answer goes back to the step. The note goes to the 
 Agents working a task of a [BPMN process](/keel/processes/#calling-other-things) ask questions the same way, and you answer them here too. The item shows the process instead of a case: its number and name, such as **P-000001 · Loan review**, which open the instance's page; "*task* · paused until you answer"; and the agent's progress on the task. Evidence cards have no file to open, since a process keeps no files. The note field reads **Note for the agent and the process history**, and under **Send answer** it says: "Your answer goes back to the task. The note goes to the agent and is kept in the process history." The agent then resumes the task. A question from an agent that drafts a task for a person is answered the same way, by a person.
 
 An agent never gives up waiting on its own. A question stays open until someone answers it. See [Working with agents](/keel/business/agents/).
+
+## Your history
+
+**History**, in the header of the Work page, opens **My history**: the work you closed and the votes you cast in the project, newest first, as a table of **Done** (when), **Work** (the case or process number, with its title and the step) and **Outcome**, such as **Approved** or **Done**. The number opens the case or the process. It holds the work you closed and the votes you cast, whichever day, a page at a time: **Show more** adds the next. Press **Back to work** to return.
+
+The filters narrow it:
+
+- **From** and **To**: the days the work was done, from the start of the first to the end of the last. Leave one empty to leave that end open.
+- **All flows**, or one case type or process.
+- **Outcome**: the outcome's name, such as `approved`, whatever its capitals. A row whose outcome reads differently from its name, such as **Loan granted** for `loan_granted`, shows the name under it.
+
+With nothing in the period, the page says **Nothing in this period**; with **From** after **To**, **From is after To**. Each step you closed is a row of its own, and so is each vote you cast. Work closed before Keel recorded who did it is not in it, and neither is anything that is not a step, a vote or an agent's question you answered, such as starting a case. When a long history takes too long to read, Keel says "The figures took too long to read. Try a shorter period." Narrow **From** and **To**, above all with an **Outcome** or a flow.
 
 ## Notices in Needs me
 
