@@ -105,15 +105,15 @@ An agent never gives up waiting on its own. A question stays open until someone 
 
 ## Your history
 
-**History**, in the header of the Work page, opens **My history**: everything you did in the project, newest first, as a table of **Done** (when), **Work** (the case or process number, with its title and the step) and **Outcome**, such as **Approved** or **Done**. The number opens the case or the process. It holds the work you closed and the votes you cast, whichever day, a page at a time: **Show more** adds the next. Press **Back to work** to return.
+**History**, in the header of the Work page, opens **My history**: the work you closed and the votes you cast in the project, newest first, as a table of **Done** (when), **Work** (the case or process number, with its title and the step) and **Outcome**, such as **Approved** or **Done**. The number opens the case or the process. It holds the work you closed and the votes you cast, whichever day, a page at a time: **Show more** adds the next. Press **Back to work** to return.
 
 The filters narrow it:
 
 - **From** and **To**: the days the work was done, from the start of the first to the end of the last. Leave one empty to leave that end open.
 - **All flows**, or one case type or process.
-- **Outcome**: the outcome's name, such as `approved`.
+- **Outcome**: the outcome's name, such as `approved`, whatever its capitals. A row whose outcome reads differently from its name, such as **Loan granted** for `loan_granted`, shows the name under it.
 
-With nothing in the period, the page says **Nothing in this period**. You see your own history only: asking for someone else's is refused, "Only a supervisor reads another person's history." One case worked in three steps shows as three rows, and work closed before Keel recorded who did it is not in it.
+With nothing in the period, the page says **Nothing in this period**; with **From** after **To**, **From is after To**. Each step you closed is a row of its own, and so is each vote you cast. Work closed before Keel recorded who did it is not in it, and neither is anything that is not a step, a vote or an agent's question you answered, such as starting a case. When a long history takes too long to read, Keel says "The figures took too long to read. Try a shorter period." Narrow **From** and **To**, above all with an **Outcome** or a flow.
 
 ## Notices in Needs me
 
