@@ -38,6 +38,8 @@ Press a process's name to pick it. The filter and the list narrow to that proces
 | **Median time** | The median time the done tasks took, from their start to their end. |
 | **Met deadline** | Of the done tasks, the share that were not past their deadline, for a task with a service level. `—` for others. |
 | **Waited to be taken** | For a person's task, the median time from the opening of its work item until someone took it, or until it closed when nobody took it. An item handed to a person when it opened counts as no wait. `—` for others. |
+| **Waited to start** | For a person's task, the median time from the opening of its work item until the holder marked that they began (**Start work** on [Work](/keel/business/work/#start-work)). A task nobody marked as started has none. `—` for others. |
+| **Worked for** | For a person's task, the median time from the holder beginning it to finishing it, over the tasks that were marked as started. `—` for others. |
 | **Incidents** | The incidents raised on tasks that left in the period. |
 
 Under it: "Open is as of now. The other figures cover the tasks done in the last 30 days. A task that runs for each item counts each of its instances." A process with no task to measure says "This process has no task to measure." [Figures](/keel/processes/#figures) says what each figure counts.
