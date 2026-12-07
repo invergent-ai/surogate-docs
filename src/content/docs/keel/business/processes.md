@@ -93,7 +93,7 @@ With no instance in a tab, the page says **No processes here**. When Keel can't 
    ![The New process page: Choose the process to start, with three processes listed.](../../../../assets/screenshots/keel-business-new-process.png)
 
 2. Pick a process. Its start form opens, with the variables the process requires.
-3. Fill in the form and press **Start**. **Cancel** goes back to the instances.
+3. Fill in the form and press **Start**. **Cancel** goes back to the instances. A field that holds a list of items with several parts each shows as rows you add, remove and move, as [Your task, and Now](/keel/business/open-process/#your-task-and-now) describes.
 
 The instance opens on its page. The list shows every process the project has published whose current version can start. With none, the page says **No process to start**: "Processes start once the project's builders publish one."
 
