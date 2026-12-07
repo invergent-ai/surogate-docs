@@ -58,6 +58,14 @@ A task of a [BPMN process](/keel/processes/#start-and-work-instances) shows **Op
 
 If you follow a link to an item that has left the list, the pane says so: "This item is no longer in this list. It may have been answered, returned or handed to someone else, or it is not yours."
 
+### Start work
+
+Taking an item and beginning to work on it are two moments. When you hold a step you have not begun, the pane shows **Start work**. Press it to mark that you began: Keel says **Work started.** and the pane shows **Started** with the time, beside **Taken**, the time you took the item from its queue. An item that was given to you when it opened has no **Taken**.
+
+The two times are what the [Overview](/keel/business/overview/#figures) reports as **Waited to start** and **Worked for**, and a supervisor reads them for each task of a process on its [figures](/keel/business/processes/#figures-supervisors). A step you hold but never mark as started is left out of those two figures. If you return the step to its queue or hand it to someone else, the start goes with you: the next holder has not begun. Your administrator can make taking an item from a queue start the work too, so that **Start work** has nothing left to mark there.
+
+Only a step shows **Start work**: not a vote, an agent's question or an escalation, and not an item an agent holds.
+
 ### Hand an item to someone else
 
 When you hold a step or an agent's question, the pane shows **Delegate**. If the item has a queue, it also shows **Return to queue**.
