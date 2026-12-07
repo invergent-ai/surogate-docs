@@ -118,7 +118,7 @@ A **service task** does one thing, which you choose with **What it does**:
 - **Calls an agent.** Starts an agent on the task. The agent completes it under the task's contract: the variables it reads, the ones it writes, its outcomes. If it needs a person, its question goes to the queue you name under **Raised hands go to**. If the agent is switched off, the whole task goes there.
 - **Starts a case.** Starts a case of one of the project's case types, filling its fields from variables. It either waits until the case closes and takes back values and the case's resolution, or moves on at once.
 
-A **call activity** starts another of the project's processes and waits for it to end. You say which variables go in (**Passes in**) and which come back (**Receives**). The called process runs as an instance of its own, with its own number and page. A process cannot call itself, even through other processes.
+A **call activity** starts another of the project's processes and waits for it to end. You say which variables go in (**Passes in**) and which come back (**Receives**). The called process runs as an instance of its own, with its own number and page. A process cannot call itself, even through other processes. A call activity can also go on without waiting, so the called process runs on its own, or take the red **Rejected** label of the process it called as its own; see [the builder's guide to processes](/keel/builder/processes/).
 
 ### Doing a task several times
 
@@ -127,7 +127,7 @@ Need the same task for every document in a list, or three approvals instead of o
 - **Runs** is **Once**, **Several times, all at once** or **Several times, one after another**.
 - **How many** is **One for each item of a list**, with the **List** variable and a variable that holds **Each instance's item**, or **A number of times**, from 1 to 100.
 - **Results** collects what each run gives into a list, in the order of the items.
-- **Ends early when** is a condition that ends the task before every run has finished. The runs still open are withdrawn.
+- **Ends early when** is a condition that ends the task before every run has finished. The runs still open are withdrawn. It can read the number of runs that ended rejected, as `numberOfRejectedInstances > 0`, to stop at the first refusal.
 - On a user or manual task, **Each person completes one instance at most** keeps one person from completing two of the runs. The business app words it "Someone else must finish this step."
 
 Each run of a person's task is its own work item, shown as `Approve · 2 of 3`, with its own goal and deadline. The instance's page shows the item under the name. Each run of a call activity is its own instance of the called process. A task that would run more than 100 times is refused, and the business app says "This would run a step more than 100 times. Ask your supervisor." A receive task or a subprocess cannot run for each item. Instead, draw its steps as a process of their own and call that from a call activity that does.
