@@ -34,10 +34,11 @@ Editors and owners press **Add field** to add one. Anyone can press a row to ope
 |---|---|
 | **Name** | Lower-case letters, digits and `_`, starting with a letter, such as `loan_amount`. It cannot be changed once the field exists, and some words, such as `now`, `in` or `int`, are taken. |
 | **Label** | What people see, such as `Loan amount`. |
-| **Type** | **Text**, **Whole number**, **Decimal**, **Yes or no**, **Date**, **Date and time**, **Choice**, **File**, **List** or **Object**. |
+| **Type** | **Text**, **Whole number**, **Decimal**, **Yes or no**, **Date**, **Date and time**, **Choice**, **Person**, **Queue**, **File**, **List** or **Object**. |
 | **Unit** | For a whole number or a decimal. "A currency's code, such as EUR, shows as money. Other text follows the value." |
 | **Accepts** | For a file: the extensions and types of file it takes, separated by commas, such as `.pdf, image/*`. "File extensions or types, separated by commas, such as .pdf, image/*. Leave it empty to take any file." |
 | **Choices** | For a choice: each with a **Value** and a **Label**. **Add choice** adds one. |
+| **People from** | For a person: the queue whose members a form offers, or **Any member of the staff**. |
 | **Items** | For a list: the **Item type**, and what that type takes. A list of files holds several documents, and its **Item type** has its own **Accepts**. |
 | **Fields** | For an object: its own fields, each with a **Name**, a type and **Required**. |
 | **Required** | A case must start with a value: the start form always asks for it. |
@@ -48,6 +49,10 @@ Editors and owners press **Add field** to add one. Anyone can press a row to ope
 Press **Save**. Viewers see the same dialog, read-only, with **Close** instead.
 
 ![The Add field dialog for a decimal: Type Decimal, Unit EUR, with the unit's help line under it.](../../../../assets/screenshots/keel-builder-add-field-decimal.png)
+
+## People and queues
+
+A **Person** field holds one member of the project's staff, and a **Queue** field one of the project's queues. A form shows each as a list to pick from: by name, never by id. A **Person** field's **People from** limits the list to the members of one queue, such as the underwriters; with **Any member of the staff**, it lists everyone on the staff. A step can take its queue or its person from such a field: see [Taken from a field](/keel/builder/steps/#taken-from-a-field). **People from** limits what a form lists, nothing more: it does not stop a person who is on the staff from being named some other way. A title or a summary may show a **Queue** field, and never a **Person** field. A list of people has no list to pick from in a form: an agent, a rule or a system fills it.
 
 ## Remove a field
 
