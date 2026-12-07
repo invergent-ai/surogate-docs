@@ -58,6 +58,16 @@ When no person is picked, you can turn on **Decided by a vote**, which suits a c
 
 Give every person step a queue or a person. A step with neither opens with nobody to work it: no one can take it in the business app, and a supervisor has to [move the case by hand](/keel/business/supervisors/#move-a-case-by-hand).
 
+#### Taken from a field
+
+A step can take its queue, its person, or both from the case when it opens, in place of a queue or a person you pick here.
+
+- **Queue from a field**: one of the case type's **Queue** fields. The step opens in the queue the case holds in that field. Picking one clears **A queue**, and picking **A queue** clears it.
+- **Person from a field**: one of the case type's **Person** fields. The step opens for that person alone, in the queue it names; the rest of the queue neither sees nor takes it. Such a step is never decided by a vote.
+- **Where it goes when it cannot be assigned**: a queue. It shows once either field is picked, and the panel says "Pick where it goes when it cannot be assigned." until you pick one. When the field is empty, holds a queue the project does not have, or a person who is not on the staff, the step opens in this queue instead, for no one, and the case goes on. A person of that queue sees why on the item, and moves it on.
+
+The step reads the field once, when it opens. Changing the field afterwards moves nothing.
+
 ### An agent with a person
 
 The agent drafts the step and one person finishes it. The person sees the agent's draft in the step's form, changes what they need, and submits it. Keel checks the person, not the agent, against [maker-checker](#maker-checker) and [authority](#authority).

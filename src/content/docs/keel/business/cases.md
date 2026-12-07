@@ -69,6 +69,8 @@ Press a row to preview the case beside the list (or in a sheet on a phone) witho
 
 The new case opens. The list offers every case type the project has published, except retired ones. If there are none, the page says **No case type to start**: "Cases start once the project's builders publish a case type." If every case type is retired, it says "Every case type of this project is retired."
 
+A field that asks for a person or a queue shows a list to pick from: the people by name, in the queue its builders chose or on the whole staff, or the project's queues. The person or queue you pick decides, in some case types, who gets the step that follows.
+
 If Keel refuses the form, the reason shows beside the field it concerns, or above the form. Don't worry about double clicks: pressing **Start** twice, or again after an error, never starts two cases from the same form.
 
 Cases can also start without you. An [intake agent](/keel/builder/case-type-settings/#intake-agents) can start them, and so can another system your project's builders connect to Keel.
