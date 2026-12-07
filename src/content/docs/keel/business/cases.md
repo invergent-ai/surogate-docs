@@ -32,7 +32,7 @@ The page address remembers the tab, the filters and the case you are previewing,
 
 | Column | What it shows |
 |---|---|
-| **Case** | The case number and its title. A case that a step's rejecting outcome marked wears a red **Rejected** label; point at it to read which step and outcome, such as "Rejected at Approve: More info". It goes when that step is taken up again. |
+| **Case** | The case number and its title. A case that a step's rejecting outcome marked wears a red **Rejected** label. The case's page and its preview say which step and outcome, such as "Rejected: Approve ended with More info". It goes when that step is taken up again. |
 | **Summary** | The first of the case type's summary values, such as the amount. |
 | **Stage** | The case's stages as a bar, with the current one named. |
 | **Now** | Each open step and who holds it. That can be a person (you appear as **You**), an agent that holds it, or a queue. It can be an agent at work, with what it is doing, such as `Document checker · working`, or the client, with the day of the wait, such as `day 2 of 7`. It can also be a third party, a system, or the process a case waits on, such as `Know your customer · KYC check`, which reads **A process** until Keel has tried to start it. A step no one holds reads **Unassigned**. |
