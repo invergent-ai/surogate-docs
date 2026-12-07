@@ -70,6 +70,17 @@ An agent you add to a queue starts taking its waiting items straight away, in th
 
 A queue with no members says "No one works this queue yet." Its work waits there until someone joins.
 
+### A queue that follows a unit
+
+When Keel holds the organisation chart of your DMS, each queue has **Follows a unit**, with **None** and every unit of the chart by name. Pick a unit and the queue's members become the staff of that unit and of the units under it. They stay in step as the chart changes: someone who moves to another unit leaves the queue, and someone new in the unit, or newly added to the staff, joins it a few minutes later.
+
+- Keel adds only people who are on the staff, and never makes anyone staff. Add them under [Staff](#add-someone) first.
+- The chart takes out only the members it put in. Someone you added by hand stays, and so do the others you had before you picked the unit.
+- A member the chart put in and you took out by hand comes back at the next reading. To stop that, pick **None**: the members the chart put in go, and the others stay.
+- A queue whose unit has left the chart keeps its members.
+
+Without a chart, or without a key for it, **Follows a unit** does not show.
+
 You can also manage a queue's members from the Work page: **Queue settings** on a team queue opens the same list for that queue.
 
 With no queues, the tab says **This project has no queues yet**: "The project's builders define its queues."
