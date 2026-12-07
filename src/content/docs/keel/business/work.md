@@ -38,7 +38,7 @@ Unclaimed work in your queues stays out of **Needs me** until you take it. You'l
 Each item tells you:
 
 - its kind: **Your step**, **Delegated to you**, **Step**, **Your vote**, **Vote**, **Agent question** or **Escalation**;
-- its case: number and title, and a red **Rejected** label when a step's rejecting outcome marked the case (see [Allowed outcomes](/keel/builder/steps/#allowed-outcomes)); the item's pane also says which step and outcome, as "Rejected: Approve ended with More info", with the time;
+- its case or process: number and title, and a red **Rejected** label when a step's rejecting outcome marked the case (see [Allowed outcomes](/keel/builder/steps/#allowed-outcomes)), or a task's rejecting outcome marked the process instance (see [the task panel](/keel/builder/processes/#the-panel)); the item's pane also says which step and outcome, as "Rejected: Approve ended with More info", with the time;
 - what it needs: the step's name, an agent's question, or **A deadline was missed** for an escalation;
 - why it is here, in a sentence, such as "Assigned to you", "Ana Marin handed it over", "Underwriting agent asks you", "Your vote is owed", or "Escalated to Underwriting". An agent that holds an item is named like a person, such as "Assigned to Document checker";
 - its service level: **Past deadline**, with how long ago, such as **Past deadline · 2 h**; **Past goal**; **Due today**; the time left to its deadline, such as **3 d left**; or **On time** when it has no deadline. A finished item shows when it was done.
