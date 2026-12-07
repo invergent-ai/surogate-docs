@@ -44,7 +44,7 @@ The card shows the step's form: the fields the step writes, and the choice of **
 
 For a vote, choose your vote and press **Submit vote**. You vote once. The step ends as soon as one choice has the votes it needs.
 
-A file field has an upload. The file joins the case's files the moment you add it, and the field holds it. If someone has the file you're replacing open, the upload says "Someone has this file open. Add it again once everyone has closed it." If the field takes only some kinds of file, a file of another kind is refused, and Keel lists what the step takes, such as "The step's file fields take only these file types: .pdf, image/*".
+A file field has an upload. The file joins the case's files the moment you add it, and the field holds it. If someone has the file you're replacing open, the upload says "Someone has this file open. Add it again once everyone has closed it." If the field takes only some kinds of file, a file of another kind is refused, and Keel lists what the step takes, such as "The step's file fields take only these file types: .pdf, image/*." A file the step's field does not take is refused when you complete the step too, such as "payslip: the file takes only these types: .pdf, image/*".
 
 If Keel refuses your submission, the reason shows beside the field it concerns, or above the form. See [When Keel refuses](#when-keel-refuses).
 
