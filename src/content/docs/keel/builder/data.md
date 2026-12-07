@@ -36,11 +36,14 @@ Editors and owners press **Add field** to add one. Anyone can press a row to ope
 | **Label** | What people see, such as `Loan amount`. |
 | **Type** | **Text**, **Whole number**, **Decimal**, **Yes or no**, **Date**, **Date and time**, **Choice**, **File**, **List** or **Object**. |
 | **Unit** | For a whole number or a decimal. "A currency's code, such as EUR, shows as money. Other text follows the value." |
+| **Accepts** | For a file: the extensions and types of file it takes, separated by commas, such as `.pdf, image/*`. "File extensions or types, separated by commas, such as .pdf, image/*. Leave it empty to take any file." |
 | **Choices** | For a choice: each with a **Value** and a **Label**. **Add choice** adds one. |
-| **Items** | For a list: the **Item type**, and what that type takes. A list of files holds several documents. |
+| **Items** | For a list: the **Item type**, and what that type takes. A list of files holds several documents, and its **Item type** has its own **Accepts**. |
 | **Fields** | For an object: its own fields, each with a **Name**, a type and **Required**. |
 | **Required** | A case must start with a value: the start form always asks for it. |
 | **Personal data** | Marks the field as holding personal data. |
+
+**Accepts** takes an extension, such as `.pdf`, or a type of file, such as `application/pdf`, or a family, such as `image/*`. Capitals are lowered when you save. If an entry is neither, Save says so, such as "exe is neither an extension, such as .pdf, nor a type, such as image/*.", and if one is listed twice, "Each extension or type is listed once." Nothing is saved until you fix it.
 
 Press **Save**. Viewers see the same dialog, read-only, with **Close** instead.
 
@@ -52,4 +55,4 @@ Open the field and press **Remove field**. Keel Builder asks first, **Remove *la
 
 ## Files and documents
 
-A **File** field holds one file. A list of **File** items holds several. In the business app, a step that writes a file field lets the person add the file from the step's form, and the case's files panel lists every file in the case. Office documents open there in the web editor. See [Files and documents](/keel/business/open-case/#files-and-documents).
+A **File** field holds one file. A list of **File** items holds several. **Accepts** limits which files a person can add to it: a file of another kind is refused, with the list of what the step takes. In the business app, a step that writes a file field lets the person add the file from the step's form, and the case's files panel lists every file in the case. Office documents open there in the web editor. See [Files and documents](/keel/business/open-case/#files-and-documents).

@@ -293,6 +293,7 @@ An element's panel has:
 - **Queue**, **None** or one of the project's queues, published or in the draft: "Tasks that name no queue and lie in no lane go to this queue."
 - **Calendar**, **None** or one of the project's calendars, published or in the draft: "The working hours that business timers and deadlines count."
 - **Knowledge**, the knowledge bases as chips, each with a remove button, and an **Add** menu: "The knowledge bases the process's agent tasks may use." With none: "Its agent tasks use no knowledge."
+- **Document types**, the DMS document types the process takes, as chips with a remove button, and a **Document type** box with **Add type**: "The DMS document types the process takes: a document of another type cannot be linked to an instance or start one from the DMS." With none: "It takes every type." A name is added once, whatever its capitals. A process takes up to 50 types.
 - **Variables**, a table of **Variable**, **Type**, **Required** and **Personal data**, one row for each variable the process declares, with **Add variable**. With none, **No variables yet**: "A process keeps only the variables it declares."
 - **Event subprocess**, last, a pick with **Add**, while the diagram can be changed: see [Event subprocesses](#event-subprocesses).
 

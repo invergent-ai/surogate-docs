@@ -94,6 +94,8 @@ The document is linked in your name, with your DMS sign-in.
 
 To remove a document, press **Remove** under it. Keel asks **Remove *title* from this process?** and says "The document stays in the DMS." Press **Remove** to confirm. The DMS has its own rules for its documents. When it refuses a change, Keel shows its words, such as "The DMS does not let you do this with this document."
 
+If the process takes only some document types, the DMS document you add must be one of them. Otherwise Keel links nothing and says what the document is and what the process takes, such as "This document has the type Memo, and the flow takes only these types: Contract, Invoice." A document the DMS gives no type is refused the same way.
+
 ### When the DMS refuses or does not answer
 
 The card shows the reason in place of the list:
