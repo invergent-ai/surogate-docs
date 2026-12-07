@@ -125,6 +125,8 @@ Outcomes live on the **Outcomes** tab. They're how a step finishes, and they dec
 
 When the step writes fields, each outcome also lists the fields it **Requires** beyond those that are always required, or **Nothing more.** Its **Add** menu adds one. For example, a **Decline** outcome might require a reason that **Approve** doesn't.
 
+Each outcome also has a **Counts as rejection** switch. Switch it on for an outcome that turns something down, such as **Ask for more information** or **Decline**. A case that a step ended with such an outcome shows a red **Rejected** label in the [Cases](/keel/business/cases/#what-a-row-shows) list, in [Work](/keel/business/work/#what-a-row-shows), on the case's page and beside the case's DMS documents, until that step is taken up again. Taking it up again, or a later rejecting outcome of another step, replaces or removes the label. Viewers see the switch but cannot change it.
+
 When a step in a stage has two or more outcomes, **Main path** picks the one the board follows: "The board follows this outcome to the next step."
 
 To add an outcome, type a label in **Name an outcome** and press **Add outcome**. A step always keeps at least one outcome.
