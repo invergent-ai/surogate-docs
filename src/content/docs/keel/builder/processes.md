@@ -18,6 +18,8 @@ You have three ways to make a process. Draw it on its page, in a draft. Make the
 
 ![The Processes page: four processes, each with its key, version, when it was published, its open drafts and its running instances](../../../../assets/screenshots/keel-builder-processes.png)
 
+**Export**, in the page header, saves the project's flows as a **CSV file** or an **Excel file**: every case type and process, with the cases open or instances running on each version. It is the file the [Case types](/keel/builder/case-types/#the-list) page offers too.
+
 A process that exists only in a draft is listed too, under a readable form of its key, and opens in the newest draft that holds it. When the project has no process at all, the page says **No processes yet**, and editors and owners also read "Start one with New process." If the list cannot be read, the page says why and offers **Try again**.
 
 ## New process
