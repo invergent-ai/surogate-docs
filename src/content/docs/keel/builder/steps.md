@@ -62,11 +62,11 @@ Give every person step a queue or a person. A step with neither opens with nobod
 
 A step can take its queue, its person, or both from the case when it opens, in place of a queue or a person you pick here.
 
-- **Queue from a field**: one of the case type's **Queue** fields. The step opens in the queue the case holds in that field. Picking one clears **A queue**, and picking **A queue** clears it.
-- **Person from a field**: one of the case type's **Person** fields. The step opens for that person alone, in the queue it names; the rest of the queue neither sees nor takes it. Such a step is never decided by a vote.
-- **Where it goes when it cannot be assigned**: a queue. It shows once either field is picked, and the panel says "Pick where it goes when it cannot be assigned." until you pick one. When the field is empty, holds a queue the project does not have, or a person who is not on the staff, the step opens in this queue instead, for no one, and the case goes on. A person of that queue sees why on the item, and moves it on.
+- **Queue from a field**: one of the case type's **Queue** fields, then its text fields. The step opens in the queue the case holds in that field. Picking one clears **A queue**, and picking **A queue** clears it.
+- **Person from a field**: one of the case type's **Person** fields, then its text fields. The step opens for that person alone, in the queue it names; the rest of the queue neither sees nor takes it.
+- **Where it goes when it cannot be assigned**: a queue. It shows once either field is picked, and the panel says "Pick where it goes when it cannot be assigned." until you pick one. When the field is empty, holds a queue the project does not have, holds a person who is not on the staff, or names a person who could not complete the step (they made a step its maker-checker names, or their authority limit is below the amount), the step opens in this queue instead, for no one, and the case goes on. A supervisor, or a member of that queue, moves it on.
 
-The step reads the field once, when it opens. Changing the field afterwards moves nothing.
+The step reads the field once, when it opens. Changing the field afterwards moves nothing. A step decided by a vote takes neither from a field: **Decided by a vote** is off while a field is picked, and picking a field turns it off. The same controls are on **Finished by** of an agent with a person.
 
 ### An agent with a person
 

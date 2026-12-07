@@ -52,7 +52,7 @@ Press **Save**. Viewers see the same dialog, read-only, with **Close** instead.
 
 ## People and queues
 
-A **Person** field holds one member of the project's staff, and a **Queue** field one of the project's queues. A form shows each as a list to pick from: by name, never by id. A **Person** field's **People from** limits the list to the members of one queue, such as the underwriters; with **Any member of the staff**, it lists everyone on the staff. A step can take its queue or its person from such a field: see [Taken from a field](/keel/builder/steps/#taken-from-a-field).
+A **Person** field holds one member of the project's staff, and a **Queue** field one of the project's queues. A form shows each as a list to pick from: by name, never by id. A **Person** field's **People from** limits the list to the members of one queue, such as the underwriters; with **Any member of the staff**, it lists everyone on the staff. A step can take its queue or its person from such a field: see [Taken from a field](/keel/builder/steps/#taken-from-a-field). **People from** limits what a form lists, nothing more: it does not stop a person who is on the staff from being named some other way. A title or a summary may show a **Queue** field, and never a **Person** field. A list of people has no list to pick from in a form: an agent, a rule or a system fills it.
 
 ## Remove a field
 
