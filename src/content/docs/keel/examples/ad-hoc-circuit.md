@@ -17,15 +17,15 @@ Each level has one operation, and asks the people and the groups you pick, all a
 | **Approval** | **Approve the document**, with **Approve** or **Reject**. | **Reject** does: the circuit ends at once. |
 | **Opinion** | **Give an opinion**, with **Favorable** or **Unfavorable**. | No. Every opinion is kept. |
 | **Receipt** | **Confirm receipt**, with **Received**. | No. |
-| **Information** | **Take note**: a task each person or group can finish when they have read it. | No. The circuit does not wait for it. |
+| **For information** | **Take note**: a task each person or group can finish when they have read it. | No. The circuit does not wait for it. |
 
 A group is a queue. Its task waits in the queue, and one member of the group does it for the whole group.
 
 ## Starting a circuit
 
-From the business app, press **New process** on the [Processes](/keel/business/processes/#starting-a-process) page and pick **Ad-hoc circuit**. Pick **Who defines the circuit**, the person who will choose the levels, and press **Start**. You can pick yourself.
+From the business app, press **New process** on the [Processes](/keel/business/processes/#starting-a-process) page and pick **Ad-hoc circuit**. The form asks one thing: **Who defines the circuit**, the person who will choose the levels. Pick yourself, or someone else, and press **Start**.
 
-From a document in the document system, use the document's action to start a circuit. The document is linked to the circuit from the start, and the document system opens the circuit's page in the business app.
+From a document in the document system, use the document's action to start a circuit. The document is linked to the circuit from the start, and the document system opens the circuit's page in the business app. Only the circuit's own page lists the document: a level's page names its circuit under **Started by**.
 
 ## Defining the levels
 
@@ -37,7 +37,7 @@ The person who defines the circuit finds **Your task · Define the circuit** on 
 4. Use **Move up** and **Move down** to put the levels in the order they run in, and **Remove** to take one away.
 5. Choose **Done** and press **Submit**.
 
-A level that asks no one ends at once. A circuit with no level ends as soon as it is defined.
+A level asks at most 100 people and 100 groups, and a circuit has at most 100 levels: the form refuses more when you submit it. A level that asks no one ends at once. A circuit with no level ends as soon as it is defined.
 
 ## How the circuit runs
 
@@ -45,7 +45,7 @@ The circuit's page lists each level under **Processes it called**, one after ano
 
 When someone rejects at an approval, the tasks the other people and groups of that level were still asked are withdrawn. No later level starts, and the circuit ends, with a red **Rejected** label that says which task ended with which outcome. The builder marks which outcomes count as a rejection: see [Allowed outcomes](/keel/builder/steps/#allowed-outcomes).
 
-If the document could not be linked, a task **The document could not be linked** goes to the queue named **circuit** before anyone defines the circuit. If the person who defines it is not on the staff, the task waits in that queue until someone takes it.
+The circuit does not mark the document as rejected in the document system. If the document could not be linked, a task **The document could not be linked** goes to the queue named **circuit** before anyone defines the circuit; add the document by hand from the circuit's page. A person who is not on the staff, and a group whose queue does not exist, leave their task in that queue with no one, where any member of the queue does it. The same goes for the person who defines the circuit.
 
 ## Setting it up
 
