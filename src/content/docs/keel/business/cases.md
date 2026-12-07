@@ -41,6 +41,12 @@ The page address remembers the tab, the filters and the case you are previewing,
 
 Under the list, a count such as `20 of 128` tells you how many are showing, and **Show more** loads more.
 
+### Export the list (supervisors)
+
+A supervisor sees **Export** in the header, beside **New case**. It offers **CSV file** and **Excel file**. The file holds every case the list shows with the tab and the filters on screen, not only the rows loaded so far, one row each in the order of the list. Its columns are the list's facts: the case number, title, case type, version, stage and where it stands among the stages (such as `2 of 4`), status, resolution, the step it was rejected at, each open step with who holds it (a person, an agent, a queue, a process, the client, or **Unassigned**), the goal and the deadline, the service level, whether it is paused, the summary values, the file names and when it last moved. Times are in UTC.
+
+The button reads **Exporting…** while the file is made, and the browser then saves it as `cases-` and the day, such as `cases-20261207.xlsx`. A list of more than 50,000 cases is refused with "The export holds more than 50,000 rows; narrow the filters." If Excel opens the CSV file in a single column, take the **Excel file**, or open the CSV with **Data**, **From Text/CSV**. Other members of staff do not see **Export**. Keel records each case in the file as exported by you, every time.
+
 ## The preview
 
 Press a row to preview the case beside the list (or in a sheet on a phone) without leaving the page:

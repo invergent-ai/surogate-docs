@@ -18,6 +18,8 @@ Above the table, three figures count the case types **Published**, the **Running
 | **Open drafts** | The open drafts that change this case type. Each one links to the designer in that draft. |
 | **Running cases** | How many cases are open on each version, newest first, such as `41 on v3 · 2 on v2`, or **None** when no case is open. |
 
+**Export**, in the page header, saves the project's flows as a **CSV file** or an **Excel file**, whatever your role: every published case type and process, with a row for each version that has open cases or running instances and for the current version when none has. Flows only a draft holds are not in it. Each row says the kind (case type or process), the key and the name, the version and whether it is the current one, how many cases are open or instances running on it, and, on the current version's row, when it was published and by whom, and when a case type was retired and by whom. The Processes page offers the same file. It is named `flows-` and the day, such as `flows-20261207.xlsx`.
+
 A case type that exists only in a draft is listed too, under a readable form of its key. It opens in the newest draft that holds it. If the project has no case types, the page says **No case types yet**.
 
 ## Create a case type

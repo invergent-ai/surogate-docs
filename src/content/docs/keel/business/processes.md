@@ -78,6 +78,12 @@ The address keeps the tab, the process and the search, so you can share a link t
 
 Under the list, `Showing 25 processes` counts the rows shown, and **Show more** loads the next ones.
 
+### Export the list (supervisors)
+
+A supervisor sees **Export** in the header, beside **New process**. It offers **CSV file** and **Excel file**. The file holds every instance the list shows with the tab, the process and the search on screen, not only the rows loaded so far, newest first. Its columns are the instance number, the process and its key, the version, the status (**Running**, **Completed**, **Ended**, **Failed** or **Cancelled**), the incidents, the stuck timers, when it started and when it last changed. Times are in UTC.
+
+The button reads **Exporting…** while the file is made, and the browser then saves it as `processes-` and the day, such as `processes-20261207.csv`. A list of more than 50,000 instances is refused with "The export holds more than 50,000 rows; narrow the filters." If Excel opens the CSV file in a single column, take the **Excel file**, or open the CSV with **Data**, **From Text/CSV**. Other members of staff do not see **Export**. Keel records each instance in the file as exported by you, every time.
+
 With no instance in a tab, the page says **No processes here**. When Keel can't read the list, it says **The processes could not be loaded** with the reason and **Try again**. When it can't read the processes to pick from, the filters say "The processes to start could not be loaded."
 
 ## Starting a process
