@@ -26,7 +26,7 @@ Under the header, the contract is split across four tabs:
 | **Who** | [Done by](#done-by), and for an optional action, **When it is offered** (see [Optional actions](/keel/builder/workflow/#optional-actions)). |
 | **Fields** | [Receives](#receives), [May use](#may-use) for a step an agent works, and [Must return](#must-return). |
 | **Outcomes** | [Allowed outcomes](#allowed-outcomes). |
-| **Rules** | [Checks](#checks), [Maker-checker](#maker-checker), [Authority](#authority) and [Service level](#service-level). |
+| **Rules** | [Checks](#checks), [Maker-checker](#maker-checker), [Authority](#authority), [Service level](#service-level) and [Document template](#document-template). |
 
 ## Done by
 
@@ -176,6 +176,10 @@ Once there's a deadline:
 - **Past the deadline, escalate to** picks a queue. When the deadline passes, an escalation opens there, and the step stays with whoever is working it.
 
 **Clear** removes the service level.
+
+## Document template
+
+A step can name the **Default template** its documents are made from: the name the DMS gives the template, such as `Notice of refusal`. "When a person generates a document on this step, this template is picked first. Leave it empty to pick from the DMS's library." A person who works the step and presses **Generate document** on the case page finds the template already picked, and may pick another. **Clear** takes the name away. Keel does not check the name against the DMS: a name the DMS lacks is simply not picked. See [Generate a document from a template](/keel/business/open-case/#generate-a-document-from-a-template).
 
 ## Test an agent step
 
