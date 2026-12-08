@@ -166,6 +166,12 @@ An authority check, on the **Rules** tab, stops people from approving amounts ab
 
 Until both are set, the panel says **An authority check needs its amount field and its scope.** Whoever completes the step, or votes on it, needs a limit in that scope at least as large as the amount, counting the step's own values. Someone with no limit in the scope is refused. Supervisors set limits on the business app's [Team page](/keel/business/supervisors/#authority-limits). **Clear** removes the check.
 
+## Ruling
+
+**Rules on the case**, on the **Rules** tab, marks a step whose completion rules on the case: "Whoever completes this step has ruled on the case: they cannot rule on another case of the same procedure." Only a step one person completes can be marked: an agent's, a system's or a vote's cannot.
+
+A case type names its procedure under **Procedure field** in the [Allocation](/keel/builder/case-type-settings/#allocation) section: cases with the same value there are one procedure. When a ruling step opens on a case, Keel looks among the other cases of that procedure for the people who completed a ruling step on them. If one of them may take the new step, as its person or as a member of its queue, Keel warns on the step and on the case, and writes it to the case's history. Nothing stops them: the warning is for the people who decide. Keel notes it when the step opens, only for cases it allocated.
+
 ## Service level
 
 The service level, on the **Rules** tab, sets how long the step should take: a **Goal** and a **Deadline**, each a number and **Minutes**, **Hours** or **Days**. A goal without a deadline isn't saved: "A service level needs a deadline."
