@@ -4,7 +4,7 @@ sidebar:
   label: Settings tab
 ---
 
-The designer's **Settings** tab holds everything that applies to the whole case type rather than to one step. It has ten sections.
+The designer's **Settings** tab holds everything that applies to the whole case type rather than to one step. It has eleven sections.
 
 ![The Settings tab of Mortgage pre-approval: Case type (Name, Number prefix, Calendar), Service level of the case, and Pinned rules.](../../../../assets/screenshots/keel-builder-case-type-settings.png)
 
@@ -60,6 +60,31 @@ Anyone else finds the case in no list, search or count, and gets "No such case."
 Two rows of checkboxes say what each group may do besides read the case: **The panel** and **Queues that always have access** may each **add documents**, **change fields** (complete its steps, vote, move it, send it an event or write to its agent) and **remove documents**. A person who is not allowed a thing gets "Your place on this case does not let you do this." Whoever holds a step can do the step and add documents whatever the boxes say, but removes a document only if they are allowed to. Taking a step from its queue needs the right to change fields. Keel keeps a journal of each refusal: who, which case, what and when.
 
 Take care when you rename the panel field or remove it: the cases of the old name are no one's panel, and the access limit goes with a field you remove.
+
+## Allocation
+
+**Allocation** hands each new case to one of several panels by chance, so no one chooses who gets which case. A panel is a [queue](/keel/builder/queues/); the one a case is handed to is written into a **Queue** field of the case, and the steps after that assign their work to the queue the field names.
+
+Add a Queue field to the case type for the panel, then pick it under **Panel field**. **Nobody: cases are not allocated** takes the allocation away. If the case type also limits its cases to a panel (see [Access](#access)), the two sections share this field: change it in one and it changes in the other. Add the panels under **Panels**. A panel with nobody present is never drawn.
+
+How a panel is drawn:
+
+- **By chance, evened out.** Each panel is weighted by the people present in it: a panel of five is drawn five times as often as a panel of one. A person is present unless they have an absence of a kind ticked under **Away from work** (all five are ticked at first).
+- **Over a month and a quarter.** A panel may take a case only if, with it, no panel has more cases for each present person than another by more than **Difference allowed in a month** (and **in a quarter**), both counted over the calendar month or quarter in UTC. Both start at 2. If no panel can take the case within the difference, the one that breaks it least takes it.
+- **No model decides.** Keel keeps the draw: every panel it saw, its numbers and the random seed, so any allocation can be reproduced from what was kept.
+
+Cases of one **procedure** can stay with one panel. Pick the field that holds a case's procedure under **Procedure field**, such as a file number; cases with the same value are one procedure. Then:
+
+- while a case of the procedure is open, its next case goes to the same panel;
+- after the last case closes, the next one still goes to that panel for **Days the same panel keeps a procedure** (0: only while one of its cases is open);
+- after that, it goes to a panel the procedure has not had before, drawn by chance;
+- a case started for each item of a list by a process, or a case whose **Split-off field** (a yes or no field) is yes, is drawn like any other, whatever its procedure had.
+
+A panel that was dissolved, or has nobody present, is never sent a case: the case is drawn instead.
+
+To hand a case to a panel, give the case type a step that Keel's system runs, at the start of its flow: a **System** step with a connection to Keel itself (its address starts with `https://`, with the project's service key as its credential, which you create in Keel Builder, and the idempotency header set), method `POST`, the path `/api/projects/<project>/allocations`, the body `{"case_id": {"$case": "id"}}`, and the output `panel` set to `$.body.queue`, with the panel field in the step's writes. The call is safe to repeat: a case is allocated once.
+
+**Dissolving a panel.** Under **Case type of the decision**, pick the case type of the decision to dissolve a panel, and under **Its panel field** the Queue field of that case type that names the panel. A supervisor can then dissolve a panel from the [Allocation page](/keel/business/supervisors/#allocation) once a case of that type names it and holds a document.
 
 ## Case events
 

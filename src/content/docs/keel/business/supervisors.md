@@ -147,8 +147,21 @@ The **History** tab shows what the project's people and agents did: the work the
 
 **Export** offers a **CSV file** and an **Excel file** of what the tab shows with its filters, up to 50,000 rows, named `history-` and the day. The file has one row for each entry: when it was done, who did it and whether that was a person or an agent, whether it is a step, a vote or a raised hand, the number, the case type or process, its version and title, the step, the outcome, the queue, when the work was received and begun, and the service level. Times in the file are in UTC, not in your time zone. A history of more than 50,000 rows is refused with "The export holds more than 50,000 rows; narrow the filters." and nothing is saved. Keel records each case or process in the file as exported by you.
 
+## Allocation
+
+When a case type hands its cases to panels by chance (see [Allocation](/keel/builder/case-type-settings/#allocation)), the **Allocation** page, after **Overview** in the left rail, shows how it went. It has three tabs.
+
+**Distribution** counts the cases each panel took over a period. The period starts as this month so far; change **From** and **To** to read another. A line above the table says how many cases there were, how many were drawn and how many were sent to a panel by a rule (the procedure's). For each panel the table shows its **Present members** now, its **Cases**, how many were **Drawn** and how many **Sent by a rule**, what the draws would have given it by the people present (**Expected of the draws**), the **Difference**, and the **Cases for each present member**. **Export** offers a **CSV file** and an **Excel file** of the same table.
+
+**Journal** lists each allocation, newest first: when, the case, the panel, the rule in words, whether the record **Reproduces** its answer, and **Replaced** for one a later allocation replaced. Pick a panel to see only its cases; **Load more** shows older ones. Open a row to see every panel the draw saw: its present members, its cases this month and quarter, why it was left out ("The panel was dissolved", "No one present", "The procedure had it before") and its chance, with the seed and the allowed differences.
+
+**Panels** lists the panels that were dissolved, with the decision case, who dissolved them and the cases still to move. **Dissolve a panel** asks for the panel and for the decision: paste the address or the id of the case that holds the decision and its document. A panel can be dissolved once a case of the type the case type names for it, naming that panel and holding a document, exists; one case decides one panel. Every open case of the panel then goes to another panel, drawn by chance, with the work still waiting in its queue; work a person already holds stays with them. Closed cases stay with the panel that solved them. If there are many, Keel moves them in groups: press **Continue** until none is left. Dissolving a panel cannot be undone.
+
+Who is in a queue also leaves a trail now: every time someone is put in or taken out, by a supervisor, by a staff member's removal, by a portal or by the organisation, Keel keeps who did it and when.
+
 ## What else supervisors see
 
+- The [Allocation](#allocation) page, after **Overview**, when a case type allocates cases to panels.
 - The [Overview](/keel/business/overview/), after **Team** in the left rail: figures, what needs attention, case types and where cases wait. Its **Open the agents** link opens the **Agents** tab described above.
 - **Queue settings** on each team queue on the Work page.
 - **Reassign** on open work items, except votes.
