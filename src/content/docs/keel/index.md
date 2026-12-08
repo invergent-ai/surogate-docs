@@ -45,6 +45,8 @@ If you build case types and also work cases, you need a staff account as well. T
 
 [Roles and permissions](/keel/reference/roles/) lists what each role can do.
 
+Keel's apps are built to WCAG 2.1 levels A and AA. The [accessibility statement](/keel/reference/accessibility/) says what was tested and what does not conform yet.
+
 ## How the work flows
 
 Here is the life of a case type, from first draft to finished case:
