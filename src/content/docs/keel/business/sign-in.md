@@ -30,6 +30,32 @@ The sign-in page is titled **Sign in to** followed by your project's name, with 
 
 If your project signs in with Google or GitHub, the page also shows **Continue with Google** or **Continue with GitHub**. Some projects show only those buttons.
 
+## Signing in with your organisation's account
+
+If your organisation signs people in through its own identity provider, the page shows **Sign in with your organisation**, above the other ways in. Some projects show only this button, under "Use your organisation's account."
+
+![The sign-in page of a project that signs in through the organisation's identity provider: the single button Sign in with your organisation.](../../../../assets/screenshots/keel-business-sign-in-organisation.png)
+
+1. Press **Sign in with your organisation**. The browser goes to your organisation's own sign-in page.
+2. Sign in there as you do for your other work systems.
+3. The browser comes back to Keel, which says **Signing you in** for a moment and opens the page you asked for, or your **Work** page.
+
+You do not set a password in Keel and no one invites you by email. Your place in the project, whether you are a supervisor, on the staff, and which team queues you work, comes from the groups your organisation gives your account. To change it, ask whoever looks after your organisation's accounts: the change reaches Keel the next time the app asks, and a person removed from every group of the project can no longer open it.
+
+If the sign-in does not finish, the page is titled **You were not signed in** and says why. **Back to sign in** starts again.
+
+| Message | What to do |
+|---|---|
+| **Your organisation did not let you in. Ask who looks after your account.** | Your account is not in the project's groups, or the organisation refused you. Ask for access. |
+| **Your organisation's sign-in cannot be reached. Try again shortly.** | This is usually a passing problem. Try again. |
+| **Your organisation's sign-in is not set up correctly. Ask who looks after it.** | Tell the people who run your sign-in. |
+| **The sign-in did not complete. Try again.** | Press **Back to sign in** and try again. |
+| **The sign-in ran out of time or was used already. Start it again.** | Press **Back to sign in** and start again, without going back in the browser. |
+| **This sign-in was not started here. Start it again.** | Open the sign-in page yourself and press the button there. |
+| **This browser does not let the page keep a sign-in. Allow site storage and try again.** | Allow the site to store data, or leave the private window. |
+
+The documents of your organisation's document system are not listed for this sign-in.
+
 If sign-in fails, the page tells you why:
 
 | Message | What to do |
