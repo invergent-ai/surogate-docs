@@ -22,7 +22,7 @@ Fill in:
 |---|---|
 | **Agent name** | For example `Acme Support Bot` |
 | **What does this agent do?** | One or two sentences. This shapes the persona and shows on the overview page. |
-| **URL slug** | Generated from the name, so `Acme Support Bot` becomes `acme-support-bot.cloud.surogate.ai`. You can't change it after creation. |
+| **URL slug** | Generated from the name, so `Acme Support Bot` becomes `acme-support-bot.cloud.surogate.ai`. You can rename it later under **Identity** → **Rename**, which changes the public URL. |
 | **Model** | Leave it as `Surogate` (the platform default) |
 
 Click **CREATE AGENT**. The agent takes about 30 seconds to provision, and its status changes from `deploying` to `running`.
@@ -35,7 +35,7 @@ You land on the agent's **Overview** page, which shows its public URL, stats, ch
 
 ## 2. Have your first conversation
 
-On the agent's Overview page, click **New chat** in the left navigation (between **Publish** and **Inbox**).
+On the agent's Overview page, click **New chat** under the agent in the sidebar, right after **Publish**. If multi-session is off for the agent, it reads **Chat**.
 
 Type a question and press Enter. The agent streams its answer as it writes. Any tools it uses along the way, such as a KB search or a web fetch, appear inline, so you can see exactly what it did.
 
@@ -66,7 +66,7 @@ Two small changes make a big difference. Both end on the agent's **Configure** p
 
 In the left nav under **LIBRARY**, click **Knowledge Bases** → **NEW KNOWLEDGE BASE**. Give it a name (for example `acme-product`) and pick its language. Add a few `.md` or `.pdf` sources, click **Build** and wait until the status reads `active`.
 
-Then go back to the agent's **Configure** page, open the **Knowledge Bases** tab, click **+ ATTACH KNOWLEDGE BASE** and pick your new KB.
+Then go back to the agent's **Configure** page, open the **Knowledge Bases** tab, click **Browse Library**, select your new KB and click **Attach selected**.
 
 From now on, the agent searches the KB whenever a question matches what's in it.
 

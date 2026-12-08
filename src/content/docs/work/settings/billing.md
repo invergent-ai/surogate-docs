@@ -13,9 +13,9 @@ The plan cards in the app read their limits live from the platform's plan catalo
 | Plan | Monthly | Agents | Tokens / mo | Workspace | Hub | Web browsing | Compute | Media | Support |
 |---|---|---|---|---|---|---|---|---|---|
 | **Free** | $0 | 5 | 1M starter | 1 GB | 1 GB | 30 min | None | $1 | Community |
-| **Standard** | $19 | 100 | 10M | 5 GB | 10 GB | 5 h | 3 h | $3 | Email |
-| **Pro** ⭐ | $96 | 500 | 80M | 20 GB | 50 GB | 15 h | 15 h | $10 | Priority email |
-| **Max** | $190 | 1,000 | 200M | 50 GB | 200 GB | 40 h | 40 h | $25 | Priority |
+| **Standard** | $19 | 100 | 15M | 5 GB | 10 GB | 5 h | 3 h | $3 | Email |
+| **Pro** ⭐ | $96 | 500 | 120M | 20 GB | 50 GB | 15 h | 15 h | $10 | Priority email |
+| **Max** | $190 | 1,000 | 300M | 50 GB | 200 GB | 40 h | 40 h | $25 | Priority |
 | **Enterprise** | Custom | Custom | Custom | Custom | Custom | Custom | Custom | Custom | SSO, audit logs, RBAC, SLA |
 
 Annual billing saves a little (Standard $18/mo, Pro $90/mo, Max $180/mo). **Running more agents costs nothing extra.** Every plan includes its full count of concurrent agents, and you pay for what your agents *do* (tokens, compute, browsing, media) rather than how many you create. "Media" is dollars of image and video generation per month (roughly 25 images or 2 short videos per $1).
@@ -48,11 +48,14 @@ Add-ons raise your monthly ceiling and renew until you remove them:
 | Resource | Rate |
 |---|---|
 | Extra workspace storage | **+$0.0605 / GB / month** |
+| Extra hub storage | **+$0.0605 / GB / month** |
 | Custom domain for agent endpoints | included on paid plans |
 
 ## BYO LLM
 
-With BYO LLM on, agents send their LLM calls through your own provider (OpenAI, Anthropic, OpenRouter, self-hosted vLLM, or anything OpenAI-compatible). You pay the provider, and Surogate charges only for platform usage. Set the provider for each agent in CONFIG → Model. The same goes for BYO image and video models: Surogate doesn't meter media generated through your own models.
+With **Bring your own LLM** on, agents send their LLM calls through your own provider (OpenAI, Anthropic, OpenRouter, self-hosted vLLM, or anything OpenAI-compatible). You pay the provider for tokens. Browsing and compute meters still apply. The same goes for BYO image and video models: Surogate doesn't meter media generated through your own models.
+
+The switch is on this tab. It shows only when the project has a Stripe subscription, and only the owner can change it. Turning it on sets the included monthly tokens to zero, and the Usage tab then shows **Using your own model, no usage limit from us.** Register your endpoint as a URL model and pick it on each agent's **Model** tab. See [BYO LLM](/develop/features/byo-llm/).
 
 It's off by default. The platform's built-in LLM endpoints are billed through your plan.
 

@@ -1,141 +1,122 @@
 ---
 title: Use cases
+description: "Builder recipes that take a running agent further: train an expert, add your own MCP tools, A/B test, generate data, drive it from code and roll back multi-step changes."
 ---
 
-Here are seven end-to-end recipes for builders. Each one walks you through several steps and brings together a few Develop-mode features.
+Seven recipes for builders. Each takes an agent that already runs in Work mode and goes further: training an expert from its sessions, wiring in your own tools, measuring a change before you ship it, or driving the agent from code.
 
-For simpler recipes aimed at operators, see [Work mode → Use cases](/work/use-cases).
+<!-- facts -->
+- **4** training methods in Studio: SFT, DPO, GRPO and distillation
+- **4** places a model can come from: your Hub, Hugging Face, OpenRouter or any OpenAI-compatible URL
+- **2** chat-dataset formats: conversations with tools, and text-only SFT pairs
+- **7** recipes on this page, each one start to finish
 
----
+> New to agents? Start with [Work use cases](/work/use-cases/), which builds the Northwind Bikes support agent these recipes assume.
 
-## 1. Fine-tune an expert from your traffic
+![Start a training run: supervised fine-tune, preference (DPO), reinforcement (GRPO) or knowledge distillation](../../../assets/screenshots/dev-training-methods.png)
+
+## Fine-tune an expert from your traffic
 
 **Goal**: you have a regular skill that mostly works, but the base LLM gets it wrong N% of the time. You want to replace it with a fine-tuned expert.
 
 **Prerequisites**:
-- ≥100 successful sessions matching the skill's trigger in the last 90 days
-- A way to host the fine-tuned model (vLLM endpoint, OpenAI fine-tune, Anthropic, OpenRouter: anything OpenAI-compatible)
+- ≥100 good sessions where the skill fired, from recent traffic
+- Compute for the training run and for serving the model, or a model you host yourself behind an OpenAI-compatible URL
 
-### Steps
+<!-- steps -->
 
-**1. Verify you have signal**.
+### Verify you have signal
 
-In Sessions, filter by:
-- Quality flag: 👍
-- Time range: last 90 days
-- Skill: `<your-skill>` (the SKILLS tab on each session must show your skill triggered)
+Open **Sessions**. The list groups chats by quality, and chats with a thumbs-down carry a red ▼ chip. Open a few chats from the **👍 Positive** group and check that their **Skills** tab shows your skill.
 
-You need a set of clean trajectories. Aim for ≥100 sessions, enough for a training run worth doing.
+Aim for ≥100 such sessions, enough for a training run worth doing.
 
-**2. Convert your skill to an expert (draft state)**.
+### Build a dataset from the good chats
 
-Go to **Library → Skills & Tools** (see [Skills](/develop/features/skills-and-experts/)) → your skill → EDIT, and add this to the frontmatter:
+In **Sessions**, select the chats and click **Make a dataset →**. The **New dataset** form opens with them already chosen:
 
-```yaml
-type: expert
-model: qwen2.5-coder-7b
-endpoint: ""                # leave blank until trained
-trigger: SQL queries, ...
-tools: [terminal, read_file]
-max_iterations: 10
-expert_status: draft
-```
+- **Dataset name**: lowercase and hyphens, for example `sql-expert-v1`
+- **Agents**: the agents whose chats go in
+- **Time range**: **Last 24 hours**, **Last 7 days**, **Last 30 days** or **All time**
+- **Quality**: **👍 Positive**
+- **More filters**: set **Skill / expert** to your skill
+- **Format**: **Conversations with tools** keeps tool calls and results. **Text-only SFT pairs** keeps one prompt and reply per answered question.
 
-Then PUBLISH a new version (e.g. `v0.1.0`).
+Click **Build dataset**.
 
-**3. Collect training data**.
+![The New dataset form: dataset name, agents, time range, a Quality filter set to Negative, Positive, Flagged or All, channel and skill filters, and the two formats](../../../assets/screenshots/dev-dataset-from-chats.png)
 
-```bash
-curl -X POST http://ops.surogate.ai/v1/skills/<name>/collect \
-  -H "Authorization: Bearer $TOKEN"
-```
+You can also start from **Datasets** → **+ New dataset** → **From chats**. That form has an **Only good chats** switch in place of the **Quality** filter.
 
-The platform exports successful trajectories to `tenant-{org_id}/shared/skills/{name}/training/dataset_YYYYMMDD_HHMMSS.jsonl`.
+### Train the model
 
-Check that it worked:
+Go to **Training** → **+ New run** and pick **Supervised Fine-Tune**. Set the **Base model**, then under **Dataset** pick **Local** and choose the dataset you built. Training runs on the compute you set up under **Compute**.
 
-```bash
-curl http://ops.surogate.ai/v1/skills/<name>/training-data \
-  -H "Authorization: Bearer $TOKEN"
-```
+When the run finishes, open it and use **Merge adapter into base** (or **Promote the merged model**, if the trainer already merged it). Either one writes the model to a new repository in your hub.
 
-You should see the JSONL file with row counts. If the counts are low (under 100), keep improving the agent to get more 👍 sessions before you train.
+You can also train somewhere else. Then skip this step and add the model by its URL in the next one.
 
-**4. Train externally**.
+### Deploy the model
 
-Download the JSONL:
+Go to **Models** → **Deploy model** and pick where the model comes from:
 
-```bash
-curl "http://ops.surogate.ai/v1/skills/<name>/file?path=training/dataset_XXXXX.jsonl" \
-  -H "Authorization: Bearer $TOKEN" -O
-```
+- **Local Hub**: a model in your hub. Trained runs land here.
+- **Hugging Face**: a public model, by repo and revision
+- **OpenRouter**: a model served by OpenRouter
+- **URL**: any OpenAI-compatible endpoint you host yourself
 
-Train with whichever pipeline you like:
+![Deploy model: choose Local Hub, Hugging Face, OpenRouter or URL as the source](../../../assets/screenshots/dev-models-deploy-sources.png)
 
-```bash
-# OpenAI fine-tuning
-openai api fine_tunes.create -t dataset.jsonl -m gpt-4o-mini-2024-07-18
+The model must be running before you can activate the expert.
 
-# Unsloth LoRA
-python train.py --dataset dataset.jsonl --base unsloth/Qwen2.5-Coder-7B --output ./expert
-```
+### Turn the skill into an expert
 
-Serve the resulting model behind an OpenAI-compatible endpoint:
+Go to **Library → Skills & Tools** (see [Skills](/develop/features/skills-and-experts/)), open your skill and edit it. Switch on **Is Expert**, then set:
 
-```bash
-vllm serve Qwen/Qwen2.5-Coder-7B \
-  --enable-lora --lora-modules expert=./expert --port 8000
-```
+- **Deployed Model**: the model from the previous step. The endpoint comes from the model, so you don't type it.
+- **Max Iterations**: how many tool-call rounds the expert gets (default 10)
+- **Allowed Tools**: the tools the expert may call
 
-**5. Activate**.
+Save. The skill is now an expert in the `draft` state, and Studio writes `type: expert`, `model`, `endpoint`, `max_iterations` and `expert_status` into its SKILL.md for you.
 
-```bash
-curl -X POST http://ops.surogate.ai/v1/skills/<name>/activate \
-  -H "Authorization: Bearer $TOKEN" \
-  -d '{"endpoint": "http://your-vllm-host:8000/v1"}'
-```
+### Activate
 
-The status moves from `draft` to `active`, and the base LLM now sees the expert under `# Available Experts`.
+In the skill's panel, click **Activate**. Activation fails if the model has no live serving endpoint. The status moves from `draft` to `active`, every agent bundle that embeds the skill is republished, and the base LLM now sees the expert under `# Available Experts`.
 
-**6. Verify it works**.
+### Verify it works
 
-Open a chat with an agent that has this skill attached and send a prompt that matches the trigger. Then check EVENTS:
+Open a chat with an agent that has this skill attached and send a prompt that matches the trigger. Then check the session's **Events** tab:
 
 ```
 expert.delegation       expert=<name>, task=<...>
-tool.call               terminal(...)
 expert.result           "..."
 ```
 
 If the expert's output is good, the base LLM should keep calling it. If not, you may need to retrain on a bigger or better dataset.
 
-**7. Monitor**.
+### Monitor
 
-After ~20 invocations, check:
+After ~20 invocations, review how the expert did. A 👍 or 👎 on an expert's answer records `expert.endorse` or `expert.override`. On a self-hosted runtime, the `v_expert_outcomes` view joins each delegation with its result and that feedback.
 
-```bash
-curl http://ops.surogate.ai/v1/skills/<name> -H "Authorization: Bearer $TOKEN"
-```
+Nothing retires an expert for you. When the results no longer justify it, click **Retire** in the skill's panel, and the agent goes back to the base model for that task.
 
-Look at `expert_stats.total_successes / total_uses`. Nothing retires an expert for you. When the success rate no longer justifies the expert, retire it with `POST /v1/skills/{id}/retire`, and the agent goes back to the base model for that task.
+### Retrain
 
-**8. Retrain**.
+Every so often, build a fresh dataset from recent 👍 chats, train, deploy and activate again to keep the expert up to date.
 
-Every so often, run a fresh `collect` → train → activate cycle to keep the expert up to date with recent traffic.
+<!-- /steps -->
 
----
-
-## 2. Build a custom skill with conditional tool activation
+## Build a custom skill with conditional tool activation
 
 **Goal**: a skill that only activates when certain tools are available. This suits workflows that depend on a particular tool.
 
-### Steps
+<!-- steps -->
 
-**1. Identify the dependency**.
+### Identify the dependency
 
 Say you want a `kubectl-diagnose` skill that runs `kubectl describe ...` and analyses the output. It needs the `terminal` tool (or an MCP server that exposes `kubectl`).
 
-**2. Write the skill**.
+### Write the skill
 
 ```markdown
 ---
@@ -161,91 +142,79 @@ Format your response as:
 **Fix**: specific action to take
 ```
 
-**3. Publish**.
+### Publish
 
-POST the content to `/v1/skills`, then publish a tag.
+Save the file as `SKILL.md`. Go to **Library → Skills & Tools** → **Add a skill** → **Import**, pick the file and click **Import**. The import reads `requires_tools` from the frontmatter.
 
-**4. Attach to agents that have `terminal`**.
+Then open the skill, click **Publish** and give it a tag such as `v1.0.0`.
+
+### Attach to agents that have `terminal`
 
 Agents with `terminal` in their allowlist load the skill. For agents where `terminal` is denied (customer-support agents, say), `requires_tools` filters the skill out, so it can't fire where its tool isn't available.
 
-**5. Test**.
+### Test
 
 Open a chat with an agent that has `terminal` and ask: *"My nginx pod is failing, can you check?"*
 
-In the SKILLS tab, `kubectl-diagnose` should load and be invoked. EVENTS should show `tool.call: terminal` with `kubectl describe ...`.
+In the session's **Skills** tab, `kubectl-diagnose` should load and be invoked. The **Events** tab should show `tool.call: terminal` with `kubectl describe ...`.
 
 If the same prompt sent to an agent without `terminal` doesn't trigger the skill (or triggers it but errors), conditional activation is working.
 
----
+<!-- /steps -->
 
-## 3. Build an MCP server with OAuth
+## Build an MCP server with OAuth
 
-**Goal**: connect to an internal API that uses OAuth 2.1, so the agent can call your API safely without ever seeing the credentials.
+**Goal**: connect to an internal API that uses OAuth 2.1, so the agent can call your API without ever seeing the credentials.
 
-### Steps
+<!-- steps -->
 
-**1. Set up your MCP server**.
+### Set up your MCP server
 
 Use the [MCP SDK](https://modelcontextprotocol.io/sdk) to build a server that:
 - Exposes tools matching your API (`create_ticket`, `list_users`, etc.)
+- Speaks MCP over HTTP
 - Accepts an OAuth bearer token in the `Authorization` header
-- Optionally implements `MCP-Resource-Discovery` for the platform's `list_resources`
 
 Deploy the MCP server somewhere the platform can reach it (your own K8s cluster, behind a domain like `mcp.acme.com`).
 
-**2. Register the OAuth client in your IDP**.
+### Prepare your authorization server
 
-So that Surogate's MCP proxy can authenticate, register a client in your OAuth provider:
-- **Client ID** and **Client Secret**
-- **Redirect URI**: the platform sets up a localhost redirect for PKCE automatically. You may need to allowlist `http://localhost:*/callback`
-- **Scopes**: the smallest set your tools need
+The runtime signs in with the MCP SDK's OAuth client. It discovers your authorization server, registers itself as a client, and runs the authorization-code flow with PKCE. The Studio form has no client ID or secret fields, so your authorization server must allow **dynamic client registration**.
 
-**3. Add the MCP server in Surogate**.
+The redirect goes to `http://localhost:<port>/callback`, on a free port picked at sign-in. Allow that redirect, and grant the smallest set of scopes your tools need.
 
-Go to **Library → Skills & Tools** (see [Skills](/develop/features/skills-and-experts/)) → MCP SERVERS tab → ADD SERVER:
+### Add the MCP server in Surogate
 
-```yaml
-name: acme-internal-api
-transport: http
-url: https://mcp.acme.com
-auth: oauth
-oauth:
-  client_id: <your-client-id>
-  client_secret: <your-client-secret>
-  scope: read write
-```
+Go to **Library → Skills & Tools** (see [Skills](/develop/features/skills-and-experts/)) → **MCP Servers** → **Add server**, and fill in the form:
 
-**4. Store the client secret in the Vault**.
+- **Name**: `acme-internal-api`
+- **Description**: what the server provides
+- **Transport**: **HTTP**
+- **URL**: `https://mcp.acme.com/mcp`
+- **Auth Method**: **OAuth**
+- **Timeout (seconds)**: leave the default, `120`
 
-Go to VAULT → ADD CREDENTIAL:
+Click **Add Server**.
 
-```
-Name: acme_internal_secret
-Value: <your-client-secret>
-```
+With OAuth, no client secret goes in the Vault. The Vault holds keys for **API Key** auth.
 
-In the MCP server config, change `client_secret: <your-client-secret>` to:
+### Enable the server and sign in
 
-```yaml
-client_secret_ref: acme_internal_secret
-```
+Click **Enable**. The platform connects, scans the tool definitions, and registers the tools that pass.
 
-**5. Enable the server**.
+The first connection runs the OAuth sign-in:
 
-Click ENABLE. The platform connects, runs the security scan on the tool definitions, and registers the tools that pass. The first time, the OAuth flow opens a browser so you can authorize:
-
-- A localhost server starts
-- Browser opens to `https://your-idp.com/authorize?...&code_challenge=...`
+- The runtime starts a callback server on a localhost port
+- A browser opens on your authorization server's authorize URL. Where there is no display, the runtime prints the URL to open by hand.
 - You approve in the browser
-- The token comes back to localhost
-- The platform caches the token in `/var/lib/surogates/tokens/`
+- The authorization code comes back to the localhost callback. The runtime waits up to 300 seconds for it.
+- The runtime stores the tokens in `~/.surogates/mcp-tokens/` (or `$SUROGATES_HOME/mcp-tokens/`)
 
 After that, tokens refresh automatically.
 
-**6. Attach to an agent**.
+### Attach to an agent
 
-Go to KNOWLEDGE & TOOLS → MCP Servers → + Attach server → `acme-internal-api`.
+Go to **Agents** → your agent → **Knowledge & Tools** → **MCP Servers** → **+ Attach server...** → `acme-internal-api`.
 
 The agent can now see your MCP server's tools. Try it:
 
@@ -255,146 +224,150 @@ Agent: I'll create the ticket. [calls create_ticket(...)]
 Agent: Ticket ABC-123 created.
 ```
 
-**7. Audit credential access**.
+### Audit credential access
 
-Query the tenant audit log:
+OAuth tokens never pass through the Vault, so they leave no audit rows. If a server uses **API Key** auth, each time the MCP proxy reads the key from the Vault it writes a `credential.access` row. On a self-hosted runtime, query the tenant audit log:
 
 ```sql
 SELECT * FROM audit_log
 WHERE org_id = $1 AND type = 'credential.access'
-  AND data->>'name' = 'acme_internal_secret'
+  AND data->>'credential' = 'acme-internal-api'
 ORDER BY created_at DESC;
 ```
 
-This shows when the secret was resolved and by which MCP proxy instance.
+Each row's `data` holds `consumer` (for example `mcp_server:acme-internal-api`), `scope` (`user`, `service_account`, `org` or `missing`) and `found`.
 
----
+<!-- /steps -->
 
-## 4. A/B evaluation of two agent versions
+## A/B evaluation of two agent versions
 
 **Goal**: compare a new version of your agent with the current production version on a custom benchmark.
 
-### Steps
+<!-- steps -->
 
-**1. Build a Custom Benchmark from your 👎 corpus**.
+### Build a dataset from your 👎 corpus
 
-Datasets → NEW DATASET → From Conversations:
-- Filter: agent=`acme-support-bot`, thumb_down=true, last 30 days
-- Format: SFT or Conversation
-- Name: `acme-support-failures-2026q1`
+In **Sessions**, chats with a thumbs-down carry a red ▼ chip and sit in the **👎 Negative** group. Select the ones from `acme-support-bot` and click **Make a dataset →**. In the **New dataset** form:
+- **Agents**: `acme-support-bot`
+- **Time range**: **Last 30 days**
+- **Quality**: **👎 Negative**
+- **Format**: **Text-only SFT pairs**, which gives one prompt and one reply per row
+- **Dataset name**: `acme-support-failures-2026q1`
 
-**2. Wrap as an evaluation benchmark**.
+Click **Build dataset**.
 
-Evaluations → NEW EVALUATION → Custom Benchmark:
-- Name: `acme-support-regression-suite`
-- Dataset: `acme-support-failures-2026q1`, split `train`
-- Columns: the prompt column and the expected-answer column
-- Scoring: **LLM judge**, with criteria like *"Did the answer accurately address the user's question?"*
+The replies in this dataset are the ones users rejected. Before you use them as the expected answers, replace them with correct ones.
 
-You don't set the judge model here. It's set once per run, in step 4.
+### Wrap as an evaluation benchmark
 
-**3. Deploy the candidate agent**.
+Go to **Evaluations** → **Browse benchmarks** → **+ Custom benchmark**:
+- **Name**: `acme-support-regression-suite`
+- **Dataset**: `acme-support-failures-2026q1`
+- **Columns**: the **Prompt column** and the **Answer column**
+- **Scoring**: **LLM judge**
+- **Judge criteria**: for example *"Did the answer accurately address the user's question?"*
 
-You can either:
-- Clone `acme-support-bot` as `acme-support-bot-v2` and apply your changes
-- Use a feature branch in the Hub
+Click **Create benchmark**. You don't set the judge model here. It's set once per run, in the run step.
 
-**4. Run both agents in one evaluation**.
+### Deploy the candidate agent
 
-Evaluations → `acme-support-regression-suite` → RUN EVALUATION:
-- Target: `acme-support-bot` (production)
-- Compare model: `acme-support-bot-v2` (the candidate)
-- Judge LLM: Claude Sonnet, with your OpenRouter key
+Create a second agent, `acme-support-bot-v2`, with the same setup as `acme-support-bot` plus your changes.
 
-One run scores both targets on the same benchmark, so you don't have to line up two reports by hand. The key is stored on the server and isn't shown again.
+### Run the evaluation on each agent
 
-**5. Compare**.
+Open **Evaluations** → **+ New evaluation**, add `acme-support-regression-suite`, and set the target:
+- **Target**: **Agent** → `acme-support-bot` (production)
+- **LLM Judge**: **External**, with the judge's model id, base URL and API key, for example Claude Sonnet through OpenRouter
+- **Subset (optional)**: a sample count for a quick run, or leave it at the full set
 
-Once the results are in, look at:
-- **Aggregate score**: does v2 beat v1?
-- **Per-subset breakdown**: the report gives each subset's pass rate for both targets and the difference between them, so regressions stand out.
-- **Per-sample detail**: the model output, judge score and judge reasoning for each sample.
+Click **Start evaluation →**. Then run the same evaluation again with `acme-support-bot-v2` as the target.
 
-**6. Decide**.
+**Compare model (optional)** takes a deployed model, not an agent. It fits when you compare two models. For two agents, run the benchmark once per agent.
+
+### Compare
+
+Once both runs are in, open each one and look at:
+- **Overall score**: does v2 beat v1?
+- **Per-sample detail**: the **Samples** tab shows the model output, judge score and judge reasoning for each sample. Look for prompts v1 passed and v2 failed.
+
+### Decide
 
 If v2 is better overall and has no critical regressions, promote it.
 
 If v2 gets worse on important cases, keep iterating. Look at what v1 did right that v2 lost, and add a skill or adjust SOUL.md to match.
 
----
+<!-- /steps -->
 
-## 5. Synthetic data pipeline (teacher / judge / worker)
+## Synthetic data pipeline (teacher / judge / worker)
 
 **Goal**: you don't have enough labeled traffic for fine-tuning, so you generate labeled training data with LLMs.
 
-### Steps
+<!-- steps -->
 
-**1. Define the task and unlabeled inputs**.
+### Define the task
 
-Say you want to train a sentiment classifier. You have 10,000 customer support tickets (the raw text) and need labeled sentiment.
+Say you want a support model that answers billing, refund and shipping questions. You don't have enough real chats, so you have a strong model write examples for you.
 
-**2. Build the synthetic dataset**.
+### Build the synthetic dataset
 
-Datasets → NEW DATASET → Synthetic Generation:
+Go to **Datasets** → **+ New dataset** → **Generate synthetic**:
 
-- **Inputs source**: paste a CSV / JSONL of unlabeled examples, or reference an existing dataset
-- **Teacher**: a strong LLM (Claude Opus 4.7) that generates a candidate label per input
-- **Judge**: a second LLM (Claude Sonnet 4.6) that scores the teacher's output 1-10
-- **Worker**: a smaller model that produces the final formatted output
-- **Threshold**: discard samples where judge score < 7
+- **Name**: for example `support-synthetic-v1`
+- **What should the data teach?**: the brief the teacher writes from, for example *"Generate realistic customer questions about billing, refunds and shipping, paired with correct answers grounded in the product docs."*
+- **Teacher model**: a strong deployed model that writes the samples
+- **Judge model**: a second deployed model that scores each sample
+- **Topics to cover (optional)**: comma-separated topics such as `billing, refunds, shipping`. Each row is generated for a sampled topic, so outputs vary.
+- **Samples to generate**: default `5000`
+- **Quality threshold**: a value from 0 to 1, default `0.8`. The judge scores on a 1 to 10 scale, the threshold maps onto it, and samples below it are dropped.
+- **Format**: **SFT pairs** (columns `instruction` and `response`, for SFT) or **Preference pairs** (columns `prompt`, `chosen` and `rejected`, for DPO)
 
-Click GENERATE.
+Click **Quick build**, or **Save draft** to edit the pipeline first.
 
-**3. Monitor the pipeline**.
+The form's subtitle also names a worker, but the starter pipeline it builds has two models: the teacher and the judge.
 
-The PIPELINE tab shows the DAG. As the pipeline runs:
-- The teacher generates candidates
-- The judge scores them
-- The worker formats the candidates that survive
+### Monitor the pipeline
+
+Open the dataset's **Pipeline** tab. It shows the steps the build runs:
+- The teacher writes each sample
+- The judge scores it
+- The quality filter drops samples under the threshold
 - The final dataset is written to the Hub
 
-**4. Inspect quality**.
+### Inspect quality
 
-Open SAMPLES, click some random rows, and check that the labels make sense. If the teacher is unreliable, switch to a stronger model and run it again.
+Open the **Samples** tab, click some random rows, and check that the answers make sense. If the teacher is unreliable, switch to a stronger model and run it again.
 
-**5. Train**.
+### Train
 
-Start a NEW RUN with the synthetic dataset as input, using the SFT method and any base model you like.
+Go to **Training** → **+ New run**. Pick **Supervised Fine-Tune** for SFT pairs or **Preference (DPO)** for preference pairs, choose the synthetic dataset under **Dataset** → **Local**, and pick any base model you like.
 
-**6. Combine with real traffic**.
+### Combine with real traffic
 
-If you also have a few hundred real labeled examples, combine them with the synthetic data in the same training run. Real data is worth the most, and synthetic data fills the gaps.
+If you also have a few hundred real labeled examples, train on them together with the synthetic data. A run takes one dataset, so put both sets in one file and add it with **Datasets** → **+ New dataset** → **Upload files**. Real data is worth the most, and synthetic data fills the gaps.
 
----
+<!-- /steps -->
 
-## 6. Integrate via the API channel for batch jobs
+## Integrate via the API channel for batch jobs
 
 **Goal**: your nightly pipeline needs an agent to process 1,000 customer cases with no human involved.
 
-### Steps
+<!-- steps -->
 
-**1. Get a service-account token from an admin**.
+### Create an API key for the agent
 
-```bash
-# Admin issues a token
-curl -X POST http://ops.surogate.ai/v1/admin/service-accounts \
-  -H "Authorization: Bearer <admin-jwt>" \
-  -d '{"org_id": "...", "name": "nightly-classifier-pipeline"}'
+Open the agent's **Channels** tab → **Web** → **API access**. Name the key under **Keys** (for example `nightly-classifier-pipeline`) and click **Create key**.
 
-# Response: token is returned ONCE
-# {"id": "...", "token": "surg_sk_..."}
-```
+The key starts with `surg_sk_`. It is shown once, under **Copy your key now**. Only a hash is stored, so if you lose it, revoke the key and make a new one. The key belongs to this agent, so requests made with it need no agent selector.
 
-The token starts with `surg_sk_`. Store it somewhere safe.
+The same card lists the **Base URL**: the agent's endpoint plus `/v1/api`. It appears once the agent is deployed and running.
 
-**2. Make sure the agent has the right setup**.
+### Make sure the agent has the right setup
 
 The agent, `classifier-bot`, needs to:
-- Be `running`
+- Be running
 - Have the right skills attached
-- Have `create_artifact` among its allowed tools (so the response is structured)
 
-**3. Write your pipeline**.
+### Write your pipeline
 
 ```python
 import json
@@ -402,7 +375,7 @@ import requests
 from time import sleep
 
 SA_TOKEN = "surg_sk_..."  # from secret store
-BASE = "http://ops.surogate.ai/v1/api"
+BASE = "https://<agent-endpoint>/v1/api"  # the Base URL from API access
 H = {"Authorization": f"Bearer {SA_TOKEN}"}
 
 def classify_case(case):
@@ -439,7 +412,6 @@ def classify_case(case):
                 answer = json.loads(line.split(":", 1)[1])["message"].get("content") or answer
     return answer
 
-
 # Process the batch
 with open("cases.jsonl") as f:
     for line in f:
@@ -450,7 +422,7 @@ with open("cases.jsonl") as f:
 
 The rules for reading events (SSE only under `/v1/api/`, no `assistant.final` type, stream caps) are spelled out in [Sessions → API channel sessions are different](/develop/features/sessions/#api-channel-sessions-are-different).
 
-**4. Idempotency**.
+### Idempotency
 
 `idempotency_key` is a **body field**, not a header. An `Idempotency-Key` header is ignored, and you'd get a duplicate session.
 
@@ -458,7 +430,7 @@ Keys are scoped per org and never expire. The first call returns `deduplicated: 
 
 Use `metadata` to pass your own data through. It lands on `sessions.config['pipeline_metadata']`, which you can use to join results back to your records.
 
-**5. Submit in batches**.
+### Submit in batches
 
 One request can carry up to **100** prompts:
 
@@ -483,7 +455,7 @@ for row, result in zip(rows, resp.json()["results"]):
 
 Each entry is accepted or rejected on its own, so one bad prompt doesn't fail the rest. A rejected entry comes back with `error` set and `session_id: null`. The response keeps the input order, so you can zip it straight onto your source rows. The call only returns a 500 when *every* entry failed.
 
-**6. Concurrency**.
+### Concurrency
 
 The platform handles parallel API requests, so you can run several at once:
 
@@ -498,7 +470,7 @@ with ThreadPoolExecutor(max_workers=10) as ex:
 
 Mind the rate limit. The default is 300 requests/min, counted per org **and** agent in a fixed 60s window, and you can change it per tenant with the governance setting `rate_limit_rpm`. Go over it and the platform returns `429`.
 
-**7. Monitor**.
+### Monitor
 
 API-channel sessions appear in the Sessions list with `channel=api`, and you can filter and audit them like any other session.
 
@@ -512,7 +484,7 @@ WHERE org_id = $1
 GROUP BY status;
 ```
 
-**8. Record judge grades back onto the session**.
+### Record judge grades back onto the session
 
 If the pipeline scores its own outputs, write the grade back so training-data selection can take it into account:
 
@@ -533,56 +505,56 @@ requests.post(
 
 Feedback posted with a service-account token is stored with `source: "judge"`, while a user JWT posting to the `/v1/…` route gets `source: "user"`. That keeps judge grades apart from human 👍/👎 when you build a training set. Repeat calls from the same principal do nothing and return the existing rating unchanged.
 
----
+<!-- /steps -->
 
-## 7. Saga rollback flow (multi-step external mutation)
+## Saga rollback for multi-step tool calls
 
-**Goal**: an agent that creates resources in several external systems. If any step fails, the earlier steps roll back automatically.
+**Goal**: an agent that makes several changes in a row. If any step fails, the earlier steps roll back automatically.
 
-### Steps
+<!-- steps -->
 
-**1. Identify the operation**.
+### Identify the operation
 
-For example: "create a customer in Salesforce, then a project in Jira, then send a welcome email." If the email step fails, you don't want a half-set-up customer.
+For example: "generate the config files, run the migration script, then rebuild the index," all inside the agent's sandbox. If the last step fails, you don't want a half-changed workspace.
 
-**2. Configure MCP servers with declared undo tools**.
+### Know what saga can undo
 
-Each MCP server that changes external state must expose an undo tool:
+Before each tool call that changes state, the runtime takes a checkpoint of the agent's sandbox. To undo a step, saga restores that checkpoint.
 
-- `create_salesforce_customer` ↔ `delete_salesforce_customer`
-- `create_jira_project` ↔ `delete_jira_project`
-- `send_email` (no undo, since you can't unsend; mark it as escalation-only)
+The saga engine also has a slot for an MCP undo tool per step, such as `delete_jira_project` for `create_jira_project`. The runtime doesn't fill that slot for tool calls today, so a rollback restores the sandbox only. It doesn't call your MCP servers, and records created in Salesforce, Jira or an email system stay where they are. Clean those up by hand or with your own flow.
 
-The MCP server's tool definition says which undo tool goes with which forward tool.
+### Enable Saga on the agent
 
-**3. Enable Saga on the agent**. (The Saga card only appears where the deployment sets `saga_ui_enabled`. It's off on the hosted platform and can be turned on for on-prem installs.)
+(The Saga card only appears where the deployment sets `saga_ui_enabled`. It's off on the hosted platform and can be turned on for on-prem installs.)
 
-Go to CONFIG → Saga and toggle it ON. Settings:
-- `default_step_timeout: 300`
-- `default_max_retries: 2`
+Go to the agent's **Config** tab → **Saga** and switch on **Multi-step Tool Chain Tracking**. The fields and their defaults:
+- **Step Timeout (s)**: `300`
+- **Max Retries**: `2`
+- **Retry Delay (s)**: `1.0`
 
-**4. Have the agent execute the flow**.
+### Have the agent execute the flow
 
-The agent calls each MCP tool in order, and the platform tracks each call as a saga step.
+The agent calls each tool in order, and the platform tracks each call as a saga step.
 
-**5. Failure case**.
+### Failure case
 
-If `send_email` fails:
+If the third step fails:
 1. The saga detects the failed step
-2. The platform calls `delete_jira_project` to undo the previous step
-3. The platform calls `delete_salesforce_customer` to undo the first step
-4. Everything is back to how it was before the flow
+2. The platform undoes the second step by restoring its checkpoint
+3. The platform undoes the first step the same way
+4. The sandbox is back to how it was before the flow
 5. The session emits **one** `saga.compensate` event per saga (not one per undo), carrying `steps_rolled_back` and the rollback `reason`
-6. The session METADATA's `saga.compensated` flag is set
+6. A `saga.complete` event follows, with the saga's final `status`
 
-**6. Escalation case**.
+### Escalation case
 
-If `send_email` fails AND `delete_jira_project` ALSO fails (e.g. the Jira API is down):
+If the third step fails AND an undo ALSO fails (for example, the sandbox can't be provisioned for the rollback):
 1. The saga transitions to `escalated`
-2. The `saga.compensate` event carries a non-empty `failed_steps` list naming the undo calls that themselves failed
-3. An operator sorts it out by hand. Escalation emits no event of its own and raises no inbox item (`inbox.governance_gate` belongs to the approval gate, not to saga)
+2. The `saga.compensate` event carries a non-empty `failed_steps` list naming the steps that could not be undone
+3. The `saga.complete` event carries `status: escalated`
+4. An operator sorts it out by hand. Escalation raises no inbox item (`inbox.governance_gate` belongs to the approval gate, not to saga)
 
-**7. Observability**.
+### Observability
 
 To see saga state, query:
 
@@ -604,19 +576,16 @@ ORDER BY s.created_at DESC
 LIMIT 100;
 ```
 
-**8. Read-only tools are excluded**.
+### Read-only tools are excluded
 
 Saga doesn't track `read_file`, `search_files`, `web_search` or `skills_list`, because they don't change state. Calls are only forced to run one at a time when tools that change state are involved.
 
----
+<!-- /steps -->
 
-## Where to go from here
+## Where to go next
 
-You've now seen the main builder workflows. To go deeper:
-
-- [Runtime architecture](/develop/reference/runtime-architecture/): the surogates runtime under the hood
-- [Tool catalog](/develop/reference/tool-catalog/): every built-in tool with parameters
-- [Event types](/develop/reference/event-types/): the full event log enum
-- [Glossary](/develop/reference/glossary/): every term in one place
-
-Or go back to [the builder loop overview](/develop/loop/overview/) for the iteration cycle.
+<!-- cards -->
+- [Runtime architecture](/develop/reference/runtime-architecture/): the runtime under the hood.
+- [Tool catalog](/develop/reference/tool-catalog/): the built-in tools and their parameters.
+- [Event types](/develop/reference/event-types/): every event a session can record.
+- [The builder loop](/develop/loop/overview/): build, observe, train and redeploy, as one cycle.

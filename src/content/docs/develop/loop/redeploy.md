@@ -40,9 +40,11 @@ Skills work like this: when you PUBLISH, you tag a version. The agent uses the t
 
 If a new skill version makes things worse:
 
-1. Open the agent → KNOWLEDGE & TOOLS → click the attached skill.
-2. Click **Change version** → pick the previous tag.
-3. Save. New sessions use the older version.
+1. Open the agent → **Knowledge & Tools** and click **Detach** on the skill's row.
+2. Click **+ Attach Skills** and pick the skill again.
+3. In its version dropdown, pick the previous tag, then click **Add 1 skill**. New sessions use the older version.
+
+In Work mode, the agent's **Browse Library** attaches the `main` branch only, so roll back a version from Develop.
 
 KBs and MCP servers work the same way. Pick a previous tag if one exists.
 

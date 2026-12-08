@@ -1,6 +1,6 @@
 ---
 title: "OpenAI-compatible API"
-lastUpdated: 2026-12-03
+lastUpdated: 2026-12-08
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/docs/inference/api.md"
 ---
 Point any OpenAI-compatible client at `surogate serve` by setting its base URL. The server
@@ -85,7 +85,7 @@ extensions, so test their adapter before advertising those capabilities through 
 | `GET` | `/health` | Process health; also answers while a model sleeps. `503` once an inference engine has stopped (see below) |
 | `GET` | `/kv_stats` | Cache memory use and active or waiting requests per model |
 | `GET` | `/metrics` | Prometheus counters and gauges for throughput, requests, KV, weights, and sleep state |
-| `POST` | `/v1/embeddings` | Embeddings — served by `surogate serve --embed`, a separate process |
+| `POST` | `/v1/embeddings` | Embeddings, served by `surogate serve --embed`, a separate process |
 
 On a server with several models, add `?model=NAME` to sleep, wake, sleep-state, and adapter
 management requests to select the model.
@@ -98,7 +98,17 @@ usual. An engine that fails in a way it cannot recover from makes `/health`
 answer `503` with `"status": "unavailable"`. About two seconds later the process exits with
 status 1, so a supervisor such as systemd can restart it and health checks stop routing to it.
 
-## Chat Completions
+When the server shuts down (`SIGINT` or `SIGTERM`), requests that are still generating are
+cancelled. The partial output is never returned as a finished reply. A non-streaming request
+gets `503` with error code `service_unavailable` (an `api_error` on Messages), which clients may
+retry. A stream that has already started ends with an error event instead of its normal ending:
+Chat Completions and Completions streams send no final chunk and no `[DONE]`, Messages streams
+send no `message_delta` or `message_stop`, and Responses streams end with `response.failed`.
+The request log still records the request as `request_done` with `finish_reason: "cancelled"`.
+A generation that the server cancels for any other reason is answered the same way, with `500`
+and error code `generation_cancelled` (an `api_error` on Messages).
+
+## Chat completions
 
 ### Supported request fields
 
@@ -215,6 +225,14 @@ The number equals `prefix_cache_hit_tokens` in the request's `request_done` log 
 `usage.input_tokens_details.cached_tokens`, and Anthropic Messages as
 `usage.cache_read_input_tokens`.
 
+Chat replies from Inkling-2 and Qwen4-35B-A3B also report `completion_tokens_details.reasoning_tokens`, in
+the response and in the streamed usage chunk, as vLLM does: the thought's own tokens, without the markers
+that open or close it. For Qwen4-35B-A3B this needs a reasoning parser (the default) and a prompt the server
+renders; token-id prompts (`/v1/chat/completions/tokens`) and the template path (a `--chat-template` override
+or `SUROGATE_SERVE_QWEN4_NATIVE_CHAT=0`) do not report it. For Qwen4-35B-A3B the Responses API's
+`usage.output_tokens_details.reasoning_tokens` is the same count. Other models report it only for a request
+with a `thinking_token_budget` (see below).
+
 ### Reasoning models
 
 With a matching reasoning parser, non-streaming responses put reasoning in
@@ -238,13 +256,13 @@ turns itself, per API key and model.
 A server started with `--thinking-loop-guard` or `--thinking-answer-reserve N` ([CLI](/engine/inference/cli/#thinking-guard))
 closes a thought that loops, or that would leave no room for the answer, instead of returning an empty answer.
 - The reasoning then ends with the sentence "Considering the limited time by the user, I have to give the
-  solution based on the thinking directly now."
+  solution based on the thinking directly now.", or with the server's `--thinking-guard-transition`.
 - The answer follows in the same response, and `usage` and `finish_reason` describe the whole reply.
 - Nothing changes for a request whose thought ends by itself.
 
 Set `thinking_token_budget` to a nonnegative integer to cap the thought spans in one completion. The closing control token counts toward the cap. A later span draws on the same budget. When one reasoning token remains, the sampler allows the tokenizer's closing control and then continues sampling the answer. Zero requests a closed thinking prompt. `max_completion_tokens`, stop conditions, and context capacity still bound the whole reply. Allow enough output tokens for a visible answer.
 
-The extension uses the parsed tokenizer controls, including during speculative verification. It requires a supported thought-span tokenizer, an enabled reasoning parser, and a chat rendered by the server. Parallel field decoding and token-ID inputs use other execution paths. Normal responses and streamed usage report the final accepted count in `completion_tokens_details.reasoning_tokens`. A per-request cap takes precedence over the server's loop-guard continuation for that request.
+The extension uses the parsed tokenizer controls, including during speculative verification. It requires a supported thought-span tokenizer, an enabled reasoning parser, and a chat rendered by the server. Parallel field decoding and token-ID inputs use other execution paths. Normal responses and streamed usage report the final accepted count in `completion_tokens_details.reasoning_tokens` (Qwen4-35B-A3B reports the thought's own tokens there, as without a cap). A per-request cap takes precedence over the server's loop-guard continuation for that request.
 
 With a JSON schema or a tool grammar, the grammar governs the answer: only the thought the prompt opened counts as a thought, and the opener is barred after it. If the grammar cannot accept the closing control when the cap is reached, the grammar takes precedence and the thought continues until it can close, so such a request can exceed the cap; it never fails other requests. Models that open their own thought (Inkling-2) refuse the field with HTTP 400. A capped request is sampled under a token mask in every round, as a JSON schema is; on an engine that chains decode bursts, a batch that holds one runs one token per round.
 
@@ -404,7 +422,7 @@ Multi-token choices, including choices that share prefixes, are supported.
 Fields are evaluated independently. Use ordinary structured output when one field should depend
 on another. This mode accepts a flat object with 1–64 required properties, each a boolean or an
 enum of up to 256 distinct scalar values. Set `additionalProperties: false`. Nested objects,
-arrays, optional fields, references, and other schema constraints return HTTP `400`. Very long
+arrays, optional fields, references, and other schema constraints return HTTP `400`. Long
 choices or large combined schemas can exceed the request limit; shorten them or split the request.
 
 Classification always chooses the highest-probability value. `temperature` follows the normal
@@ -448,9 +466,12 @@ in `prompt` are refused. Requests for `echo`, `suffix`, or `best_of > 1` are uns
 this endpoint.
 
 `POST /tokenize` accepts either `messages` or a raw `prompt` and returns `count`,
-`max_model_len`, and `tokens`. Set `with_token_strings: true` to include `token_strs`, or
-`add_generation_prompt: false` to render a chat fragment without the assistant-generation
-prefix. The ids use the loaded model's tokenizer and template.
+`max_model_len`, and `tokens`. Set `with_token_strings: true` to include `token_strs` and
+`token_bytes`, or `add_generation_prompt: false` to render a chat fragment without the
+assistant-generation prefix. The ids use the loaded model's tokenizer and template. A token is a
+sequence of bytes and can end inside a multi-byte UTF-8 character. In `token_strs` such bytes
+are replaced with U+FFFD. `token_bytes` lists each token's exact bytes as integers, like the
+`bytes` field of a logprobs entry.
 
 `/v1/chat/completions/tokens` uses the same schema as `/v1/chat/completions`: include
 `messages` and a nonempty `tokens` array. The explicit ids become the model's prompt, which
@@ -666,7 +687,7 @@ curl http://127.0.0.1:8080/v1/responses \
   -d '{"model":"qwen3.6-27b","input":"Suggest three easy vegetarian dinners.","store":false}'
 ```
 
-## Anthropic Messages
+## Anthropic messages
 
 `POST /v1/messages` and `POST /v1/messages/count_tokens` support Anthropic-style requests,
 including streaming and a top-level `system` prompt. Point your Anthropic client at

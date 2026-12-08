@@ -1,6 +1,6 @@
 ---
 title: "Installation"
-lastUpdated: 2026-12-03
+lastUpdated: 2026-12-08
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/docs/getting-started/installation.md"
 ---
 This page gets Surogate onto your machine. Most people should use the install script (Option A); build from source only if you are working on Surogate itself.
@@ -9,7 +9,7 @@ This page gets Surogate onto your machine. Most people should use the install sc
 
 - Linux x86_64
 - Linux aarch64 on a DGX Spark (GB10)
-- NVIDIA GPU
+- NVIDIA GPU, SM89+ (Ada, Hopper, Blackwell) or newer. Ampere (SM80–87) and older are not supported. [GPUs, from zero](/engine/learn/gpus/) explains what fits on which card.
 
 ## GPU / CUDA
 
@@ -21,7 +21,7 @@ Multi-GPU training also needs NCCL (see [Multi-GPU Training](/engine/guides/mult
 
 The published wheels and the install script use Python 3.12 by default.
 
-## Option A: Install via script (recommended)
+## Option A: install via script (recommended)
 
 ```bash
 curl -LsSf https://surogate.ai/install.sh | sh
@@ -39,7 +39,7 @@ Then activate the environment:
 source .venv/bin/activate
 ```
 
-## Option B: Build from source (developers)
+## Option B: build from source (developers)
 
 You need:
 
@@ -91,5 +91,5 @@ surogate pt --help
 
 - [Training Modes](/engine/getting-started/training-modes/): pick the right workflow for your goal
 - [Quickstart: SFT](/engine/getting-started/quickstart-sft/): run your first fine-tune
-- [CLI reference](/engine/reference/cli/): every `surogate` command
+- [CLI reference](/engine/reference/cli/): the training and model commands; serving is in [Serving models](/engine/inference/serving-models/)
 - [Back to docs index](/engine/)

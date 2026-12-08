@@ -5,54 +5,79 @@ sidebar:
   label: Welcome
 ---
 
-Work mode is where you run your agents day to day: you chat with them, watch their sessions, attach skills and KBs, and publish them to channels. If you write skills in code, train experts or run evaluations, switch to **Develop mode** in the navbar.
+Work mode is where you run your agents day to day. You create an agent, give it a persona, skills and documents, publish it where people already talk, and read what it did. No code. When you want to write skills in code, train experts or run evaluations, switch to **Develop** at the top of the sidebar.
 
-## Mental model
+<!-- facts -->
+- **~30 s** from **Create agent** to a running agent
+- **8** channels, from web chat to a phone number
+- **20,000** characters for the persona in SOUL.md
+- **1** loop to make it better: run, review, mark, improve
 
-A Surogate **agent** is a service running at `<slug>.cloud.surogate.ai`. It brings together:
+## What an agent is
 
-- A **model**, which does the thinking
-- **Skills**: markdown files that tell it how to handle particular kinds of request
-- **Knowledge bases**: documents it can search while it works
-- **MCP servers**: connections to outside systems (Slack, GitHub, your own APIs)
-- A **Persona**: the agent's identity, tone and boundaries. You edit it on the Identity tab of Configure, in either mode: the short DESCRIPTION field and the full SOUL.md text area (up to 20,000 characters).
-- **Channels**: Web (always on), WhatsApp, Slack, Telegram, Discord, Microsoft Teams, Voice and the Website widget
+![An agent takes a SOUL.md, skills, knowledge bases and tools, runs under governance, and answers on web chat, the website widget, Slack, Teams, Discord, WhatsApp, Telegram and voice](../../../assets/diagrams/agent-anatomy.svg)
 
-You make an agent better by going round this loop:
+Each agent runs at its own address, `<slug>.cloud.surogate.ai`, and is made of:
 
-```
-Run a chat  →  Review the session  →  Mark good/bad  →  Improve the agent  →  Run more chats
-```
-
-Each step has its own chapter.
+- a **model**, which does the thinking
+- a **persona**: the short description and the full SOUL.md, on the **Identity** tab of **Configure**
+- **skills**: Markdown files that tell it how to handle one kind of request
+- **knowledge bases**: documents it can search while it works
+- **tools and MCP servers**: connections to outside systems, such as Slack, GitHub or your own APIs
+- **channels**: web chat (always on), the website widget, Slack, Telegram, WhatsApp, Discord, Microsoft Teams and voice
 
 ![The Agents page in Work mode, with one card per agent showing status, chat count, attached skills and channels](../../../assets/screenshots/work-agents-grid.png)
 
-| Chapter | Answers |
-|---|---|
-| [Run an agent](/work/workflow/run-agent/) | Open a session, chat, watch the workspace |
-| [Review what your agent did](/work/workflow/review-sessions/) | Session detail, quality flags, replay |
-| [Improve your agent](/work/workflow/improve-agent/) | Mark sessions, attach skills/KBs, edit persona |
+## How an agent gets better
 
-The shorter chapters cover the rest:
+You improve an agent by going round one loop. Each turn uses real conversations, so the fixes target what people ask.
 
-- **Library**: skills, KBs and MCP servers
-- **Channels**: Web, WhatsApp, Slack, Telegram, Discord, Teams, Voice and Website, plus end-user accounts, including [self-registration](/work/channels/self-registration/) through your own Firebase
-- **Conversation tools**: `/goal`, the Copilot and the inbox
-- [**Surogate Desktop**](/work/desktop/overview/): an app that lets the agent work on folders on your computer
-- **Settings**
-- [**Monetize**](/work/monetize/): charge end users through Stripe Connect (Pro+)
-- **Use cases** and **Reference**
+<!-- steps -->
 
-## When to flip to Develop mode
+### Run it
 
-Switch to Develop mode when you need to:
+Chat with the agent yourself, or let people reach it on a channel. See [Run an agent](/work/workflow/run-agent/).
 
-- Write skills in code instead of just attaching existing ones
-- Train fine-tuned experts on your traffic
-- Run benchmark evaluations or build a custom benchmark
-- Connect a cloud GPU provider
-- Integrate via the REST API
-- Self-host on your own cluster
+### Review the sessions
 
-For everything else, Work mode is enough. Plenty of agents run well for months without anyone leaving it.
+Open a session to read the thread, the tools it called and the skills it used. See [Sessions](/work/workflow/review-sessions/).
+
+### Mark good and bad answers
+
+Give a thumbs-up or thumbs-down to answers as you read. The marks show which failures repeat.
+
+### Improve it
+
+Fix the cause: a skill, a knowledge base, the persona or a tool. Then run new chats. See [Improve your agent](/work/workflow/improve-agent/).
+
+<!-- /steps -->
+
+## Where to start
+
+<!-- cards -->
+- [Quickstart](/work/quickstart/): create an agent and talk to it.
+- [Use cases](/work/use-cases/): build the Northwind Bikes support agent, step by step, with real screenshots.
+- [Configure an agent](/work/workflow/configure-agent/): every tab, from Identity to Governance.
+- [Channels](/work/channels/web/): put the agent on your website, Slack, Teams, Discord, WhatsApp, Telegram or a phone number.
+
+## The rest of Work mode
+
+<!-- cards -->
+- **Library**: skills, knowledge bases, MCP servers and [sub-agents](/work/tools/sub-agents/), shared across your project.
+- **Conversation tools**: `/goal`, missions, scheduled work, the whiteboard, the Copilot and the inbox.
+- **[Surogate Desktop](/work/desktop/overview/)**: lets the agent work on folders on your computer.
+- **[Monetize](/work/monetize/)**: charge the people who use your agent, through Stripe Connect (Pro and up).
+- **Settings**: members, billing, the Vault, and [self-registration](/work/channels/self-registration/) through your own Firebase.
+
+## When to switch to Develop mode
+
+Switch to **Develop** when you need to:
+
+- write skills in code instead of attaching existing ones
+- train an expert model on your agent's sessions
+- run benchmark evaluations or build your own benchmark
+- connect a cloud GPU provider
+- call the agent from your own code through the API
+- host the platform on your own cluster
+
+Everything else happens in Work mode, and many agents run for months without leaving it.

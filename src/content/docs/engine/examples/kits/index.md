@@ -1,9 +1,9 @@
 ---
 title: "GRPO kits: one small model, one job, one GPU"
-lastUpdated: 2026-12-03
+lastUpdated: 2026-12-08
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/docs/examples/kits/index.md"
 ---
-A kit is a task, a reward and three configs. Each one teaches a small Qwen3.5 model (0.8B, or 2B for the agent kit) a single job
+A kit is a task, a reward and three configs. Each one teaches a small Qwen3.5 model (0.8B, or 2B for the two agent kits) a single job
 with [GRPO](/engine/appendix/glossary/) on one GPU ([`surogate grpo-colocate`](/engine/guides/rl-colocate/)). Before training, it scores the untouched
 model on a held-out set the model never trains on, so you get the before and after
 numbers from the run itself.
@@ -15,6 +15,7 @@ numbers from the run itself.
 | [guard](/engine/examples/kits/guard/) | Say whether a message breaks a written safety policy (Aegis 2.0) | 54.4% | **78.1%** | 1,928 prompts, right verdict | 25 min | [Hub ↗](https://huggingface.co/cetusian/qwen3.5-0.8b-policy-guard-grpo) |
 | [extract](/engine/examples/kits/extract/) | Read a document and fill the JSON its schema asks for (30 types, 16 languages) | 67.6% | **87.8%** | 500 documents, fields right | 27 min | [Hub ↗](https://huggingface.co/cetusian/qwen3.5-0.8b-doc-extract-grpo) |
 | [mcp](/engine/examples/kits/mcp/) | Answer questions by calling an MCP server's tools: a 2B agent over a SQLite music store | 48.4% | **81.5%** | 184 questions, right answer | 55 min | [Hub ↗](https://huggingface.co/cetusian/qwen3.5-2b-mcp-sqlite-grpo) |
+| [research](/engine/examples/kits/research/) | Answer multi-hop questions by searching a private document collection: a 2B pocket researcher | 26.0% | **63.6%** | 300 questions, answer F1 | about 1 h | [Hub ↗](https://huggingface.co/cetusian/sonorca-2b) |
 
 Scores are greedy, thinking off, with the same prompt and token budget as training.
 Each is one run, not an average over seeds.
@@ -35,23 +36,25 @@ Datasets download from Hugging Face on first use. You'll find the scores in the
 orchestrator log (`Evaluated ... Avg@1=`) and the adapter in
 `outputs/kits/<kit>/`. Use a fresh output directory for each run.
 
-Engine version: the kits need two fixes from December 2026: evaluation with
+Engine version: 1.5.17 or later. It has the two fixes the kits need, evaluation with
 `chat_template_kwargs` ([#379](https://github.com/invergent-ai/surogate/pull/379)) and 128
-rollouts in flight on one GPU ([#381](https://github.com/invergent-ai/surogate/pull/381)).
-Use a build that includes both.
+rollouts in flight on one GPU ([#381](https://github.com/invergent-ai/surogate/pull/381)),
+and it caps eval requests in flight so a whole-set eval isn't refused
+([#387](https://github.com/invergent-ai/surogate/pull/387)).
 
 Hardware: the published numbers are from one 48 GB L40S. Any single supported GPU
-with room for the 0.8B model, its LoRA and 128 rollout slots works; lower
+with room for the model (0.8B, or 2B for mcp and research), its LoRA and 128 rollout slots works; lower
 `max_num_seqs` in `infer.yaml` ([inference config](/engine/reference/config/#inference-server-config-inferyaml)) on a smaller card.
 
 ## What every kit does the same way
 
-- Held-out evaluation before step 0 and every 20 steps (every 10 for mcp), on rows the
+- Held-out evaluation before step 0 and every 20 steps (every 10 for mcp and research), on rows the
   model never trains on (`eval_base_model: true`).
-- LoRA rank 16 on all attention and MLP projections, BF16. Learning rate 1e-4, constant,
-  except mcp: 5e-5 with cosine decay (see the next section).
-- Online difficulty filtering: prompts where all 8 rollouts score the same teach
-  nothing, so they are resampled. When the base model is already good (phone, extract),
+- LoRA rank 16 on the attention and MLP projections (`q/k/v/o_proj`, `gate/up/down_proj`), BF16.
+  On Qwen3.5 that leaves the Gated DeltaNet mixers frozen; `lora_target_modules: ["all"]` adapts them too. Learning rate 1e-4, constant,
+  except mcp and research: 5e-5 with cosine decay (see the next section).
+- Online difficulty filtering: prompts where all 8 rollouts score 0, or all score 1,
+  teach nothing, so they are resampled. When the base model is already good (phone, extract),
   later steps get slower, because most prompts are already solved.
 - A reward you can read: each environment is one short Python file.
 
@@ -60,7 +63,7 @@ with room for the 0.8B model, its LoRA and 128 rollout slots works; lower
 - **More steps are not always better.** phone peaked at step 20 (85.3%) and scored
   83.8% at step 40. guard scored higher at step 40, but the part of its answer that
   earned no reward had degraded, so it ships at step 20. Keep the best checkpoint, and
-  read its answers, not only the score.
+  read its answers as well as the score.
 - **Score the answer, not the format.** mcp's first scorer paid only for an answer in
   `<answer>` tags, so the base model scored 0% while it was finding most answers in plain
   sentences. Training then mostly taught the tag. Read the base model's answers before

@@ -1,17 +1,28 @@
 ---
 title: "Surogate Engine"
-lastUpdated: 2026-12-03
+lastUpdated: 2026-12-08
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/docs/index.md"
 ---
 Surogate Engine trains and serves language models on your own NVIDIA GPUs. It is written in C++ and CUDA, so one tool takes you from a first fine-tune on a single card to a model answering many people at once, in BF16, FP8, NVFP4 or GGUF.
 
-You describe a run in one YAML file and start it with one command, such as `surogate sft config.yaml`. The same engine then serves the result behind an OpenAI-compatible API.
+You describe a run in one YAML file and start it with one command, such as `surogate sft config.yaml`. The same engine then serves the result behind OpenAI- and Anthropic-compatible APIs.
+
+## Learn it from zero
+
+New to training models? Each of these explains one method from nothing, with drawings, small quizzes, and a first run at the end.
+
+<!-- cards -->
+- [Fine-tuning, from zero](/engine/learn/fine-tuning/): teach a model from examples, and what LoRA trains.
+- [Preference training, from zero](/engine/learn/preference-training/): teach it which of two answers is better, with DPO.
+- [Reinforcement learning, from zero](/engine/learn/reinforcement-learning/): let it learn from a score, by trial and error.
+- [GPUs, from zero](/engine/learn/gpus/): what fits on which card, and why fewer bits train faster.
 
 ## Start here
 
 | You want to | Start with |
 |---|---|
-| Install it and check your GPU | [Installation](/engine/getting-started/installation/), then [Compatibility](/engine/appendix/compatibility/) |
+| Install it and check your GPU | [Installation](/engine/getting-started/installation/), then [GPUs, from zero](/engine/learn/gpus/) |
+| Pick a model to start from | [Models](/engine/getting-started/models/) |
 | Pick the right kind of training | [Training modes](/engine/getting-started/training-modes/): SFT, pretraining, DPO, GRPO and distillation side by side |
 | Teach a model new behaviour from examples | [Quickstart: SFT](/engine/getting-started/quickstart-sft/) |
 | Teach a model to prefer better answers | [Quickstart: DPO](/engine/getting-started/quickstart-dpo/) |
@@ -21,13 +32,14 @@ You describe a run in one YAML file and start it with one command, such as `suro
 
 ## Learn by doing
 
-The [GRPO kits](/engine/examples/kits/) are the fastest way to see what the engine does. Each kit teaches a small model (0.8B, or 2B for the agent) one job on one GPU in about an hour or less, and scores the model before and after on questions it never trained on:
+The [GRPO kits](/engine/examples/kits/) are the fastest way to see what the engine does. Each kit teaches a small model (0.8B, or 2B for the two agents) one job on one GPU in about an hour or less, and scores the model before and after on questions it never trained on:
 
 - [Countdown](/engine/examples/kits/countdown/): reach a target number with arithmetic, reasoning step by step.
 - [Phone actions](/engine/examples/kits/phone/): turn a request into the right function calls.
 - [Policy guard](/engine/examples/kits/guard/): decide whether a message breaks a written policy.
 - [Document extraction](/engine/examples/kits/extract/): fill the JSON a schema asks for from a document.
 - [MCP agent](/engine/examples/kits/mcp/): answer questions by calling the tools of an MCP server.
+- [Pocket researcher](/engine/examples/kits/research/): answer questions by searching a private document collection.
 
 For other models and methods, the [examples library](/engine/examples/) has ready configs for Qwen3 with LoRA and QLoRA, a Qwen3 MoE model, pretraining and GRPO, and the recipes cover DPO, distillation, serving and more.
 
@@ -50,13 +62,21 @@ For other models and methods, the [examples library](/engine/examples/) has read
 
 The full list, in reading order.
 
+### Learn from zero
+
+- [Fine-tuning, from zero](/engine/learn/fine-tuning/)
+- [Preference training, from zero](/engine/learn/preference-training/)
+- [Reinforcement learning, from zero](/engine/learn/reinforcement-learning/)
+- [GPUs, from zero](/engine/learn/gpus/)
+
 ### Getting started
 
 - [Installation](/engine/getting-started/installation/)
 - [Training Modes](/engine/getting-started/training-modes/)
+- [Models](/engine/getting-started/models/)
 - [Quickstart: Supervised Fine-Tuning (SFT)](/engine/getting-started/quickstart-sft/)
 - [Quickstart: Pretraining (PT)](/engine/getting-started/quickstart-pretraining/)
-- [Quickstart: RL Training (GRPO)](/engine/getting-started/quickstart-grpo/)
+- [Quickstart: GRPO](/engine/getting-started/quickstart-grpo/)
 - [Quickstart: Preference Fine-Tuning (DPO)](/engine/getting-started/quickstart-dpo/)
 
 ### User guides
@@ -76,7 +96,7 @@ The full list, in reading order.
 - [Mixture-of-Experts (MoE) Models](/engine/guides/moe/)
 - [Fine-tuning MiniCPM5 and Spark-X2.5](/engine/guides/minicpm5-spark/)
 - [Knowledge Distillation](/engine/guides/distillation/)
-- [RL Training (GRPO)](/engine/guides/rl-training/)
+- [GRPO training](/engine/guides/rl-training/)
 - [RL Environments](/engine/guides/rl-environments/)
 - [Single-GPU GRPO](/engine/guides/rl-colocate/)
 - [Training Metrics & Monitoring](/engine/guides/metrics/)
@@ -91,7 +111,7 @@ The full list, in reading order.
 
 ### Examples
 
-- [Examples Library](/engine/examples/)
+- [Examples](/engine/examples/)
 - [Qwen 3 Pre-training (PT)](/engine/examples/pt/qwen3/)
 - [Qwen 3 LoRA Fine-Tuning (SFT)](/engine/examples/sft/qwen3-lora/)
 - [Qwen 3 QLoRA Fine-Tuning](/engine/examples/sft/qwen3-qlora/)
@@ -102,6 +122,8 @@ The full list, in reading order.
   - [Phone Actions](/engine/examples/kits/phone/)
   - [Policy Guard](/engine/examples/kits/guard/)
   - [Countdown](/engine/examples/kits/countdown/)
+  - [MCP Agent](/engine/examples/kits/mcp/)
+  - [Pocket Researcher](/engine/examples/kits/research/)
 
 ### Technical reference
 
@@ -112,7 +134,7 @@ The full list, in reading order.
 
 ### About
 
-- [How Surogate Works](/engine/about/how-it-works/)
+- [How Surogate trains](/engine/about/how-it-works/)
 - [Python DSL](/engine/about/dsl/)
 - [Automatic Differentiation](/engine/about/automatic-differentiation/)
 - [Adaptive Training](/engine/about/adaptive-training/)

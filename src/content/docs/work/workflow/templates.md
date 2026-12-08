@@ -8,7 +8,7 @@ Open it at `/work/templates`. The header reads **Templates**, with the subtitle 
 
 ## Layout
 
-- **Prompt hero**: a box where you describe what you want the agent to do, plus quick-start chips (one per category, drawn from the real template registry).
+- **Describe what you need**: a box where you describe what you want the agent to do, plus quick-start chips (one per category, drawn from the real template registry).
 - **Best matches**: once you submit a prompt, the templates that fit it best appear here.
 - **Browse all templates**: a search box, category filter chips (each with its count), and a grid of every template.
 
@@ -16,7 +16,7 @@ Each template card shows the template's name, its category badge, a description,
 
 ## Finding a template by describing the work
 
-1. In the prompt hero, type what you want the agent to do, or click a quick-start chip.
+1. In the describe box, type what you want the agent to do, or click a quick-start chip.
 2. Press Enter or submit. The page looks for matching templates and shows them as cards under **Best matches based on your prompt**, with a count of how many fit.
 3. Use one of the matches, or scroll down and keep browsing.
 

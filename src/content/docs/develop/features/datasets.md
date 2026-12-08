@@ -31,7 +31,7 @@ This is the most common source: a dataset built from real agent traffic. Two bui
 
 ### From chats (simple) — `/studio/datasets/from-chats`
 
-![Building a dataset from chats: agents, quality filters, format, and PII scrubbing](../../../../assets/screenshots/dev-dataset-from-chats.png)
+![Building a dataset from chats: agents, time range, quality and channel filters, and the two formats](../../../../assets/screenshots/dev-dataset-from-chats.png)
 
 This is the form behind the list's **Import from chats** button. If you arrive from a Sessions selection, it's pre-filled with those chats. Otherwise it draws from the project's recent chats and starts with the agent that has the most matching chats.
 
@@ -39,10 +39,10 @@ Fields:
 
 - **Dataset name** (required, lowercase with hyphens, used as the repo name). Pre-filled as `<agent>-sft-v1`.
 - **Agents**: chips for the agents to draw from. Pre-filled from your selection. Add or remove agents to widen or narrow the dataset.
-- **Filters**: two checkboxes, *Only good chats — no crashes, denials, overrides or thumbs-down* (on by default) and *Drop messages shorter than 3 words* (off by default).
-- **Format**: **SFT pairs** (user prompt → assistant reply). **Raw messages** is listed but disabled, marked *Coming soon*.
+- **Filters**: two checkboxes, *Only good chats (no crashes, denials, overrides or thumbs-down)* (on by default) and *Drop examples with fewer than 3 words of user or assistant text* (off by default).
+- **Format**: **Conversations with tools** (the default) keeps one row per chat, with messages, tool calls, tool results and reasoning. **Text-only SFT pairs** makes one prompt and reply row per answered question, and drops tool activity, reasoning and earlier context.
 - **Scrub PII**: off by default. See [PII scrubbing](#pii-scrubbing) below.
-- **Estimated output**: `N rows · ~<tokens> tokens` (estimated at ~290 tokens per row).
+- The summary at the top reads **N chats selected**.
 
 The page fetches at most the newest 500 chats per agent, and tells you when an agent's list was cut short. A build can send at most 500 chats. Above that, the summary line asks you to remove an agent or tick **Only good chats**, and **Quick build** and **Save draft** stay disabled.
 
@@ -57,23 +57,24 @@ Fields:
 - **Dataset name** (lowercase with hyphens, used as the repo name).
 - **Agents**: chips pre-filled from the chats you brought. Add more agents to widen the dataset.
 - **Time range**: Last 24 hours / 7 days / 30 days / All time.
-- **Quality**: pills for **👎 Negative** · **👍 Positive** · **Flagged** · **All**. These map to real session quality flags. Negative means a thumbs-down response, Positive a thumbs-up response, and Flagged any policy denial, expert override, crash or thumbs-down. Picking a quality also sets a recommended format.
+- **Quality**: pills for **👎 Negative** · **👍 Positive** · **Flagged** · **All**. These map to real session quality flags. Negative means a thumbs-down response, Positive a thumbs-up response, and Flagged any policy denial, expert override, crash or thumbs-down. The **Format** row shows a *Recommended for 👍 chats* or *Recommended for 👎 chats* badge to match.
 - **More filters**: **Channel** and **Skill** selects, with options taken from the matching sessions.
-- A live **N chats → ~N samples** count (Preference halves the count, since it makes pairs), plus the list of chats you brought (you can remove any row).
-- **Format**: **Eval set** · **Preference** · **SFT** · **Conversation**, with a "Recommended for 👍/👎 chats" badge (👍 → SFT; 👎 or flagged → eval set).
+- A live **N chats selected** count, plus the list of chats you brought (you can remove any row).
+- **Format**: the same two choices, **Conversations with tools** (the default) and **Text-only SFT pairs**. Preference pairs need two replies to the same prompt, and a chat holds one, so only the synthetic generator makes them.
 
 Click **Build dataset**.
 
 ### What actually happens
 
-Both forms POST to `/api/datasets/from-conversations`. The request carries `project_id`, `display_name` and exactly one source: either `session_ids` (the from-chats page sends the ids it's showing you) or `agent_id` + `num_sessions` (the dashboard builder). Two options come along too:
+Both forms POST to `/api/datasets/from-conversations`. The request carries `project_id`, `display_name` and exactly one source: either `session_ids` (the from-chats page sends the ids it's showing you) or `agent_id` + `num_sessions` (the dashboard builder). Three options come along too:
 
-- **`min_words`**: set by *Drop messages shorter than 3 words*. Turns below the threshold are dropped, and a session is thrown out entirely unless at least one user → assistant pair survives, so you never get an answer without its question.
+- **`format`**: `conversation` for **Conversations with tools**, `sft` for **Text-only SFT pairs**.
+- **`min_words`**: set by *Drop examples with fewer than 3 words of user or assistant text*. Turns below the threshold are dropped, and a session is thrown out entirely unless at least one user → assistant pair survives, so you never get an answer without its question.
 - **`scrub_pii`**: set by the **Scrub PII** toggle.
 
-The server goes through the selected sessions, turns each `user.message` + `llm.response` turn into an OpenAI-style `messages` list, writes them as a single parquet file in a new Hub repo, and saves the dataset as `format=sft`. Tool-call and tool-result turns are dropped, because the sample schema is `role` + `content` for now, and keeping tool turns would need a schema change first. This all happens synchronously. At typical session counts it finishes within the request.
+The server goes through the selected sessions and writes the rows as a single parquet file in a new Hub repo. With **Conversations with tools**, each chat becomes one OpenAI-style `messages` row that keeps tool calls and tool results. With **Text-only SFT pairs**, each answered question becomes one prompt and reply row, and tool turns are dropped. This all happens synchronously. At typical session counts it finishes within the request.
 
-The advanced form's Quality / Channel / Skill / Time-range filters and its Format selector shape the on-screen estimate and decide which sessions are sent. The export itself always produces SFT `messages` for now.
+The advanced form's Quality / Channel / Skill / Time-range filters decide which sessions are sent.
 
 ## 2. Upload file — `/studio/datasets/upload`
 
@@ -146,7 +147,7 @@ Fields:
 - **Topics to cover** (optional): comma-separated. Each row is generated for a randomly picked topic, so outputs vary. Leave it blank and samples may repeat when you generate a lot of them.
 - **Samples to generate** (default `5000`).
 - **Quality threshold** (default `0.8`, range 0–1).
-- **Format**: **SFT pairs**. **Raw completions** is listed but disabled, marked *Coming soon*.
+- **Format**: **SFT pairs** (two columns, instruction and response, for SFT training) or **Preference pairs** (three columns, prompt, chosen and rejected, for DPO).
 
 **Save draft** stores the recipe as a [draft](#drafts) without running it. **Quick build** does four things. It calls `POST /api/datasets/synthetic` to create an empty dataset (`kind=synthetic`, `status=building`) and an empty Hub repo, builds a runnable starter pipeline from your answers, saves it, and starts the run. You land on the dataset's **PIPELINE** tab with the run already going.
 

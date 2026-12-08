@@ -1,6 +1,6 @@
 ---
 title: "GRPO training"
-lastUpdated: 2026-12-03
+lastUpdated: 2026-12-08
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/docs/examples/grpo/grpo.md"
 ---
 The maintained example trains Qwen3-0.6B with reinforcement learning against the local
@@ -20,4 +20,4 @@ The [reverse-text SFT recipe](https://github.com/invergent-ai/surogate/blob/main
 separate demonstration of split prompt/completion columns and automatic adapter
 merging; you don't need it for this GRPO task.
 
-Next: [RL Training (GRPO)](/engine/guides/rl-training/) explains the three-part architecture and each launch mode.
+Next: [GRPO training](/engine/guides/rl-training/) explains the three-part architecture and each launch mode.

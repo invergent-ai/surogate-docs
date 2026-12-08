@@ -14,8 +14,8 @@ Each tab saves on its own. Most tabs have a **SAVE** button, which flashes a gre
 |---|---|
 | **Metrics** | Read-only dashboard: traffic, errors, latency, tokens, conversations, connected resources |
 | **Identity** | Name, slug, description, and the SOUL.md persona |
-| **Capabilities** | Brainstorming gate, live browser, multi-session, Programs, the built-in slash commands, and Saga where the deployment enables it |
-| **Knowledge Bases** | Attach KBs the agent can search, in Grounding, Grounding (no quotes) or Reference mode |
+| **Capabilities** | Brainstorming gate, live browser, Whiteboard, multi-session, Programs, the built-in slash commands, and Saga where the deployment enables it |
+| **Knowledge Bases** | Attach KBs the agent can search, in **Grounding**, **Grounding, no quotes** or **Reference** mode |
 | **Skills** | Attach, write, import, and edit skills |
 | **Tools** | Connect MCP servers and Composio toolkits, and manage the key vault |
 | **Coding** | GitHub repos and coding-agent plans (only when `/code` is enabled) |
@@ -54,18 +54,19 @@ This is who the agent is. There are two cards, each with its own **SAVE**.
 | **Slug** | The URL and routing identifier. It's locked by default: click **Rename** and confirm the dialog to change it. The lock is there because renaming breaks channel routes, saved URLs, and integrations |
 | **Description** | Shown on the agent card and added to the system prompt |
 
-**Soul (SOUL.md)** is the agent's full persona: its tone, its rules, what it can and can't do. It goes into the system prompt of every session. A character counter caps it at **20,000** characters, and a **SoulAnatomyGuide** can drop in a starter template. Changes apply to new sessions only; sessions already in progress keep the old persona.
+**Soul (SOUL.md)** is the agent's full persona: its tone, its rules, what it can and can't do. It goes into the system prompt of every session. A character counter caps it at **20,000** characters, and the **Anatomy of a SOUL.md** panel can drop in a starter template with **Apply template**. Changes apply to new sessions only; sessions already in progress keep the old persona.
 
 ## Capabilities
 
-![The capability toggles: brainstorming gate, live browser and multi session](../../../../assets/screenshots/work-configure-capabilities.png)
+![The Capabilities tab: brainstorming gate, live browser, whiteboard, multi session, programs and slash commands](../../../../assets/screenshots/work-configure-capabilities.png)
 
-Turn the agent's built-in behaviors on and off. The Brainstorming gate, Live browser, Multi session and slash-command switches save the moment you flip them. The Saga card, where it appears, has its own **Save** button for its toggle and number fields. Changes reach live sessions on their next turn.
+Turn the agent's built-in behaviors on and off. The Brainstorming gate, Live browser support, Whiteboard, Multi session, Programs and slash-command switches save the moment you flip them. The Saga card, where it appears, has its own **Save** button for its toggle and number fields. Changes reach live sessions on their next turn.
 
 | Capability | What it does |
 |---|---|
 | **Brainstorming gate** | Makes the agent run a short design or brainstorm pass with the user before creative or implementation work. Turn it off for an agent that should act straight away |
 | **Live browser support** | Lets the agent drive a real browser (navigate, click, type, take screenshots). Turning it off removes the browser tools and hides the end-user Browser Profiles tab |
+| **Whiteboard** | Adds a shared canvas you can draw on and the agent answers on: handwriting, sketches and equations instead of a message thread. When it's off, the agent has no board. See [Whiteboard](/work/tools/whiteboard/) |
 | **Multi session** | Lets each user open several sessions with the agent. When it's off, every user gets one dedicated conversation per channel (web, Slack, Telegram or website) and always comes back to it. Their other sessions stay hidden until you turn this back on. End users see a **Chat** button instead of "New chat" |
 | **Programs** | Lets the agent reach people first, on a schedule, on the channels they use (WhatsApp, Slack, Telegram and more). Each journey is a series of steps: the agent writes at the right moment, follows up on the reply, and alerts your team when something needs a person. Turning it on adds **Programs** to the agent's navigation. You can't turn it off while a step is active. Pause the journeys first, because the runtime stops running them the moment the capability is off. See [Programs](/work/tools/programs/) |
 | **Saga** | Tracks multi-step tool chains and rolls back the completed steps when a later step fails. Its settings are **Step timeout (s)**, **Max retries**, and **Retry delay (s)**. **Hidden unless the deployment opts in** (`saga_ui_enabled` on the server). It's off on the hosted platform and available on-prem |

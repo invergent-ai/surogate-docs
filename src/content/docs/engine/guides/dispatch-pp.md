@@ -1,6 +1,6 @@
 ---
 title: "Dispatch Pipeline Parallelism (dispatch-PP)"
-lastUpdated: 2026-12-03
+lastUpdated: 2026-12-08
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/docs/guides/dispatch-pp.md"
 ---
 Dispatch Pipeline Parallelism lets you train a model whose base weights do not fit on one GPU,
@@ -76,11 +76,18 @@ lora_target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_p
 | `offload_master: true` | Streams the frozen base weights from pinned CPU per block. Required for models that can't sit resident; the same scheduler runs without it for models that fit. |
 | `gpus` | Size of the round-robin pool. More GPUs pipeline more stages concurrently for throughput. `gpus: 1` also works (single-GPU streaming). |
 | `recipe` | `bf16` or `fp8_hybrid` (see below). The online NVFP4 recipe is deferred; a pre-quantized NVFP4 checkpoint loads under `bf16` (see [Constraints](#constraints)). |
-| `gradient_accumulation_steps` | Microbatch count — see [Effective batch](#effective-batch-and-throughput). |
+| `gradient_accumulation_steps` | Microbatch count. See [Effective batch](#effective-batch-and-throughput). |
 | `SUROGATE_DISPATCH_STAGE_BLOCKS` | Env var; blocks per stage (default `4`). Larger stages mean fewer cross-stage handoffs but more resident VRAM per stage. |
 | `SUROGATE_DISPATCH_STAGE_PLAN` | Env var; explicit stage sizes, comma-separated, summing to the layer count (e.g. `6,5,5,5,5,5,5,4`). Overrides `SUROGATE_DISPATCH_STAGE_BLOCKS`, for example to give the stage that also runs the lm-head fewer blocks. A plan may have more stages than GPUs: one task per GPU then interleaves the units of all its stages, taking whichever ready stage is furthest behind. |
 | `SUROGATE_DISPATCH_LORA_LOCAL` | Env var; `1` (set by both trainers unless already set): [stage-local LoRA](#stage-local-lora). `0` replicates every adapter on every GPU. |
 | `SUROGATE_DISPATCH_PREFETCH_BLOCKS` | Env var; the resident weight window in layers. Both trainers set it to the most layers any GPU runs plus two; the GRPO trainer keeps a value you set yourself, the SFT trainer always sets it. The window must hold all of a GPU's stages, or each stage re-streams its weights for every microbatch. |
+| `SUROGATE_DISPATCH_STAGE_RESIDENCY` | Env var; `1`: with stage-local LoRA on more than one GPU, each GPU imports and keeps resident only its own stages' weights (plus the embedding with stage 0 and the lm-head with the last stage), and nothing streams. Its stages must fit on the GPU. Off by default; set for Qwen4-35B-A3B by the IR builder. |
+| `SUROGATE_LOGPROB_NO_GRAD` | Env var; `1`: the log-prob pass keeps no saves for a backward and scores through the lm-head's log-prob kernels (the train step re-forwards each stage anyway), and also returns each position's top-1 token (`last_logprob_argmax()`). Off by default; set for Qwen4-35B-A3B. |
+| `SUROGATE_LOGPROB_ARGMAX` | Env var; `1`: `compute_logprobs` also returns each position's top-1 token (`last_logprob_argmax()`), at the cost of one more pass over the vocabulary. Off by default. |
+| `SUROGATE_NO_GRAD_RETIRE` | Env var; `1`: a forward that keeps no saves (log-prob scoring) recycles a layer's op buffers once the next layer ran. Off by default; set for Qwen4-35B-A3B. Not for models whose later layers read an earlier layer's buffers (shared K/V). These Qwen4 switches are set once per process by the IR builder. |
+| `SUROGATE_TRAIN_KV_FP4_ROUND_TRIP` | Env var; `0` switches Qwen4-35B-A3B's K/V FP4 round trip off (on / off comparisons only; the model is trained with it). |
+| `SUROGATE_TRAIN_QSA` | Env var, read when the graph is built; `0` builds Qwen4-35B-A3B's full attention dense. By default its full-attention layers follow the frozen QSA indexer as the serving engine does: a window whose prefix is longer than 2,051 positions attends only to the 512 selected blocks of 4 positions (and the open tail block) of each query; shorter windows run the dense kernels unchanged. The sparse route covers one unpacked row per micro-batch, whole or in windows whose length is a multiple of 4. Past 2,051 positions, other layouts attend densely, as without QSA, and a warning names each layout once: micro-batches of several rows, packed documents (a padding segment counts as one: outside dispatch-PP, the window holding a padded sample's end), rows of more than 262,144 positions, other window lengths, in-process decoding, rollout-parity forwards. `1` makes them an error, and also an indexer or attention geometry the training kernels do not cover, which by default trains dense with a warning. Other values are refused. The saved selection costs 2 KB per token per full-attention layer. |
+| `SUROGATE_TRAIN_W4A4_EMULATION` | Env var; `1`: routed NVFP4 experts read their inputs after the serving engine's W4A4 activation quantization (per-expert static input scales via `set_moe_act_input_scales`), so trainer log-probs match a W4A4-served model. Off by default. |
 | `sequence_chunks` | Runs each row as windows of `sequence_len / sequence_chunks` tokens through every stage. See [Long sequences](#long-sequences-chunked-up-to-131k). |
 
 ### Stage-local LoRA

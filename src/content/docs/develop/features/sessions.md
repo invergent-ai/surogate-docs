@@ -8,7 +8,7 @@ Every conversation is a session, recorded in full so you can inspect it. This pa
 
 For a lighter walk-through aimed at operators, see [Work mode → Review what your agent did](/work/workflow/review-sessions).
 
-## The six detail tabs
+## The detail tabs
 
 ![The TOOLS tab with a call expanded to its arguments and result](../../../../assets/screenshots/work-session-tools.png)
 
@@ -20,10 +20,11 @@ For a lighter walk-through aimed at operators, see [Work mode → Review what yo
 | **SKILLS** | Which skills loaded into context and which ones the LLM invoked. A gap between the two tells you something: if a skill loaded but didn't fire, the `trigger` keywords don't match or the `description` is wrong. |
 | **POLICIES** | Governance denials (`policy.denied`), plus allowed calls when the deployment enables `governance.log_allowed`. AI-disclosure events (`disclosure.presented` / `disclosure.confirmed`) appear in EVENTS. |
 | **METADATA** | Counters (turns, tokens, cost, duration), the 7 quality flags, the agent's frozen config snapshot at session start. |
+| **Skill path** | The path the agent took through a procedure skill's steps. The tab appears only when a procedure skill ran in the session. |
 
-All six are Develop-mode tabs. Work mode's Sessions page shows only **THREAD**, **TOOLS** and **SKILLS**, so open a session from **Dev → Sessions** when you need the other three for auditing.
+Develop mode shows all of these tabs. Work mode's Sessions page shows only **THREAD**, **TOOLS**, **SKILLS** and **Skill path**, so open a session from **Dev → Sessions** when you need **EVENTS**, **POLICIES** or **METADATA** for auditing.
 
-The Sessions list lets you filter by agent and by status (Active / Completed / Failed / Archived), and has a chip for each quality flag (Denied, Overridden, Crashed, 👍, 👎). Filters become URL params, so you can bookmark a filtered view.
+The Sessions list lets you filter by agent and by status (Active / Processing / Paused / Completed / Failed / Archived), and has a chip for each quality flag (Denied, Overridden, Crashed, 👍, 👎). Filters become URL params, so you can bookmark a filtered view.
 
 ## The 7 quality flags
 
@@ -56,11 +57,9 @@ Where to look when something goes wrong:
 
 ## Export
 
-| Destination | Where |
-|---|---|
-| **Copy session URL** | Shareable within your tenant |
-| **Export events JSON** | The full event log as a `.json` file, for audits or offline analysis. |
-| **Add to dataset** | Captures the session into a versioned dataset, for building training corpora. See [Datasets](/develop/features/datasets/). |
+The session detail has one export action, **Add to dataset**. It captures the session into a versioned dataset, for building training corpora. See [Datasets](/develop/features/datasets/).
+
+To share a session, copy the browser's address bar. The open session is kept in the URL, so anyone in your tenant can open the same view.
 
 ## Per-channel sessions
 

@@ -83,7 +83,7 @@ The server writes the disclosure text for each agent, so every channel shows the
 | Channel | Delivery |
 |---|---|
 | **Web** (the hosted agent app) | A disclosure banner appears before the user can interact. **Accept** records a `disclosure.confirmed` event on the session; **Decline** blocks interaction. |
-| **Slack / Telegram / WhatsApp** | The disclosure is posted as the **first message of every new conversation**, before any agent output, and recorded as a `disclosure.presented` event. It doesn't repeat in conversations already under way, control commands like `/stop` don't trigger it, and a failed delivery never drops the user's message. |
+| **Slack / Telegram / WhatsApp / Discord / Teams** | The disclosure is posted as the **first message of every new conversation**, before any agent output, and recorded as a `disclosure.presented` event. It doesn't repeat in conversations already under way, control commands like `/stop` don't trigger it, and a failed delivery never drops the user's message. |
 
 The per-agent setting always beats the deployment-wide default, in both directions: an explicit "off" on the agent wins too. An unknown level falls back *up* to Basic, so a misconfiguration never means silence.
 

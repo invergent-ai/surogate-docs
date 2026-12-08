@@ -1,6 +1,6 @@
 ---
 title: "Single-GPU GRPO"
-lastUpdated: 2026-12-03
+lastUpdated: 2026-12-08
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/docs/guides/rl-colocate.md"
 ---
 Native co-locate mode lets you run [GRPO](/engine/guides/rl-training/) rollouts and LoRA training on a single GPU. The base
@@ -244,4 +244,4 @@ In streaming responses, tool arguments are buffered until the generation complet
 Harmony chat fields are buffered too, while raw token/logprob events keep streaming.
 Multimodal tool results are not supported; use text or text-only content parts.
 
-Next: the [GRPO kits](/engine/examples/kits/) are ready-made single-GPU runs with measured results, and [RL Training (GRPO)](/engine/guides/rl-training/) explains the loss, the orchestrator settings and the other runners.
+Next: the [GRPO kits](/engine/examples/kits/) are ready-made single-GPU runs with measured results, and [GRPO training](/engine/guides/rl-training/) explains the loss, the orchestrator settings and the other runners.

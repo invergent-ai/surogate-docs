@@ -22,7 +22,7 @@ Setup comes down to three things, done in this order:
 
 1. **Create a Firebase project** in the Firebase Console and note down a few public config values.
 2. **Paste those values into Surogate** under **Settings → Authentication tab → BYO Firebase auth**. Pick which sign-in methods to offer (Google, GitHub, Email/Password).
-3. **Flip the toggle on each agent** under **Publish → Users tab → Let anyone sign up**. Restart the agent so its web app picks up the new config.
+3. **Flip the toggle on each agent** under **Publish → Users tab → Let anyone sign up**. No restart is needed.
 
 ## Step 1 — Create a Firebase project
 
@@ -113,10 +113,10 @@ If you skip this step, your users see *"This domain is not authorized."* as soon
 
 The switch is disabled until your project has a Firebase config saved. While it's disabled, a small **Set up in Settings** link sits next to it. Click it to jump straight to Settings → Authentication.
 
-Then restart the agent (or stop and start it). Self-registration is read at deploy time, so the switch has no effect on the live web app until the agent restarts.
+No restart is needed. Agents run on the shared runtime, which reads the project's Firebase config through a cache that refreshes within a minute of a change.
 
 :::tip
-You can mix and match: Agent A allows self-registration while Agent B stays admin-only. All the agents in a project share one Firebase project, but each agent decides for itself whether to show the sign-up buttons.
+All the agents in a project share one Firebase project. In the current runtime, an agent's web app shows the Firebase sign-in whenever the project has a Firebase config saved. The runtime doesn't read the per-agent switch yet, so you can't keep one agent admin-only while another allows sign-up.
 :::
 
 ## What end users see
@@ -194,7 +194,7 @@ Ask them to check their spam folder too, especially if you haven't set up a cust
 
 You can remove it in two ways:
 
-- **Stop offering it on one specific agent**: turn off **Let anyone sign up** on the agent's Publish → Users tab and restart the agent. People who already signed up for that agent can still use it; only new sign-ups are blocked.
+- **Stop offering it on one specific agent**: turn off **Let anyone sign up** on the agent's Publish → Users tab. No restart is needed. People who already signed up for that agent can still use it. The runtime doesn't read this switch yet, though, so the Firebase sign-in stays on the agent's web app while the project has a Firebase config.
 - **Stop offering it across the whole project**: click **Remove Firebase** on the Settings page. Every agent in the project goes back to admin-only login, and users who signed up themselves can't sign in through Firebase until you restore the config. Their rows are kept, and you can give them local credentials in the meantime.
 
 The Firebase project itself is yours, and Surogate doesn't touch it. If you delete your Firebase project, all your users go with it. The same applies if you cancel Firebase billing.

@@ -4,60 +4,41 @@ sidebar:
   label: BYO LLM
 ---
 
-Turn on the BYO LLM toggle and the platform sends your agents' LLM calls to your own provider instead of Surogate's bundled endpoints. Your provider bills you for tokens, and Surogate charges only for platform usage (storage, compute, sessions).
+With BYO LLM on, your agents can run on your own LLM provider. Your provider bills you for tokens. Surogate still meters browsing and compute.
 
-## When to enable
+## When to use it
 
 ![The URL source is how your own OpenAI-compatible endpoint enters the platform](../../../../assets/screenshots/dev-models-deploy-sources.png)
 
 - **Existing contract with an LLM provider**: you've already negotiated rates with OpenAI, Anthropic, Together or another vendor and want to keep using them.
 - **Self-hosted models**: you serve models with vLLM in your own cluster.
 - **Compliance**: your LLM calls must stay inside your VPC or on-prem.
-- **Multi-region routing**: you want each request to go to the nearest endpoint.
 
-With BYO LLM **off**, the platform uses its bundled LLM endpoints and you pay Surogate for everything.
+## Turn it on
 
-With BYO LLM **on**, you set a provider for each agent (CONFIG → Model) and pay those providers directly. Surogate charges only for **platform usage**: storage, compute and sessions.
+BYO LLM is a project-level switch.
 
-## Per-agent overrides
+1. Open **Settings → Billing**.
+2. Find the **Bring your own LLM** card. It shows only when the project has a Stripe subscription, so it never appears on the Free plan.
+3. Turn the switch on and click **Update**. Only the project owner can change it.
 
-The BYO LLM toggle is **org-level** and only makes the option available. Each agent then sets its own provider in CONFIG → Model.
+Turning it on sets the project's included monthly tokens to zero. It stops auto-renewal of the bundled usage on your subscription. Usage you've already paid for this cycle stays available until the cycle ends. Browsing and compute meters still apply. Turn it off again to resume bundled usage on the next cycle. See [Billing](/work/settings/billing/) for the plans and wallets.
 
-Here's the format for an agent with a URL source:
+## Register your endpoint
 
-```yaml
-model:
-  source: url
-  url: https://api.openai.com/v1
-  model_name: gpt-5
-  api_key_ref: openai_org_key       # vault reference
-```
+The switch does not route any calls by itself. Next, register your provider as a model:
 
-The platform's `runtime_config.py` does the routing. For each session it reads the agent's model config and sends requests to the provider named there.
+1. Store the provider's API key in the [Vault](/work/settings/vault/).
+2. In **Models**, deploy a model with the **URL** source. Enter the endpoint URL and pick the key. See [URL](/develop/features/models/#url).
 
-## API key management
+The model stores only a reference to the key. It lives in the model's serving config as `api_key_ref`, a `vault://<name>` reference. The plaintext key never sits on the model row. To rotate a key, update its value in the Vault.
 
-Provider API keys live in the Vault. Agent configs refer to them by name:
+## Pick it for an agent
 
-```yaml
-api_key_ref: anthropic_prod_key
-```
+Open the agent's **Model** tab and pick the URL model. In Develop, it's the **Model** section of the agent's **Config** tab. New sessions use the new model, and sessions already running keep their old one.
 
-The platform never logs or exposes the key itself. To rotate a key, update its value in the Vault. Agents pick up the new key on their next session.
+Different agents can use different models. One agent can run on your own endpoint while another stays on a Surogate model.
 
 ## Cost monitoring
 
-With BYO LLM on, Surogate can't see your provider's bills. Instead, it estimates token cost from per-model rate cards configured in `core/billing/plans.py` and shows the estimate in the session's METADATA tab.
-
-For exact costs, check your provider's billing dashboard.
-
-## Mixing providers
-
-Different agents can use different providers:
-
-- `agent-1` uses Anthropic via BYO
-- `agent-2` uses OpenAI via BYO
-- `agent-3` uses Surogate's bundled model
-
-The platform routes each agent according to its own CONFIG, so any mix works.
-
+With BYO LLM on, Surogate can't see your provider's bills. For exact token costs, check your provider's billing dashboard.

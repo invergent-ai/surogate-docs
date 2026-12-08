@@ -8,7 +8,7 @@ Open it from the agent's left navigation (**Scheduled work**, in the Sessions gr
 
 ## How recurring work is configured
 
-You don't create schedules on this page. You set up recurring work from a chat with `/loop` (see the `/loop` section of [Goals](/work/tools/goals/)):
+You can create a schedule here with **New schedule** (see [Manage a schedule](#manage-a-schedule)), or from a chat with `/loop` (see the `/loop` section of [Goals](/work/tools/goals/)):
 
 ```
 /loop 5m /babysit-prs             # every 5 minutes, run the babysit-prs skill
@@ -16,7 +16,7 @@ You don't create schedules on this page. You set up recurring work from a chat w
 /loop check queue health          # no interval = dynamic, the agent picks the delay
 ```
 
-Each `/loop` becomes a row on this page. Come here to review your schedules, see when they run next, and cancel them.
+Each `/loop` becomes a row on this page. Come here to review your schedules, see when they run next, and pause, edit or cancel them.
 
 ### Who can create a loop
 
@@ -43,7 +43,7 @@ The prompt is checked before the schedule is saved. Prompts with prompt-injectio
 
 ## Layout
 
-![The Scheduled work page with its Active and History views](../../../../assets/screenshots/work-scheduled-work.png)
+![The Scheduled work page: a weekly schedule with its next runs, and the Runs, Run now, Pause, Edit and Cancel actions](../../../../assets/screenshots/work-scheduled-work.png)
 
 The page has a header with an **ACTIVE** / **HISTORY** toggle, above a table of schedules.
 
@@ -68,6 +68,21 @@ The **ACTIVE** / **HISTORY** toggle filters the table:
 | **HISTORY** | Completed, cancelled and failed schedules. |
 
 When a view is empty, the page shows a clock icon and a message. In **ACTIVE** it reads "No scheduled work" with the hint "Set up recurring work with /loop in any chat." In **HISTORY** it reads "No past runs" with the hint "Completed and cancelled schedules show up here."
+
+## Manage a schedule
+
+Editors see these buttons on each live schedule:
+
+| Button | What it does |
+|---|---|
+| **Run now** | Starts an extra run straight away. Shown only on an active schedule |
+| **Pause** / **Resume** | **Pause** stops the runs until you resume. **Resume** picks up from the next run after now |
+| **Edit** | Opens the **Edit schedule** drawer, where you change the name, **What to do**, when it runs, the time zone, the **Browser login** and the **Run time limit** |
+| **Cancel** | Ends the schedule for good |
+
+**New schedule** opens the same drawer empty, and **Create schedule** saves it. **Browser login** picks the saved login the runs browse with. The agent's own logins work for anyone, and yours only for schedules you made. The runtime also lets a schedule run with a login someone shared with the agent, named by its profile ID (see [Browser Profiles](/work/settings/profile/#browser-profiles)). The drawer lists only the agent's logins and yours. **Run time limit** is in minutes. A run still going after it is stopped and counted as failed, and an empty field uses the default, 2 hours.
+
+The agent can do the same from a chat. Its `cron_pause`, `cron_resume`, `cron_run_now` and `cron_update` tools pause, resume, run and change a schedule, and `cron_get` reads one in full. The agent asks you before it changes a schedule.
 
 ## Interval vs. dynamic, and expiry
 

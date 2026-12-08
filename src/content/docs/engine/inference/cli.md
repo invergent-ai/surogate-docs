@@ -1,6 +1,6 @@
 ---
 title: "Inference CLI"
-lastUpdated: 2026-12-03
+lastUpdated: 2026-12-08
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/docs/inference/cli.md"
 ---
 ```bash
@@ -60,7 +60,7 @@ can run together.
 | `--max-model-len N\|auto` | `auto` | Context limit per request; `auto` fits available GPU memory up to the model's maximum |
 | `--rope-scaling JSON` | off | Extend the context with YaRN (see [Context past the model's native length](#context-past-the-models-native-length)) |
 | `--kv-capacity N\|auto` | follows context | Total cache capacity in tokens; `auto` sizes from free GPU memory, leaving 1024 MiB |
-| `--kv-cache-dtype auto\|fp8\|bf16\|int8` | `auto` | Choose cache precision automatically for the model, or force a specific format |
+| `--kv-cache-dtype auto\|fp8\|bf16\|fp4\|int8` | `auto` | Choose cache precision automatically for the model, or force a specific format. `fp4` stores the model's own FP4 K/V packed (E2M1 codes + one E4M3 scale per 16 values, 0.28x BF16's bytes) and is only accepted for checkpoints that read their K/V through the FP4 round trip (Qwen4-35B-A3B); outputs are the same bits as BF16 storage |
 | `--kv-cache-dtype-skip-layers L,...` | none | Keep the listed attention layers' cache at BF16 |
 | `--elastic-kv` | on | Grow cache memory use with demand |
 | `--no-elastic-kv` | off | Reserve the full cache in GPU memory instead of growing memory use with demand |
@@ -337,6 +337,7 @@ precisions. Force `q4` only when you want the RAM saving from reducing wider wei
 | Route | What runs the routed experts |
 |---|---|
 | `auto` (default) | Rounds of two or more tokens: the FP4-activation (W4A4) runner, fastest in prefill. One-token rounds and adapter rounds: BF16-activation (W4A16) kernels |
+| `hybrid` | Rounds of 47 or more tokens (prefill chunks): the W4A4 runner. Rounds of 1-46 tokens (decode, MTP verify, decode rounds of several requests): the W4A16 kernels, adapter rounds included |
 | `w4a16` | The BF16-activation kernels at every round width |
 | `marlin` | The experts are rewritten into Marlin tiles at load and every width runs on BF16 activations, with grouped tensor-core GEMMs; adapter deltas run on the same expert tiles |
 
@@ -350,6 +351,19 @@ gives it, with a fat tail. One RTX 5090 serving Surogate3.7-35B-A3B with MTP 2, 
 | `auto` | 2,238 / 26,498 | 714 / 4,742 | 0.0117 |
 | `w4a16` | 1,469 / 2,654 | — | 0.0054 |
 | `marlin` | 2,224 / 19,218 | 1,728 / 14,418 | 0.0053–0.0060 |
+
+`hybrid` keeps `auto`'s prefill speed and gives every narrow round W4A16 arithmetic. On one
+RTX 5090 serving Qwen4-35B-A3B (NVFP4, MTP 2, FP4 K/V cache, 262,144 context):
+
+| Route | Prefill tok/s, 8k / 64k prompts | Decode tok/s, 1 request | Aggregate, 4 / 8 requests |
+|---|---|---|---|
+| `auto` | 13,686 / 3,862 | 163.6 | 466 / 784 |
+| `hybrid` | 13,325 / 3,853 | 170.7 | 457 / 702 |
+| `w4a16` | 2,685 / 1,786 | 171.2 | 457 / 706 |
+
+Teacher-forced on an independent text, Qwen4-35B-A3B's rounds on W4A16 kernels scored about
+0.03 nat per token better than its W4A4 rounds. An explicit `--moe-route hybrid` takes precedence
+over `SUROGATE_SERVE_MOE_TRTLLM_MIN`.
 
 Use `marlin` when the server serves adapters, and wherever decode and prefill log-probabilities
 are compared (RL rollouts, KL panels). A trainer re-scoring the server's rollouts under an
@@ -523,6 +537,7 @@ LoRA and DoRA adapters support the following modules, where they exist in the ch
 | Gemma 3/4 vision | Patch, attention and MLP projections; Gemma 4 output projection |
 | Routed experts on supported MoE models | Each expert's `gate_proj`, `up_proj`, `down_proj`; LFM2 expert names `w1`, `w3`, `w2` are also accepted |
 | MoE router and shared expert | `mlp.gate` (or the checkpoint's `router.proj` / `feed_forward.gate`), `mlp.shared_expert_gate`, and the shared expert's `gate_proj`, `up_proj`, `down_proj`, where present |
+| Qwen4-35B-A3B | Routed experts (`mlp.experts.E.gate_proj`, `up_proj`, `down_proj`), the BF16 shared expert (`mlp.shared_expert.gate_proj`, `up_proj`, `down_proj`), attention `q_proj`, `k_proj`, `v_proj`, `o_proj` and the linear-attention projections (`in_proj_qkv`, `in_proj_z`, `in_proj_a`, `in_proj_b`, `out_proj`); ranks that are multiples of 8 up to 32 (`--max-lora-rank`). Adapters naming the router or the shared-expert gate, and a fused shared `gate_up_proj`, are refused |
 
 Keep the checkpoint's module paths, including expert numbers. Surogate's fused
 `gate_up_proj` adapter exports are also accepted. Expert adapters use separate A/B matrices
@@ -605,7 +620,10 @@ Granite think, Gemma 4 answers directly). `--thinking` or `--no-thinking` sets t
 for every request on a model whose template has the toggle.
 `--preserve-thinking` keeps earlier assistant reasoning in later prompts. These settings are
 independent and can be overridden per request. Supported reasoning-effort values depend on
-the model's chat template.
+the model's chat template; `--reasoning-effort E` sets the effort a thinking request gets when it
+names none (Qwen4's template otherwise uses `high`). A request's own `reasoning_effort` or
+`chat_template_kwargs.reasoning_effort` wins, and a request that turns thinking off gets none. The
+server refuses to start when the template does not accept `E`, or with `--no-thinking`.
 
 | Flag | Default | Meaning |
 |---|---|---|
@@ -618,6 +636,9 @@ the model's chat template.
 | `--thinking-retention-ttl T` | `6h` | How long an entry is kept after its last use: seconds, or with an `s`, `m`, `h` or `d` suffix |
 | `--thinking-loop-guard` | off | Close a thought that goes round in circles and answer instead (see [Thinking guard](#thinking-guard)) |
 | `--thinking-answer-reserve N` | off | Close a thought that reaches the request's output budget less `min(N, budget/4)` tokens, so the answer keeps that room; `4096` is a good value |
+| `--thinking-guard-transition TEXT` | Qwen3's sentence | The sentence the guard writes before it closes a thought (needs one of the two guard flags; see [Thinking guard](#thinking-guard)) |
+| `--reasoning-effort E` | template's | Effort of a thinking request that names none: `minimal`, `low`, `medium`, `high`, `xhigh` or `max`, as the template accepts |
+| `--system-prompt-append PATH` | off | Add the file's text to the system prompt of every chat request (see [System prompt append](#system-prompt-append)) |
 
 Agent harnesses resend the whole conversation every turn, and many rebuild each assistant turn from
 its content and tool calls only (tau2's `to_litellm_messages` does), so a model that relies on its
@@ -654,8 +675,24 @@ When either fires, the engine closes the thought with Qwen3's thinking-budget se
 
 > Considering the limited time by the user, I have to give the solution based on the thinking directly now.
 
-It then adds the model's close marker (`</think>`) and the request answers in what is left of its budget, on the
-same response:
+`--thinking-guard-transition TEXT` writes TEXT instead. The sentence speaks for the model, and the model answers in
+its spirit: this one tends to bring a final answer, which suits a chat reply. An agent that should go on working
+can be given a sentence that leads to its next step, for example:
+
+```
+--thinking-guard-transition "I have thought enough about this; I will take the next concrete step now."
+```
+
+TEXT is written once, after a blank line, and followed by a newline. It must be UTF-8, not blank, at most 1,000
+bytes, and free of special-token spellings: anything with `<|` or `|>`, `<think>`, `</think>`, `<tool_call>`,
+`<tool_response>` and their closes, `<tts_`, and the model's named special tokens (transformers' `all_special_tokens`,
+checked at startup). A client that sends the reasoning back has it rendered with the chat template, which would read
+such a spelling as the token.
+It applies to every model the server loads. Its tokens come out of the room `--thinking-answer-reserve` leaves for
+the answer; the engine prints how many tokens a guarded thought closes with when it starts.
+
+The engine then adds the model's close marker (`</think>`) and the request answers in what is left of its budget,
+on the same response:
 
 - The sentence is streamed as reasoning, and the answer as content.
 - `usage` counts the whole reply.
@@ -678,6 +715,32 @@ on. These requests are served exactly as without it:
 
 The guard only cuts a thought that would have run to the limit. The answer after it is the model's best guess at
 that point, and a hard problem may still be answered wrongly.
+
+#### System prompt append
+
+`--system-prompt-append PATH` adds an operator text, such as the model's identity, to every chat request the server
+renders, so clients need not send it. The file must be a regular file (not a pipe or `/dev/stdin`) of at most 64 KiB,
+UTF-8 without a byte order mark; the text is its content with leading and trailing ASCII whitespace removed, and must
+not be blank. A request with a system or developer message gets a blank line and the text appended to the first such
+message's content, wherever that message is in the conversation. When that content is a list of parts, the text goes
+into its last text part. A request with neither message gets a system message holding the text, placed first. The
+prompt is built as for a request a client changed the same way, so it is that request's prompt, token for token. On
+Qwen4, a chat-completions request whose first system or developer content is neither a string, a list of parts nor
+null is refused (HTTP 400) rather than served without the text; Inkling-2 refuses such content in any case.
+
+```bash
+--system-prompt-append /etc/surogate/identity.txt
+```
+
+It applies to every model of the server and to every chat route: `/v1/chat/completions` (and a `/tokens` request
+sent as messages), `/tokenize`, the Responses API (where `instructions` are a developer message) and the Messages API
+(where `system` is a system message), with their token-count routes, and the classification prompts of parallel
+decoding. These are served exactly as without it:
+- prompts sent as token ids;
+- `/v1/completions` raw-text prompts;
+- the decision routes, which write their own system prompts.
+
+The startup log prints the text's size. The file is read once at startup.
 
 ### Decisions calibration
 
@@ -833,6 +896,15 @@ See [CPU embedding examples](/engine/inference/serving-models/#on-cpu).
 | `SUROGATE_SERVE_ELASTIC_KV_HEADROOM_MIB` | GPU memory kept free when sharing caches across models; default 1024 MiB |
 | `SUROGATE_SERVE_DFLASH_PACKED_PREFILL` | `1` lets a DFlash server prefill several waiting prompts in one round, as a server without speculation does; off by default. See [Preparing a DFlash pair](/engine/inference/serving-models/#preparing-a-dflash-pair) |
 | `SUROGATE_SERVE_MOE_TRTLLM_FUSED_FINALIZE` | `1` lets NVFP4 mixture experts add their outputs in the GEMM epilogue: up to about 3% faster, but the same request can then get slightly different answers from run to run; off by default |
+| `SUROGATE_SERVE_KV_FP4_ROUND_TRIP` | `0` or `1` overrides the artifact's K/V FP4 round trip (Qwen4-35B-A3B's full-attention K and V rounded to FP4 with one E4M3 scale per 16 values, as the model was trained). For A/B reads only; the artifact's own setting is the model's arithmetic |
+| `SUROGATE_SERVE_SHARED_HOST_FILES` | `1`: the engines on a host share one copy of a host-resident n-gram table (Qwen4-35B-A3B, Qwen3.8-Flash-Next) through a tmpfs file instead of pinning one each. The last engine that stops cleanly removes it; after a crash remove the directory's `surogate-host-<uid>/` by hand while no engine runs |
+| `SUROGATE_SERVE_SHARED_HOST_DIR` | Directory of those shared copies; default `/dev/shm`. It must not be writable by other users unless it has the sticky bit, as `/dev/shm` has. Copies live in its `surogate-host-<uid>/` subdirectory, which must be the user's own directory that no other user can enter or write; a copy is used only if it is the same user's complete file that no other user can write |
+| `SUROGATE_SERVE_QWEN4_NATIVE_CHAT` | `0` renders Qwen4-35B-A3B chat prompts with the checkpoint's compatibility template instead of the port of its own encoder (the default; token-exact with the release's encoder) |
+| `SUROGATE_SERVE_MTP_PREFILL_GRAPH` | `0` / `1` overrides whether MTP engines replay prefill CUDA graphs; on by default for Qwen4-35B-A3B (the checkpoint it was validated on), off for other models, Qwen3.8-Flash-Next included |
+| `SUROGATE_SERVE_MTP_PACKED_PREFILL` | `0` / `1` overrides whether MTP engines prefill several waiting prompts in one round; same defaults as the prefill graphs |
+| `SUROGATE_SERVE_PROMPT_ATTENTION_FP4_STAGED` | `0` makes prompt attention over a packed FP4 K/V cache widen the codes from global memory instead of staging them in shared memory (same results, slower; for A/B) |
+| `SUROGATE_SERVE_DEBUG_FORCED_TOKENS` | `1` accepts a request's `debug_forced_token_ids` (a list of token IDs the output must follow) for measurements of decode against prefill arithmetic; refused otherwise. Not for public endpoints |
+| `SUROGATE_SERVE_DEBUG_ADMIT_GATE` | `N` (2 or more): while no request is running, admission waits until N requests are pending (at most 20 s a wait), so tests can fix batch composition. Not for production |
 | `SUROGATE_SERVE_LORA_MODULES` | Comma-separated fragments of adapter module names, such as `experts.,shared_expert`. Only layer modules whose name contains one get an adapter bank; embeddings, the output head and a mixture's router and expert tables keep theirs. Projections without a bank keep their fused base kernels in adapter rounds and run no delta. An adapter that covers another module then fails to load, naming it. Unset: every module. See [LoRA adapters](#lora-adapters) |
 | `SUROGATE_SERVE_MARLIN_LORA_FAST` | `0` runs `--moe-route marlin`'s wide adapter rounds (more than 1,024 routed rows) on the earlier grouped kernels: the same results, slower prefill (9,836 instead of 14,418 tokens/s in the table under [NVFP4 expert route](#nvfp4-expert-route)). A fallback |
 | `SUROGATE_SERVE_PREFILL_GRAPH_BUDGET_MIB` | GPU memory for prefill and mixed-round CUDA graphs captured while serving; new shapes run without a graph once it is spent; default 512 MiB, 0 captures none |

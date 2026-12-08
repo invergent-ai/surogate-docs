@@ -3,6 +3,8 @@ import starlight from '@astrojs/starlight';
 import starlightLinksValidator from 'starlight-links-validator';
 import starlightLlmsTxt from 'starlight-llms-txt';
 import starlightSidebarTopics from 'starlight-sidebar-topics';
+import rehypeBlocks from './src/plugins/rehype-blocks.mjs';
+import rehypeDiagrams from './src/plugins/rehype-diagrams.mjs';
 import rehypeFigure from './src/plugins/rehype-figure.mjs';
 import rehypeLead from './src/plugins/rehype-lead.mjs';
 import rehypeTables from './src/plugins/rehype-tables.mjs';
@@ -37,7 +39,7 @@ export default defineConfig({
   site: 'https://docs.surogate.ai',
   // Screenshots get visible captions from their alt text; a short opening paragraph becomes the lead.
   markdown: {
-    rehypePlugins: [rehypeFigure, rehypeLead, rehypeTables],
+    rehypePlugins: [rehypeBlocks, rehypeDiagrams, rehypeFigure, rehypeLead, rehypeTables],
   },
   // 13 /ops/* entries ported verbatim from the deleted docusaurus.config.js,
   // plus /search -- which was a real page under Algolia and sits in today's
@@ -556,12 +558,14 @@ export default defineConfig({
               { label: 'Get started', collapsed: false, items: [
                 ['getting-started/installation', 'Install'],
                 ['getting-started/training-modes', 'Choose a training method'],
+                ['getting-started/models', 'Models'],
                 ['examples', 'All examples'],
                 ['examples/recipes', 'All recipes'],
               ] },
               { label: 'Train', collapsed: false, items: [
                 { label: 'Fine-tuning (SFT)', collapsed: true, items: [
-                  ['getting-started/quickstart-sft', 'Quickstart'],
+                  ['learn/fine-tuning', 'Fine-tuning from zero'],
+                  ['getting-started/quickstart-sft', 'SFT quickstart'],
                   ['guides/qlora', 'LoRA and QLoRA'],
                   ['examples/sft/qwen3-lora', 'Qwen3 with LoRA'],
                   ['examples/sft/qwen3-qlora', 'Qwen3 with QLoRA'],
@@ -570,11 +574,13 @@ export default defineConfig({
                   ['examples/recipes/sft-glm', 'Tiny GLM-5.3-Flash'],
                 ] },
                 { label: 'Preferences (DPO)', collapsed: true, items: [
-                  ['getting-started/quickstart-dpo', 'Quickstart'],
+                  ['learn/preference-training', 'Preference training from zero'],
+                  ['getting-started/quickstart-dpo', 'DPO quickstart'],
                   ['examples/recipes/dpo', 'DPO recipes'],
                 ] },
-                { label: 'Reinforcement learning (GRPO)', collapsed: true, items: [
-                  ['getting-started/quickstart-grpo', 'Quickstart'],
+                { label: 'Reinforcement learning', collapsed: true, items: [
+                  ['learn/reinforcement-learning', 'RL from zero'],
+                  ['getting-started/quickstart-grpo', 'GRPO quickstart'],
                   ['guides/rl-training', 'GRPO training'],
                   ['guides/rl-environments', 'Environments and rewards'],
                   ['guides/rl-colocate', 'GRPO on one GPU'],
@@ -613,6 +619,7 @@ export default defineConfig({
                 ['examples/recipes/training', 'Training features'],
               ] },
               { label: 'Scale and speed', collapsed: true, items: [
+                ['learn/gpus', 'GPUs from zero'],
                 ['guides/memory', 'Fit in memory'],
                 ['guides/offloading', 'Offloading'],
                 ['guides/performance', 'Speed'],
@@ -631,13 +638,13 @@ export default defineConfig({
                 ['inference/api', 'OpenAI-compatible API'],
                 ['inference/decisions', 'Decisions API'],
                 ['examples/recipes/serve', 'Serving recipes'],
-                ['inference/speech', 'Speech recognition'],
-                ['inference/tts', 'Text to speech'],
-                ['inference/cpu-kernels', 'Speech on CPU'],
+                ['inference/speech', 'Romanian speech recognition'],
+                ['inference/tts', 'Romanian text to speech'],
+                ['inference/cpu-kernels', 'Speech on CPU: validation'],
                 ['inference/stt-cpu-kernels', 'Speech on CPU: measurements'],
               ] },
               { label: 'Under the hood', collapsed: true, items: [
-                ['about/how-it-works', 'How it works'],
+                ['about/how-it-works', 'How training works'],
                 ['about/adaptive-training', 'Adaptive training'],
                 ['about/automatic-differentiation', 'Automatic differentiation'],
                 ['about/dsl', 'Model DSL'],
@@ -648,7 +655,7 @@ export default defineConfig({
                 ['reference/python-api', 'Python API'],
                 ['reference/benchmarks', 'Benchmarks'],
                 ['reference/candidate-loss', 'Candidate-only loss'],
-                ['reference/glm-dsa-kernels', 'Sparse-attention kernels'],
+                ['reference/glm-dsa-kernels', 'GLM DSA kernels: external review'],
               ] },
               { label: 'Help', collapsed: true, items: [
                 ['appendix/faq', 'FAQ'],

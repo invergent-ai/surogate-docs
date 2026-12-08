@@ -1,6 +1,6 @@
 ---
 title: "Compatibility"
-lastUpdated: 2026-12-03
+lastUpdated: 2026-12-08
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/docs/appendix/compatibility.md"
 ---
 Before you install, check that your system meets these requirements. This page covers the Python, CUDA and platform versions Surogate works with, and why.
@@ -24,6 +24,20 @@ PyPI serves as a CUDA 13 build, plus the CUDA runtime libraries Surogate's own b
 (`nvidia-cuda-runtime`, `nvidia-cublas`, `nvidia-cufile`).
 
 If the installer cannot detect CUDA, installation fails.
+
+## GPU
+
+Surogate needs an NVIDIA GPU of compute capability SM89 or newer. Ampere (A100, RTX 30x0) and older are not supported, and a source build stops on them.
+
+| Architecture | Compute capability | Examples | Published wheel |
+|---|---|---|---|
+| Ada | SM89 | RTX 4090, L4, L40, L40S | Yes (x86_64) |
+| Hopper | SM90 | H100, H200 | Yes (x86_64) |
+| Blackwell, RTX | SM120 | RTX 5090, RTX PRO 6000 | Yes (x86_64) |
+| Blackwell, GB10 | SM121 | DGX Spark and its OEM versions | Yes (aarch64) |
+| Blackwell, datacenter | SM100, SM103 | B200, B300 | No: source build only, not benchmarked |
+
+FP8 recipes run on every architecture above. FP4 (`nvfp4`, `qlora_fp4`) needs Blackwell. [GPUs, from zero](/engine/learn/gpus/) explains what each of these means for training.
 
 ## OS / platform
 

@@ -1,6 +1,6 @@
 ---
 title: "FAQ"
-lastUpdated: 2026-12-03
+lastUpdated: 2026-12-08
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/docs/appendix/faq.md"
 ---
 ## Where do I start?
@@ -12,7 +12,7 @@ Install Surogate, then run your first fine-tune:
 
 Not sure which kind of training you need? [Training Modes](/engine/getting-started/training-modes/) compares them.
 
-## My run OOMs. What should I try first?
+## My run OOMs. what should I try first?
 
 Work through these in order:
 
