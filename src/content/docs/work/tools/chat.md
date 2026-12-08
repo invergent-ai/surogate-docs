@@ -18,6 +18,8 @@ The composer is disabled, with a placeholder explaining why, when the session ca
 
 Click the **+ (Add)** button on the left of the composer to open the attach menu, then choose **Add local files** to pick files from your computer. You can also **drag and drop** files straight onto the composer. (The menu also lists *Add from OneDrive* and *Add from Google Drive*. These are placeholders and are disabled for now.)
 
+To work on a OneDrive or SharePoint file, tell the agent where the file is instead. With OneDrive or SharePoint connected through a Composio toolkit, the agent can pull the file into its workspace with `fetch_cloud_file` and read it from there. Files over 50 MB are refused.
+
 The files you pick appear in a preview strip above the input, where you can remove any you change your mind about. When you send the message, the attachments go with it.
 
 ### What the agent does with them
@@ -67,7 +69,7 @@ A **Simple / Advanced** toggle sits in the composer footer. It changes how much 
 | View | What it shows |
 |---|---|
 | **Simple** (default) | The conversation, front and center. Behind-the-scenes steps are collapsed away: file listing and search, skill bookkeeping, memory and process calls, shell commands, code execution and browser steps. The workspace pane is hidden too, so the reply stays in focus. You see *what* the agent got done rather than *how*. |
-| **Advanced** | Everything. Every tool call shows its command and output, the workspace pane is visible, and a row of quick-launch buttons appears above the input: **Commands**, **Skills** and **Scheduled Tasks**. Each opens the slash menu filtered to that category. |
+| **Advanced** | Everything. Every tool call shows its command and output, the workspace pane is visible, and a row of quick-launch buttons appears above the input: **Commands**, **Skills** and **Scheduled**. Each opens the slash menu filtered to that category. |
 
 Simple view only trims the transcript; the agent behaves exactly the same. The quick-launch buttons are only in Advanced view, but you can always open the slash menu by typing `/` (see below), in either view.
 

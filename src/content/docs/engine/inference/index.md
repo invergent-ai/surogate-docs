@@ -1,6 +1,6 @@
 ---
 title: "Inference"
-lastUpdated: 2026-12-03
+lastUpdated: 2026-12-05
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/docs/inference/index.md"
 ---
 You serve models with the same CLI you train them with. Start a server, then point any
@@ -131,6 +131,7 @@ Surogate detects the family automatically. Available formats and optional featur
 | Qwen3.5/3.6/3.8 | Includes BF16 and NVFP4 exports |
 | Qwen3.5/3.6 MoE | Includes 35B-A3B and 122B-A10B; ModelOpt mixed-precision exports (weight-only NVFP4 experts and head, FP8 attention) such as Ornith-1.5-122B-NVFP4; optional speculative decoding |
 | Qwen3.8 Flash-Next | GGUF; supports CPU offload |
+| Qwen4-35B-A3B | NVFP4 release (W4A4 routed experts), converted once; images with `--vision`; MTP; packed FP4 K/V cache; LoRA. See [Qwen4-35B-A3B](/engine/inference/serving-models/#qwen4-35b-a3b-in-nvfp4) |
 | GLM-5.3-Flash | GGUF; supports CPU offload, multiple GPUs, and MTP |
 | EmbeddingGemma 300M | Embeddings on GPU or CPU |
 

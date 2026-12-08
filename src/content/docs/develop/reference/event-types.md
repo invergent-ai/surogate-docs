@@ -36,6 +36,7 @@ For most debugging, the EVENTS tab's TOOLS sub-view filters these for you. The A
 |---|---|---|
 | `skill.invoked` | The harness expanded a `/<skill> …` user message: it loaded the skill server-side and inlined the body before the LLM saw the message. The original text stays in the preceding `user.message` | `skill`, `raw_message`, `staged_at` (workspace path where the skill's supporting files were staged, or `null`); a SkillOpt rollout adds `override_source`, `skillopt_run_id`, `candidate_id`. Emitted at most once per user message. Re-expansion during crash recovery doesn't emit it again |
 | `todo.updated` | The agent wrote its plan with the `todo` tool. The full list is written every time, so recovery reads the latest row instead of replaying a log of changes | `todos` |
+| `kb.page_read` | A session of a Keel case read a knowledge-base page. It's written on the case's root session, so the step's report to Keel carries every page its sessions read | `kb_id`, `path`, `sha256` (of the content read), `compile_id` (the compile that last wrote the page, or `null`) |
 | `skill.step` | The agent marked a step of a procedure skill as started, completed or skipped, with `skill_step`. The skill canvas replays a session over the skill's graph from these | `skill`, `step`, `status`, `tool_call_id` |
 
 If the SKILLS tab shows a skill as loaded but there's no `skill.invoked`, nobody invoked it with a slash command. The model was free to use it and didn't.
@@ -49,6 +50,7 @@ When a session starts sub-agents with `agent`, their outcomes come back as event
 | `delegation.start` | A sub-agent's child session was created and queued | `child_session_id`, `goal`, `depth`, `agent_type` |
 | `delegation.complete` / `delegation.failed` | The sub-agent's run ended well, or failed or timed out |
 | `delegation.stale` | A foreground sub-agent went quiet past a threshold (once per child) |
+| `delegation.progress` | The sub-agent made a tool call, so the parent's chat shows it working | `child_session_id`, `tool` (the latest call's name), `tool_calls` (the count so far) |
 | `agent.notification` | A background sub-agent, background command or monitor ended or reported. The session reads it as a notification at its next model request, and it wakes a session at rest | `agent_id`, `kind`, `status`, `summary`, `result`, `usage` |
 | `worker.spawned` / `worker.complete` / `worker.failed` | A project's thread started, reported a turn, or failed: the coordinator reads each as a notification, the thread's files in a `<files>` block |
 | `coordinator.message` | A project coordinator's follow-up to one of its threads. The thread reads it as a message typed into it, but it is never the user's | `content` |
@@ -59,7 +61,7 @@ When a session starts sub-agents with `agent`, their outcomes come back as event
 
 See [Coordination](/develop/reference/coordination/) for how the board admits notes.
 
-## Missions and research
+## Missions
 
 Emitted on the coordinator chat session. The mission dashboard polls them.
 
@@ -139,6 +141,7 @@ The agent raised something with the user:
 |---|---|
 | `browser.provisioned` / `browser.destroyed` | An agent browser was allocated or torn down |
 | `browser.unavailable` | A browser tool ran on a local-folder session's computer that has no supported browser |
+| `browser.profile_unavailable` | A new browser started logged out, because its saved login couldn't be used. The model is told on its next browser tool result. Payload: `session_id`, `profile_id`, `reason` |
 | `browser.control_granted` / `browser.control_returned` | A user took over the live browser view, then handed control back |
 | `code.run_started` | A `/code` run began. Carries the source user-event id for crash-recovery idempotency |
 | `code.run_progress` | Batched streamed output from the coding agent. Web UI only, never delivered to channels |
@@ -179,7 +182,7 @@ Emitted on sessions that work in a folder on a user's computer, and on sessions 
 
 These are declared in the `EventType` enum, but **nothing in the runtime emits them today** (some still appear in client-side type unions). Don't build on them.
 
-`session.start`, `session.reset`, `memory.update`, `artifact.updated`, `ambient.tick`, `ambient.post`, `sandbox.provision`, `sandbox.execute`, `sandbox.result`, `sandbox.destroy`, `research.dispatched`, `research.merged`, `research.pruned`, `research.report`.
+`session.start`, `session.reset`, `memory.update`, `artifact.updated`, `ambient.tick`, `ambient.post`, `sandbox.provision`, `sandbox.execute`, `sandbox.result`, `sandbox.destroy`.
 
 ## Querying via the API
 

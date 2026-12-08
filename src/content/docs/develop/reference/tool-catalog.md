@@ -2,7 +2,7 @@
 title: Tool catalog
 ---
 
-Here's every built-in tool an agent can call. These are the names the Governance policy accepts in **Allowed tools / Denied tools**, except the ones in [Tools you can't add to a list](#tools-you-cant-add-to-a-list). The catalog mirrors the runtime's tool registry, which has the final say, and unknown names are rejected when you save. (`execute_code` and `web_crawl` aren't tools. For a shell, use `terminal`.)
+Here are the built-in tools an agent can call. Most are names the Governance policy accepts in **Allowed tools / Denied tools**, except the ones in [Tools you can't add to a list](#tools-you-cant-add-to-a-list). The catalog mirrors the runtime's tool registry, which has the final say, and unknown names are rejected when you save. (`execute_code` and `web_crawl` aren't tools. For a shell, use `terminal`.)
 
 The agent picks which tool to use on each turn. Your job is to decide which tools to **expose**.
 
@@ -10,7 +10,7 @@ The coordination board's tools (`share_note`, `read_board`, `expand_note`) are l
 
 ### Tools you can't add to a list
 
-Some tools can't be taken away by an agent's allow or deny list. A project's coordinator always keeps `agent`, `send_message`, `list_agents` and `stop_agent`: they are how it gives out its threads. A sub-agent always keeps `send_message`, but when it's kept only for that reason it can reach the agent that started it and nobody else. A session with agents running always keeps `send_message`, `list_agents` and `stop_agent`, so a policy can't leave work stuck waiting on them. Anywhere else, a policy that denies `agent` denies starting sub-agents. `end_call` is always available on a phone call, and an allowlist doesn't block it. `whiteboard_draw`, `browser_upload_file`, `office_read` and `office_edit` can't be named in either list, so an agent that uses an allowlist doesn't get them.
+Some tools can't be taken away by an agent's allow or deny list. A project's coordinator always keeps `agent`, `send_message`, `list_agents` and `stop_agent`: they are how it gives out its threads. A sub-agent always keeps `send_message`, but when it's kept only for that reason it can reach the agent that started it and nobody else. A session with agents running always keeps `send_message`, `list_agents` and `stop_agent`, so a policy can't leave work stuck waiting on them. Anywhere else, a policy that denies `agent` denies starting sub-agents. `end_call` is always available on a phone call, and an allowlist doesn't block it. `whiteboard_draw`, `browser_upload_file`, `office_read` and `office_edit` can't be named in either list, so an agent that uses an allowlist doesn't get them. The same goes for `cron_get`, `cron_update`, `cron_pause`, `cron_resume`, `cron_run_now`, `post_to_channel`, `fetch_cloud_file`, `load_tools` and the folder tools (`request_folder_access`, `copy_files`, `move_files`, `move_to_trash`, `put_back`): the policy catalog doesn't list them yet. A Keel step's `complete_step` and `raise_hand`, and a work item's `complete_item` and `return_item`, are protected like the board's tools.
 
 ## File I/O
 
@@ -23,6 +23,18 @@ Some tools can't be taken away by an agent's allow or deny list. A project's coo
 | `list_files` | Directory listing, optionally recursive |
 
 `read_file` handles more than text. It parses `.pdf`, Word (`.doc` / `.docx` / `.docm`), Excel (`.xls` / `.xlsx` / `.xlsm`), PowerPoint (`.ppt` / `.pptx` / `.pptm`), OpenDocument (`.odt` / `.ods` / `.odp`) and `.rtf` to text itself, and a vision model describes image files. Call `read_file` on those paths directly. There's no need to shell out to `pdftotext` or pip-install a parser through `terminal`. Plan around two limits: `limit` defaults to 500 lines and caps at 2000, and a single read over roughly 100K characters is rejected outright (an operator can change this default). Page through large files with `offset` / `limit`.
+
+## Files outside the chat's folder (Surogate Desktop)
+
+Offered only in a chat on a folder of the user's computer, and refused in a project's thread. Each one opens a window on the user's computer, and the user confirms there.
+
+| Tool | Use for |
+|---|---|
+| `request_folder_access` | Ask the user to let this chat read a folder outside its own: Desktop, Downloads, Documents, Pictures, or an absolute path. Once allowed, `list_files` and `read_file` work there, read-only, for this request or for the whole chat |
+| `copy_files` | Copy files into the chat's folder, out of it, or between two granted folders. A copy never overwrites: a taken name gets ` (1)` |
+| `move_files` | Move files to the chat's folder or a granted folder. Each original goes to the computer's trash, where the user can restore it |
+| `move_to_trash` | Delete files outside the chat's folder by moving them to the computer's trash |
+| `put_back` | Put a changed copy back in place of its original outside the chat's folder. The original goes to the trash. Refused while the original is open in another program or changed since it was copied |
 
 ## Shell
 
@@ -104,6 +116,18 @@ Offered only when the agent has a knowledge base attached (and, on a monetized a
 | `fetch_channel_file` | Fetch a file shared in this Slack channel (by name or Slack file id) into the workspace |
 
 Both are **Slack-only**. On a session whose effective channel isn't Slack (Telegram, WhatsApp, website, web), they return an error, so allow-listing them on a non-Slack agent does nothing. Ambient sessions count as Slack. Attachments sent on the other channels still reach the workspace the usual way.
+
+## Posting to a channel
+
+| Tool | Use for |
+|---|---|
+| `post_to_channel` | Post a new message into a channel of a connected Slack workspace, e.g. a scheduled report into `#growth`, or privately to one person. Takes `text`, optional Block Kit `blocks`, an https `image_url` and a `thread_ts`. Returns the message permalink. Not for replying in the current conversation |
+
+## Cloud files
+
+| Tool | Use for |
+|---|---|
+| `fetch_cloud_file` | Download a OneDrive or SharePoint file into the chat's workspace, so `read_file` can read it. Takes a path, or a OneDrive `item_id` and `file_name`. Files over 50 MB are refused. It changes nothing in OneDrive or SharePoint |
 
 ## Phone calls
 
@@ -208,9 +232,31 @@ The depth limit is 2 levels of sub-agents below the root session.
 | Tool | Use for |
 |---|---|
 | `cron_create` | Create a recurring scheduled prompt (5-field cron expression) |
-| `cron_delete`, `cron_list` | Manage schedules |
+| `cron_list` | List the agent's schedules: cadence, timezone, status, next run, runs so far and the last error |
+| `cron_get` | One schedule in full, with its last run and why it ended, if it did |
+| `cron_update` | Change a schedule's prompt, name, cadence or timezone. The agent confirms with the user first |
+| `cron_pause` | Pause a schedule: no runs until it's resumed |
+| `cron_resume` | Resume a paused schedule from its next run after now |
+| `cron_run_now` | Start an extra run of an active schedule now, only when the user asks |
+| `cron_delete` | Cancel a schedule for good (a run in progress stops). A scheduled run can also end its own schedule this way |
 | `loop_wait` | (Dynamic-loop only) set the next delay in 60–3600s, or signal completion |
 | `loop_complete` | (Fixed-cron loop only) mark the loop finished from inside a run |
+
+## Keel cases
+
+These tools work through [Keel](/keel/). The runtime offers each group only in the session it belongs to.
+
+| Tool | Use for |
+|---|---|
+| `start_case` | (Intake agent) Start a case of a type Keel grants the agent, for the person in the conversation |
+| `case_read`, `case_history`, `case_files`, `case_file_read` | (Case agent, on a case) Read the case, its history, its file list, and one file as text |
+| `case_draft_form` | (Case agent) Draft values into the person's form on an open step, with sources, for the person to check and submit |
+| `process_read`, `process_history`, `process_waits`, `process_move_check` | (Case agent, on a process instance) Read the instance, its history, what it waits for, and whether it can move to the newest process version |
+| `process_draft_form` | (Case agent) Draft values into the person's form on an open task of the instance |
+| `complete_step`, `raise_hand` | (Step session) End the step with one of its outcomes, or ask a person when the step can't be finished |
+| `complete_item`, `return_item` | (Work-item session) Complete the item's step, cast its vote or answer its raised hand, or give the item back with a reason |
+| `draft_files`, `draft_read`, `draft_main`, `draft_save_file`, `draft_save_scenario`, `draft_dry_run` | (Designer agent) List, read and save the draft's definition files and test scenarios, read the published definitions, and dry-run the draft. None of them publishes |
+| `draft_process_read`, `draft_process_save`, `draft_process_edit`, `draft_process_check`, `draft_process_reference` | (Designer agent) Read, save, edit and check the draft's BPMN process files, and read Keel's reference for them |
 
 ## User interaction
 
@@ -252,6 +298,7 @@ When no answer comes within 30 minutes, the tool returns `cancelled: true` with 
 | `todo` | Per-session multi-step task tracker |
 | `session_search` | Full-text search the session's event history |
 | `user_reports` | Operator-only: read the agent's per-user and cohort reports (overview / get / list) |
+| `load_tools` | Load held-back tool groups into the session. Offered only when the agent's prompt profile declares tool groups. The loaded tools are available from the next step |
 
 ## MCP-proxied tools
 

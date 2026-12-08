@@ -41,7 +41,7 @@ lmhead_chunks: 4
 attn_bwd_chunks: 2
 ```
 
-### 3. Long sequences: [Tiled MLP for long context](/engine/guides/long-context/) (`long_context`) and `sequence_chunks`
+### 3. Long sequences: [tiled MLP for long context](/engine/guides/long-context/) (`long_context`) and `sequence_chunks`
 
 At long context the MLP intermediates dominate. `long_context: true` runs the MLP in tiles, trading extra kernel launches and backward recomputation for memory. It requires `lora_dropout: 0`.
 
@@ -61,7 +61,7 @@ lora_dropout: 0
 
 ### 4. Quantization / QLoRA (`qlora_*`)
 
-If you train LoRA adapters, [QLoRA](/engine/guides/qlora/) quantizes the frozen base weights: about 50% smaller than FP16 with `qlora_fp8` (SM89+), about 75% smaller with `qlora_bnb` (NF4, any CUDA GPU) or `qlora_fp4` (Blackwell only). The adapters still train in higher precision.
+If you train LoRA adapters, [QLoRA](/engine/guides/qlora/) quantizes the frozen base weights: about 50% smaller than FP16 with `qlora_fp8` (SM89+), about 75% smaller with `qlora_bnb` (NF4, any supported GPU) or `qlora_fp4` (Blackwell only). The adapters still train in higher precision.
 
 ```yaml
 lora: true

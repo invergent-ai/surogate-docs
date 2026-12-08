@@ -73,24 +73,25 @@ The wizard works the same for built-in and custom benchmarks:
 
 ### Step 1 — Select
 
-Pick one or more benchmarks. Selecting several runs them as a batch.
+Pick one or more benchmarks. Selecting several runs them as a batch. Where a benchmark has subsets, its chip has a dropdown to run **All** or one subset.
 
 ### Step 2 — Configure
 
 - **Target**: what you're evaluating: a **Model**, an **Agent** or an **Adapter**. **Adapter** scores a LoRA adapter you trained without deploying it first (the run sets up a temporary deployment). A training run's **Evaluate** button preselects its adapter.
 - **Compare model**: an optional second target. Set one and the run scores both, and the report adds per-subset deltas between them. See [A/B evaluation](#side-by-side-ab-evaluation).
-- **Judge LLM**: if the benchmark uses an LLM judge (most do for subjective metrics):
+- **LLM Judge**: if the benchmark uses an LLM judge (most do for subjective metrics):
   - **External**: OpenRouter / Anthropic / OpenAI / your endpoint, with a base URL and an API key.
   - **Colocated**: runs the judge on GPUs in the eval pod, so it needs no API key. Give it a judge model id from Hugging Face or the Data Hub. The run waits for the judge to load, and a **GPUs** setting picks how many GPUs the judge gets.
 - **Pass threshold**: shown for benchmarks scored on a graded scale. It's out of 10, defaults to 8.0, and a sample scoring at or above it counts as a pass.
-- **Per-benchmark options**: sample **limit** for a quick run (e.g. 100 instead of the full set), **few-shot** count, and **subsets** where the benchmark has them.
-- **MCP service credentials**: benchmarks that drive real services (MCPMark, for one) ask for a credential per service.
+- **Subset (optional)**: one field for the whole run. Enter a sample count (e.g. `100`) for a quick run. Leave it blank for the full set. The count becomes each benchmark's sample limit.
+
+The wizard doesn't ask for few-shot counts or MCP service credentials. To set them, click **Save as draft** on the last step, then open the run's **Config** tab. There you'll find, per benchmark, **Limit**, **Few-shot**, the subsets, and **MCP Services** for benchmarks that drive real services (MCPMark, for one).
 
 Judge API keys and MCP credentials are stored on the server and never sent back to the browser. The form only shows whether a key is set, so reopening a run doesn't reveal it. That's also why copying a run doesn't carry the judge key over. Enter it again on the copy.
 
 ### Step 3 — Run
 
-Check the target, judge and benchmark, then click **Start evaluation**.
+Check the summary (**Target**, **Judge**, **Pass threshold**, **Samples** and the time estimate), then click **Start evaluation →**, or **Save as draft** to start it later.
 
 ## Run lifecycle
 
@@ -110,7 +111,7 @@ Each run produces a report with:
 - **Overall score**: pass rate / accuracy / weighted score
 - **Per-sample breakdown**: which samples passed or failed, with the model's actual output
 - **Comparison**: side-by-side scores, if you ran the same benchmark on a previous model
-- **Drift detection**: alerts on regressions when you re-run on the same model
+- **Pass-rate drift**: on a run with a compare model, a tile shows the pass-rate difference between the two in percentage points. There are no drift alerts.
 
 ### Watching a run and filtering the list
 

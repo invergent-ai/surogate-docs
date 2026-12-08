@@ -103,6 +103,15 @@ What it needs, beyond a connected channel:
 
 The bot doesn't need to be in any channel: a direct message reaches any member of the workspace the app is installed in. You don't need new scopes either. `chat:write`, `im:write` and `users:read` from the setup above cover posting, opening the direct message and listing members. A member who has left the workspace is caught at activation. If Slack can't reach someone, the send shows as *Failed* with Slack's reason, and the step moves to the person's next channel if they have one. Slack sends no delivery receipts, so any post Slack accepts counts as delivered.
 
+## Posting on its own
+
+The agent can also post into a Slack channel without being spoken to there, for example a scheduled report into `#growth` or an alert. It does this with the `post_to_channel` tool, from any of its sessions, including a [scheduled run](/work/tools/scheduled-work/). Ask for it in plain words, such as "every Monday at 9, post the weekly numbers to #growth".
+
+- The post goes through the agent's connected Slack app. An agent with no Slack connection can't post.
+- The bot must be in the channel. If it isn't, the agent is told to invite it with `/invite @<bot>` in that channel.
+- The agent can also send one person a private message, by their full name as Slack shows it or their Slack ID.
+- Posts can use Slack Block Kit layout and one image, and the tool returns the message's permalink.
+
 ## Multi-workspace
 
 Each Slack workspace needs its own Slack app and credentials. To run the same agent in several workspaces, create one agent per workspace in Surogate (each pointing at that workspace's app), or use the API channel to route across workspaces.

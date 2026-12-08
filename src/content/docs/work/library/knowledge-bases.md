@@ -11,7 +11,7 @@ A **knowledge base** (KB) is your agent's searchable library. A skill teaches th
 Good fits:
 
 - Product documentation, user guides, FAQ articles
-- Internal wikis (Notion, Confluence, GitHub markdown)
+- Internal wikis exported as files (Markdown, PDF, DOCX)
 - Past customer-support tickets and their resolutions
 - Policy documents, SOPs, contracts
 - Domain reference material (legal, medical, regulatory)
@@ -61,7 +61,7 @@ Fields:
 - **Description**: what's in the KB and who should use it
 - **Language**: the language the wiki is written in. It also decides the OCR model for scanned PDFs, so choose it now.
 
-Click **CREATE**. The KB starts in `error` status. That's normal, and it stays that way until you add sources and compile.
+Click **CREATE**. The KB starts in `idle` status, and it stays there until you add sources and compile.
 
 :::tip[Curator model]
 You don't pick a curator model when you create the KB, and the default is fine for most uses. For highly technical content you may want a smarter model: change it later in the KB's **Configure** tab, then use **Rebuild knowledge base** to redo the pages already written. See [Develop mode](/develop/features/knowledge-bases/#configure) for the Configure tab.
@@ -71,9 +71,9 @@ You don't pick a curator model when you create the KB, and the default is fine f
 
 Open the KB, go to the **SOURCES** tab and click **ADD SOURCE**.
 
-The picker lists five source types, but **only File works in the current build**. The others (S3, GitHub, Notion, URL crawling) are coming soon.
+The picker shows three cards: **File upload**, **S3 / Object storage** and **URL list**. Only **File upload** is enabled. The other two are marked *Coming soon*.
 
-So add your most important `.md`, `.pdf`, `.txt`, `.docx` or `.csv` files one at a time. Each one becomes a row in the SOURCES table with its own status.
+**File upload** takes many files at once. It accepts `.pdf`, `.md`, `.markdown`, `.txt`, `.docx` and `.csv`. Tick **Each file is a source** to add one source per file, each named after its file. That keeps failures and deletions per document. Leave it off and you give the source a **Title**, and all the files share one source with one status.
 
 :::tip[Smaller is more reliable]
 Very large documents compile better in chapter-sized pieces. Big PDFs go through a long-document indexer. A very large *non-PDF* file (one huge Markdown file, say) is summarised from its beginning and end only, and the middle is skipped. Split it up to avoid that.
@@ -90,7 +90,7 @@ Here's what happens:
 3. The curator extracts structured knowledge: facts, definitions, procedures.
 4. Duplicates are merged.
 5. A per-source wiki page is generated, plus a cross-source synthesis index.
-6. KB status: `error` → `compiling` → `active`.
+6. KB status: `idle` → `queued` → `compiling` → `active` (or `error` if the compile fails).
 
 A compile takes 30 seconds to a few minutes per source.
 
@@ -123,7 +123,7 @@ On monetized agents, you can also include or exclude KBs in a package. A buyer w
 
 ## Attach a KB to an agent
 
-Open the agent, click **Configure** in the left nav, open the **Knowledge Bases** tab, click **+ ATTACH KNOWLEDGE BASE** and pick the KB.
+Open the agent, click **Configure** in the left nav and open the **Knowledge Bases** tab. The **Attach a knowledge base** panel offers two routes. Click **Browse Library**, select the KB and click **Attach selected**. Or click **Create a knowledge base** to make a new one from there.
 
 The agent's system prompt gains a section like this one. It's abridged (`...` marks cut text) and shows a KB attached in the default grounding mode:
 
@@ -155,12 +155,12 @@ There are two ways to update a KB.
 
 **Replace existing content**: delete the old source (row action → Delete), add the new file, then **Build**.
 
-Sources don't sync from where they came from. For content that changes often, wait for the S3 / GitHub / Notion / URL source types to ship; they'll sync continuously.
+Sources don't sync from where they came from. When the content changes, upload the new files and build again.
 
 ## Detach and delete
 
 - **Detach from an agent**: in the agent's Configure → Knowledge Bases tab, click DETACH. From the next session, the agent can no longer search this KB.
-- **Delete the KB entirely**: on the KB's page, click DELETE. A check runs first and warns you if any agent has it attached.
+- **Delete the KB entirely**: on the KB's page, click DELETE. This removes it from your Library and detaches it from every agent using it. It can't be undone, and it's refused while a compile is running.
 
 ## A worked example
 
@@ -170,8 +170,8 @@ Say you sell a product, `acme-shop`, and you want a customer-support agent that 
 2. Add sources: `getting-started.md`, `pricing.md`, `faq.md`, `known-issues.csv`.
 3. **Build**. Wait. Status: `active`.
 4. Open the wiki from the **Wiki pages** stat card and check that typical questions bring up the right content.
-5. Deploy a new agent (Templates page → **Start from scratch** → fill in the dialog), or pick an existing one.
-6. Open the agent → Configure → Knowledge Bases tab → attach `acme-product`.
+5. Create a new agent, or pick an existing one. On the Templates page, the **Empty Agent** card opens the **Create agent** page. Fill in **Agent name**, **What does this agent do?**, **URL slug** and **Model**, then click **Create agent**.
+6. Open the agent → Configure → Knowledge Bases tab → **Browse Library** → select `acme-product` → **Attach selected**.
 7. Open a chat and ask: *"What's included in the Pro plan?"*
 8. Watch the EVENTS tab. You'll see a `tool.call` for `kb_search_pages` (its tool description tells the agent to search first), then `kb_read_page` for each page it chose to read, then an answer grounded in those pages.
 

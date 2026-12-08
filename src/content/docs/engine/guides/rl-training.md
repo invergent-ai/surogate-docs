@@ -1,6 +1,6 @@
 ---
-title: "RL Training (GRPO)"
-lastUpdated: 2026-12-03
+title: "GRPO training"
+lastUpdated: 2026-12-08
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/docs/guides/rl-training.md"
 ---
 You can fine-tune a model with reinforcement learning in Surogate using [GRPO](/engine/appendix/glossary/) (Group Relative Policy Optimization). The pipeline ties together three parts: Surogate's own inference server, a GRPO orchestrator, and the Surogate trainer.
@@ -88,7 +88,7 @@ This is the original three-process architecture. Use it for multi-node setups, o
 
 The three processes communicate through a shared filesystem directory (`output_dir`). The [CLI reference](/engine/reference/cli/#grpo-infer) lists each command's arguments.
 
-## Quick Start (split-GPU mode)
+## Quick start (split-GPU mode)
 
 This walkthrough uses the reverse-text example. Split-GPU mode needs at least two GPUs, one for the server and one for the trainer. On a single GPU, see [Co-locate mode](#quick-start-co-locate-mode) below.
 
@@ -111,7 +111,7 @@ lr_scheduler_type: constant
 max_grad_norm: 1.0
 weight_decay: 0.01
 
-recipe: fp8-hybrid
+recipe: fp8_hybrid
 
 lora: true
 lora_rank: 16
@@ -152,7 +152,7 @@ env:
 
 batch_size: 128
 rollouts_per_example: 16
-seq_len: 2048
+sequence_len: 2048
 max_steps: 40
 
 sampling:
@@ -176,7 +176,7 @@ The command:
 
 `--trainer-gpus` also sets the trainer's GPU count, so the YAML `gpus` field is optional. For MoE models, `ep_size` is set to the same count. See [`surogate grpo`](/engine/reference/cli/#grpo) for every flag.
 
-## Quick Start (co-locate mode)
+## Quick start (co-locate mode)
 
 On a single GPU, run serving and training together with `surogate grpo-colocate`:
 
@@ -186,7 +186,7 @@ surogate grpo-colocate --train train.yaml --infer infer.yaml --orch orch.yaml
 
 [Single-GPU GRPO](/engine/guides/rl-colocate/) covers the configuration and its current limits.
 
-## Quick Start (multi-process mode)
+## Quick start (multi-process mode)
 
 For multi-node setups, or whenever you want each component in its own process, run the three commands separately:
 
@@ -203,7 +203,7 @@ CUDA_VISIBLE_DEVICES=1 surogate grpo-train train.yaml
 
 At startup the trainer waits until the orchestrator delivers the first batch, and the orchestrator waits until inference has generated enough rollouts. Once all three are running, the pipeline runs on its own.
 
-## How the Training Loop Works
+## How the training loop works
 
 Each training step does the following:
 
@@ -218,7 +218,7 @@ Each training step does the following:
 
 4. **Optimizer step**: updates the LoRA adapter weights with the configured optimizer and learning rate schedule.
 
-### GRPO Loss Formula
+### GRPO loss formula
 
 The GRPO loss for each token is:
 
@@ -239,11 +239,11 @@ grad[t] = -coeff[t] * keep_mask[t] / loss_scale
 
 A token is masked (left out) when the trainer's probability for it differs from the rollout engine's by more than `ipo_mask_high` (above) or `ipo_mask_low` (below). The ratio in `coeff` is capped at `ratio_clip`.
 
-## Asynchronous Off-Policy Training
+## Asynchronous Off-Policy training
 
 Surogate trains asynchronously and off-policy: inference generates rollouts from a policy that may lag behind the trainer by up to `max_async_level` steps (call this $k$). With $k=1$ and equal trainer and inference step times, neither side sits idle. The default is `max_async_level: 1`. Raise it to `2` when weight broadcasts take longer (over a network, for example).
 
-### Step Semantics
+### Step semantics
 
 Surogate tags every artifact with a global step counter $n = 1, 2, 3, \ldots$:
 
@@ -269,7 +269,7 @@ orchestrator has already read. The resumed trainer re-emits the
 checkpoint's weights under step $S$ instead, which unblocks an orchestrator already
 waiting on that broadcast.
 
-### Loss Objective
+### Loss objective
 
 The loss is a token-level variant of the [AIPO objective](https://arxiv.org/abs/2505.24034) (introduced in Llama-RL), without the entropy and KL terms. For $N$ prompts, each with a group of $G$ rollouts:
 
@@ -287,7 +287,7 @@ $$
 
 Here $\mu$ is the rollout policy, $\pi_\theta$ is the current trainer policy, $\hat{A}_{i,t}$ is the token-level advantage, and $\delta$ is the importance-sampling cap (`ratio_clip`, e² by default). The probability-difference mask (`ipo_mask_low`, `ipo_mask_high`) leaves out tokens the off-policy gap has moved too far.
 
-## Split-GPU Mode Details
+## Split-GPU mode details
 
 ### GPU assignment
 
@@ -352,9 +352,10 @@ them depends on where the chunk boundaries fall. A prompt longer than one chunk
 needs no special handling. That is the usual shape of an agentic rollout, where the
 first chunks of every sample hold no loss token at all.
 
-Pair it with `single_sample_bins: true`. Attention in chunked training does not isolate
-packed documents, so a row holding several samples would let them
-attend to each other.
+Pair it with `single_sample_bins: true`. Under chunks, gated-delta-rule and causal-conv layers
+(Qwen3.5/3.6/Qwen4) carry their state from one packed sample into the next. The trainer refuses such a
+row on those models unless `allow_packed_chunked_gdn: true`. The dispatch-PP path does not isolate packed samples
+at all, so it needs one sample per row as well.
 
 ```yaml
 # train.yaml
@@ -497,7 +498,31 @@ which makes them easy to scroll past when there are many.
 
 The `surogate grpo` process owns the server subprocess: on shutdown it terminates the child, and kills it if necessary. If the parent is `SIGKILL`ed, the server can be left orphaned and holding GPU memory. If that happens, clean up with `nvidia-smi`.
 
-## QLoRA for RL Training
+## Images in prompts
+
+GRPO can train a vision-language model such as Qwen3.5 on prompts that carry an image. The environment puts the image in the user message as an OpenAI-style `image_url` part (a `data:image/png;base64,...` URL), next to the text part:
+
+```python
+{"role": "user", "content": [
+    {"type": "image_url", "image_url": {"url": "data:image/png;base64,..."}},
+    {"type": "text", "text": "How many red circles are in the image?"},
+]}
+```
+
+Turn it on in two places:
+
+- `infer.yaml`: `vision: true`, so the rollout server accepts image parts.
+- `train.yaml`: `train_vision: true`, so the trainer rebuilds the image inputs and trains with the image's own row and column positions.
+
+Limits:
+
+- **Single-turn only.** The token endpoint that joins the turns of a multi-turn episode refuses images.
+- **Split-GPU or multi-process mode.** Co-locate mode serves text only and refuses `vision`.
+- **No chunked GRPO.** Long-sequence chunking (`sequence_chunks` above 1) refuses image prompts.
+
+In a test, Qwen3.5-0.8B counted red circles among red squares and other shapes. After 15 steps with LoRA r16 on one L40S, it went from 55.5% to 65.5% on 200 held-out pictures. With the image removed from the same questions it stayed at 10.5%, so the gain came from the image.
+
+## QLoRA for RL training
 
 All QLoRA formats work with GRPO. QLoRA helps in RL training because it shrinks the frozen base model's memory footprint, which leaves more room for the sequence buffers and logprob computations:
 
@@ -520,7 +545,7 @@ recipe: nvfp4
 
 See the [QLoRA guide](/engine/guides/qlora/) for details on each format.
 
-## Multi-GPU RL Training
+## Multi-GPU RL training
 
 Multi-GPU training works as it does for SFT ([Multi-GPU training](/engine/guides/multi-gpu/)). Surogate handles data parallelism internally, and the orchestrator sees the trainer as a single process:
 
@@ -551,9 +576,9 @@ max_num_seqs: 16
 kv_cache_dtype: fp8
 ```
 
-## Tuning Tips
+## Tuning tips
 
-### QeRL Adaptive Quantization Noise
+### QeRL adaptive quantization noise
 
 QeRL (Quantization-enhanced RL, [arXiv:2510.11696](https://arxiv.org/abs/2510.11696)) adds controlled Gaussian noise to the inference model's RMSNorm weights while it generates rollouts. The noise makes the inference policy slightly stochastic, which encourages exploration and gives more varied rewards early in training.
 
@@ -594,7 +619,7 @@ noise_scheduler:
 
 QeRL needs the inference server to load the perturbed norms between steps, and the native engine can't do that yet. Both runners therefore refuse `noise_scheduler.enabled` instead of computing a sigma that nothing would apply.
 
-### On-Policy Distillation
+### On-Policy distillation
 
 On-policy distillation adds a teacher model that gives dense, token-level feedback alongside the reward signal, or in place of it. The student generates rollouts, and the teacher's log-probabilities pull the student toward stronger behavior while it still learns from rewards.
 
@@ -642,7 +667,7 @@ env:
 
 batch_size: 128
 rollouts_per_example: 16
-seq_len: 2048
+sequence_len: 2048
 max_steps: 40
 ```
 
@@ -723,8 +748,8 @@ teacher_model:
   model:
     name: "deepseek-ai/DeepSeek-R1-Distill-Qwen-7B"
 
-buffer:
-  skip_verification: true  # skip reward scoring
+verification:
+  enabled: false  # skip reward scoring
 
 env:
   - id: your-env
@@ -741,7 +766,7 @@ When teacher log-probabilities are present, the trainer logs one more metric:
 If `teacher_kl` goes down, the student is learning to match the teacher's distribution. For offline distillation from a teacher, see [Distillation](/engine/guides/distillation/).
 
 
-### RULER (LLM-as-Judge Rewards)
+### RULER (LLM-as-Judge rewards)
 
 RULER ([Relative Universal LLM-Elicited Rewards](https://art.openpipe.ai/fundamentals/ruler)) replaces the env's hand-written rubric, or adds to it, with an LLM judge that ranks all the rollouts in a group. This works because GRPO normalizes scores within each group. Only the *relative* order matters, so the judge doesn't need to give calibrated absolute scores.
 
@@ -807,7 +832,7 @@ ruler:
 | --------- | ----------------------------------------------------------------------------------------- |
 | `replace` | Drop the env's existing rubric. RULER is the sole reward source.                          |
 | `add`     | Sum RULER's score with the env's existing rubric (each weighted). Combines both signals.  |
-| `metric`  | Run RULER for observability only — `weight=0`, the env's rubric drives the reward.        |
+| `metric`  | Run RULER for observability only: `weight=0`, the env's rubric drives the reward.         |
 
 In `add` and `metric` mode, the env needs a rubric that produces non-zero rewards (otherwise `metric` mode trains on zeros). When the env has no usable rubric, use `replace`.
 
@@ -849,7 +874,7 @@ When RULER is enabled, the orchestrator adds these metrics:
 | `ruler/total_judge_latency_ms` | Step total of judge compute time (sum of per-call durations)                             |
 | `ruler/total_judge_cost_usd`   | Step total of judge USD cost (zero unless `ruler.cost.*` is set)                         |
 | `ruler/score_mean`             | Mean RULER score across the batch                                                        |
-| `ruler/score_std`              | Std-dev of RULER scores — collapses to 0 when the judge is undiscriminating              |
+| `ruler/score_std`              | Std-dev of RULER scores; collapses to 0 when the judge is undiscriminating               |
 | `ruler/judge_failure_rate`     | Fraction of groups where the judge call raised; >0 indicates trouble                     |
 | `metrics/ruler_*`              | Per-rollout averages of the same fields                                                  |
 
@@ -857,7 +882,7 @@ Healthy signals during a run:
 
 - `ruler/total_judge_calls` equals `batch_size / rollouts_per_example` exactly (no retries firing).
 - `ruler/judge_failure_rate == 0`.
-- `ruler/score_std > 0`, ideally > 0.1 (the judge really tells rollouts apart).
+- `ruler/score_std > 0`, ideally > 0.1 (the judge tells rollouts apart).
 - `ruler/total_judge_latency_ms`, amortized over `max_concurrent_judges`, fits within `time/step`. If not, the judge is the bottleneck: use a smaller judge or add replicas to `ruler.judge.base_url`.
 - Under `mode: replace`, `reward/mean` equals `ruler/score_mean` exactly.
 
@@ -911,11 +936,11 @@ Reasoning models (Qwen3 with thinking on, OpenAI o-series, DeepSeek-R1) can spen
    For OpenAI o-series, set `ruler.sampling.reasoning_effort: minimal`.
 
 
-### Learning Rate
+### Learning rate
 
 RL training usually needs a lower learning rate than SFT (5e-7 to 5e-5). Start with `5e-6` and adjust it based on the KL divergence metrics.
 
-### Masking Thresholds
+### Masking thresholds
 
 Two settings keep training stable:
 
@@ -923,11 +948,11 @@ Two settings keep training stable:
 - `ratio_clip` (e², about 7.39) caps each kept token's importance ratio. The mask alone doesn't bound it: a rare token can pass the mask with a ratio in the thousands.
 - If `is_masked` in the logs is high (>50%), the policy is drifting too fast. Lower the learning rate or raise `kl_tau`.
 
-### KL Penalty
+### KL penalty
 
-`kl_tau > 0` adds a KL penalty that keeps the policy close to the reference (inference) policy. This prevents reward hacking but slows learning. Start with `kl_tau: 0.0` and raise it if the policy diverges.
+`kl_tau` (default `1e-3`, `ipo` only) adds a KL penalty that keeps the trainer close to the policy that wrote the rollouts, the inference engine's weights. It is not a frozen reference model: there is none, so it costs no memory. Higher values make updates smaller and slower; raise it if the policy diverges, or set `0.0` to turn it off. `cispo` and `gspo` have no KL term.
 
-### Gradient Accumulation
+### Gradient accumulation
 
 In SFT, gradient accumulation increases the effective batch size. In RL training it sets how many packed micro-batches each optimizer step processes. With `gradient_accumulation_steps: 1` and packed sequences, each step processes one densely packed sequence.
 
@@ -953,11 +978,11 @@ In a healthy training run:
 
 ---
 
-## Configuration Reference
+## Configuration reference
 
 ### Inference config
 
-The main inference options (the full list is in the [config reference](/engine/reference/config/#inference-server-config-inferyaml)):
+The main inference options:
 
 | Key                       | Default        | Description                                            |
 | ------------------------- | -------------- | ------------------------------------------------------ |
@@ -972,7 +997,7 @@ The main inference options (the full list is in the [config reference](/engine/r
 | `enable_lora`             | `true`         | Enable LoRA hot-loading                                |
 | `max_lora_rank`           | `null`         | Largest adapter rank the server accepts                |
 | `max_loras`               | `8`            | Max simultaneously loaded LoRA adapters                |
-| `seed`                    | `0`            | Sampling seed                                          |
+| `seed`                    | `null`         | Sampling seed. **Leave unset for GRPO**: a fixed seed makes every rollout in a group identical, so there is no reward spread and no gradient. |
 | `enable_auto_tool_choice` | `false`        | Permit `tool_choice: "auto"`. Needed by a tool-using environment |
 | `tool_call_parser`        | engine default | How the model marks a tool call; takes vLLM's names |
 | `rope_scaling`            | `null`         | RoPE scaling configuration dict                        |
@@ -986,7 +1011,7 @@ The main orchestrator settings:
 | `model.name`           | `null`                  | HuggingFace model ID or local path                          |
 | `batch_size`           | `128`                   | Number of rollouts per training step                        |
 | `rollouts_per_example` | `1`                     | Samples generated per prompt                                |
-| `seq_len`              | `2048`                  | Maximum sequence length for packing                         |
+| `sequence_len`         | `2048`                  | Maximum sequence length for packing                         |
 | `max_steps`            | `null`                  | Total training steps (null = run indefinitely)              |
 | `max_async_level`      | `1`                     | How many steps inference can lag behind trainer             |
 | `max_off_policy_steps` | `8`                     | Max allowed policy lag for a rollout before it is discarded |
@@ -1033,9 +1058,6 @@ The main orchestrator settings:
 | `client.timeout`               | `1200`                         | Request timeout in seconds              |
 | `client.api_key_var`           | `"SUROGATE_API_KEY"`           | Env var name for the API key            |
 | `client.skip_model_check`      | `false`                        | Skip checking `/models` endpoint        |
-| `client.elastic.hostname`      | ---                            | DNS hostname for elastic pool discovery |
-| `client.elastic.port`          | `8000`                         | Port for elastic pool servers           |
-| `client.elastic.sync_interval` | `5.0`                          | Discovery re-check interval (seconds)   |
 
 To generate rollouts on several GPUs with a model that fits on one, serve it once with
 `surogate serve <model> --devices 0,1,... --data-parallel` and give that one URL, or start one
@@ -1058,8 +1080,7 @@ too large for one GPU, and it is many times slower for rollouts
 | `buffer.recycle_easy_fraction`       | `0.0`                | Fraction of easy examples recycled when normal is low   |
 | `buffer.recycle_hard_fraction`       | `0.0`                | Fraction of hard examples recycled when normal is low   |
 | `buffer.sample_without_replacement`  | `false`              | Permanently consume an example when its rollout group is scheduled (one-attempt agentic tasks). Cannot be combined with recycling. |
-| `buffer.hash_keys`                   | `["task", "prompt"]` | Keys used for example deduplication                     |
-| `buffer.skip_verification`           | `false`              | If true, disable reward scoring (rewards always 0)      |
+| `buffer.hash_keys`                   | `["info", "prompt"]` | Keys used for example deduplication                     |
 | `buffer.env_ratios`                  | `null`               | Per-environment sampling ratios (list, must sum to >0)  |
 
 **Advantage** (`advantage.*`):
@@ -1105,6 +1126,7 @@ too large for one GPU, and it is many times slower for rollouts
 | `eval.eval_base_model`                  | `true`     | Also evaluate the unmodified base model  |
 | `eval.skip_eval_on_resume`              | `true`     | Skip eval immediately after resuming     |
 | `eval.cancel_inflight_rollouts_on_eval` | `false`    | Cancel in-flight rollouts before eval    |
+| `eval.max_concurrent` | `128` | Most eval rollouts in flight at once, shared by all eval envs; the server's pending queue is sized for it. `null` sends the whole set at once |
 
 **Reporting** (`report_to.*`):
 
@@ -1152,10 +1174,7 @@ too large for one GPU, and it is many times slower for rollouts
 | `rollout_transport.host`   | `"localhost"`  | (zmq only) ZMQ bind host                         |
 | `rollout_transport.port`   | `5555`         | (zmq only) ZMQ bind port                         |
 | `rollout_transport.hwm`    | `10`           | (zmq only) High-water mark (max queued messages) |
-| `weight_broadcast.type`    | `"filesystem"` | `"filesystem"` or `"nccl"`                       |
-| `weight_broadcast.host`    | `"localhost"`  | (nccl only) NCCL rendezvous host                 |
-| `weight_broadcast.port`    | `29501`        | (nccl only) NCCL rendezvous port                 |
-| `weight_broadcast.timeout` | `1200`         | (nccl only) NCCL timeout in seconds              |
+| `weight_broadcast.type`    | `"filesystem"` | `"filesystem"` (the only option)                 |
 
 ### Trainer config (inherited from SFT)
 
@@ -1195,7 +1214,7 @@ Controls how the GRPO policy gradient loss is computed.
 | `ratio_clip`    | 7.389056   | Cap on a token's importance ratio (`ipo`, `cispo`)                                   |
 | `seq_clip_low`  | 3e-4       | `gspo`: clip the sequence ratio at `1 - seq_clip_low`                                |
 | `seq_clip_high` | 4e-4       | `gspo`: clip the sequence ratio at `1 + seq_clip_high`                               |
-| `seq_ratio_old` | `"inference"` | `gspo`: π_old from the rollout engine, or `trainer` (ratio 1, no clip)          |
+| `seq_ratio_old` | `"inference"` | `gspo`: π_old from the rollout engine, `step_start` (the trainer's log-probs before the step's first update), or `trainer` (ratio 1, no clip)          |
 
 #### `noise_scheduler` (nested)
 

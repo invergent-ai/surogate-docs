@@ -22,3 +22,13 @@ The **USERNAME** field is locked and shows "Cannot be changed." next to it. You 
 The same tab has two more sections. In **Coding Agents** you connect your own Claude Code or Codex plan (see [`/code`](/work/tools/code/)). In **Browser Profiles** you save a profile that keeps browser state and logins from one task to the next.
 
 ![Browser Profiles: a saved profile with its authentication setup](../../../../assets/screenshots/work-settings-browser-profiles.png)
+
+## Browser profiles
+
+Each saved profile in **Browser Profiles** has these controls:
+
+- **Copy ID** copies the profile's ID, for places that name a login by its ID, such as a schedule set up through the API.
+- **Let agents use this login** lends the login to agents in the project. Turn it on, tick at least one agent (or click **Select all**), then click **Save**. **Select all** ticks the agents the project has today. An agent added later isn't included.
+- **Change agents** appears once the login is shared, next to a **Used by N agents** line. Use it to change which agents can use the login.
+
+Any run of a ticked agent can use the login, whoever starts the run. That includes [scheduled work](/work/tools/scheduled-work/): a schedule can run with a login shared with its agent. Turning sharing off applies from each agent's next browser start. A browser already running keeps the login until it ends. Only editors see the sharing controls.

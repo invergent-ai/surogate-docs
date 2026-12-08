@@ -59,17 +59,16 @@ Tone: warm, concise, technically literate. Avoid corporate boilerplate.
 When in doubt, say "Let me get a human on this" and call the `escalate` skill.
 ```
 
-Saved changes apply to **new sessions only**. Sessions already in progress keep their old persona, because policies are frozen at session start by design.
+Saved changes apply to **new sessions only**. Sessions already in progress keep their old persona, because the persona is fixed at session start.
 
 **Don't put procedures in SOUL.md.** "When asked X, do Y, Z, then W" belongs in a skill. A good rule of thumb: SOUL.md is *what* the agent is, and skills are *how* it does specific tasks.
 
 ## When the agent is genuinely stuck
 
-Use these only when something is actually broken. Each one goes further than the last:
+Use these only when something is broken:
 
 1. **`/clear`** in the composer wipes the conversation context and destroys the sandbox. The session row stays, and the agent starts fresh.
-2. **STOP → START** at the agent level. STOP lets work already in progress finish, then refuses new sessions and new messages. START lets them in again. Neither restarts anything, since agents run on the shared runtime, so use STOP to take the agent offline while you fix it.
-3. **DELETE → re-deploy** keeps the slug and resets everything else.
+2. If you need to start over, click **Delete agent** on the agent's Configure page, then create a new agent.
 
 ## Verifying changes
 

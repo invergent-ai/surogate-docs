@@ -12,7 +12,7 @@ Install Surogate, then run your first fine-tune:
 
 Not sure which kind of training you need? [Training Modes](/engine/getting-started/training-modes/) compares them.
 
-## My run OOMs. What should I try first?
+## My run OOMs. what should I try first?
 
 Work through these in order:
 

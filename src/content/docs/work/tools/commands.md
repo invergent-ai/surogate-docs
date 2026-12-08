@@ -34,7 +34,7 @@ Press Enter to send it like a normal message. A few rules apply:
 | `/stop` (or `/cancel`) | Interrupts the turn that's running right now. Messaging channels only. | Always on (no toggle) | None |
 | `/<skill-name> [args]` | Runs an attached skill (or consults an active expert) by name. | Per skill attachment | [below](#running-a-skill) |
 
-`/clear` and `/stop` are **always available** and have no capability toggle. Every other built-in is controlled by a per-agent toggle on the CONFIG page's **Capabilities** tab (see [Configure an agent](/work/workflow/configure-agent/)). A master switch there turns all built-in commands on or off at once, with individual toggles below it. When a command is turned off, typing it does nothing special.
+`/clear` and `/stop` are **always available** and have no capability toggle. Every other built-in is controlled by a per-agent toggle on the CONFIG page's **Capabilities** tab (see [Configure an agent](/work/workflow/configure-agent/)). A master switch there turns all built-in commands on or off at once, with individual toggles below it. When a command is turned off, typing it gets the reply "/<name> is disabled for this agent."
 
 ## `/clear` in detail
 

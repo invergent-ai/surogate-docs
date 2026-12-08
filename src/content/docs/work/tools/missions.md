@@ -28,7 +28,7 @@ The **ACTIVE** / **HISTORY** toggle filters the list:
 
 | View | Shows |
 |---|---|
-| **ACTIVE** | Missions that are still running or paused. |
+| **ACTIVE** | Missions that are still running, paused or blocked. A blocked mission needs a person, so it stays here where you'll see it. |
 | **HISTORY** | Missions that finished or were cancelled. |
 
 If the current view has no missions, you see an empty state. In **ACTIVE** it reads "No missions yet" with the hint "Start one with /goal or /mission in any chat." In **HISTORY** it reads "No past missions" with the hint "Finished and cancelled missions show up here."
@@ -48,7 +48,7 @@ Each mission row carries a status badge:
 | **Max iterations** | The iteration budget ran out. |
 | **Cancelled** | The mission was cancelled. |
 
-Running, needs-revision and paused missions count as **active**. Everything else is **history**.
+Running, needs-revision, paused and blocked missions count as **active**. Everything else is **history**.
 
 ## How a mission is judged
 

@@ -19,7 +19,7 @@ Go to **Library → Skills & Tools → Skills tab**. The page is titled "Skills 
 
 The **Content** tab shows the skill's frontmatter (name, description, trigger) above its rendered markdown body. The **Repository** tab appears once the skill has a repo in the Hub, and opens a file browser over that git-backed repo.
 
-The list only shows skills your workspace created. Platform-default skills that the runtime loads by itself, such as the built-in process skills `brainstorming` and `systematic-debugging`, don't appear here.
+The list only shows skills your workspace created. Platform-default skills that the runtime loads by itself, such as the built-in process skills `brainstorming`, `writing-plans` and `executing-plans`, don't appear here.
 
 You can still change how one of them behaves. Create your own skill with **the same name** and attach it to the agent. For that agent, your skill shadows the platform default. The built-in isn't deleted, and if you detach yours, the original comes back.
 
@@ -64,7 +64,7 @@ Click **New skill** in the Skills tab to open the **Add a skill** panel. Choose 
 
 If an imported `.zip` includes a `SKILL.graph.json` (any zip that **Export** made from a canvas skill does), it stays a canvas skill that you can edit on the canvas. If that `SKILL.graph.json` is invalid, it's dropped and the skill imports as a markdown skill. You need the editor role to import.
 
-All three options put the skill in your workspace Library. If you start from an agent's own Skills & Tools tab (see below), the skill is also attached to that agent automatically.
+All three options put the skill in your workspace Library. If you start from an agent's own **Skills** tab (see below), the skill is also attached to that agent automatically.
 
 :::note[Templates are real, not empty]
 The Browse tab reads from a live template registry (`/api/skill-templates`), sorted into categories. Importing a template gives you a full, working skill to customize. You always edit your own copy, never the original.
@@ -115,7 +115,7 @@ By default, attaching a skill to an agent pins the `main` branch, so the agent a
 
 ## Attach to an agent
 
-Open the agent, click **Configure** in the left nav, then open the **Skills & Tools** tab. You have two options:
+Open the agent, click **Configure** in the left nav, then open the **Skills** tab. You have two options:
 
 - **Attach from your Library**: pick one or more existing skills and attach them together.
 - **Add skill**: the same Browse / From scratch / Import flow, which creates the skill *and* attaches it to this agent in one step. In the agent view these appear as three cards: **Start from a template**, **Write from scratch**, **Import a file**.
@@ -156,7 +156,9 @@ When the base LLM sees a request that matches an active expert's `trigger`, it c
 
 ## Delete a skill
 
-Open the skill and click **Delete**. A check runs first and warns you if any agent has the skill attached. If an agent is actively using it, the delete is blocked until you detach it. You then confirm by clicking **Delete** again. Deleting also removes the skill's Hub repo.
+Detach the skill from every agent first. Then open it and click **Delete**. If the skill has optimization runs, the confirm screen says those are deleted too. Click **Delete** again to confirm. Deleting also removes the skill's Hub repo.
+
+The confirm screen says the delete detaches the skill from every agent using it, but the server does not detach it. It refuses the delete while the skill is attached to a running agent or feeds an active synthetic run.
 
 ## What's next
 

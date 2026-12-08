@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 430" width="800" height="430" font-family="Inter, system-ui, sans-serif">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="rgba(255,255,255,0.25)"/></marker></defs>
+<rect width="800" height="430" rx="14" fill="#0f0f11"/>
+<text x="32" y="44" font-size="19" font-weight="600" fill="#fafafa">What an agent is made of</text>
+<text x="32" y="68" font-size="13" fill="#8b8b94">You fill in the left. Studio runs the middle. People reach it on the right.</text>
+<rect x="32" y="96" width="220" height="58" rx="10" fill="#1b1b1e" stroke="rgba(255,255,255,0.1)"/>
+<text x="48" y="120" font-size="14" font-weight="600" fill="#fafafa">SOUL.md</text>
+<text x="48" y="139" font-size="12" fill="#8b8b94">who it is and its hard rules</text>
+<path d="M252,125 C290,125 290,241 318,241" fill="none" stroke="rgba(255,255,255,0.25)" stroke-width="1.5" marker-end="url(#ar)"/>
+<rect x="32" y="168" width="220" height="58" rx="10" fill="#1b1b1e" stroke="rgba(255,255,255,0.1)"/>
+<text x="48" y="192" font-size="14" font-weight="600" fill="#fafafa">Skills</text>
+<text x="48" y="211" font-size="12" fill="#8b8b94">how to handle one kind of task</text>
+<path d="M252,197 C290,197 290,241 318,241" fill="none" stroke="rgba(255,255,255,0.25)" stroke-width="1.5" marker-end="url(#ar)"/>
+<rect x="32" y="240" width="220" height="58" rx="10" fill="#1b1b1e" stroke="rgba(255,255,255,0.1)"/>
+<text x="48" y="264" font-size="14" font-weight="600" fill="#fafafa">Knowledge bases</text>
+<text x="48" y="283" font-size="12" fill="#8b8b94">what it can look up</text>
+<path d="M252,269 C290,269 290,241 318,241" fill="none" stroke="rgba(255,255,255,0.25)" stroke-width="1.5" marker-end="url(#ar)"/>
+<rect x="32" y="312" width="220" height="58" rx="10" fill="#1b1b1e" stroke="rgba(255,255,255,0.1)"/>
+<text x="48" y="336" font-size="14" font-weight="600" fill="#fafafa">Tools and MCP</text>
+<text x="48" y="355" font-size="12" fill="#8b8b94">what it can do in other systems</text>
+<path d="M252,341 C290,341 290,241 318,241" fill="none" stroke="rgba(255,255,255,0.25)" stroke-width="1.5" marker-end="url(#ar)"/>
+<rect x="320" y="150" width="200" height="182" rx="12" fill="#1b1b1e" stroke="#ffaf10" stroke-width="1.5"/>
+<text x="340" y="180" font-size="11" font-weight="600" fill="#ffcf70" letter-spacing="1">AGENT</text>
+<text x="340" y="204" font-size="16" font-weight="600" fill="#fafafa">Northwind Support</text>
+<rect x="340" y="220" width="160" height="26" rx="6" fill="#2a2a2e"/>
+<text x="352" y="237" font-size="12" fill="#c9c9cf">Model: Surogate</text>
+<rect x="340" y="254" width="160" height="26" rx="6" fill="#2a2a2e"/>
+<text x="352" y="271" font-size="12" fill="#c9c9cf">Capabilities on or off</text>
+<rect x="340" y="288" width="160" height="26" rx="6" fill="#2a2a2e"/>
+<text x="352" y="305" font-size="12" fill="#c9c9cf">Schedules and missions</text>
+<rect x="320" y="344" width="200" height="40" rx="8" fill="#0f0f11" stroke="#10b981" stroke-dasharray="4 3"/>
+<text x="420" y="368" font-size="12" fill="#10b981" text-anchor="middle">Governance checks every tool call</text>
+<path d="M520,241 C556,241 556,131 584,131" fill="none" stroke="rgba(255,255,255,0.25)" stroke-width="1.5" marker-end="url(#ar)"/>
+<rect x="586" y="110" width="182" height="42" rx="10" fill="#1b1b1e" stroke="rgba(255,255,255,0.1)"/>
+<circle cx="604" cy="131" r="4" fill="#93c5fd"/>
+<text x="618" y="136" font-size="13" fill="#fafafa">Web chat and API</text>
+<path d="M520,241 C556,241 556,187 584,187" fill="none" stroke="rgba(255,255,255,0.25)" stroke-width="1.5" marker-end="url(#ar)"/>
+<rect x="586" y="166" width="182" height="42" rx="10" fill="#1b1b1e" stroke="rgba(255,255,255,0.1)"/>
+<circle cx="604" cy="187" r="4" fill="#93c5fd"/>
+<text x="618" y="192" font-size="13" fill="#fafafa">Website widget</text>
+<path d="M520,241 C556,241 556,243 584,243" fill="none" stroke="rgba(255,255,255,0.25)" stroke-width="1.5" marker-end="url(#ar)"/>
+<rect x="586" y="222" width="182" height="42" rx="10" fill="#1b1b1e" stroke="rgba(255,255,255,0.1)"/>
+<circle cx="604" cy="243" r="4" fill="#93c5fd"/>
+<text x="618" y="248" font-size="13" fill="#fafafa">Slack, Teams, Discord</text>
+<path d="M520,241 C556,241 556,299 584,299" fill="none" stroke="rgba(255,255,255,0.25)" stroke-width="1.5" marker-end="url(#ar)"/>
+<rect x="586" y="278" width="182" height="42" rx="10" fill="#1b1b1e" stroke="rgba(255,255,255,0.1)"/>
+<circle cx="604" cy="299" r="4" fill="#93c5fd"/>
+<text x="618" y="304" font-size="13" fill="#fafafa">WhatsApp, Telegram</text>
+<path d="M520,241 C556,241 556,355 584,355" fill="none" stroke="rgba(255,255,255,0.25)" stroke-width="1.5" marker-end="url(#ar)"/>
+<rect x="586" y="334" width="182" height="42" rx="10" fill="#1b1b1e" stroke="rgba(255,255,255,0.1)"/>
+<circle cx="604" cy="355" r="4" fill="#93c5fd"/>
+<text x="618" y="360" font-size="13" fill="#fafafa">Voice (phone calls)</text>
+<text x="677" y="398" font-size="12" fill="#8b8b94" text-anchor="middle">Each conversation is a session</text>
+<text x="677" y="416" font-size="12" fill="#8b8b94" text-anchor="middle">you can open and review.</text>
+</svg>

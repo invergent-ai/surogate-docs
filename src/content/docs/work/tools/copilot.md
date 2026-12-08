@@ -39,6 +39,23 @@ When you ask it to make something, it starts by interviewing you, one question a
 
 It follows a written build guide for each kind of thing it makes: agents, skills, knowledge bases, sub-agents, MCP server connections, Programs, testing and improving an agent with Simulate, datasets, RL environments, training runs, evaluations and model deployments.
 
+It has 12 of these playbooks:
+
+| Playbook | What it covers |
+|---|---|
+| `build-agent` | Build or reconfigure a complete agent: soul, system prompt, capabilities, models, policy, and its skills, knowledge bases, MCP servers and channels |
+| `build-skill` | Write a skill for an agent from your request, documents or an existing workflow |
+| `build-knowledge-base` | Turn documents into a compiled knowledge base and attach it to an agent |
+| `build-sub-agent` | Write a sub-agent (an `AGENT.md` preset) that an agent starts for a focused role, such as researcher, reviewer or writer |
+| `connect-mcp` | Register an external MCP server (an HTTP endpoint, a stdio command or a Composio integration) and attach it to an agent |
+| `build-program` | Set up an agent's Programs end to end: journeys and steps, step skills, the team, channels and senders, and the wording |
+| `improve-agent` | Test an agent with a Simulate plan of made-up people, grade the results, fix its identity, skills or knowledge with your yes on each change, then re-check the people who failed |
+| `build-dataset` | Turn your data (a chat attachment, a workspace file or a Hugging Face dataset) into a project dataset that the chosen training type can use |
+| `build-environment` | Build a reinforcement-learning environment for GRPO from a task you describe, or route a project dataset to RULER mode. It publishes a version only on your yes |
+| `run-training` | Plan and start an SFT, DPO, distillation or GRPO run after you approve the plan, then follow it |
+| `run-evaluation` | Plan and start an evaluation of a model, an adapter or an agent on benchmarks, optionally against a base model, then read the results. It also re-runs, copies, edits, stops and deletes runs, and builds custom benchmarks from a dataset |
+| `deploy-model` | Start serving a model already on the Models page after you approve the plan, check that it serves, stop it, and switch an agent onto it |
+
 ## Datasets, training, evaluations and models
 
 - *"Turn this file into a dataset."* It uploads one JSONL, JSON, CSV or Parquet file you attach in chat (up to 50 MB), reshaping it first when the change is mechanical. To build a dataset from your agents' chats, generate a synthetic one, import a Hugging Face repository or scrub PII, it sends you to the Datasets page.

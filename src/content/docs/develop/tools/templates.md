@@ -1,8 +1,23 @@
 ---
-title: Templates
+title: Create an agent
 ---
 
-The **Templates** page lives in Work mode (`ops.surogate.ai/work/templates`). Develop mode has no separate templates page. Its equivalent is the **DEPLOY AGENT** button on the Agents page, which opens the same dialog with the same fields.
+In Develop mode, click **Deploy Agent** on the Agents page. It opens the **Deploy New Agent** dialog:
+
+| Field | Notes |
+|---|---|
+| **Display Name** | Human-readable name (e.g. `My Agent`) |
+| **Slug** | Filled in from the name until you edit it. A unique suffix is added automatically |
+| **Description** | What the agent does |
+| **Model** | The serving model |
+| **Summary Model** | The model for titles and context compression. Defaults to **Platform default** |
+| **Vision Model** | The model for image understanding. Defaults to **Platform default** |
+
+If you pick your own deployed model for the summary or vision role, that role goes through your provider and Surogate doesn't bill it. Click **Create Agent**.
+
+## Templates in Work mode
+
+The **Templates** page lives in Work mode (`ops.surogate.ai/work/templates`). Develop mode has no templates page.
 
 The catalog holds a few dozen ready-made agents in categories like strategy, marketing, sales, support and engineering. Each one comes with its skills already attached. You can find one in two ways:
 
@@ -15,20 +30,20 @@ To start with nothing attached, click **Start from scratch** on the **Empty Agen
 
 **Use template** creates the agent straight away. There's no confirmation step, so make sure you've picked the right one.
 
-## The create-agent form
+### The Create agent page
 
 ![The create-agent form: name, what it does, an auto-generated slug and the model picker](../../../../assets/screenshots/work-create-agent-form.png)
 
-**Start from scratch** opens a form instead:
+**Start from scratch** opens the **Create agent** page instead:
 
 | Field | Notes |
 |---|---|
 | **Agent name** | Human-readable name (e.g. `Acme support bot`) |
 | **What does this agent do?** | One or two sentences. This seeds the agent's persona and appears on its overview page. |
-| **URL slug** | Generated from the name and used in URLs (`<slug>.cloud.surogate.ai`). You can't change it after creation. |
+| **URL slug** | Generated from the name and used in URLs (`<slug>.cloud.surogate.ai`). You can rename it later under **Identity** → **Rename**, which changes the public URL. |
 | **Model** | Defaults to `Surogate`. You can switch it later from Configure. |
 
-Click **CREATE AGENT**. The status moves from `deploying` to `running` in 10-90 seconds. Once it's running, go to the agent's Configure page to attach skills, knowledge bases and MCP servers, and to its Publish page to set up channels.
+Click **Create agent**. The status moves from `deploying` to `running` in 10-90 seconds. Once it's running, go to the agent's Configure page to attach skills, knowledge bases and MCP servers, and to its Publish page to set up channels.
 
 ## When no template fits
 

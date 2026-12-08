@@ -1,254 +1,234 @@
 ---
 title: Use cases
+description: Build a real support agent from an empty project, then extend it with a website widget, a weekly report, Slack, session triage, the Copilot and your own files.
 ---
 
-Six complete walkthroughs you can adapt to your own work. Each one puts several Work-mode features together, start to finish.
+This page follows one made-up shop, Northwind Bikes, from an empty project to a support agent that answers on its website and writes a report every Monday. Every screenshot comes from a real run of these steps. After the main walkthrough, five shorter recipes reuse the same agent.
 
-For bigger recipes, such as fine-tuning an expert, building an MCP server or running A/B evaluations, switch to **Develop mode**.
+<!-- facts -->
+- **~30 s** from **Create agent** to a running agent
+- **8** channels to publish on, from the website to the phone
+- **20,000** characters for the persona in SOUL.md
+- **0** lines of code for every recipe on this page
 
----
+> All six use cases happen in Work mode. For training an expert, building datasets or running evaluations, see [Develop use cases](/develop/use-cases/).
 
-## 1. Deploy a customer-support bot in 10 minutes
+## What you build
 
-**What you'll do**: set up an agent that answers customer questions from your product docs, then put it on your website.
+![An agent takes a SOUL.md, skills, knowledge bases and tools, runs under governance, and answers on web chat, the website widget, Slack, Teams, Discord, WhatsApp, Telegram and voice](../../../assets/diagrams/agent-anatomy.svg)
 
-**You'll need**: your product docs as markdown or PDF files. Five to 20 docs is plenty to start.
+The agent is the box in the middle. You give it four kinds of input, Studio runs it, and people reach it on the channels you turn on. Each conversation becomes a session that you can open later.
 
-### Steps
+## A support agent for your website
 
-**1. Build a knowledge base.**
+You need a few help pages (Markdown, PDF, TXT, DOCX or CSV) and a short written policy. Northwind uses three help pages and one page of return and repair rules.
 
-- Library → Knowledge Bases → **NEW KNOWLEDGE BASE**.
-- Name it `acme-product`, add a short description and leave the language as English.
-- SOURCES → ADD SOURCE → upload each markdown or PDF file, one at a time.
-- Click **Build** and wait 30 seconds to 3 minutes, until the status reads `active`.
-- Open the wiki from the **Wiki pages** card, search for a typical question and check that the right content comes up ([how](/work/library/knowledge-bases/#browsing-the-wiki)).
+<!-- steps -->
 
-**2. Create the agent.**
+### Create the agent
 
-- Templates → **Start from scratch** → **DEPLOY NEW AGENT** dialog.
-- Display name: `Acme support bot`. Slug: `acme-support-bot`. Description: "Support agent grounded in product docs."
-- Click CREATE AGENT. Within about 30 seconds the status changes from `deploying` to `running`.
+Open **Agents** and click **Create agent**. Fill in **Agent name** and **What does this agent do?**. Studio suggests the **URL slug**; you can rename it later under **Identity**, which changes the public URL.
 
-**3. Attach the KB.**
+![The Create agent form filled in for Northwind Support: name, what it does, URL slug and model](../../../assets/screenshots/work-create-agent-form.png)
 
-- Open the agent → **Configure** in the left nav → the **Knowledge Bases** tab → **+ ATTACH KNOWLEDGE BASE** → pick `acme-product` → confirm.
+Click **Create agent**. The agent shows **Running** on the Agents page about 30 seconds later.
 
-**4. Test it.**
+### Write the persona
 
-- Click **New chat** in the agent's left nav (between Publish and Inbox).
-- Ask 5 questions your customers really ask: pricing, features, "how do I…?", troubleshooting, refund policy.
-- Afterwards, open the session from **Sessions** in the WORK sidebar. Check that the agent called the KB tools (`kb_search_pages`, `kb_list_pages`, `kb_read_page`) and based its answers on what they returned.
+Open **Configure** → **Identity** and replace the text under **Soul (SOUL.md)**. Say who the agent is, how it talks, and the rules it must never break. Click **Save**.
 
-**5. Customize the persona.**
+![The SOUL.md for Northwind Support: who it serves, how it talks, what it does and two hard rules](../../../assets/screenshots/work-configure-soul.png)
 
-- Configure → **Identity** tab. Edit the DESCRIPTION (the short summary) and the **SOUL.md** text area (the full persona). Replace the default with something like:
+A SOUL.md change applies to new sessions. A conversation that is already open keeps the persona it started with.
+
+### Teach it the policy with a skill
+
+A skill is a Markdown file that tells the agent how to handle one kind of request. Northwind's skill, `northwind-policies`, holds the return, repair, warranty and delivery rules:
 
 ```markdown
-# Acme Support Agent
+---
+name: northwind-policies
+description: Northwind Bikes customer policies for returns, refunds, repairs,
+  warranty and delivery. Use for any question about what a customer may
+  return, what a repair costs, or how long something takes.
+---
 
-You are the Acme Corp customer support assistant. Speak as "we" when
-referring to Acme. Be warm, concise, technically literate.
-
-When the knowledge base doesn't have an answer, say:
-"I don't have that information. Let me get a human on this." Then
-recommend the user open a ticket via the `escalate` skill.
-
-Never disclose internal ticket IDs. Never make legally binding statements.
+## Returns
+- Unused bikes and parts: return within 30 days of delivery, in the original box.
+- Ridden bikes: not returnable. Offer a repair or a trade-in check instead.
+- Refunds over 200 EUR need a person to approve.
 ```
 
-- SAVE.
+Open **Configure** → **Skills** → **Add skill**. Pick **Import a file** and drop the file.
 
-**6. Publish to your website.**
+![Add a skill: start from a template, write from scratch, or import a file](../../../assets/screenshots/work-skill-add-options.png)
 
-- Publish → the **Channels** tab → find **Website widget** under **Add a channel** → **Connect**.
-- Add your domain to Allowed origins (for example `https://acme.com` and `https://www.acme.com`), then click **Enable widget**. It saves automatically.
-- On the Manage screen, copy the **Embed code** snippet (the publishable key is under **Advanced**).
-- Paste the script tag into your website's HTML before `</body>`.
+Studio saves the skill to your Library and attaches it to the agent in one step.
 
-Your support bot is live. Visitors see a chat bubble in the bottom-right corner, and the bot answers them from your KB.
+![The Skills tab with northwind-policies attached](../../../assets/screenshots/work-configure-skills.png)
 
-### Follow-up
+### Add your help pages
 
-- Review sessions every day for the first week and give a thumbs-down to anything bad.
-- For each bad session, work out which skill should have kicked in and didn't, then write or fix it.
-- Add new KB sources as your product changes, and click **Build** to refresh.
+Open **Knowledge Bases** in the Library and click **New knowledge base**. Give it a **Display Name** and click **Create**. On its **Sources** tab, click **Add source** → **File upload**.
 
----
+![Add a source: File upload is available, S3 and URL list are coming soon](../../../assets/screenshots/work-kb-add-source.png)
 
-## 2. Add Slack so your team can chat with the same agent
+Select all the files at once. Tick **Each file is a source** if you want each page to keep its own status, so that one bad file doesn't fail the others.
 
-**You'll need**: permission to create a Slack app in your workspace.
+![Three help pages selected, with Each file is a source ticked](../../../assets/screenshots/work-kb-upload.png)
 
-### Steps
+Click **Add source**, then **Build**. The knowledge base goes from `idle` to `queued`, `compiling` and `active`. A few small pages take minutes; a large corpus takes longer.
 
-**1. Create the Slack app.** Name it `acme-support` and follow the setup steps on the [Slack](/work/channels/slack/#configuration-in-surogate) page (scopes, Request URLs, install). Keep the App ID, Signing Secret and Bot User OAuth Token (`xoxb-…`) handy.
+### Attach the knowledge base
 
-**2. Configure in Surogate.**
+Back on the agent, open **Configure** → **Knowledge Bases** → **Browse Library**. Select the knowledge base and click **Attach selected**.
 
-- Open `acme-support-bot` → Publish → the **Channels** tab → find **Slack** under **Add a channel** → **Connect**.
-- Enter your App ID and paste the Request URLs into Slack (the Slack page explains what to do if Slack can't verify the URL yet). Then paste the Signing Secret and Bot Token and click **Connect Slack**.
-- The defaults suit most teams (Require @mention ON, Reply in thread ON). You can change them later on the Slack Manage screen.
+![The knowledge base attached to Northwind Support, in Grounding mode](../../../assets/screenshots/work-configure-knowledge.png)
 
-**3. Verify.**
+### Test it like a customer
 
-- In Slack, send the bot a DM: *"What plans do we offer?"* It should answer from the same KB as the web version.
-- Add the bot to a channel with `/invite @acme-support`, then @mention it: `@acme-support refund policy?`. It replies in the thread.
+Click **New chat** under the agent and ask a question that touches a rule:
 
-**4. Link Slack identities to Surogate users (optional).**
+> I bought a gravel bike from you 3 weeks ago for 1,450 EUR. I've ridden it twice and the gears keep skipping. Can I return it for a full refund?
 
-- If you want one person's Web and Slack conversations to share sessions, have them sign in to `acme-support-bot.cloud.surogate.ai` once. The first time they message the bot on Slack, it DMs them a pairing link.
+Check three things in the answer. It reads `northwind-policies`. It says a ridden bike can't be returned and offers a repair. It doesn't promise the 1,450 EUR refund, and says a person will reply. Open the session afterwards from **Sessions** to see which skill and tools it used.
 
-### Follow-up
+### Put it on your website
 
-- Keep an eye on the Sessions list. Slack sessions show up alongside Web sessions.
-- To have the bot answer every message in a dedicated `#acme-help` channel, without needing an @mention, set up `Free Response Channels`.
+Open **Publish** → **Channels**, find **Website widget** and click **Connect**. Add every address the chat will appear on, with and without `www`.
 
----
+![Connect the website widget: allowed origins for the Northwind site](../../../assets/screenshots/work-widget-connect.png)
 
-## 3. Triage bad sessions
+Click **Enable widget**. Copy the **Embed code** and paste it before `</body>` on your site.
 
-**Goal**: find out where your agent goes wrong and fix the problems in batches.
+![The widget is Active: embed code, allowed origins and a per-chat message limit](../../../assets/screenshots/work-widget-active.png)
 
-### Steps
+<!-- /steps -->
 
-**1. Mark a week's worth of traffic.**
+Visitors now see a chat bubble on the site. **Messages per chat** caps how long one visitor's chat can run; `0` means no limit. The [website widget](/work/channels/website-widget/) page covers styling and the publishable key.
 
-- Each morning, open Sessions and filter by your agent.
-- Skim the THREAD of each session. Give a thumbs-down to answers that are clearly bad (wrong, off-tone or made up) and a thumbs-up to clearly good ones.
-- You don't have to mark everything. One session in five is enough to spot patterns.
+## A report every Monday
 
-**2. After a week, filter to thumb-down sessions.**
+The agent can run a task on a schedule, with nobody watching. Each run is a session you can open afterwards.
 
-- Sessions → filter chip **👎**.
-- Open each session and work out what went wrong:
-  - **The agent didn't search the KB**: it answered from its training data instead of looking the fact up. Usually a skill or KB attachment problem.
-  - **The agent searched the KB but the KB returned junk**: the sources aren't good enough. Update or refine the KB content.
-  - **The agent searched the right thing but ignored the result**: the persona may be overriding the KB. Tighten the description.
-  - **The agent used a tool that did the wrong thing**: a tool allowlist problem, or a missing skill.
-  - **The agent crashed or got into a loop**: a runtime problem. Escalate it to your admin.
+<!-- steps -->
 
-**3. Bucket the failures**.
+### Describe the task
 
-Group them by cause: "missing facts", "wrong tone", "wrong tool" and "wrong workflow". Each group has its own fix.
+Open **Scheduled work** under the agent and click **New schedule**. Write **What to do** as if you asked in a chat. The run can't ask you anything back, so say exactly what the result should contain.
 
-**4. Apply fixes in batches.**
+### Pick when it runs
 
-- "Missing facts" → add KB sources and rebuild.
-- "Wrong tone" → edit the agent's description on the Configure page.
-- "Wrong workflow" → write a skill, or update an existing one.
-- "Wrong tool" → detach the skills or MCP servers causing trouble on the Configure page.
+Choose **On days and times**, keep **Mon**, and set the time. The box at the bottom reads the schedule back in words and lists the next three runs.
 
-**5. Verify**.
+![New schedule: a Monday returns report at 09:00, with the next three runs listed](../../../assets/screenshots/work-schedule-new.png)
 
-- Start a fresh session and ask again the questions that got the worst thumbs-downs. An existing session keeps the config it started with, so it won't show your change.
-- Compare the new session with the old one side by side. Both stay in the Sessions list.
-- If you have more than a handful of cases, score them as a batch instead (see the follow-up below).
+### Check the schedule
 
-### Follow-up
+Click **Create schedule**. The row shows the next runs and the actions **Runs**, **Run now**, **Pause**, **Edit** and **Cancel**.
 
-- Build an evaluation set from your worst sessions (Develop mode → Datasets → "From conversations" → filter by 👎).
-- Test every future change against that set before you roll it out.
+![The Monday returns report on the Scheduled work page](../../../assets/screenshots/work-scheduled-work.png)
 
----
+<!-- /steps -->
 
-## 4. Build a product-knowledge base from internal wiki + tickets
+Click **Run now** once to see the first report without waiting for Monday. You can also start a schedule from any chat with `/loop`; see [Scheduled work](/work/tools/scheduled-work/). If Slack is connected, the agent can post the report into a channel on its own ([Slack](/work/channels/slack/)).
 
-**Goal**: one KB that combines your product wiki (Confluence, Notion or GitHub markdown) with your support ticket history.
+## The same agent in Slack
 
-### Steps
+Your team can ask the agent the same questions in Slack. You need permission to create a Slack app in your workspace.
 
-**1. Gather the content.**
+<!-- steps -->
 
-- Export your product wiki pages as markdown, one page per topic.
-- Export the last 6 months of resolved support tickets as a CSV with the columns `subject`, `body`, `resolution` and `category`.
-- Keep only the tickets with a useful resolution. Drop the "see above" and "fixed it" ones, which only add noise.
+### Create the Slack app
 
-**2. Create the KB.**
+Name it `northwind-support` and follow the [Slack](/work/channels/slack/#configuration-in-surogate) setup: scopes, Request URLs and install. Keep the App ID, Signing Secret and Bot User OAuth Token (`xoxb-…`).
 
-- Library → Knowledge Bases → NEW KNOWLEDGE BASE → name `acme-support-corpus`.
-- The default curator model is fine for most content. For very technical material (legal, medical), switch to a smarter curator model later on the KB's **Configure** tab, then click **Rebuild**.
+### Connect it in Studio
 
-**3. Upload sources.**
+Open **Publish** → **Channels**, find **Slack** and click **Connect**. Enter the App ID and paste the Request URLs into Slack. Then paste the Signing Secret and Bot Token and click **Connect Slack**. The defaults, **Require @mention** and **Reply in thread**, suit most teams.
 
-- SOURCES → ADD SOURCE → upload the markdown wiki pages one at a time.
-- Then upload the tickets CSV.
-- Click **Build** and wait. A large corpus can take 5 minutes or more per source.
+### Try it
 
-**4. Verify the wiki.**
+Send the bot a direct message: *"What does a standard service cost?"* Then invite it to a channel with `/invite @northwind-support` and mention it. It replies in the thread.
 
-- Open the wiki from the **Wiki pages** card and search for a real customer question. Check that:
-  - A wiki page comes up when the answer is in the docs
-  - A ticket resolution comes up when there's a relevant past case
-  - A synthesis page brings the two sources together
+<!-- /steps -->
 
-**5. Attach to your support bot.**
+Slack sessions appear in **Sessions** next to web sessions. To have the bot answer every message in one channel without an @mention, set up **Free Response Channels**.
 
-- Open `acme-support-bot` → Configure → **Knowledge Bases** tab → + ATTACH KNOWLEDGE BASE → `acme-support-corpus`.
+## Find and fix bad answers
 
-### Follow-up
+Mark answers as you read them, then fix the failures in batches.
 
-- Refresh the ticket CSV every month: delete the old source, upload the new one and click **Build**.
-- When the S3, GitHub and Notion source types arrive, switch to continuous sync.
+<!-- steps -->
 
----
+### Mark a week of traffic
 
-## 5. Use the Copilot to do platform admin
+Open **Sessions** each morning and read a few threads. Give a thumbs-down to wrong, off-tone or made-up answers and a thumbs-up to good ones. One session in five is enough to see patterns. Sessions with a thumbs-down show a red **▼** chip in the list.
 
-**Goal**: get comfortable asking the Copilot the quick, one-off questions that aren't worth clicking through the UI for.
+### Sort the failures by cause
 
-### Examples to try
+Open each ▼ session and decide what went wrong.
 
-Press **⌘+/** anywhere in `ops.surogate.ai` and ask:
+| What you see | Usual cause | Fix |
+|---|---|---|
+| It answered without searching the knowledge base | The knowledge base isn't attached, or no skill says to use it | Attach it, or say when to search in a skill |
+| It searched, but the result was wrong or empty | The sources miss the fact | Add or fix the source, then **Build** |
+| It found the right page and ignored it | The persona overrides the facts | Tighten SOUL.md |
+| It used the wrong tool | Too many tools, or no skill for the task | Detach the tool, or write a skill |
+| It crashed or looped | A runtime problem | Send the session to your admin |
 
-| Question | What the Copilot does |
+### Check the fix in a new session
+
+Ask the worst questions again in a **New chat**. A session that is already open keeps the configuration it started with, so it won't show your change.
+
+<!-- /steps -->
+
+With more than a handful of cases, turn them into a test set. In Develop mode, open **Datasets** → **New dataset**, pick the agent and set **Quality** to **Negative** ([Datasets](/develop/features/datasets/)). Run every later change against that set before you ship it.
+
+## Ask the Copilot instead of clicking
+
+The Copilot knows the platform and can act in your project. Press **⌘/** anywhere in Studio and ask.
+
+| Ask | What it does |
 |---|---|
-| *"What agents do I have, and how many sessions did each have this week?"* | Calls `list_agents`, then `get_agent_insights` (last 7 days) for each, and summarizes |
-| *"Show me my customer-support-bot's attached skills and KBs."* | Calls `get_agent` |
-| *"Find sessions from the last 7 days where people got stuck."* | Searches sessions with `find_sessions` and gives you links |
-| *"Create a skill called `weekly-summary` that produces 5-bullet summaries."* | Interviews you one question at a time, checks your existing skills, shows a plan for your approval, then calls `create_skill`, reads it back and links it |
-| *"Attach `acme-product` KB to `acme-support-bot`."* | Calls `attach_kb_to_agent` |
-| *"Which knowledge bases are in this project, and which are attached to `acme-support-bot`?"* | Calls `list_knowledge_bases`, then `get_agent` |
-| *"Delete the `test-summarizer-bot` agent."* | Asks you in the chat first, naming the agent, then calls `delete_agent` |
+| *"How many sessions did each of my agents have this week?"* | Lists your agents and summarizes their last 7 days |
+| *"Show me Northwind Support's skills and knowledge bases."* | Reads the agent and links each item |
+| *"Find sessions from the last 7 days where people got stuck."* | Searches sessions and gives you links |
+| *"Create a skill called `weekly-summary` that writes 5 bullets."* | Asks you one question at a time, shows a plan for approval, creates the skill and links it |
+| *"Delete the `test-summarizer-bot` agent."* | Asks you in the chat first, naming the agent, then deletes it |
 
-### Behaviours to expect
+It asks before anything destructive or anything that costs money, and waits for your answer. It works in your current project and has no web access. The [Copilot](/work/tools/copilot/) page lists its playbooks, such as `/build-agent` and `/improve-agent`.
 
-- **A question in the chat** before anything destructive or anything that costs money. The Copilot waits for your answer before it goes on.
-- **Links to in-app pages** in its replies. Click one to jump to that resource.
-- **Errors come back as text** ("Couldn't find a knowledge base named X"), so the Copilot doesn't keep retrying blindly.
+## Work on a folder on your computer
 
-### Behaviours to avoid
+The agent can work on files on your own computer, such as invoices, data exports or a code repository, without uploading them. You need a computer that runs [Surogate Desktop](/work/desktop/overview/#requirements), and an agent with **Multi session** on.
 
-- Don't expect the Copilot to browse the web. It works only with the platform's own tools, so if you ask it to research something outside, it will politely say no.
-- Don't expect it to see other orgs. It works in your current project, or across the projects you're a member of.
+<!-- steps -->
 
----
+### Connect Desktop
 
-## 6. Let the agent work on a folder of your computer
+Install [Surogate Desktop](/work/desktop/get-started/#1-install-the-app) and connect it to your agent.
 
-**What you'll do**: have the agent work on files on your own computer, such as invoices, reports, data exports or a code repository, without uploading them anywhere.
+### Ask for the work
 
-**You'll need**: a computer that runs [Surogate Desktop](/work/desktop/overview/#requirements), and an agent with **Multi session** on.
+Press **New** and describe the job, for example *"Merge these monthly exports into one spreadsheet and flag rows with missing totals."*
 
-### Steps
+### Share the folder
 
-1. Install [Surogate Desktop](/work/desktop/get-started/#1-install-the-app) and connect it to your agent.
-2. Press **New**, ask for the work, for example "Merge these monthly exports into one spreadsheet and flag the rows with missing totals", and send it.
-3. Pick the folder, choose **Ask every time**, and press **Use this folder**.
-4. Approve each command and file change as the agent asks. Once you trust its work, switch the chat to **Works freely** from its bar.
+Pick the folder, choose **Ask every time**, and press **Use this folder**.
 
-### Follow-up
+### Approve, then trust
 
-- For a larger goal, [start a project](/work/desktop/projects/#create-a-project): its coordinator splits the work into threads, each in its own copy of the folder.
-- Review what changed in the folder. The agent's commands run in a sandbox, and it can't see any of your other folders.
+Approve each command and file change as the agent asks. Once you trust its work, switch the chat to **Works freely** from its bar.
 
----
+<!-- /steps -->
 
-## Where to go from here
+The agent's commands run in a sandbox and see only the folder you shared. For a larger goal, [start a project](/work/desktop/projects/#create-a-project): a coordinator splits the work into threads, each in its own copy of the folder.
 
-That covers what you need to run agents day to day. If you want to:
+## Where to go next
 
-- **Build agents from scratch, attach custom tools, write skills in code** → switch to **Develop mode** (top-right pill in the navbar).
-- **Train a fine-tuned expert from your traffic** → Develop mode → [Skills & Experts](/develop/features/skills-and-experts) and [Training](/develop/features/training).
-- **Run an A/B evaluation of two versions of your bot** → Develop mode → [Evaluations](/develop/features/evaluations).
-- **Integrate the API channel into your data pipelines** → Develop mode → [Use cases](/develop/use-cases) → "API channel pipeline."
+<!-- cards -->
+- [Configure an agent](/work/workflow/configure-agent/): every Configure tab, from Identity to Governance.
+- [Channels](/work/channels/web/): web chat, the widget, Slack, Teams, Discord, WhatsApp, Telegram and voice.
+- [Review sessions](/work/workflow/review-sessions/): read a thread, its tool calls and its skill path.
+- [Develop use cases](/develop/use-cases/): turn your sessions into datasets, train an expert and evaluate it.

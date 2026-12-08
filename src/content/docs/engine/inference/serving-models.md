@@ -1,6 +1,6 @@
 ---
 title: "Serving models"
-lastUpdated: 2026-12-03
+lastUpdated: 2026-12-07
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/docs/inference/serving-models.md"
 ---
 This page shows how to serve the common cases. `surogate serve <model>` takes a Hugging Face
@@ -318,6 +318,55 @@ decisions endpoint's width pin doesn't apply to it (see [Decisions](/engine/infe
 can move slightly depending on what else the server is batching. Two runs of a decision
 benchmark under load agreed on 99.4% of choices. Measure agreement on your own requests before
 you replace a BF16 deployment.
+
+## Qwen4-35B-A3B in NVFP4
+
+Qwen4-35B-A3B has the Qwen3.8-Flash-Next architecture: hybrid linear and sparse attention, four
+residual streams, an n-gram memory, a shared-expert mixture and an MTP head. Its ModelOpt NVFP4
+release (`MIXED_PRECISION`: NVFP4 routed experts, an FP8 n-gram table, everything else BF16) is
+converted once and then served. One 32 GB card holds the text model at a 262,144-token context;
+the 19 GiB n-gram table stays in host RAM. Each engine pins its own copy; with
+`SUROGATE_SERVE_SHARED_HOST_FILES=1` the engines on a host share one copy in `/dev/shm` (see the
+[CLI reference](/engine/inference/cli/#environment)).
+
+The release ships its reference tokenizer as Python; prepare from a directory that holds the
+release's configs and shards and the files of its `tokenizer-compat/` folder instead, so no
+checkpoint code runs:
+
+```bash
+R=~/models/Qwen4-35B-A3B-NVFP4; S=~/models/qwen4-src; mkdir -p "$S"
+for f in config.json generation_config.json hf_quant_config.json model.safetensors.index.json; do
+  ln -sfn "$R/$f" "$S/$f"; done
+for f in "$R"/model-*.safetensors "$R"/tokenizer-compat/*; do ln -sfn "$f" "$S/"; done
+python -m surogate.serve.convert.qwen4exp.checkpoint --model "$S" --out ~/models/qwen4-35b-a3b.sinfer \
+  --dense bf16 --ple-table fp8 --no-draft-head
+surogate serve ~/models/qwen4-35b-a3b.sinfer --port 8080 --max-model-len 262144 --kv-capacity auto \
+  --enable-auto-tool-choice
+```
+
+`--dense bf16` and `--ple-table fp8` keep the release's own numbers (the defaults, W8 dense
+layers and an IQ4_NL table, save memory at a small accuracy cost). The model reads its
+full-attention K and V after an FP4 round trip (one E4M3 scale per 16 values), as it was
+trained; the converter records this in the artifact and the engine applies it. With
+`--kv-cache-dtype fp4` the cache stores those values packed (0.28x the bytes of BF16 storage,
+the same outputs), which leaves room for MTP at a 262,144-token context on one 32 GB card: add
+`--kv-cache-dtype fp4 --spec mtp --draft-tokens 2`. `--moe-route hybrid` keeps the W4A4 experts
+for prefill and runs decode rounds on BF16 activations (see [NVFP4 expert route](/engine/inference/cli/#nvfp4-expert-route)).
+
+Chat prompts are rendered by a port of the release's own encoder (`encoding_qwen4.py`), token for
+token, not by the compatibility template. Reasoning effort goes in the request's `reasoning_effort`
+field (`xhigh`, `high`, `low`, or `none` for no thinking) or in `chat_template_kwargs.reasoning_effort`
+(`xhigh`, `high`, `low`, `off`), which wins over the top-level field; `preserve_thinking` defaults to
+true, as in the encoder, and a request's `preserve_thinking: false` turns it off. Chat replies report the
+thought's token count in `usage.completion_tokens_details.reasoning_tokens` (without `</think>`), as vLLM does
+(see [Usage](/engine/inference/api/#usage-and-cached-tokens)). Tool calls are read with the `qwen3_coder` parser; a
+parameter whose schema admits null (`"nullable": true`, or a `null` type, union branch, enum member or const) is
+returned as null when the model writes `None` or `null` for it, as vLLM's Qwen4 parser returns it.
+For images, convert with `--vision` (the
+release's vision tower and processor configs are added; text weights are unchanged) and serve
+with `--vision`; images and video reach the model through `/v1/chat/completions` (the Anthropic and
+Responses endpoints refuse media for it). LoRA adapters on the routed and shared experts and on the attention and
+linear-attention projections are supported (see [LoRA adapters](/engine/inference/cli/#lora-adapters)).
 
 ## A model larger than the card
 

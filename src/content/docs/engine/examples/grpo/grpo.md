@@ -20,4 +20,4 @@ The [reverse-text SFT recipe](https://github.com/invergent-ai/surogate/blob/main
 separate demonstration of split prompt/completion columns and automatic adapter
 merging; you don't need it for this GRPO task.
 
-Next: [RL Training (GRPO)](/engine/guides/rl-training/) explains the three-part architecture and each launch mode.
+Next: [GRPO training](/engine/guides/rl-training/) explains the three-part architecture and each launch mode.

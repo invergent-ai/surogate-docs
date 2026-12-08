@@ -1,11 +1,41 @@
 ---
 title: "Release notes"
-lastUpdated: 2026-12-03
+lastUpdated: 2026-12-06
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/docs/appendix/release-notes.md"
 ---
 Here is what changed in each Surogate Engine release, newest first.
 
 The full list of changes in every release is on the [GitHub Releases](https://github.com/invergent-ai/surogate/releases) page.
+
+## December 6, 2026: Surogate Engine 1.5.18
+
+### Training on images
+
+- **GRPO on image prompts.** A GRPO environment can send an image with the prompt, and Qwen3.5 trains on it with the image's own positions. Single-turn only for now. See [Images in prompts](/engine/guides/rl-training/#images-in-prompts).
+- **Image fine-tuning (SFT) works again on Qwen3.5.** `train_vision` crashed at step 0 with `std::bad_alloc`. The engine copied one position plane into all three MRoPE planes, so every image token looked like the start of a new document. Each plane is now copied on its own. Image tokens get their row and column positions, and on several GPUs each GPU reads its own rows. Text-only training is unchanged.
+- An adapter exported to a separate rollout server no longer crashes the first time.
+
+### Kits
+
+- **A sixth GRPO kit, [research](/engine/examples/kits/research/)**: a 2B model learns to answer questions by searching a document collection, from 26.0% to 63.6% answer F1 in 40 steps on one GPU.
+
+### Serving
+
+- **Qwen4-35B-A3B**: serving and routed-expert LoRA training from its NVFP4 release, a packed FP4 K/V cache (`--kv-cache-dtype fp4`), image input, and `reasoning_tokens` in the chat usage.
+
+## December 4, 2026: Surogate Engine 1.5.17
+
+### GRPO
+
+- **The kits run on a released engine.** 1.5.17 has both fixes the [GRPO kits](/engine/examples/kits/) needed after 1.5.16: evaluation with `chat_template_kwargs` in `extra_body` no longer crashes, and the engine no longer dies with `prefill lane set overflow` when more than 64 prompts are staged with 128 lanes.
+- **Evals are no longer refused.** A whole-set eval (`num_examples: -1`) used to send every prompt at once, past the rollout server's queue, and most came back 429. `eval.max_concurrent` (default 128) caps eval requests in flight, and the server's queue is sized for them. See the eval options in [RL training](/engine/guides/rl-training/).
+- **The mcp kit's reward can't be gamed by a list of names.** A name must appear as whole words with no other candidate answer next to it. Rescored, the published result holds.
+
+### Serving
+
+- **Community Qwen3.5-MoE GGUFs that keep their MTP layer** now load and serve.
+- **Inkling-2**: image input, a DFlash 2 drafter beside DSpark, decision adapters on `/v1/decisions`, and lossless decode-speed options, all opt-in.
+- **Per-request reasoning budgets** are enforced across a whole request, and reusable inference prefixes are scoped to a gateway-authenticated tenant.
 
 ## December 3, 2026: MCP agent kit
 

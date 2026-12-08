@@ -23,7 +23,7 @@
   --d-mark: #0a0a0a; /* primary buttons */
   --d-markink: #ffffff;
   --d-codeinline: #f4f4f5;
-  --d-codebg: #0c0c0e;
+  --d-codebg: #1a0a1c; /* the site's night: aubergine-black, so code reads as ours */
   --d-shadow: 0 1px 2px rgba(10, 10, 10, 0.04), 0 8px 24px rgba(10, 10, 10, 0.06);
   --d-nav: #ffffff;
 
@@ -37,11 +37,48 @@
   --sl-color-gray-6: #f4f4f5;
   --sl-color-gray-7: #fafafa;
   --sl-color-black: #ffffff;
+
+  /* Drawings (rehype-diagrams): the source SVGs' dark palette, remapped per theme. */
+  --dg-panel: #f4f4f5;
+  --dg-card: #ffffff;
+  --dg-chip: #e4e4e7;
+  --dg-dot: #a1a1aa;
+  --dg-ink: #0a0a0a;
+  --dg-text: #3f3f46;
+  --dg-muted: #71717a;
+  --dg-line: #e4e4e7;
+  --dg-grid: #efeff1;
+  --dg-axis: #a1a1aa;
+  /* Accent text on a light page: a darker shade of each source colour, so it stays readable. */
+  --dg-amber-text: #b45309;
+  --dg-amber-soft-text: #b45309;
+  --dg-green-text: #047857;
+  --dg-green-soft-text: #047857;
+  --dg-red-text: #b91c1c;
+  --dg-blue-text: #1d4ed8;
 }
 
 :root[data-theme='dark'] {
   --d-bg: #0a0a0b;
   --d-soft: #0f0f11;
+
+  --dg-panel: #0f0f11;
+  --dg-card: #1b1b1e;
+  --dg-chip: #2a2a2e;
+  --dg-dot: #52525b;
+  --dg-ink: #fafafa;
+  --dg-text: #c9c9cf;
+  --dg-muted: #8b8b94;
+  --dg-line: rgba(255, 255, 255, 0.1);
+  --dg-grid: rgba(255, 255, 255, 0.06);
+  --dg-axis: rgba(255, 255, 255, 0.25);
+  /* On the dark page each accent is the colour the drawing was drawn with. */
+  --dg-amber-text: #ffaf10;
+  --dg-amber-soft-text: #ffcf70;
+  --dg-green-text: #10b981;
+  --dg-green-soft-text: #6ee7b7;
+  --dg-red-text: #ef4444;
+  --dg-blue-text: #93c5fd;
   --d-surface: #131315;
   --d-raised: #1b1b1e;
   --d-card: #1b1b1e;
@@ -55,7 +92,7 @@
   --d-mark: #fafafa;
   --d-markink: #0a0a0a;
   --d-codeinline: rgba(255, 255, 255, 0.08);
-  --d-codebg: #0f0f11;
+  --d-codebg: #1a0a1c;
   --d-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.3);
   --d-nav: #0a0a0b;
 

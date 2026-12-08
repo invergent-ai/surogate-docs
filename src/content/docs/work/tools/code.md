@@ -42,7 +42,7 @@ Example:
 
 Connections are stored **per user**, encrypted in the credential vault, with one entry per provider. There is no shared fallback, on purpose: if you haven't connected a plan yourself, `/code` shows "not connected" and never borrows someone else's.
 
-Run `/code login <claude|codex>` for instructions, then paste the credential in **Settings → Coding Agents**:
+Run `/code login <claude|codex>` for instructions, then paste the credential in **Settings → Profile**, in the **Coding Agents** section:
 
 | Provider | On your machine, run | Paste |
 |---|---|---|

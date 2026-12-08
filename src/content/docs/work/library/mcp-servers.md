@@ -75,7 +75,7 @@ The detail panel shows the result under **Security scan**: **Passed** / **Failed
 
 ## Attaching to an agent
 
-Open the agent, then go to **Configure** → **Skills & Tools** → **Connect a tool**. You'll see three tabs:
+Open the agent, then go to **Configure** → **Tools** → **Connect a tool**. You'll see three tabs:
 
 - **From your Library**: the custom MCP servers you've added. Click **Attach** on the one you want.
 - **Toolkits**: the live **Composio** catalog, which you can search and which can hold 1000+ toolkits. Attaching one sets up a shared `composio-{toolkit}` server for the project, and the broker sets up OAuth automatically under the agent's own account.

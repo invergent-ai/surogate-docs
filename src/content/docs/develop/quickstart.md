@@ -69,7 +69,7 @@ Click **CREATE AGENT** and wait for the status to reach `running`.
 In Develop mode, with the agent selected, open the **KNOWLEDGE & TOOLS** tab in the detail panel:
 
 - **+ ATTACH SKILL** → `triage-incident@v0.1.0`
-- **+ ATTACH KNOWLEDGE BASE** → `incident-runbooks`
+- In the **Attach a knowledge base** panel, click **Browse Library**, select `incident-runbooks` and click **Attach selected**. You can also click **Create a knowledge base** there.
 
 Then open the **CONFIG** tab and go to the **Tool Access** section:
 

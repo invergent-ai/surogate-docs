@@ -2,9 +2,9 @@
 title: Run an agent
 ---
 
-Open an agent from **Agents** in the left nav, then click **New chat** in the agent's left navigation (it sits between Publish and Inbox). The composer opens with a `Send a message...` field. Above it you'll see shortcuts for Commands, Skills and Scheduled Tasks, and an Add button for attachments.
+Open an agent from **Agents** in the left nav, then click **New chat** under the agent in the sidebar. It sits right after **Publish**. When the agent has Whiteboard or Programs turned on, those entries sit between it and **Inbox**. When multi-session is off, the entry reads **Chat**. The composer opens with a `Send a message...` field and an Add button for attachments. In Advanced view you'll also see shortcuts for **Commands**, **Skills** and **Scheduled** above it.
 
-![The agent's left navigation: Overview, Configure, Publish, New chat, Inbox, Sessions and Scheduled work](../../../../assets/screenshots/work-agent-left-nav.png)
+![The agent's left navigation: Overview, Configure, Publish, New chat, Inbox, Sessions, Missions and Scheduled work](../../../../assets/screenshots/work-agent-left-nav.png)
 
 ## What you'll see in the thread
 
@@ -60,9 +60,9 @@ You describe what you want, and the agent decides which tools to use.
 | Text field + Submit | Send a message | yes |
 | **Add** (`+`) | Attach a file to the message (CSV, screenshot, document, …), and pick the session's browser profile | yes |
 | **Simple / Advanced** | Switch between showing only the conversation and showing every step the agent took | yes |
-| **Commands** | Slash commands: `/clear`, `/compress`, `/goal`, `/loop` | **Advanced only** |
+| **Commands** | Slash commands: `/clear`, `/compress`, `/goal`, `/mission`, `/loop`, `/deep-research`, `/code`. Each one except `/clear` shows only when it's enabled for the agent | **Advanced only** |
 | **Skills** | Invoke a skill by name: `/<skill-name>` | **Advanced only** |
-| **Scheduled Tasks** | View `/loop` schedules for this agent | **Advanced only**, and only when `/loop` is enabled for the agent |
+| **Scheduled** | View `/loop` schedules for this agent | **Advanced only**, and only when `/loop` is enabled for the agent |
 
 The three shortcut buttons above the composer appear only in **Advanced** view. In Simple view the composer is just the text field, the **+** and the view switch. You can always type a slash command directly instead: the palette opens as soon as your message starts with `/`.
 

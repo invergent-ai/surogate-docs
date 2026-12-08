@@ -12,7 +12,7 @@ Each repository is named `{namespace}/{name}`. The namespace is a fixed, opaque 
 
 ## What's stored in the Hub
 
-![The Data Hub, filtered by repository type](../../../../assets/screenshots/dev-hub-repos.png)
+![The Data Hub, searched for one project's repositories: a knowledge base and a skill](../../../../assets/screenshots/dev-hub-repos.png)
 
 Every repo carries a `metadata.type` tag, so the Hub UI and the rest of the platform can tell repos apart. The types are defined in `core/hub/surogate_hub.py`:
 

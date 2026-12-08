@@ -17,7 +17,8 @@ In the global view:
 
 ```
 Left rail: pick an agent (or "All agents")
-Top filters: Status combobox (All / Active / Completed / Failed / Archived)
+Top filters: Status combobox (All / Active / Processing / Paused / Completed /
+             Failed / Archived)
              Filter chips: Denied · Overridden · Crashed · 👎 · 👍
 Search box: title, ID, model
 ```
@@ -36,13 +37,14 @@ The filter chips are the quickest way to find **specific kinds** of sessions:
 
 ![A session header: title, agent, channel, message and tool-call counts, tokens, duration and quality flag](../../../../assets/screenshots/work-session-header.png)
 
-Click a session to open the detail view, with its tabs across the top. **Work mode shows three**:
+Click a session to open the detail view, with its tabs across the top. **Work mode shows three**, plus a fourth when a procedure skill ran:
 
 | Tab | What it shows |
 |---|---|
 | **THREAD** | The conversation as the user saw it. Markdown renders, artifacts display, files are downloadable. |
 | **TOOLS** | Only the tool calls and their results. |
 | **SKILLS** | Which skills loaded into the session, and which the agent actually used. |
+| **Skill path** | The path the agent took through a procedure skill's steps. The tab appears only when a procedure skill ran in the session. |
 
 The three audit tabs, **EVENTS**, **POLICIES** and **METADATA**, are only in Develop mode, on purpose. Open the same session from **Dev → Sessions** to get them, along with multi-select and **Add to dataset**. They're described below and documented in full in [Sessions (Develop mode)](/develop/features/sessions/).
 
@@ -132,7 +134,7 @@ Filter the Sessions list by any combination of these to slice your traffic howev
 
 ## Export
 
-Use **Copy session URL** on the THREAD tab to share a session with a teammate. Only people in your tenant can open it.
+To share a session with a teammate, copy the browser's address bar. The open session is kept in the URL. Only people in your tenant can open it.
 
 Everything else is in Develop mode. **Dev → Sessions** adds a checkbox per row and an **Add to dataset** action that captures the selected transcripts into a dataset; the full event log is on that view's **EVENTS** tab. See [Datasets](/develop/features/datasets/) for what to do with them.
 
