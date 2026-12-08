@@ -181,7 +181,7 @@ Mark answers as you read them, then fix the failures in batches.
 
 Open **Sessions** each morning and read a few threads. Give a thumbs-down to wrong, off-tone or made-up answers and a thumbs-up to good ones. One session in five is enough to see patterns. A thumbs-down opens **What was wrong with the response?**: write the reason in a sentence, so you remember it when you fix it.
 
-![A thumbs-down on Northwind's answer: it claimed it sent the times to the workshop, but it has no tool that does that](../../../assets/screenshots/work-chat-feedback.png)
+![A thumbs-down on Northwind's answer: it claimed it sent the times to the workshop, but it has no tool that does that](../../../assets/screenshots/work-chat-thumbs-down-reason.png)
 
 ### Sort the failures by cause
 
