@@ -191,6 +191,8 @@ The side panel has four tabs. It sits beside the steps on a wide screen and unde
 
   ![The Flow tab of a closed case: the Offer stage, from Start through Issue the offer to Closed: Approved.](../../../../assets/screenshots/keel-business-case-flow.png)
 
+A case that ended before your organisation's audit retention shows an empty **History**, and it cannot be exported: Keel archived its events. A supervisor can read them in the [Audit](/keel/business/audit/#archived-months) by restoring their month.
+
 ## When Keel refuses
 
 Keel checks every submission before it accepts it. When it refuses one, the form tells you why:
