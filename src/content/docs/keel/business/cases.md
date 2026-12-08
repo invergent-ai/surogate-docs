@@ -26,7 +26,17 @@ The filters narrow both the list and the tabs' counts:
 - **All stages**, or one stage of the picked case type.
 - **Only mine and my queues** shows cases with a step you hold, or a step you may take from one of your queues.
 
-The page address remembers the tab, the filters and the case you are previewing, so you can share a link to exactly that view.
+Once you pick a case type whose builders made some of its fields searchable, **Advanced search** appears under the filters. See [Advanced search](#advanced-search). The page address remembers the tab, the filters, the conditions of an advanced search and the case you are previewing, so you can share a link to exactly that view.
+
+### Advanced search
+
+Press **Advanced search** to narrow the cases of the picked case type by what they hold in their own fields, such as an amount, a date or a name.
+
+1. Press **Add condition**. Pick the **Field**, how it is compared under **Condition** (**Is**, **At least**, **At most** or **Contains**, whichever the field takes) and type or pick the **Value**: a date from the calendar, a choice from its list, a person by name.
+2. Add as many conditions as you need; every one must hold. A date range is two conditions on the same field, **At least** the first day and **At most** the last. **Remove** takes one away.
+3. Press **Search**. The list and the tabs' counts show only the cases that match, and a supervisor's **Export** holds the same cases. **Clear** takes the conditions away.
+
+A condition with no value, or a number that is none, is flagged, and nothing is searched until you fix it or remove it. A number may be written with a comma, as `1500,50`. Up to ten conditions fit. Picking another case type takes the conditions away, since another case type has other fields. A search by a field answers in well under a second on a project of 100,000 cases.
 
 ### What a row shows
 
