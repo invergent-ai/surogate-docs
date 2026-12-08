@@ -41,7 +41,10 @@ Editors and owners press **Add field** to add one. Anyone can press a row to ope
 | **People from** | For a person: the queue whose members a form offers, or **Any member of the staff**. |
 | **Items** | For a list: the **Item type**, and what that type takes. A list of files holds several documents, and its **Item type** has its own **Accepts**. |
 | **Fields** | For an object: its own fields, each with a **Name**, a type and **Required**. |
-| **Required** | A case must start with a value: the start form always asks for it. |
+| **Required** | A case must start with a value: the start form always asks for it. A computed field is never required. |
+| **Computed** | For text, a whole number, a decimal or yes or no: the field's value is worked out by Keel from other fields, and no one fills it in. See [Computed fields](#computed-fields). |
+| **Formula** | For a computed field: how its value is worked out. "Worked out from the case's other fields each time the case changes; no one fills it in. For example: sum(items, i, i.price)." |
+| **Default value** | For a field that is not computed, and is not a file, a list, an object or a queue: what a form opens with for the person using it. See [Default values](#default-values). |
 | **Personal data** | Marks the field as holding personal data. |
 | **Calendar invitation** | For a date or a date and time: mails the people the case concerns an invitation for it. "Mail the people the case concerns an invitation for this date, and an update when it changes." A field of personal data cannot be one, because its value is mailed, and neither can a field inside a list or an object. |
 
@@ -60,6 +63,43 @@ Mark a **Date** or **Date and time** field **Calendar invitation** when its valu
 - **When the date is cleared, the field is taken away, or the case closes**, they get a cancellation, if the date is still ahead. A date that has already passed is never invited and never cancelled: a hearing that was held stays in the calendar.
 
 The email is the one called **A date is set or moved** in [Notifications](/keel/builder/settings/#notifications), so its words can be changed there, and each person can turn it off in [Your settings](/keel/business/settings/) as **A calendar invitation**. The email names the case and the date and links to the case. An update or a cancellation says so in its subject: "Invitation", "Update" or "Cancelled". An agent is never invited, and no one is told twice for the same date.
+
+## Computed fields
+
+Switch **Computed** on for a field whose value follows from other fields, such as a guarantee that is a share of an amount, or the total of a list of payments. Type the **Formula** in the same words a [check or a condition](/keel/builder/steps/) uses, over the case's other fields, such as `amount * rate / 100.0`. Keel then works the value out for you:
+
+- **Every time the case changes**: when it starts, when a step is completed, when a rule gives its result, when a process ends, and when the case moves to a newer version. A field that reads another computed field is worked out after it.
+- **Nobody fills it in.** It is not on the start form or any step's form, and a step, a rule or an agent cannot write it. Publishing refuses a case type that does, and a computed field cannot be required, nor be inside a list or an object.
+- **A field its formula needs has no value yet**: then the field has none either, until that field is set. A formula that cannot be worked out any other way, such as a division by zero, stops the change that caused it, and says which field. Nothing is saved.
+- **A check can read it**, and sees it as the step would leave it: a step that asks for payments can refuse to finish until the total of the payments covers the guarantee.
+
+For a list of objects, add up what each entry gives with `sum`, as in `sum(payments, p, p.amount)`: `payments` is the list, `p` stands for each entry and `p.amount` is what to add. `count(payments)` counts the entries and `count(payments, p, p.amount > 100.0)` the ones that hold. `min` and `max` give the least and the greatest. The sum of an empty list is 0.0, a decimal: write `int(sum(...))` when it holds whole numbers and may be empty. Its least or greatest is an error. A decimal is kept to six places at most.
+
+**Publish** checks each formula and says what is wrong: it does not compile over the case's fields, it gives a number where the field holds text, or it reads a field that, at a step that uses it, may have no value. Formulas that read each other in a circle are refused, and so is a formula that reads the person using the form, which only a [default value](#default-values) may.
+
+### Example: a guarantee
+
+A **Guarantee** case type asks for the applicant and the value to guarantee. A [decision table](/keel/builder/rules/) gives the percent and the most the guarantee can be, by the size of the value: 20% up to 3,000 EUR for a small one, 10% up to 25,000 EUR above 200,000 EUR. A computed field **Guarantee to cover** is the value times the percent, held to that limit. The step **Collect the payments** writes a list of payments, and a computed field **Paid so far** is the sum of their amounts. The step has one check, "The payments do not cover the guarantee.", which holds while **Paid so far** is under **Guarantee to cover**: the case closes only once the payments cover it.
+
+## Default values
+
+A **Default value** is what a form opens with in the field, for the person using it, so that the person has less to type. Type it with the words `user` and `now`:
+
+| Reads | What it is |
+|---|---|
+| `user.name`, `user.email` | The person's name and email, as they signed in. |
+| `user.role` | `supervisor` or `staff`. |
+| `user.queues` | The keys of the queues the person is in, such as `'tax' in user.queues`. |
+| `user.unit`, `user.unit_name` | The unit the person belongs to in the [organisation chart](/keel/business/supervisors/), by its id and by its name. Empty where the chart has none. |
+| `user.id` | The person's id, for a **Person** field, such as the applicant who is the person starting the case. |
+| `now` | The moment the form is read, for a **Date** or a **Date and time**. A **Date** is the day in UTC. |
+
+Examples: `user.name` for a text field, `user.id` for a person field, `now` for a date, `user.role == 'supervisor'` for a yes or no.
+
+- **The start form** and the forms of the steps and actions a person holds, or may take from their queue, open with the defaults of the fields that have no value yet in the case. A field the case already holds is left as it is.
+- **The person can change it** before pressing **Start** or **Submit**: what is sent is what they leave in the field. Nothing is filled in behind their back, and no one else's form, a system's or an agent's, is filled in. A default is a suggestion: it does not prove who the person is, and Keel does not check a value against it.
+- **A default that cannot be worked out for this person**, such as the first of the queues of someone who is in none, or that gives a value the field does not take, such as a choice it does not list, leaves the field empty. It never stops the form from opening.
+- **Publish** checks the default: it must give the type the field holds, and may read only `user` and `now`, not the case's fields.
 
 ## People and queues
 

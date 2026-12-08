@@ -65,7 +65,7 @@ Press a row to preview the case beside the list (or in a sheet on a phone) witho
    ![The New case page: "Choose the case type to start.", with the case type Mortgage pre-approval.](../../../../assets/screenshots/keel-business-new-case.png)
 
 2. Pick a case type, such as a loan request. Its start form opens, with the case type's required fields and any others its builders added.
-3. Fill in the form and press **Start**. **Cancel** takes you back to the cases.
+3. Fill in the form and press **Start**. **Cancel** takes you back to the cases. A field its builders gave a default value opens filled in for you, such as your name; change it if it is not right.
 
 The new case opens. The list offers every case type the project has published, except retired ones. If there are none, the page says **No case type to start**: "Cases start once the project's builders publish a case type." If every case type is retired, it says "Every case type of this project is retired."
 
