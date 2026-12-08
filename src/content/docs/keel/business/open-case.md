@@ -28,6 +28,10 @@ You also start following a case when you act on it: you complete a step, cast a 
 
 Unfollowing sticks. Once you unfollow a case, acting on it won't follow it again; only **Follow** does. Agents never follow a case. Your own changes don't appear in your Updates. Whether you get an email when a case you follow moves is up to [Your settings](/keel/business/settings/).
 
+## Who cannot rule
+
+When a step that rules on the case opens, and someone who may take it ruled on another case of the same procedure, a yellow notice under the header reads **Cannot rule on** the step: the person **took part in** the other case, linked. For you it reads **You cannot rule on…: you took part in…**. The same line shows on the step in **Work**. You can still take the step; the notice is there so the people who decide know before the step is taken, and the case's history records it. If you may not read the other case, the notice says **another case of the procedure**.
+
 ## Your task
 
 The steps that are yours come first, each as a card. The card reads **Your task** and the step's name, or **Your vote** for a vote. It shows the step's service level, and for a vote, how many people have voted so far, such as `2 of 5 voted`.
