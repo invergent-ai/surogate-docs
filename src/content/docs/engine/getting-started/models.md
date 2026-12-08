@@ -1,6 +1,6 @@
 ---
 title: "Models"
-lastUpdated: false
+lastUpdated: 2026-12-08
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/docs/getting-started/models.md"
 ---
 Every training run starts from a base model: someone else's pretrained weights that you adapt. This page helps you pick one, lists every model family Surogate trains and serves, and shows the models we trained with Surogate ourselves, so you can try the result before you train your own.

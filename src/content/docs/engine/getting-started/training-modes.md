@@ -1,6 +1,6 @@
 ---
 title: "Training Modes"
-lastUpdated: 2026-12-03
+lastUpdated: 2026-12-08
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/docs/getting-started/training-modes.md"
 ---
 Surogate gives you six ways to train a model. This page explains each one so you can pick the right starting point:

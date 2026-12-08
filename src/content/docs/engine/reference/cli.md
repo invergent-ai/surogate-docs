@@ -1,6 +1,6 @@
 ---
 title: "CLI reference"
-lastUpdated: 2026-12-03
+lastUpdated: 2026-12-08
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/docs/reference/cli.md"
 ---
 Surogate has a small CLI, with one subcommand per workflow.

@@ -1,6 +1,6 @@
 ---
 title: "Knowledge Distillation"
-lastUpdated: 2026-12-03
+lastUpdated: 2026-12-08
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/docs/guides/distillation.md"
 ---
 Knowledge distillation trains a small *student* model to imitate a larger *teacher*. Surogate does offline top-K logit distillation on the [SFT](/engine/reference/cli/#sft) path. The teacher runs once over your tokenized training data and its top-K next-token log-probabilities are stored on disk. The student then trains on a combined cross-entropy + KL loss that pulls its output distribution towards the teacher's.

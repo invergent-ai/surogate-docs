@@ -1,6 +1,6 @@
 ---
 title: "Adaptive Training System"
-lastUpdated: 2026-12-03
+lastUpdated: 2026-12-08
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/docs/about/adaptive-training.md"
 ---
 Surogate watches your training run as it happens and tells you what to fix when something goes wrong. It detects loss plateaus, gradient explosions, MoE routing collapse and wasted compute, and logs a concrete recommendation for each.

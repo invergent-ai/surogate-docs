@@ -1,6 +1,6 @@
 ---
 title: "Offloading in Surogate"
-lastUpdated: 2026-12-03
+lastUpdated: 2026-12-08
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/docs/guides/offloading.md"
 ---
 Offloading lets you fit a larger model on a smaller GPU. Surogate moves model components that are accessed less often to CPU or NVMe storage, which is slower but much larger than GPU memory. It works for both training and inference.

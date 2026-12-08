@@ -1,6 +1,6 @@
 ---
 title: "Quickstart: Pretraining (PT)"
-lastUpdated: 2026-12-03
+lastUpdated: 2026-12-08
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/docs/getting-started/quickstart-pretraining.md"
 ---
 This quickstart runs a pretraining job from a YAML config. Pretraining (PT) teaches a model by next-token prediction on raw text; `surogate pt` trains a base model from scratch: it always starts from random weights. To continue training an existing model on your own domain text, use `surogate sft` with `lora: false` and `loss_scale: all`, as [`examples/pt/qwen3-continue.yaml`](https://github.com/invergent-ai/surogate/blob/main/examples/pt/qwen3-continue.yaml) does. See [Training Modes](/engine/getting-started/training-modes/) if you are not sure PT is the right mode.

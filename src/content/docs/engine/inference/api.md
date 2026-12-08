@@ -1,6 +1,6 @@
 ---
 title: "OpenAI-compatible API"
-lastUpdated: 2026-12-07
+lastUpdated: 2026-12-08
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/docs/inference/api.md"
 ---
 Point any OpenAI-compatible client at `surogate serve` by setting its base URL. The server

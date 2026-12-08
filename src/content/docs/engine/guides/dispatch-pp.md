@@ -1,6 +1,6 @@
 ---
 title: "Dispatch Pipeline Parallelism (dispatch-PP)"
-lastUpdated: 2026-12-07
+lastUpdated: 2026-12-08
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/docs/guides/dispatch-pp.md"
 ---
 Dispatch Pipeline Parallelism lets you train a model whose base weights do not fit on one GPU,

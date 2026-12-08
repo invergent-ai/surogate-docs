@@ -1,6 +1,6 @@
 ---
 title: "Reinforcement learning, from zero"
-lastUpdated: false
+lastUpdated: 2026-12-08
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/docs/learn/reinforcement-learning.md"
 ---
 Teach a model a skill by scoring its attempts instead of showing it the answer. This page explains reinforcement learning from nothing: what it is, where rewards come from and how the main methods differ. Then it covers GRPO, the method Surogate trains with, and ends with you training a model on one GPU.

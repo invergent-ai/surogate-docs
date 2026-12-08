@@ -1,6 +1,6 @@
 ---
 title: "GRPO training"
-lastUpdated: 2026-12-03
+lastUpdated: 2026-12-08
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/docs/examples/grpo/grpo.md"
 ---
 The maintained example trains Qwen3-0.6B with reinforcement learning against the local

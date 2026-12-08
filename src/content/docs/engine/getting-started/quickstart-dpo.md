@@ -1,6 +1,6 @@
 ---
 title: "Quickstart: Preference Fine-Tuning (DPO)"
-lastUpdated: 2026-12-03
+lastUpdated: 2026-12-08
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/docs/getting-started/quickstart-dpo.md"
 ---
 This quickstart runs an offline **Direct Preference Optimization** job. DPO teaches a model to

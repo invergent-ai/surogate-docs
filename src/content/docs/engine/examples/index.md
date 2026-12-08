@@ -1,6 +1,6 @@
 ---
 title: "Examples"
-lastUpdated: 2026-12-03
+lastUpdated: 2026-12-08
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/docs/examples/index.md"
 ---
 Every feature in Surogate has an example you can run as it is, then copy and change. This page sorts them by what you want to do. Install Surogate first (see [Installation](/engine/getting-started/installation/)), then run the commands from the root of a clone of the [repository](https://github.com/invergent-ai/surogate).

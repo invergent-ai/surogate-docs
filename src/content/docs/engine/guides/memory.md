@@ -1,6 +1,6 @@
 ---
 title: "Memory"
-lastUpdated: 2026-12-03
+lastUpdated: 2026-12-08
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/docs/guides/memory.md"
 ---
 Out of memory? This page lists the knobs that change GPU memory use, roughly in the order to try them: the cheap ones first, the ones that cost speed or change your setup later. Each knob is a config key; the [config reference](/engine/reference/config/) has the full list and defaults.

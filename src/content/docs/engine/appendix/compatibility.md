@@ -1,6 +1,6 @@
 ---
 title: "Compatibility"
-lastUpdated: 2026-12-03
+lastUpdated: 2026-12-08
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/docs/appendix/compatibility.md"
 ---
 Before you install, check that your system meets these requirements. This page covers the Python, CUDA and platform versions Surogate works with, and why.

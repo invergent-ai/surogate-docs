@@ -1,6 +1,6 @@
 ---
 title: "Preference training, from zero"
-lastUpdated: false
+lastUpdated: 2026-12-08
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/docs/learn/preference-training.md"
 ---
 Teach a model which of two answers is better. This page explains preference training with DPO from nothing: what the model learns from one pair, why a frozen copy of the model stays in the loop, how to build pairs that teach the right thing, and how to read a run. It ends with you training one on one GPU.

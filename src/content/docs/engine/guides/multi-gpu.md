@@ -1,6 +1,6 @@
 ---
 title: "Multi-GPU Training"
-lastUpdated: 2026-12-03
+lastUpdated: 2026-12-08
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/docs/guides/multi-gpu.md"
 ---
 With several GPUs you can train faster and fit larger models and datasets. Surogate splits the work across GPUs with data parallelism and tuned communication patterns.

@@ -1,6 +1,6 @@
 ---
 title: "How Surogate trains"
-lastUpdated: 2026-12-03
+lastUpdated: 2026-12-08
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/docs/about/how-it-works.md"
 ---
 Surogate is built to train Large Language Models (LLMs) as fast and efficiently as possible on modern NVIDIA hardware. Many frameworks stack high-level abstractions that add overhead. Surogate instead pairs Python's flexibility with CUDA's raw performance through a DSL-driven compiler pipeline: you describe models in Python, and a native engine runs them.

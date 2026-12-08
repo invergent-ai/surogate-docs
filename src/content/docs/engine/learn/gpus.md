@@ -1,6 +1,6 @@
 ---
 title: "GPUs, from zero"
-lastUpdated: false
+lastUpdated: 2026-12-08
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/docs/learn/gpus.md"
 ---
 Training is mostly two things: multiplying big matrices, and moving numbers in and out of memory fast enough to keep doing it. This page explains what a GPU does in a training run, where the memory goes, why fewer bits mean faster training, and how to pick a GPU and settings that fit your model. No hardware background needed.

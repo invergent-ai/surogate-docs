@@ -1,6 +1,6 @@
 ---
 title: "Quickstart: GRPO"
-lastUpdated: 2026-12-03
+lastUpdated: 2026-12-08
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/docs/getting-started/quickstart-grpo.md"
 ---
 This quickstart runs a GRPO reinforcement learning example. GRPO improves a model from a reward signal: the model generates answers, a reward function scores them, and the trainer updates the model toward the better ones. A single command runs the three components involved: Surogate's inference server, an orchestrator (rollouts and rewards) and a Surogate trainer (policy-gradient updates).

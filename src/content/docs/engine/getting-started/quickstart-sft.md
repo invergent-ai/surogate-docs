@@ -1,6 +1,6 @@
 ---
 title: "Quickstart: Supervised Fine-Tuning (SFT)"
-lastUpdated: 2026-12-03
+lastUpdated: 2026-12-08
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/docs/getting-started/quickstart-sft.md"
 ---
 In a few minutes you will fine-tune a small model with LoRA from a ready-made YAML config. Supervised fine-tuning (SFT) teaches a pretrained model from example conversations or instructions. Once the first run works, the hyperparameter advice below helps you tune your own.

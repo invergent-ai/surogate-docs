@@ -1,6 +1,6 @@
 ---
 title: "Precision & Recipes"
-lastUpdated: 2026-12-03
+lastUpdated: 2026-12-08
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/docs/guides/precision-and-recipes.md"
 ---
 This guide helps you pick a precision setup (a recipe, plus QLoRA if you want it) and explains how the dtype settings interact.

@@ -1,6 +1,6 @@
 ---
 title: "GRPO kits: one small model, one job, one GPU"
-lastUpdated: 2026-12-04
+lastUpdated: 2026-12-08
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/docs/examples/kits/index.md"
 ---
 A kit is a task, a reward and three configs. Each one teaches a small Qwen3.5 model (0.8B, or 2B for the two agent kits) a single job

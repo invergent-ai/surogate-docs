@@ -1,6 +1,6 @@
 ---
 title: "Fine-tuning, from zero"
-lastUpdated: false
+lastUpdated: 2026-12-08
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/docs/learn/fine-tuning.md"
 ---
 Teach a model by showing it examples of what you want. This page explains supervised fine-tuning (SFT) from nothing: what a model learns from one example, what your data should look like, LoRA against full fine-tuning, and how to tell a run is working. It ends with you fine-tuning a model on one GPU.
