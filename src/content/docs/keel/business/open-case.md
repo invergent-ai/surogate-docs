@@ -143,6 +143,17 @@ To unlink a document, press **Remove** under it. Keel asks "Remove *title* from 
 
 If the case type takes only some document types, the DMS document you add must be one of them. Otherwise Keel links nothing and says what the document is and what the case takes, such as "This document has the type Memo, and the flow takes only these types: Contract, Invoice." A document the DMS gives no type is refused the same way.
 
+### Generate a document from a template
+
+If the DMS keeps a library of templates, **Generate document** sits beside **Add a document** while you can change the case's documents (the same people, on an open case). It makes a letter, a notice or any document from a template and links it to the case.
+
+1. Press **Generate document**. The dialog **Generate a document** lists the templates the DMS lets you use. If the step you work names a template, it is picked already.
+2. Pick the **Template**. Its fields appear, with what Keel already knows filled in: the case's own values, and your name or email where the template asks for them. Fields marked * are needed. A number may be written with a comma, as `1500,50`.
+3. Tick the formats, **Word (.docx)** and/or **PDF**. Below the button, Keel says what is still missing, such as "Fill in Amount."
+4. Press **Generate**. Each document made opens in the DMS's editor from its link, such as **Letter.docx**, so you can change the text. The documents are linked to the case and appear in the section, ready for the approval or signature that follows.
+
+If Keel cannot link a document, because its type is not one the case takes, it says so under the document, such as "Not linked to the case: its type is not one this case type takes." The document is in the DMS all the same, and its link still opens it. If the DMS refuses, Keel shows what it said, such as "The DMS cannot fill the template from this: a field it needs is missing or not of its kind." Pressing **Generate** twice with the same form makes the documents once.
+
 ### When the DMS refuses or does not answer
 
 When the section can't list the documents, it tells you why:
