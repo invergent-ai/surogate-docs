@@ -12,6 +12,7 @@ The queue's page shows:
 
 - Its name and its **serving order** in words, such as "Get next serves past-deadline work first, then agents' questions, then the nearest deadline."
 - Its figures: **Waiting** (its open items, claimed or not), **Agent questions**, **Past deadline**, **Oldest** (how long the oldest item has waited) and **Done today**. When votes run in the queue, **Votes** counts them too. A vote is each member's own work and never waits in the queue.
+- **New documents, 24 hours** and **New documents, 7 days**: how many documents the cases waiting in the queue gained in the last 24 hours and the last 7 days, counted from now, not from midnight. Under the figures, **Show the new documents** lists them, newest first, each with its name, its case (a link), who added it and when. **Hide the new documents** closes the list. A list longer than 200 says "The newest 200 of …", and the figures count them all.
 - Its members, people and agents, each with how many of its open items they hold, such as `Ana Marin · 3 open`. You appear as **You**. A member who is [away](/keel/business/work/#delegate-while-away) shows muted, with a note on what became of their items, such as `Ana Marin · out, back on 3 Nov · 2 items went back to their queues`.
 - Its views, as tabs with their counts.
 
@@ -51,3 +52,9 @@ An agent that is a member takes the queue's waiting items on its own, in the que
 Supervisors see **Queue settings** in a queue's header. It shows the queue's members, which you can add and remove, along with the serving order and priority that the builders set. **Done** closes it. The **Queues** tab of the Team page has the same settings for every queue. See [Queues and members](/keel/business/supervisors/#queues-and-members).
 
 ![The Team page's Queues tab: the load of each queue, then each queue's serving order, priority and members, with Add a member.](../../../../assets/screenshots/keel-business-team-queues.png)
+
+## New documents
+
+A document counts as new in two ways. A **file** counts when a step puts it in one of the case's file fields (an upload, an agent's file, a file a rule copies), the day the step is completed; the same file in two fields counts once, and a file that was already there does not count again. A **DMS document** counts when a person links it to the case from the case's page in Keel. A document linked inside the document system itself, from its own screens or by its rules, is not counted here, because Keel is not told. A DMS document is listed as "Document from the DMS": its title stays in the document system, which decides who may read it. A document you unlink stops counting, and one you link again counts again.
+
+The figures cover the cases that wait in the queue now, so a case that left the queue, or closed, stops counting. They hide what you may not see: a case type that your portal hides stays out of the count unless you hold a step of it. Anyone on the staff can read any queue's figures.
