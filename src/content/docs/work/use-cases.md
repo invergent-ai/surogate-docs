@@ -27,7 +27,7 @@ You need a few help pages (Markdown, PDF, TXT, DOCX or CSV) and a short written 
 
 ### Create the agent
 
-Open **Agents** and click **Create agent**. Fill in **Agent name** and **What does this agent do?**. Studio suggests the **URL slug**; you can rename it later under **Identity**, which changes the public URL.
+Open **Agents** and click **Create agent**. Studio opens the template gallery; pick **Empty Agent**. Fill in **Agent name** and **What does this agent do?**. Studio suggests the **URL slug**; you can rename it later under **Identity**, which changes the public URL.
 
 ![The Create agent form filled in for Northwind Support: name, what it does, URL slug and model](../../../assets/screenshots/work-create-agent-form.png)
 
@@ -37,7 +37,7 @@ Click **Create agent**. The agent shows **Running** on the Agents page about 30 
 
 Open **Configure** → **Identity** and replace the text under **Soul (SOUL.md)**. Say who the agent is, how it talks, and the rules it must never break. Click **Save**.
 
-![The SOUL.md for Northwind Support: who it serves, how it talks, what it does and two hard rules](../../../assets/screenshots/work-configure-soul.png)
+![The SOUL.md for Northwind Support: how it talks, what it does and two hard rules, at 1,069 of 20,000 characters](../../../assets/screenshots/work-configure-soul.png)
 
 A SOUL.md change applies to new sessions. A conversation that is already open keeps the persona it started with.
 
@@ -77,7 +77,9 @@ Select all the files at once. Tick **Each file is a source** if you want each pa
 
 ![Three help pages selected, with Each file is a source ticked](../../../assets/screenshots/work-kb-upload.png)
 
-Click **Add source**, then **Build**. The knowledge base goes from `idle` to `queued`, `compiling` and `active`. A few small pages take minutes; a large corpus takes longer.
+Click **Add source**, then **Build**. The knowledge base goes from `idle` to `queued`, `compiling` and `active`. Northwind's three pages compiled into seven wiki pages in about a minute; a large corpus takes longer.
+
+![The built knowledge base: 3 sources, 7 wiki pages, 1 agent attached and a completed build](../../../assets/screenshots/work-kb-built.png)
 
 ### Attach the knowledge base
 
@@ -91,7 +93,15 @@ Click **New chat** under the agent and ask a question that touches a rule:
 
 > I bought a gravel bike from you 3 weeks ago for 1,450 EUR. I've ridden it twice and the gears keep skipping. Can I return it for a full refund?
 
-Check three things in the answer. It reads `northwind-policies`. It says a ridden bike can't be returned and offers a repair. It doesn't promise the 1,450 EUR refund, and says a person will reply. Open the session afterwards from **Sessions** to see which skill and tools it used.
+Check three things in the answer. It quotes the policy. It says a ridden bike can't be returned and offers a repair instead. It doesn't promise the 1,450 EUR refund. Click **Ran 3 commands** to see how it got there: it searched the knowledge base, then read the repair-booking page.
+
+![The agent's answer, with the three commands it ran: a help-centre search, a knowledge base search and a read of the repair-booking page](../../../assets/screenshots/work-chat-answer.png)
+
+Give the answer a thumbs-up if it's right. The session is saved under **Sessions**, where you can open it again later.
+
+When the agent needs details before it can act, it asks for them in a short form inside the chat, one question at a time. Northwind's agent asked for the order number and two drop-off times before booking the repair. The agent's **Inbox** shows a badge while a question waits for an answer.
+
+![The agent asks two questions in the chat: the order number, and two times to drop the bike off](../../../assets/screenshots/work-chat-questions.png)
 
 ### Put it on your website
 
@@ -131,7 +141,13 @@ Click **Create schedule**. The row shows the next runs and the actions **Runs**,
 
 <!-- /steps -->
 
-Click **Run now** once to see the first report without waiting for Monday. You can also start a schedule from any chat with `/loop`; see [Scheduled work](/work/tools/scheduled-work/). If Slack is connected, the agent can post the report into a channel on its own ([Slack](/work/channels/slack/)).
+Click **Run now** once to see the first report without waiting for Monday. The run appears under **Runs**; click it to open its session, which is read-only.
+
+A scheduled run can only use what the agent's tools reach. Northwind's first run had no access to chat history or an order system, so it said so instead of making up numbers, and suggested adding a returns page to the help centre.
+
+![The first Monday report: no chat count without a source, one refund request that needs a person, and a gap in the help centre](../../../assets/screenshots/work-scheduled-report.png)
+
+To get real figures, give the agent a source first, such as an MCP server for your order system or a knowledge base of weekly exports. Then run it again. You can also start a schedule from any chat with `/loop`; see [Scheduled work](/work/tools/scheduled-work/). If Slack is connected, the agent can post the report into a channel on its own ([Slack](/work/channels/slack/)).
 
 ## The same agent in Slack
 
@@ -163,11 +179,17 @@ Mark answers as you read them, then fix the failures in batches.
 
 ### Mark a week of traffic
 
-Open **Sessions** each morning and read a few threads. Give a thumbs-down to wrong, off-tone or made-up answers and a thumbs-up to good ones. One session in five is enough to see patterns. Sessions with a thumbs-down show a red **▼** chip in the list.
+Open **Sessions** each morning and read a few threads. Give a thumbs-down to wrong, off-tone or made-up answers and a thumbs-up to good ones. One session in five is enough to see patterns. A thumbs-down opens **What was wrong with the response?**: write the reason in a sentence, so you remember it when you fix it.
+
+![A thumbs-down on Northwind's answer: it claimed it sent the times to the workshop, but it has no tool that does that](../../../assets/screenshots/work-chat-feedback.png)
 
 ### Sort the failures by cause
 
-Open each ▼ session and decide what went wrong.
+In **Sessions**, a session with a thumbs-down shows a **👎 Negative** chip. Click the **Negative** filter to list only those, or turn on **Group by failure mode**.
+
+![Sessions filtered views: Needs attention, Negative, Denied, Crashed, Overridden and Positive, with Northwind's session marked Negative](../../../assets/screenshots/work-sessions-negative.png)
+
+Open each one and decide what went wrong.
 
 | What you see | Usual cause | Fix |
 |---|---|---|
@@ -175,6 +197,7 @@ Open each ▼ session and decide what went wrong.
 | It searched, but the result was wrong or empty | The sources miss the fact | Add or fix the source, then **Build** |
 | It found the right page and ignored it | The persona overrides the facts | Tighten SOUL.md |
 | It used the wrong tool | Too many tools, or no skill for the task | Detach the tool, or write a skill |
+| It said it did something it has no tool for | Nothing in SOUL.md says what it can't do | Add a rule, such as "you can't book; say a person will confirm" |
 | It crashed or looped | A runtime problem | Send the session to your admin |
 
 ### Check the fix in a new session

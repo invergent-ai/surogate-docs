@@ -8,7 +8,7 @@ In **10 minutes** you'll have a working agent answering questions in your team's
 
 On the **Agents** page (left nav), click the **+ Create agent** card. You land on the **Templates** page.
 
-The template catalog holds a few dozen ready-made agents in categories like marketing, sales, support and engineering. Describe what you need at the top and the catalog narrows to the agents that fit. You can also take one of the quick starts.
+The template catalog holds about 90 ready-made agents in 23 categories, such as marketing, sales, support and engineering. Describe what you need at the top and the catalog narrows to the agents that fit. You can also take one of the quick starts.
 
 ![Describe what you need at the top of the Templates page, or pick one of the quick starts](../../../assets/screenshots/work-templates-describe.png)
 
@@ -25,7 +25,7 @@ Fill in:
 | **URL slug** | Generated from the name, so `Acme Support Bot` becomes `acme-support-bot.cloud.surogate.ai`. You can rename it later under **Identity** → **Rename**, which changes the public URL. |
 | **Model** | Leave it as `Surogate` (the platform default) |
 
-Click **CREATE AGENT**. The agent takes about 30 seconds to provision, and its status changes from `deploying` to `running`.
+Click **Create agent**. The agent takes about 30 seconds to provision, and its card on the Agents page then shows **Running**.
 
 ![The new-agent form: agent name, what it does, an auto-generated URL slug and the model picker](../../../assets/screenshots/work-create-agent-form.png)
 
