@@ -72,6 +72,14 @@ If Keel says "A part of this month is not what was written, so nothing was resto
 
 Restoring brings the audit entries back to the audit only. A case that ended before the retention keeps its data, its outline and its decision on its own page, but its **History** tab, its explanation and its system calls are empty, and it cannot be exported or replayed ("This case ended before the audit retention: its log was archived…"). Cases that are still open, cases a step's failure closed, and cases whose panel was drawn under a procedure keep their history whatever their age.
 
+## The audit cannot be changed
+
+Nothing in Keel changes or deletes an entry of the audit, and the database refuses to: an attempt to alter an entry, even by someone who works on the database, fails. The only exception is the archiving that [moves old audit out of the database](#archived-months), which keeps a record of what it moved and of each part's checksum.
+
+Keel also seals the audit. A few seconds after an entry is written, it adds a seal to a chain: each seal holds a fingerprint of its entry and of the seal before it. If someone changes an entry, deletes one or tampers with the chain, a check finds the first place that no longer matches and says which entry it was and what happened to it: "row-changed", "row-missing", "digest-wrong" or "link-broken". The check is a call that your administrators, or another system with a service key made to [read the audit](/keel/builder/settings/#service-keys), can make; it also reports entries that were put into the audit without being sealed. The last fingerprint of the chain, its head, is also sent to your organisation's security monitoring system (SIEM) when one is set up, with the length of the chain. The SIEM then receives a warning if the chain no longer holds the last head it was sent, which happens when its last entries were cut off or the whole chain was rewritten from the inside.
+
+If your organisation sends the audit to a SIEM, each entry reaches it a minute or so after it is written, as a log line or a message that carries the same fields the audit shows: when, what, who, to what, which case and the details. People's names are not sent, only their ids.
+
 ## Cases an access policy hides
 
 If a case type has an access policy that keeps supervisors out (see [Access](/keel/builder/case-type-settings/#access)), the audit does not show that case's entries to a supervisor the policy keeps out. The audit does not tell what the case itself does not.
@@ -82,4 +90,4 @@ A project's owner can make a service key that may read the audit, for another sy
 
 ## What the audit does not hold
 
-Absences, duty plans, the links between queues and your organisation chart, the settings of notices, invitations sent and a retry of an effect are not in the audit. What was archived is in the archive, and in the audit once its month is restored.
+Absences, duty plans, the links between queues and your organisation chart, the settings of notices, invitations sent and a retry of an effect are not in the audit. What was archived is in the archive, and in the audit once its month is restored. The views of a case and the calls to other systems are in the audit but are not part of the seal chain.
