@@ -47,7 +47,7 @@ To revoke a key, press **Revoke** on it. Keel asks **Revoke *name*?**: "Systems 
 
 ### Language and operations queue
 
-- **Language** is the language of the project's emails. Pick **Romanian** or **English**, or **Same as the installation**, which follows the installation's language and says which it is, for example "Same as the installation (Romanian)". The installation's language is Romanian unless your administrator set it otherwise. The invitation email that asks a person to join the project is always in English.
+- **Language** is the language of the project's emails. Pick **Romanian** or **English**, or **Same as the installation**, which follows the installation's language and says which it is, for example "Same as the installation (Romanian)". The installation's language is Romanian unless your administrator set it otherwise. The email that invites a person to join the project follows this language too.
 - **Operations queue** is a queue whose people are told, with the project's supervisors, when a call to another system fails for good. Pick **No queue** for none. The queue must be one of the project's queues.
 
 ### The kinds of notice
