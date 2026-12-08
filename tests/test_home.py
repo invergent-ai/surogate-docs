@@ -4,11 +4,11 @@ import unittest
 from docsite import DIST, page, section
 
 TASKS = [
-    ('Deploy a customer-support agent in 10 minutes', '/work/use-cases/#1-deploy-a-customer-support-bot-in-10-minutes'),
-    ('Add Slack so your team can chat with the same agent', '/work/use-cases/#2-add-slack-so-your-team-can-chat-with-the-same-agent'),
-    ('Build a knowledge base from your wiki and tickets', '/work/use-cases/#4-build-a-product-knowledge-base-from-internal-wiki--tickets'),
-    ('Fine-tune an expert from your agent', '/develop/use-cases/#1-fine-tune-an-expert-from-your-traffic'),
-    ('Run batch jobs through the API', '/develop/use-cases/#6-integrate-via-the-api-channel-for-batch-jobs'),
+    ('Deploy a customer-support agent in 10 minutes', '/work/use-cases/#a-support-agent-for-your-website'),
+    ('Add Slack so your team can chat with the same agent', '/work/use-cases/#the-same-agent-in-slack'),
+    ('Build a knowledge base from your help pages', '/work/use-cases/#add-your-help-pages'),
+    ('Fine-tune an expert from your agent', '/develop/use-cases/#fine-tune-an-expert-from-your-traffic'),
+    ('Run batch jobs through the API', '/develop/use-cases/#integrate-via-the-api-channel-for-batch-jobs'),
     ('Build a loan request and work your first case', '/keel/quickstart/'),
     ('Route cases by amount with a decision table', '/keel/builder/rules/'),
     ('Give a team a queue with a serving order', '/keel/builder/queues/'),
