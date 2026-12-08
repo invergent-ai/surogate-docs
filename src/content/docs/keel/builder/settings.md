@@ -4,11 +4,11 @@ sidebar:
   label: Project settings
 ---
 
-The **Settings** page, under **Project** in Keel Builder's left rail, is where you find what applies to the whole project: "The business app's address, service keys and effects." Settings for a single case type live elsewhere, on the designer's Settings tab (see [Case type settings](/keel/builder/case-type-settings/)).
+The **Settings** page, under **Project** in Keel Builder's left rail, is where you find what applies to the whole project: "The business app's address, service keys, notifications and effects." Settings for a single case type live elsewhere, on the designer's Settings tab (see [Case type settings](/keel/builder/case-type-settings/)).
 
 ![The Settings page: the Business app address with Copy, the Service keys table and the Effects table on its Failed tab](../../../../assets/screenshots/keel-builder-settings.png)
 
-What you see depends on your role in the project. Every role sees **Business app**. Editors and owners also see **Effects**. Only owners see **Service keys** and the **New service key** button.
+What you see depends on your role in the project. Every role sees **Business app**. Editors and owners also see **Notifications** (editors read it, only owners change it) and **Effects**. Only owners see **Service keys** and the **New service key** button.
 
 ## Business app
 
@@ -34,6 +34,49 @@ Keel cannot show the key again. If you lose it, create a new key and revoke the 
 The table lists each key with its **Name**, when it was **Created** and when it was **Revoked**. Until you create the first key, it reads "No service keys yet."
 
 To revoke a key, press **Revoke** on it. Keel asks **Revoke *name*?**: "Systems using it can no longer sign in." Press **Revoke** to confirm. A revoked key stays in the list with its revoke date. You cannot turn it back on.
+
+## Notifications
+
+**Notifications** is where the project's owner decides what Keel emails to the people who work the project, and in which words. Editors can read everything on it, and preview a text, but only owners change it. A person's own choices on [Your settings](/keel/business/settings/) stay beneath it: a kind of notice you turn off here goes to no one in the project, whatever they chose.
+
+"What the project emails. A kind turned off here goes to no one, whatever people chose for themselves; the others are still theirs to turn off." If your Keel installation sends no email yet, the section says so: "This installation sends no email yet. These choices are kept, and apply once it does."
+
+### Language and operations queue
+
+- **Language** is the language of the project's emails. Pick **Romanian** or **English**, or **Same as the installation**, which follows the installation's language and says which it is, for example "Same as the installation (Romanian)". The installation's language is Romanian unless your administrator set it otherwise. The invitation email that asks a person to join the project is always in English.
+- **Operations queue** is a queue whose people are told, with the project's supervisors, when a call to another system fails for good. Pick **No queue** for none. The queue must be one of the project's queues.
+
+### The kinds of notice
+
+The table has one row for each kind of notice, with a switch in its **Email** column. Every switch starts on. Turning one off stops that kind for the whole project: nothing of it is written, and an email of that kind that was already waiting is dropped. Turn it on again and Keel notices again whatever nears from then on. A kind is turned off for people, never for Keel's own screens: **Needs me** and **Updates** still show everything.
+
+| Notice | When Keel emails |
+|---|---|
+| **An item reaches a person** | A step, a vote or an agent's question is given to someone. |
+| **An item reaches a queue** | One email for each person of the queue every few minutes, listing what arrived. |
+| **An agent asks a queue** | One email for each person of the queue every few minutes, listing the questions. |
+| **A goal nears** | An item nears its goal: its holder, or the queue it waits in, is told. |
+| **A deadline nears** | An item nears its deadline: its holder, or the queue it waits in, is told. |
+| **A followed case moves** | The people who follow a case are told when it moves. Changes close together make one email. |
+| **Someone is mentioned** | A person is mentioned in a document of a case. |
+| **A call to a system fails** | A call fails for good: the supervisors, and the people of the operations queue, are told. |
+
+A call that fails for good is one Keel tried again until its attempts ran out, or that the other system refused. The email names the case or process, the call and the reason, and links to the case or process, where a supervisor retries it. If your administrator set the builder's address, it also links the project's **Effects**. It never shows what the other system answered. A service that is only down for a while leaves one incident, and one email, however many times the schedule tries again.
+
+### The words of each email
+
+Press **Edit text** on a kind to see, and change, the words of its email in the project's language. Editors see **Read text** instead. The dialog is headed **Text of** and the kind's name, and has one block for each form of the email the kind has:
+
+- **One notice for a person**: the email a person gets for themselves.
+- **A queue's notice of one item** and **A queue's notice of several items**: the email a queue's people get, which lists everything that arrived in the few minutes it was gathered.
+
+The dialog opens in the project's language. **Language of the text** lets you write the other language's texts ahead of switching the project to it.
+
+Each block has a **Subject** and a **Body**. Write `{placeholders}` where Keel should fill in a value: the case's number `{case_number}`, its type `{case_type}`, the step `{step}`, the queue `{queue}`, how many items `{count}`, the goal or deadline `{due}`, who mentioned someone `{author}`, the failed call `{call}` and its reason `{code}`. `{items}` is the list of what the email is about, with a link for each, and it must be in the body; `{more}` is the line that says how many more there are when the list is long, and the body of a queue's email of several items must have it, because a list is cut at 50 lines; `{link}` is the link of the first item; `{settings_link}` is the page where a person chooses their emails. Under the body, the dialog lists the ones this email can use. To write a brace of your own, write it twice: `{{` and `}}`.
+
+Press **Preview** to see the email Keel would send, made from sample values, before you save. **Save** keeps the text, and says "Saved."; the next email of that kind says it. Keel refuses a text it cannot send, and says why next to the text: a placeholder the email does not have (`{items}` and `{more}` belong in the body only), a body without `{items}`, a several-items body without `{more}`, a subject of more than one line, a brace alone, or a text that is too long (a subject is at most 200 characters and a body at most 5000). Preview and Save refuse it alike. **Restore the built-in text** appears once you have your own, and brings Keel's words back: "The built-in text applies again."
+
+A text is for one language, and each language has its own built-in words.
 
 ## Effects
 
