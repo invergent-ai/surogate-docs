@@ -45,7 +45,8 @@ Editors and owners press **Add field** to add one. Anyone can press a row to ope
 | **Computed** | For text, a whole number, a decimal or yes or no: the field's value is worked out by Keel from other fields, and no one fills it in. See [Computed fields](#computed-fields). |
 | **Formula** | For a computed field: how its value is worked out. "Worked out from the case's other fields each time the case changes; no one fills it in. For example: sum(items, i, i.price)." |
 | **Default value** | For a field that is not computed, and is not a file, a list, an object or a queue: what a form opens with for the person using it. See [Default values](#default-values). |
-| **Personal data** | Marks the field as holding personal data. |
+| **Personal data** | Marks the field as holding personal data. A field of personal data cannot be searchable. |
+| **Searchable** | For text, a number, yes or no, a choice, a person or a date: staff can search the cases of this type by the field. "Staff can search the cases of this type by this field in Advanced search on the Cases page." Not a field inside a list or an object, and not a field of personal data, because a search would tell what it holds. See [Searchable fields](#searchable-fields). |
 | **Calendar invitation** | For a date or a date and time: mails the people the case concerns an invitation for it. "Mail the people the case concerns an invitation for this date, and an update when it changes." A field of personal data cannot be one, because its value is mailed, and neither can a field inside a list or an object. |
 
 **Accepts** takes an extension, such as `.pdf`, or a type of file, such as `application/pdf`, or a family, such as `image/*`. Capitals are lowered when you save. If an entry is neither, Save says so, such as "exe is neither an extension, such as .pdf, nor a type, such as image/*.", and if one is listed twice, "Each extension or type is listed once." Nothing is saved until you fix it.
@@ -100,6 +101,16 @@ Examples: `user.name` for a text field, `user.id` for a person field, `now` for 
 - **The person can change it** before pressing **Start** or **Submit**: what is sent is what they leave in the field. Nothing is filled in behind their back, and no one else's form, a system's or an agent's, is filled in. A default is a suggestion: it does not prove who the person is, and Keel does not check a value against it.
 - **A default that cannot be worked out for this person**, such as the first of the queues of someone who is in none, or that gives a value the field does not take, such as a choice it does not list, leaves the field empty. It never stops the form from opening.
 - **Publish** checks the default: it must give the type the field holds, and may read only `user` and `now`, not the case's fields.
+
+## Searchable fields
+
+Mark a field **Searchable** and staff can narrow the cases of the case type by it, in **Advanced search** on the [Cases page](/keel/business/cases/#advanced-search): the cases whose amount is between two figures, whose hearing falls in a month, whose applicant's name holds a word. Nothing else is set: the fields are searchable at once, for the cases already running too.
+
+- **What staff can ask.** For text, **Is** and **Contains** (a fragment, without regard to case). For a whole number, a decimal, a date and a date and time, **Is**, **At least** and **At most**; two conditions on one field make an interval. For yes or no, a choice and a person, **Is**.
+- **How a value is read.** A decimal is compared as a number, so `182000` and `182000.00` are the same (to 15 significant digits). A date is the day it is written. A date and time is the moment it is, wherever in the world it was written. A text reads its first 1,000 characters.
+- **Every condition must hold.** A case whose field holds something else than the field takes now, because an older version of the case type kept it in another shape, is not found by a condition on that field.
+- **After an upgrade** the administrator runs `keel migrate`, which brings the cases already there into the search. Until it has finished, a search finds only the cases it has done.
+- **Publish** refuses nothing here but a field of personal data marked searchable.
 
 ## People and queues
 
