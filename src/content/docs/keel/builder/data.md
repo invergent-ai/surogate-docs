@@ -43,12 +43,23 @@ Editors and owners press **Add field** to add one. Anyone can press a row to ope
 | **Fields** | For an object: its own fields, each with a **Name**, a type and **Required**. |
 | **Required** | A case must start with a value: the start form always asks for it. |
 | **Personal data** | Marks the field as holding personal data. |
+| **Calendar invitation** | For a date or a date and time: mails the people the case concerns an invitation for it. "Mail the people the case concerns an invitation for this date, and an update when it changes." A field of personal data cannot be one, because its value is mailed, and neither can a field inside a list or an object. |
 
 **Accepts** takes an extension, such as `.pdf`, or a type of file, such as `application/pdf`, or a family, such as `image/*`. Capitals are lowered when you save. If an entry is neither, Save says so, such as "exe is neither an extension, such as .pdf, nor a type, such as image/*.", and if one is listed twice, "Each extension or type is listed once." Nothing is saved until you fix it.
 
 Press **Save**. Viewers see the same dialog, read-only, with **Close** instead.
 
 ![The Add field dialog for a decimal: Type Decimal, Unit EUR, with the unit's help line under it.](../../../../assets/screenshots/keel-builder-add-field-decimal.png)
+
+## Calendar invitations
+
+Mark a **Date** or **Date and time** field **Calendar invitation** when its value is a date people must be at, such as the day of a hearing or an outside meeting. Keel then sends the people the case concerns an email with an invitation their calendar adds with one click, with no further setting:
+
+- **When the date is set**, the people who hold the case's open steps, and the members of the queues those steps wait in, each get an invitation. A person an agent or a system step was holding the case from is invited as soon as a person step holds it.
+- **When the date changes**, they get an update, and so does everyone who was invited before, even if they have left the queue. The event in their calendar moves; it is not added twice. A date and time written in another time zone, but the same moment, is not a change.
+- **When the date is cleared, the field is taken away, or the case closes**, they get a cancellation, if the date is still ahead. A date that has already passed is never invited and never cancelled: a hearing that was held stays in the calendar.
+
+The email is the one called **A date is set or moved** in [Notifications](/keel/builder/settings/#notifications), so its words can be changed there, and each person can turn it off in [Your settings](/keel/business/settings/) as **A calendar invitation**. The email names the case and the date and links to the case. An update or a cancellation says so in its subject: "Invitation", "Update" or "Cancelled". An agent is never invited, and no one is told twice for the same date.
 
 ## People and queues
 
