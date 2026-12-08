@@ -147,6 +147,12 @@ The **History** tab shows what the project's people and agents did: the work the
 
 **Export** offers a **CSV file** and an **Excel file** of what the tab shows with its filters, up to 50,000 rows, named `history-` and the day. The file has one row for each entry: when it was done, who did it and whether that was a person or an agent, whether it is a step, a vote or a raised hand, the number, the case type or process, its version and title, the step, the outcome, the queue, when the work was received and begun, and the service level. Times in the file are in UTC, not in your time zone. A history of more than 50,000 rows is refused with "The export holds more than 50,000 rows; narrow the filters." and nothing is saved. Keel records each case or process in the file as exported by you.
 
+## Clearance
+
+Each person on the staff has a **clearance**: their level of access to classified information, 0 (none) to 9. On the **Staff** tab, a row shows **Clearance N** when it is above 0, and **Clearance…** opens a dialog: set the **Level** and, if you like, a **Note** saying why. Every change is kept, with who made it, in the **Clearance changes** list under the table, newest first. If you lower someone's clearance, they leave the special panels of open cases that asked for more. A person who leaves the staff loses their clearance, and the list says so.
+
+A case type can give each of its cases a **special panel**: Keel draws a few people with the clearance the case type asks for, who are present and not already on another special panel of an open case, and makes a queue of them for the case. Nobody is put in such a queue by hand. The case is seen by them alone, supervisors included, when the case type's Access setting takes the supervisors out. The queue is listed only to its members. When the case closes, its panel's people are free for the next case. See [Allocation](/keel/builder/case-type-settings/#allocation).
+
 ## Planning
 
 The **Planning** tab of the Team page holds each panel's **duty plan** for a year: for each ISO week, the member **On duty** and the one **In reserve**. Pick the **Panel** and the **Year**; the grid shows every week of the year, with its Monday, and two lists of the staff for each week, **Nobody** for an empty one. Edit the weeks, add a **Note** if you like, and press **Save plan**: "Plan saved as version N". Each save is a new version; the latest is the one in force.
