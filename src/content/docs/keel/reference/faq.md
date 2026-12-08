@@ -124,6 +124,16 @@ A set-password link works once, and only until it expires. Ask the person who in
 
 The project's owners appoint and demote supervisors, in Keel Builder. Ask an owner to demote them first, then remove them on the Team page.
 
+## Reporting
+
+### Can I read Keel's data from my own reporting database?
+
+Yes. Keel offers eight tables to a PostgreSQL reporting database that you run yourself: the cases, their summaries and stage visits, the work items agents ran, the cases' transitions, the queue members, the staff and the absences. Whoever runs the Keel database sets it up once (PostgreSQL 15 or later, with logical replication switched on), and the reporting database then receives each change as it happens.
+
+What it receives is figures and states, never what people typed. The values of a case's fields, the details of each transition and the answers people gave are not sent, and a case's title and summary arrive with each value of a personal data field shown as `•••`. People's names are not in these tables: they are kept by the Agents runtime, so a report that shows names reads them from there and joins them with the staff and the actors by their ids. See [Personal data](/keel/builder/data/#personal-data).
+
+Ask whoever runs your Keel installation for the exact columns and the steps: they are in Keel's operations guide.
+
 ## Figures
 
 ### Why does a figure read — or None?
