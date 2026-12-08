@@ -2,7 +2,7 @@
 title: Cases
 ---
 
-The **Cases** page is where you find any case in the project, open or closed, and start new ones. Its header says how many are open, such as `128 open across 3 case types`, and offers **New case** and **Get next case**. Every member of staff sees every case in the project, and the page updates itself as work moves.
+The **Cases** page is where you find any case in the project, open or closed, and start new ones. Its header says how many are open, such as `128 open across 3 case types`, and offers **New case** and **Get next case**. Every member of staff sees every case in the project, except the cases of a case type that limits them to a panel (see [Cases outside your panel](#cases-outside-your-panel)). The page updates itself as work moves.
 
 ## Finding a case
 
@@ -56,6 +56,12 @@ Under the list, a count such as `20 of 128` tells you how many are showing, and 
 A supervisor sees **Export** in the header, beside **New case**. It offers **CSV file** and **Excel file**. The file holds every case the list shows with the tab and the filters on screen, not only the rows loaded so far, one row each in the order of the list. Its columns are the list's facts: the case number, title, case type, version, stage and where it stands among the stages (such as `2 of 4`), status, resolution, the step it was rejected at, each open step with who holds it (a person, an agent, a queue, a process, the client, or **Unassigned**), the goal and the deadline, the service level, whether it is paused, the summary values, the file names and when it last moved. Times are in UTC.
 
 The button reads **Exporting…** while the file is made, and the browser then saves it as `cases-` and the day, such as `cases-20261207.xlsx`. A list of more than 50,000 cases is refused with "The export holds more than 50,000 rows; narrow the filters." If Excel opens the CSV file in a single column, take the **Excel file**, or open the CSV with **Data**, **From Text/CSV**. Other members of staff do not see **Export**. Keel records each case in the file as exported by you, every time.
+
+## Cases outside your panel
+
+A case type can limit its cases to a **panel**, a queue: only its members, the queues the case type always lets in, the supervisors and whoever holds a step of the case read it. If a case is not yours to read, it is in none of your lists, searches or counts, nobody can mention you on it, you are sent no notice about it, and opening its address says "No such case." Ask a supervisor if you need it.
+
+On a case you may read, a thing you are not allowed to do says "Your place on this case does not let you do this." What a panel may do depends on the case type's setting: add documents, change the case, or remove documents.
 
 ## The preview
 

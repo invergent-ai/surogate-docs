@@ -4,7 +4,7 @@ sidebar:
   label: Settings tab
 ---
 
-The designer's **Settings** tab holds everything that applies to the whole case type rather than to one step. It has eight sections.
+The designer's **Settings** tab holds everything that applies to the whole case type rather than to one step. It has ten sections.
 
 ![The Settings tab of Mortgage pre-approval: Case type (Name, Number prefix, Calendar), Service level of the case, and Pinned rules.](../../../../assets/screenshots/keel-builder-case-type-settings.png)
 
@@ -41,6 +41,25 @@ These are the project's agents that may start a case of this type. You pick them
 These are the DMS document types the case type takes, by the names the DMS gives them, such as `Contract` or `Invoice`. Type a name in the box that says **Name a document type** and press **Add type**; a chip with a remove button shows each one. A name is added once, whatever its capitals or the spaces round it, and a case type takes up to 50. With none, the section says "It takes every type.", and nothing is refused.
 
 With a list, a document of another type cannot be linked to a case of this type, and a case cannot start from the DMS with one. See [DMS documents](/keel/business/open-case/#dms-documents). A document the DMS gives no type is refused too. The DMS has to tell Keel the document's type when it starts a case; ask whoever sets up the DMS to send it.
+
+## Access
+
+By default every member of the staff reads every case of the case type. **Access** limits a case to a **panel**: the members of one queue, which the case itself names.
+
+Add a **Queue** field to the case type for the panel, and fill it when the case starts or as it goes: the queue it holds is the case's panel. Then pick that field under **Panel queue field**. **Nobody: every case is open to the staff** takes the limit away again. A field that holds personal data cannot be the panel.
+
+With a panel, the people who read a case are:
+
+- the members of the case's panel;
+- the members of the queues listed under **Queues that always have access**, whatever a case's panel is;
+- the supervisors, unless you turn off **Supervisors read every case**, which a panel of judges needs: a supervisor is then no exception;
+- whoever holds a step of the case.
+
+Anyone else finds the case in no list, search or count, and gets "No such case." if they open its address. A case whose panel field is empty is read by the supervisors, the always queues and the people who hold a step.
+
+Two rows of checkboxes say what each group may do besides read the case: **The panel** and **Queues that always have access** may each **add documents**, **change fields** (complete its steps, vote, move it, send it an event or write to its agent) and **remove documents**. A person who is not allowed a thing gets "Your place on this case does not let you do this." Whoever holds a step can do the step and add documents whatever the boxes say, but removes a document only if they are allowed to. Taking a step from its queue needs the right to change fields. Keel keeps a journal of each refusal: who, which case, what and when.
+
+Take care when you rename the panel field or remove it: the cases of the old name are no one's panel, and the access limit goes with a field you remove.
 
 ## Case events
 
