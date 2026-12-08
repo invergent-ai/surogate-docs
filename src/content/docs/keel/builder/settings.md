@@ -59,6 +59,7 @@ The table has one row for each kind of notice, with a switch in its **Email** co
 | **A deadline nears** | An item nears its deadline: its holder, or the queue it waits in, is told. |
 | **A followed case moves** | The people who follow a case are told when it moves. Changes close together make one email. |
 | **Someone is mentioned** | A person is mentioned in a document of a case. |
+| **A date is set or moved** | The people a case concerns get a calendar invitation for a date the case type marks, an update when it moves, and a cancellation when it is cleared or the case closes. See [Calendar invitations](/keel/builder/data/#calendar-invitations). |
 | **A call to a system fails** | A call fails for good: the supervisors, and the people of the operations queue, are told. |
 
 A call that fails for good is one Keel tried again until its attempts ran out, or that the other system refused. The email names the case or process, the call and the reason, and links to the case or process, where a supervisor retries it. If your administrator set the builder's address, it also links the project's **Effects**. It never shows what the other system answered. A service that is only down for a while leaves one incident, and one email, however many times the schedule tries again.
