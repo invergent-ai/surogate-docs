@@ -44,6 +44,7 @@ Where editors see the save state, viewers see **You can view this project. Its e
 | Edit a case's documents while holding one of its steps; comment otherwise | Yes | Yes |
 | See the Team page: invite, add and remove staff | No | Yes |
 | See the Overview: figures, what needs attention, case types and where cases wait | No | Yes |
+| Read the Audit: who did what in the project, with filters and a CSV export | No | Yes |
 | Add and remove queue members, people and agents (Team page, **Queue settings**) | No | Yes |
 | Turn agents off and on | No | Yes |
 | Set and clear authority limits of staff and agents | No | Yes |

@@ -177,6 +177,7 @@ Who is in a queue also leaves a trail now: every time someone is put in or taken
 
 - The [Planning](#planning) tab of the Team page, and the [Allocation](#allocation) page, after **Overview**, when a case type allocates cases to panels.
 - The [Overview](/keel/business/overview/), after **Team** in the left rail: figures, what needs attention, case types and where cases wait. Its **Open the agents** link opens the **Agents** tab described above.
+- The [Audit](/keel/business/audit/) page, under **Supervise**: what was done in the project, by whom and when, with filters and an export.
 - **Queue settings** on each team queue on the Work page.
 - **Reassign** on open work items, except votes.
 - **Open Keel Builder**, in the bar at the bottom of the left rail, which opens the project in Keel Builder. To use it, you need a Surogate account that's a member of the project.

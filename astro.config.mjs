@@ -396,6 +396,7 @@ export default defineConfig({
                 'keel/business/watch',
                 'keel/business/supervisors',
                 'keel/business/overview',
+                'keel/business/audit',
               ],
             },
             'keel/processes',
