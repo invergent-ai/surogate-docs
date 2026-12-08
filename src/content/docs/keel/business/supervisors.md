@@ -147,6 +147,14 @@ The **History** tab shows what the project's people and agents did: the work the
 
 **Export** offers a **CSV file** and an **Excel file** of what the tab shows with its filters, up to 50,000 rows, named `history-` and the day. The file has one row for each entry: when it was done, who did it and whether that was a person or an agent, whether it is a step, a vote or a raised hand, the number, the case type or process, its version and title, the step, the outcome, the queue, when the work was received and begun, and the service level. Times in the file are in UTC, not in your time zone. A history of more than 50,000 rows is refused with "The export holds more than 50,000 rows; narrow the filters." and nothing is saved. Keel records each case or process in the file as exported by you.
 
+## Planning
+
+The **Planning** tab of the Team page holds each panel's **duty plan** for a year: for each ISO week, the member **On duty** and the one **In reserve**. Pick the **Panel** and the **Year**; the grid shows every week of the year, with its Monday, and two lists of the staff for each week, **Nobody** for an empty one. Edit the weeks, add a **Note** if you like, and press **Save plan**: "Plan saved as version N". Each save is a new version; the latest is the one in force.
+
+**Import CSV** takes lines of `week,duty,reserve` (a header line and an empty reserve are fine; a file saved with semicolons reads too) with the people's ids, which the dialog lists beside the staff. A line Keel cannot read is named by its number and nothing is saved. **Versions** lists the earlier saves: open one to read it, and **Back to the current plan** returns.
+
+When a case has a procedural incident (a recusal, an abstention, an incompatibility), a step of its case type asks Keel to fill its panel from the plan: the member on duty the week of the pronouncing, else the one in reserve, else those of the weeks after. Keel passes over the member the incident is about, anyone who recused or abstained earlier in the case, who is away, who took part in the case's earlier panel, who ruled on another case of the same procedure, or who left the panel. If people are named in those weeks but none can sign, the case goes to another panel, drawn by chance. The case page lists its **Procedural incidents** with who was chosen and who was passed over and why.
+
 ## Allocation
 
 When a case type hands its cases to panels by chance (see [Allocation](/keel/builder/case-type-settings/#allocation)), the **Allocation** page, after **Overview** in the left rail, shows how it went. It has three tabs.
@@ -161,7 +169,7 @@ Who is in a queue also leaves a trail now: every time someone is put in or taken
 
 ## What else supervisors see
 
-- The [Allocation](#allocation) page, after **Overview**, when a case type allocates cases to panels.
+- The [Planning](#planning) tab of the Team page, and the [Allocation](#allocation) page, after **Overview**, when a case type allocates cases to panels.
 - The [Overview](/keel/business/overview/), after **Team** in the left rail: figures, what needs attention, case types and where cases wait. Its **Open the agents** link opens the **Agents** tab described above.
 - **Queue settings** on each team queue on the Work page.
 - **Reassign** on open work items, except votes.
