@@ -78,6 +78,23 @@ Press **Preview** to see the email Keel would send, made from sample values, bef
 
 A text is for one language, and each language has its own built-in words.
 
+### When it nears
+
+By default, Keel tells the person holding an item, or the queue it waits in, once: an hour before the item's goal or deadline, or whatever your administrator set. **When it nears** lets an owner say more: how far ahead of a goal or a deadline people are told, and how often they are told again until the item closes. Editors can read the rules; only owners change them.
+
+"How far ahead of an item's goal or deadline people are told, and how often they are told again until the item closes. A rule for a step wins over one for its case type or process, and that over the project's. A new rule applies to the items already open too." With no rule, the section says: "No rule yet: an item is told once, ahead of its goal or deadline by the time your administrator set."
+
+The table has one row for each rule: **Applies to** (the whole project, a case type or process, or one of its steps), **Notice** (**Goal** or **Deadline**), **First notice**, such as "3 working days before", and **Then**, such as "Every 1 working day" or "Not again". Press **Add a rule** to make one, **Change** to change one, and **Delete** to remove one: Keel asks "Delete the rule?" first.
+
+In the **New rule** dialog:
+
+1. **Applies to**: **Whole project**, a **Case type** or a **Process**. For a case type or process, **Step** lists its steps, and **Every step** applies the rule to all of them. A rule for one step wins over the rule for every step, and that over the project's.
+2. **Goal** or **Deadline**: a rule is for one of them. Make a rule for each when you want both.
+3. **First notice, before it**: a number of minutes, hours or days. Switch on **Count working time** to count working days and hours on the calendar the case type or process names, so "3 days" before a Friday at the close of the working day is Tuesday at the close, not Wednesday. A case type or process with no calendar has no working time: Keel refuses a rule that asks for it there ("That case type or process names no calendar, so it has no working time: use clock time.").
+4. **Repeat until the item closes**: switch it on and say **Repeat every**, at least an hour, in minutes, hours or days, again with **Count working time** if you want working days. Until you say how often, the dialog says "Say how often." and **Save** waits. Without a repeat, Keel tells once.
+
+A notice repeats from the slot before it, not from when it was sent, and it goes on after the goal or deadline has passed, until the item closes. If Keel could not send for a while, it sends the latest one that was due, not each one it missed. An item that someone cannot be told about yet, because an agent holds it, a raised hand is waiting on it, or its holder is away, is told as soon as that changes. A kind of notice the project turned off is not sent. A rule you save, change or delete applies to the open items at once: one not yet told gets its first notice by the new rule, one already told goes on from its next slot and is never told twice for the same slot. A notice that was sent before the rule stays sent.
+
 ## Effects
 
 An **effect** is work Keel does after a transition. It might start or resume an agent on a step, start or stop an agent's work on a work item, call another system for a system step, start the process a case's process node asks for, or start the case a process's task asks for. Keel runs each effect and tries again if it fails. When the last attempt fails too, Keel marks the effect **Failed**. This section is where you find those and retry them. Editors and owners see it.
