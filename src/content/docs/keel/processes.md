@@ -103,7 +103,7 @@ Variables are the process's memory. You declare them in the process panel, under
 
 ### Waiting
 
-- **A timer** waits for a duration such as `PT2H` (two hours) or `P3D` (three days), or until a date. With **Business time**, it counts working hours on the process's **Calendar**, which you pick in the process panel. You make calendars on the [Rules page](/keel/builder/rules/#calendars).
+- **A timer** waits for a duration such as `PT2H` (two hours) or `P3D` (three days), or until a date. With **Business time**, it counts working hours on the process's **Calendar**, which you pick in the process panel. You make calendars on the [Rules page](/keel/builder/rules/#calendars). A timer that does not interrupt can also **repeat**: `R/PT1H` fires every hour for as long as the task is open, and `R5/PT1H` fires five times. The first firing comes one interval after the timer starts.
 - **A message** reaches one instance. A message can carry a **Key**, a variable such as a claim number, so a system that knows only the claim number still reaches the right instance. A message can also write values into variables you list.
 - **A signal** reaches every instance that waits for it, such as "the rates changed". It carries nothing. A **signal throw event** or **signal end event** sends one.
 - **A receive task** and a **message catch event** wait for a message.
@@ -118,7 +118,7 @@ A **service task** does one thing, which you choose with **What it does**:
 - **Calls an agent.** Starts an agent on the task. The agent completes it under the task's contract: the variables it reads, the ones it writes, its outcomes. If it needs a person, its question goes to the queue you name under **Raised hands go to**. If the agent is switched off, the whole task goes there.
 - **Starts a case.** Starts a case of one of the project's case types, filling its fields from variables. It either waits until the case closes and takes back values and the case's resolution, or moves on at once.
 
-A **call activity** starts another of the project's processes and waits for it to end. You say which variables go in (**Passes in**) and which come back (**Receives**). The called process runs as an instance of its own, with its own number and page. A process cannot call itself, even through other processes.
+A **call activity** starts another of the project's processes and waits for it to end. You say which variables go in (**Passes in**) and which come back (**Receives**). The called process runs as an instance of its own, with its own number and page. A process cannot call itself, even through other processes. A call activity can also go on without waiting, so the called process runs on its own, or take the red **Rejected** label of the process it called as its own; see [the builder's guide to processes](/keel/builder/processes/).
 
 ### Doing a task several times
 
@@ -127,16 +127,29 @@ Need the same task for every document in a list, or three approvals instead of o
 - **Runs** is **Once**, **Several times, all at once** or **Several times, one after another**.
 - **How many** is **One for each item of a list**, with the **List** variable and a variable that holds **Each instance's item**, or **A number of times**, from 1 to 100.
 - **Results** collects what each run gives into a list, in the order of the items.
-- **Ends early when** is a condition that ends the task before every run has finished. The runs still open are withdrawn.
+- **Ends early when** is a condition that ends the task before every run has finished. The runs still open are withdrawn. It can read the number of runs that ended rejected, as `numberOfRejectedInstances > 0`, to stop at the first refusal.
 - On a user or manual task, **Each person completes one instance at most** keeps one person from completing two of the runs. The business app words it "Someone else must finish this step."
 
 Each run of a person's task is its own work item, shown as `Approve · 2 of 3`, with its own goal and deadline. The instance's page shows the item under the name. Each run of a call activity is its own instance of the called process. A task that would run more than 100 times is refused, and the business app says "This would run a step more than 100 times. Ask your supervisor." A receive task or a subprocess cannot run for each item. Instead, draw its steps as a process of their own and call that from a call activity that does.
 
+### Starting by itself
+
+A process can start on a schedule instead of waiting for a person. Put a repeating timer on its start event, in Keel Builder: **The process starts**, **On a schedule**, with a cycle such as `R/PT1H` (every hour), `R5/PT1H` (five times) or `R/2026-12-09T08:00:00+02:00/P1D` (every day at 08:00, from 9 December 2026). The first start comes one interval after you publish, or at the first date of the cycle that is still ahead. A start in the past starts nothing at once.
+
+- A scheduled process asks for no data when it starts, so it cannot have a variable the start form requires. A person can still start it by hand.
+- The interval counts clock time, not working hours.
+- By default, a start is skipped while an instance that the schedule started is still running, so a service that is down does not pile up one instance an interval. Turn on **Let instances run together** to start one at every interval whatever the others do.
+- When Keel was off or too busy at the due time, it starts the instances it missed, one at a time, up to 10. Past that it skips ahead to the next date on the schedule.
+- Publishing the process again with the same cycle keeps the schedule where it is. A different cycle starts it again from now. A newer version without a timer on its start event ends the schedule.
+- A start that Keel refuses, for example because the process's queue no longer exists, stops the schedule: it is not tried again until you publish the process again.
+
+See the [external sync example](/keel/examples/external-sync/).
+
 ### When something goes wrong, or changes
 
-- **A boundary event** sits on a task, a call activity or a subprocess. A timer boundary event fires after a duration or at a date. A message or signal boundary event fires when one arrives. An error boundary event catches an error thrown inside. An interrupting one withdraws the task and takes its own path; a timer that does not interrupt starts its path alongside the task.
+- **A boundary event** sits on a task, a call activity or a subprocess. A timer boundary event fires after a duration or at a date. A message or signal boundary event fires when one arrives. An error boundary event catches an error thrown inside. An interrupting one withdraws the task and takes its own path; a timer that does not interrupt starts its path alongside the task, and can repeat: each firing starts the path again, up to 500 times while the task is open.
 - **An error end event** throws an error with a code. To catch an error, attach an **Error** boundary event, pick **A new error** and type the code under **Error code**, or pick **Any error**. A task that starts a case, and a call activity, throw these codes: `case-not-started` (Keel could not start the case), `case-failed` (a step's failure closed it), `case-values` and `process-values` (it ended with a value your variables cannot hold), `process-not-started` (the called process is not published, or the values passed do not fit it) and `process-cancelled` (a supervisor cancelled it). An error nothing catches fails the instance.
-- **An event subprocess** is a part of the process that no path enters. It waits while the process or subprocess around it runs, and starts when its timer fires, its message or signal arrives, or an error is thrown. It either stops the rest or runs alongside it. Add one from the **Event subprocess** pick at the end of the process's **Settings** tab, or on a subprocess's **Connect** tab, choosing something like **On a timer** or **On a message, alongside the rest**. Then pick its start event to set it up. The business app draws it dotted, and says **Waiting to start** while it waits.
+- **An event subprocess** is a part of the process that no path enters. It waits while the process or subprocess around it runs, and starts when its timer fires, its message or signal arrives, or an error is thrown. It either stops the rest or runs alongside it. Add one from the **Event subprocess** pick at the end of the process's **Settings** tab, or on a subprocess's **Connect** tab, choosing something like **On a timer** or **On a message, alongside the rest**. Then pick its start event to set it up. The business app draws it dotted, and says **Waiting to start** while it waits. A timer that does not interrupt can repeat here too: the event subprocess starts again at each firing, at most 100 at a time. A firing that would start a 101st is skipped, and the timer goes on.
 - **A terminate end event** ends everything still open in its process or subprocess.
 - A **subprocess** groups steps and can carry boundary events.
 
@@ -153,7 +166,7 @@ While it works, the process's page is read-only. When its turn ends, **Show chan
 Already have a model from Camunda Modeler or another tool? Press **Upload a file** on a process's page, or pick **A BPMN file** in **New process**. Keel keeps the file exactly as you chose it. A file holds one process, at most 5,000,000 bytes.
 
 - Keel runs start events, user and manual tasks, business rule tasks, service tasks, call activities, receive tasks, timers, messages, signals, the four gateways, subprocesses, event subprocesses, boundary events and end events.
-- Anything Keel does not run is refused when you publish, and the **Problems** section names each element. That includes script tasks, plain tasks, send tasks, message throw and message end events, a start event that waits for a timer, a message or a signal (only an event subprocess starts that way), repeating timers, message and signal boundary events that do not interrupt, loops drawn on a task (draw the loop with a gateway), escalations, compensation, transactions, ad hoc subprocesses, complex gateways, conditional and link events, and data objects. Delete or change these in Keel Builder.
+- Anything Keel does not run is refused when you publish, and the **Problems** section names each element. That includes script tasks, plain tasks, send tasks, message throw and message end events, a start event that waits for a message or a signal (only an event subprocess starts that way), a timer on the process's start event that is not a cycle, a repeating timer on an event that interrupts or on a catch event, message and signal boundary events that do not interrupt, loops drawn on a task (draw the loop with a gateway), escalations, compensation, transactions, ad hoc subprocesses, complex gateways, conditional and link events, and data objects. Delete or change these in Keel Builder.
 - A second pool, or a message between pools, is not run: Keel runs one process per file.
 - Another tool's settings stay in the file through every change. Keel ignores them and warns you.
 - A file without a diagram, or with only part of one, can run, but the apps cannot draw what is missing. Press **Lay out the diagram** and Keel draws every missing shape and line, without moving any shape you placed. See [Laying out the diagram](/keel/builder/processes/#laying-out-the-diagram).

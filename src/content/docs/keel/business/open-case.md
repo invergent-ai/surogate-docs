@@ -28,6 +28,10 @@ You also start following a case when you act on it: you complete a step, cast a 
 
 Unfollowing sticks. Once you unfollow a case, acting on it won't follow it again; only **Follow** does. Agents never follow a case. Your own changes don't appear in your Updates. Whether you get an email when a case you follow moves is up to [Your settings](/keel/business/settings/).
 
+## Who cannot rule
+
+When a step that rules on the case opens, and someone who may take it ruled on another case of the same procedure, a yellow notice under the header reads **Cannot rule on** the step: the person **took part in** the other case, linked. For you it reads **You cannot rule on…: you took part in…**. The same line shows on the step in **Work**. You can still take the step; the notice is there so the people who decide know before the step is taken, and the case's history records it. If you may not read the other case, the notice says **another case of the procedure**.
+
 ## Your task
 
 The steps that are yours come first, each as a card. The card reads **Your task** and the step's name, or **Your vote** for a vote. It shows the step's service level, and for a vote, how many people have voted so far, such as `2 of 5 voted`.
@@ -44,7 +48,7 @@ The card shows the step's form: the fields the step writes, and the choice of **
 
 For a vote, choose your vote and press **Submit vote**. You vote once. The step ends as soon as one choice has the votes it needs.
 
-A file field has an upload. The file joins the case's files the moment you add it, and the field holds it. If someone has the file you're replacing open, the upload says "Someone has this file open. Add it again once everyone has closed it."
+A file field has an upload. The file joins the case's files the moment you add it, and the field holds it. If someone has the file you're replacing open, the upload says "Someone has this file open. Add it again once everyone has closed it." If the field takes only some kinds of file, a file of another kind is refused, and Keel lists what the step takes, such as "The step's file fields take only these file types: .pdf, image/*." A file the step's field does not take is refused when you complete the step too, such as "payslip: the file takes only these types: .pdf, image/*".
 
 If Keel refuses your submission, the reason shows beside the field it concerns, or above the form. See [When Keel refuses](#when-keel-refuses).
 
@@ -141,6 +145,19 @@ To link a document:
 
 To unlink a document, press **Remove** under it. Keel asks "Remove *title* from this case?" and reminds you "The document stays in the DMS." Press **Remove**. The DMS has the last word: if it doesn't allow the change, Keel says "The DMS does not let you do this with this document."
 
+If the case type takes only some document types, the DMS document you add must be one of them. Otherwise Keel links nothing and says what the document is and what the case takes, such as "This document has the type Memo, and the flow takes only these types: Contract, Invoice." A document the DMS gives no type is refused the same way.
+
+### Generate a document from a template
+
+If the DMS keeps a library of templates, **Generate document** sits beside **Add a document** while you can change the case's documents (the same people, on an open case). It makes a letter, a notice or any document from a template and links it to the case.
+
+1. Press **Generate document**. The dialog **Generate a document** lists the templates the DMS lets you use. If the step you work names a template, it is picked already.
+2. Pick the **Template**. Its fields appear, with what Keel already knows filled in: the case's own values, and your name or email where the template asks for them. Fields marked * are needed. A number may be written with a comma, as `1500,50`.
+3. Tick the formats, **Word (.docx)** and/or **PDF**. Below the button, Keel says what is still missing, such as "Fill in Amount."
+4. Press **Generate**. Each document made opens in the DMS's editor from its link, such as **Letter.docx**, so you can change the text. The documents are linked to the case and appear in the section, ready for the approval or signature that follows.
+
+If Keel cannot link a document, because its type is not one the case takes, it says so under the document, such as "Not linked to the case: its type is not one this case type takes." The document is in the DMS all the same, and its link still opens it. If the DMS refuses, Keel shows what it said, such as "The DMS cannot fill the template from this: a field it needs is missing or not of its kind." Pressing **Generate** twice with the same form makes the documents once.
+
 ### When the DMS refuses or does not answer
 
 When the section can't list the documents, it tells you why:
@@ -173,6 +190,12 @@ The side panel has four tabs. It sits beside the steps on a wide screen and unde
 - **Flow**: the current stage's flowchart, with the path the case took traced through it and its open steps marked as current.
 
   ![The Flow tab of a closed case: the Offer stage, from Start through Issue the offer to Closed: Approved.](../../../../assets/screenshots/keel-business-case-flow.png)
+
+A case that ended before your organisation's audit retention shows an empty **History**, and it cannot be exported: Keel archived its events. A supervisor can read them in the [Audit](/keel/business/audit/#archived-months) by restoring their month.
+
+### Personal data
+
+If a supervisor withheld the right to read personal data from you, each value of a field marked as personal data reads `•••` in the case, its data, its history and an export, and in the lists. A case a supervisor anonymized shows **Anonymized**, and its personal data reads `•••` for everyone. See [Personal data](/keel/business/supervisors/#personal-data).
 
 ## When Keel refuses
 

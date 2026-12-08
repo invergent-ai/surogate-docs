@@ -45,6 +45,9 @@ People who'll be away usually hand their work on themselves, from the [Work page
 
   ![The Set an absence for Laura Constantin dialog: Return their items to the queue, four colleagues under People, and Back on.](../../../../assets/screenshots/keel-business-set-absence.png)
 
+- Under **Kind of absence** you say why: **Leave** (the start), **Medical**, **Suspension**, **Secondment** or **Transfer**. It changes nothing about where the items go, and shows on the row, such as `Medical · out until they end it`. Colleagues see only that a person is away and until when, never why. A person never sets a kind other than leave for themselves: that is for a supervisor or the HR import.
+- **A medical absence shuts the person out of the business app.** "A medical absence also shuts *name* out of this app until it ends." They open it and read "Your access is suspended" with the day they are back, such as "Your access is suspended while you are on medical leave, until 02 Jan 2027 22:00 UTC." They cannot end it themselves: another supervisor presses **End absence**, or it ends by itself on the day, and their access returns at once. This closes the door of this app only: the person's account at your identity provider is suspended and re-enabled there. A supervisor can be shut out too, so keep another supervisor on the project.
+- **Absences from the HR system.** A job with the project's service key can set and end absences for any person on the staff, with their kind, so leave and sick leave come from the HR system and the directory without anyone typing them. An absence a key set says "A service key set it."
 - A person who's away has a line beneath their name, such as `Out, back on 3 Nov · 2 items went to you`, or `Out until they end it`. Their row offers **End absence** instead. Keel asks "End *name*'s absence?" and explains "New items reach them again. What went to you stays with you." Then it confirms: "*Name*'s absence has ended."
 
 Some items can't move: they have no queue to return to, or the substitute isn't allowed to do that step. Those stay with the absent person. Every other supervisor of the project then gets a notice in **Needs me**, "*Name* is away: *n* items stayed with them", listing the items, so one of you can [reassign](/keel/business/work/#reassign-an-item) them. If items would stay and the project has no other supervisor to see them, Keel refuses the absence: "Some items cannot return to a queue and the project has no other supervisor to see them: choose a substitute, or ask a builder to name a supervisor."
@@ -69,6 +72,18 @@ Each queue shows its name, its serving order in words (such as "Get next serves 
 An agent you add to a queue starts taking its waiting items straight away, in the queue's serving order, and picks up new ones as they arrive. See [Agents in queues and as delegates](/keel/business/agents/#agents-in-queues-and-as-delegates).
 
 A queue with no members says "No one works this queue yet." Its work waits there until someone joins.
+
+### A queue that follows a unit
+
+When Keel holds the organisation chart of your DMS, each queue has **Follows a unit** on this tab, with **None** and every unit of the chart by name (two units of one name show with the name of the unit above them). Pick a unit and the queue's members become the staff of that unit and of the units under it, as the chart is next read: Keel reads it every few minutes, five unless your installation says otherwise. They stay in step as the chart changes: someone who moves to another unit leaves the queue, and someone new in the unit, or newly added to the staff, joins it at a later reading.
+
+- Keel adds only people who are on the staff, and never makes anyone staff. Add them under [Staff](#add-someone) first.
+- The chart takes out only the members it put in. Someone you added by hand stays, and so do the others you had before you picked the unit.
+- A member the chart put in and you took out by hand comes back at the next reading. To stop that, pick **None**: the members the chart put in go, and the others stay.
+- A queue whose unit has left the chart keeps its members, and says `<the unit's key> (no longer in the chart)` until you pick another unit or **None**.
+- **Follows a unit** is on the Team page only. The **Queue settings** of the Work page lists the members but has no such control, and a member the chart put in that you take out there comes back too.
+
+When Keel holds no organisation chart for the project, **Follows a unit** does not show.
 
 You can also manage a queue's members from the Work page: **Queue settings** on a team queue opens the same list for that queue.
 
@@ -126,9 +141,57 @@ Sometimes a [BPMN process](/keel/processes/)'s instance needs a supervisor: an a
 
 See [An open process](/keel/business/open-process/).
 
+## History
+
+The **History** tab shows what the project's people and agents did: the work they closed and the votes they cast, newest first, a page at a time, with each one's outcome and who did it. It starts with everyone's; open the list that reads **Everyone** and pick a person or an agent to see theirs alone. **From**, **To**, **All flows** and **Outcome** narrow it as they do on the Work page's [**My history**](/keel/business/work/#your-history). An item several people voted on has a row for each of them.
+
+**Export** offers a **CSV file** and an **Excel file** of what the tab shows with its filters, up to 50,000 rows, named `history-` and the day. The file has one row for each entry: when it was done, who did it and whether that was a person or an agent, whether it is a step, a vote or a raised hand, the number, the case type or process, its version and title, the step, the outcome, the queue, when the work was received and begun, and the service level. Times in the file are in UTC, not in your time zone. A history of more than 50,000 rows is refused with "The export holds more than 50,000 rows; narrow the filters." and nothing is saved. Keel records each case or process in the file as exported by you.
+
+## Clearance
+
+Each person on the staff has a **clearance**: their level of access to classified information, 0 (none) to 9. On the **Staff** tab, a row shows **Clearance N** when it is above 0, and **Clearance…** opens a dialog: set the **Level** and, if you like, a **Note** saying why. Every change is kept, with who made it, in the **Clearance changes** list under the table, newest first. If you lower someone's clearance, they leave the special panels of open cases that asked for more. A person who leaves the staff loses their clearance, and the list says so.
+
+A case type can give each of its cases a **special panel**: Keel draws a few people with the clearance the case type asks for, who are present and not already on another special panel of an open case, and makes a queue of them for the case. Nobody is put in such a queue by hand. The case is seen by them alone, supervisors included, when the case type's Access setting takes the supervisors out. The queue is listed only to its members. When the case closes, its panel's people are free for the next case. See [Allocation](/keel/builder/case-type-settings/#allocation).
+
+## Personal data
+
+The fields a case type marks as [personal data](/keel/builder/data/#personal-data) are read by everyone on the staff until you withhold the right. On the **Staff** tab, each row has a **May read personal data** switch. Turn it off for a person, and from their next request they read `•••` for each such value: in the case and its data, in its history, in an export, in the cases list and in the titles and summaries of the lists and the Work page, and a search does not match them. Turn it on to give the right back. Each change is kept in the [Audit](/keel/business/audit/) with who made it. A service key has the same right, which an owner sets when creating the key.
+
+![The Staff tab with a May read personal data switch on each row: on for Elena, Ioana and Mihai, off for Andrei Ionescu.](../../../../assets/screenshots/keel-business-team-personal-data.png)
+
+**Anonymize…** is in the **More actions** menu of the case page of a closed case, for supervisors. It asks "Anonymize this case?" and tells you the values of its personal data fields are replaced for good.
+
+![The confirmation: Anonymize this case? The values of its personal data fields are replaced for good. This cannot be undone. Cancel and Anonymize.](../../../../assets/screenshots/keel-business-case-anonymize.png)
+ Afterwards the case shows **Anonymized** beside its title, every reader, supervisors included, reads `•••` for those values, and nobody can read them again.
+
+![A closed case after it was anonymized: the title reads Loan for •••, the Applicant reads •••, and an Anonymized tag sits in the header.](../../../../assets/screenshots/keel-business-case-anonymized.png)
+ Keel keeps who did it and when in the Audit. It refuses a case that is open, one a failed step closed (you may still reopen it), one already anonymized, and one that still has calls to send or that a process still waits on: try again in a few minutes. A case type can also anonymize its closed cases by itself after some days, see [Personal data retention](/keel/builder/case-type-settings/#personal-data-retention).
+
+## Planning
+
+The **Planning** tab of the Team page holds each panel's **duty plan** for a year: for each ISO week, the member **On duty** and the one **In reserve**. Pick the **Panel** and the **Year**; the grid shows every week of the year, with its Monday, and two lists of the staff for each week, **Nobody** for an empty one. Edit the weeks, add a **Note** if you like, and press **Save plan**: "Plan saved as version N". Each save is a new version; the latest is the one in force.
+
+**Import CSV** takes lines of `week,duty,reserve` (a header line and an empty reserve are fine; a file saved with semicolons reads too) with the people's ids, which the dialog lists beside the staff. A line Keel cannot read is named by its number and nothing is saved. **Versions** lists the earlier saves: open one to read it, and **Back to the current plan** returns.
+
+When a case has a procedural incident (a recusal, an abstention, an incompatibility), a step of its case type asks Keel to fill its panel from the plan: the member on duty the week of the pronouncing, else the one in reserve, else those of the weeks after. Keel passes over the member the incident is about, anyone who recused or abstained earlier in the case, who is away, who took part in the case's earlier panel, who ruled on another case of the same procedure, or who left the panel. If people are named in those weeks but none can sign, the case goes to another panel, drawn by chance. The case page lists its **Procedural incidents** with who was chosen and who was passed over and why.
+
+## Allocation
+
+When a case type hands its cases to panels by chance (see [Allocation](/keel/builder/case-type-settings/#allocation)), the **Allocation** page, after **Overview** in the left rail, shows how it went. It has three tabs.
+
+**Distribution** counts the cases each panel took over a period. The period starts as this month so far; change **From** and **To** to read another. A line above the table says how many cases there were, how many were drawn and how many were sent to a panel by a rule (the procedure's). For each panel the table shows its **Present members** now, its **Cases**, how many were **Drawn** and how many **Sent by a rule**, what the draws would have given it by the people present (**Expected of the draws**), the **Difference**, and the **Cases for each present member**. **Export** offers a **CSV file** and an **Excel file** of the same table.
+
+**Journal** lists each allocation, newest first: when, the case, the panel, the rule in words, whether the record **Reproduces** its answer, and **Replaced** for one a later allocation replaced. Pick a panel to see only its cases; **Load more** shows older ones. Open a row to see every panel the draw saw: its present members, its cases this month and quarter, why it was left out ("The panel was dissolved", "No one present", "The procedure had it before") and its chance, with the seed and the allowed differences.
+
+**Panels** lists the panels that were dissolved, with the decision case, who dissolved them and the cases still to move. **Dissolve a panel** asks for the panel and for the decision: paste the address or the id of the case that holds the decision and its document. A panel can be dissolved once a case of the type the case type names for it, naming that panel and holding a document, exists; one case decides one panel. Every open case of the panel then goes to another panel, drawn by chance, with the work still waiting in its queue; work a person already holds stays with them. Closed cases stay with the panel that solved them. If there are many, Keel moves them in groups: press **Continue** until none is left. Dissolving a panel cannot be undone.
+
+Who is in a queue also leaves a trail now: every time someone is put in or taken out, by a supervisor, by a staff member's removal, by a portal or by the organisation, Keel keeps who did it and when.
+
 ## What else supervisors see
 
+- The [Planning](#planning) tab of the Team page, and the [Allocation](#allocation) page, after **Overview**, when a case type allocates cases to panels.
 - The [Overview](/keel/business/overview/), after **Team** in the left rail: figures, what needs attention, case types and where cases wait. Its **Open the agents** link opens the **Agents** tab described above.
+- The [Audit](/keel/business/audit/) page, under **Supervise**: what was done in the project, by whom and when, with filters and an export.
 - **Queue settings** on each team queue on the Work page.
 - **Reassign** on open work items, except votes.
 - **Open Keel Builder**, in the bar at the bottom of the left rail, which opens the project in Keel Builder. To use it, you need a Surogate account that's a member of the project.

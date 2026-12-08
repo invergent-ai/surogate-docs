@@ -38,6 +38,8 @@ Press a process's name to pick it. The filter and the list narrow to that proces
 | **Median time** | The median time the done tasks took, from their start to their end. |
 | **Met deadline** | Of the done tasks, the share that were not past their deadline, for a task with a service level. `—` for others. |
 | **Waited to be taken** | For a person's task, the median time from the opening of its work item until someone took it, or until it closed when nobody took it. An item handed to a person when it opened counts as no wait. `—` for others. |
+| **Waited to start** | For a person's task, the median time from the opening of its work item until the holder marked that they began (**Start work** on [Work](/keel/business/work/#start-work)), so it includes the time waited to be taken. A task nobody marked as started has none. `—` for others. |
+| **Worked for** | For a person's task, the median time from the holder beginning it to finishing it, over the tasks that were marked as started. `—` for others. |
 | **Incidents** | The incidents raised on tasks that left in the period. |
 
 Under it: "Open is as of now. The other figures cover the tasks done in the last 30 days. A task that runs for each item counts each of its instances." A process with no task to measure says "This process has no task to measure." [Figures](/keel/processes/#figures) says what each figure counts.
@@ -70,11 +72,17 @@ The address keeps the tab, the process and the search, so you can share a link t
 | Column | What it shows |
 |---|---|
 | **Process** | The instance number and the version it runs on over the process's name, such as `P-000002 · v1` over `Loan review`. The whole row opens the instance. |
-| **Status** | **Running**, **Completed**, **Ended**, **Failed** or **Cancelled**. An instance that needs a supervisor also shows **Needs a supervisor**. |
+| **Status** | **Running**, **Completed**, **Ended**, **Failed** or **Cancelled**. An instance that needs a supervisor also shows **Needs a supervisor**. An instance that a task's rejecting outcome marked also wears a red **Rejected** label; hold the pointer over it to read which task and outcome, such as "Rejected: Review the loan ended with Decline". It goes when that task is taken up again. |
 | **Started** | The day the instance started. |
 | **Updated** | How long ago it last changed, such as `2 h ago`. A phone does not show it. |
 
 Under the list, `Showing 25 processes` counts the rows shown, and **Show more** loads the next ones.
+
+### Export the list (supervisors)
+
+A supervisor sees **Export** in the header, beside **New process**. It offers **CSV file** and **Excel file**. The file holds every instance the list shows with the tab, the process and the search on screen, not only the rows loaded so far, newest first. Its columns are the instance number, the process and its key, the version, the status (**Running**, **Completed**, **Ended**, **Failed** or **Cancelled**), the incidents, the stuck timers, when it started and when it last changed. Times are in UTC.
+
+The button reads **Exporting…** while the file is made, and the browser then saves it as `processes-` and the day, such as `processes-20261207.csv`. A list of more than 50,000 instances is refused with "The export holds more than 50,000 rows; narrow the filters." If Excel opens the CSV file in a single column, take the **Excel file**, or open the CSV with **Data**, **From Text/CSV**. Other members of staff do not see **Export**. Keel records each instance in the file as exported by you, every time.
 
 With no instance in a tab, the page says **No processes here**. When Keel can't read the list, it says **The processes could not be loaded** with the reason and **Try again**. When it can't read the processes to pick from, the filters say "The processes to start could not be loaded."
 
@@ -85,7 +93,7 @@ With no instance in a tab, the page says **No processes here**. When Keel can't 
    ![The New process page: Choose the process to start, with three processes listed.](../../../../assets/screenshots/keel-business-new-process.png)
 
 2. Pick a process. Its start form opens, with the variables the process requires.
-3. Fill in the form and press **Start**. **Cancel** goes back to the instances.
+3. Fill in the form and press **Start**. **Cancel** goes back to the instances. A field that holds a list of items with several parts each shows as rows you add, remove and move, as [Your task, and Now](/keel/business/open-process/#your-task-and-now) describes.
 
 The instance opens on its page. The list shows every process the project has published whose current version can start. With none, the page says **No process to start**: "Processes start once the project's builders publish one."
 

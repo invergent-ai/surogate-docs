@@ -16,7 +16,7 @@ A **notice** is Keel telling you something about your work: an item reached you,
 
 Under **Email**, the table has one row for each kind of notice, with a switch in its **Email** column. Every switch starts on. When you flip one, Keel saves the change at once and confirms it with **Turned off:** or **Turned on:** and the notice's name, such as "Turned off: A goal nears."
 
-![Your settings: the Email table, with a switch on for each of the seven notices.](../../../../assets/screenshots/keel-business-settings.png)
+![Your settings: the Email table, with a switch on for each of the nine notices.](../../../../assets/screenshots/keel-business-settings.png)
 
 | Notice | When Keel emails you |
 |---|---|
@@ -27,8 +27,12 @@ Under **Email**, the table has one row for each kind of notice, with a switch in
 | **A deadline nears** | An item you hold, or one waiting in your queue, nears its deadline. |
 | **A case I follow moves** | Changes close together make one email. |
 | **Someone mentions me** | A colleague mentions you in a comment in a case's document. |
+| **A calendar invitation** | A date on a case you work, such as a hearing, is set, moves or is cancelled: you get an invitation for your calendar. |
+| **A call to a system fails** | For supervisors and the operations queue: a call to another system failed for good and waits for a person. |
 
 Turning a switch off stops the email only. The notice still shows, because **Needs me** and **Updates** always show everything. There are no quiet hours: emails go out as things happen, at any hour.
+
+A switch you cannot turn on is off for the whole project: the project's owner turned that kind off in the [Notifications](/keel/builder/settings/#notifications) of Keel Builder. The row says "Turned off for the whole project by its administrator." and no email of that kind reaches anyone in the project.
 
 If your Keel installation is set up to send no email, the page tells you: "This installation sends no email yet. Your choices are kept, and apply once it does."
 

@@ -12,7 +12,7 @@ Only supervisors have the **Overview** row, after **Team** in the left rail (see
 
 The header names the project and counts its case types, agents and team queues, such as `Lending · 2 case types · 1 agent · 1 team queue`. Any count Keel could not read is left out.
 
-![The Overview: Period in the header, the six figure tiles, Cases opened and decided, Open cases by deadline and the Case types table.](../../../../assets/screenshots/keel-business-overview.png)
+![The Overview: Period in the header, the figure tiles, Cases opened and decided, Open cases by deadline and the Case types table.](../../../../assets/screenshots/keel-business-overview.png)
 
 ## Period
 
@@ -22,18 +22,20 @@ The page's address keeps the period and the case type, so a link you share opens
 
 ## Figures
 
-The page shows six tiles, with the caption "Open cases and past deadline are as of now. The other figures cover the last 30 days; “was” is the 30 days before."
+The page shows eight tiles, with the caption "Open cases and past deadline are as of now. The other figures cover the last 30 days; “was” is the 30 days before."
 
 | Tile | What it shows |
 |---|---|
 | **Open cases** | Cases open now, with `across 3 case types`: the case types that have one. |
 | **Decided** | Cases decided in the period, a case being decided when it closes. `was 401` is the period before. Under it, how they were resolved, the most first, such as `412 approved · 74 declined`. |
 | **Median to decision** | The median time from the start of a case to its decision, over the cases decided in the period, such as `2.3 d`, with `was 3.9 d`. |
+| **Waited to start** | The median time from an item opening to the person holding it beginning to work on it, over the steps people began and finished in the period, such as `2 h` with `was 3 h`. A step nobody marked as started is not counted. |
+| **Worked for** | The median time from a person beginning a step to finishing it, over the same steps, such as `4 h` with `was 5 h`. |
 | **Past deadline** | Open cases past their deadline now, with `4 waiting at Valuation report`: the step most of them wait at. |
 | **Steps done by agents** | Of the steps done in the stages that cases left in the period, the share agents did, such as `71%` with `was 64%`. Under it: `6% of runs that finished in the period raised a hand`. |
 | **Agent cost per case** | The median cost of the cases decided in the period that have an agent cost, in dollars, such as `$2.90` with `was $3.10`. Under it: `median of 412 decided cases with an agent cost`. |
 
-A figure with nothing to measure reads `—`, and a count of zero reads `None`. When the period before has nothing to measure, **Median to decision**, **Steps done by agents** and **Agent cost per case** show no "was", and **Decided** reads `was None`. **Open cases** and **Past deadline** never show a "was". A rate above 0 never reads `0%`: it reads `<1%`. A rate below 100% never reads `100%`: it reads `>99%`. A cost below a cent keeps two significant digits, such as `$0.0042`.
+A figure with nothing to measure reads `—`, and a count of zero reads `None`. When the period before has nothing to measure, **Median to decision**, **Waited to start**, **Worked for**, **Steps done by agents** and **Agent cost per case** show no "was", and **Decided** reads `was None`. **Open cases** and **Past deadline** never show a "was". A rate above 0 never reads `0%`: it reads `<1%`. A rate below 100% never reads `100%`: it reads `>99%`. A cost below a cent keeps two significant digits, such as `$0.0042`.
 
 ## Cases by week and by deadline
 

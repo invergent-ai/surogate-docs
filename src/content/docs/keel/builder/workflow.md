@@ -99,6 +99,7 @@ Press a stage's name, or **Edit flow**, and the stage's flow opens in the board'
 - The **+** on a line adds a node between the two it joins.
 - The buttons in the corner zoom in, zoom out and fit the flow to the canvas.
 - The back arrow, **Back to board**, closes the flow.
+- **Export image**, on the right of the flow's name, saves the flow as a picture: **SVG image**, or **PNG image** at twice the size. The picture shows every node with its kind and name, and every line with the words that choose it, in dark lines on a white ground, whatever theme you use. It is saved as `<case type>-<stage>.svg` or `.png`. It is dimmed until the flow has been drawn.
 
 Keel redraws the flow from the case type as you edit it. While it redraws, the canvas keeps the last drawing. Until the first drawing is ready, it says **Drawing the flow…**.
 

@@ -15,6 +15,7 @@ Keel records each time someone opens an instance.
 - A breadcrumb: **Processes** / the instance number.
 - The process's name, with the number, the version and the start date under it, such as `P-000001 · v1 · started 20 Oct`.
 - The status: **Running**, **Completed**, **Ended**, **Failed** or **Cancelled**. A failed instance says which error ended it and where: "Ended in error *code* at *place*."
+- A red **Rejected** label, when a task ended with an outcome the builder marked as a rejection. A line below the header says which task and outcome, as "Rejected: Review the loan ended with Decline", with the time. The label goes when that task is taken up again or ends with another outcome, and stays on an instance that ends right after the rejection. The same label also sits beside each of the instance's [DMS documents](#dms-documents).
 - For supervisors, on a running instance, **More actions**. It holds **Cancel the process…**, and **Move to version 3…** when the process has a newer version than the one the instance runs. See [Move to the current version](#move-to-the-current-version) and [Cancel a process](#cancel-a-process).
 
 If a case started the instance, **Started by** names the case above everything else. If a process called it, **Called by** names the calling instance, such as `P-000001 · Loan decision`.
@@ -45,6 +46,8 @@ If another supervisor has already retried the task, Keel says "Nothing to retry:
 ## Your task, and Now
 
 Each open task that is yours shows as a **Your task** card with its form, just like a case's step. **Submit** completes it, **Return to queue** gives it back, and **Claim** takes a task that waits in one of your queues. Every other open task shows as a **Now** card with who holds it. Tasks that agents work or draft show what the agent is doing and what you can do about it. See [Working a process's tasks](/keel/processes/#start-and-work-instances).
+
+**A field that holds rows.** A field that holds a list of items with several parts each, such as the levels of a circuit, shows as rows above the other fields. Each row is a box named after the field and its number, such as **Levels 1**, with a control for each part: a choice is a pick, a list of people or of queues is a list of boxes to tick, text and numbers are boxes to type in, and a yes-or-no part is a switch. **Add** adds a row, with its choices on the first option and its lists empty; **Remove** takes a row away, and **Move up** and **Move down** change the order of the rows, which is the order the list is read in. A row with a part Keel cannot draw shows that part as text in JSON. When Keel refuses the list, its reason shows under the rows.
 
 A task that runs for each item has one card for each open instance, headed by its number and how many there are: **Your task · Approve · 2 of 3** when it is yours, **Now · Approve · 2 of 3** when someone else holds it. Under the name, the card shows the instance's item, such as "Member: ann": the label of the variable that holds it, then its value (a choice shows its label). A task with no item variable shows no item.
 
@@ -93,6 +96,8 @@ If no document is linked, the card says "No DMS documents are linked to this pro
 The document is linked in your name, with your DMS sign-in.
 
 To remove a document, press **Remove** under it. Keel asks **Remove *title* from this process?** and says "The document stays in the DMS." Press **Remove** to confirm. The DMS has its own rules for its documents. When it refuses a change, Keel shows its words, such as "The DMS does not let you do this with this document."
+
+If the process takes only some document types, the DMS document you add must be one of them. Otherwise Keel links nothing and says what the document is and what the process takes, such as "This document has the type Memo, and the flow takes only these types: Contract, Invoice." A document the DMS gives no type is refused the same way.
 
 ### When the DMS refuses or does not answer
 
@@ -164,6 +169,8 @@ A task that runs for each item adds how it runs after its kind, **Several at onc
 If the process's file has no drawing, the card says "This process's file has no diagram layout." If Keel cannot read the diagram, the card says why and offers **Try again**.
 
 The diagram shows only names and places. It never shows a condition, a check, a connection, or an agent's tools or knowledge.
+
+**Export image**, on the right of the card's tabs while the **Diagram** tab is open, saves the drawing as a picture: **SVG image**, or **PNG image** at twice the size. The picture shows the whole diagram as the card draws it, with each element coloured by how far the instance got, in dark lines on a white ground, whatever theme you use. It is saved under the process's name, such as `loan-review.svg`. It is not offered on the **List** tab, or when the process's file has no drawing.
 
 ## Process details: Data and History
 

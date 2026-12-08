@@ -26,7 +26,7 @@ Under the header, the contract is split across four tabs:
 | **Who** | [Done by](#done-by), and for an optional action, **When it is offered** (see [Optional actions](/keel/builder/workflow/#optional-actions)). |
 | **Fields** | [Receives](#receives), [May use](#may-use) for a step an agent works, and [Must return](#must-return). |
 | **Outcomes** | [Allowed outcomes](#allowed-outcomes). |
-| **Rules** | [Checks](#checks), [Maker-checker](#maker-checker), [Authority](#authority) and [Service level](#service-level). |
+| **Rules** | [Checks](#checks), [Maker-checker](#maker-checker), [Authority](#authority), [Service level](#service-level) and [Document template](#document-template). |
 
 ## Done by
 
@@ -57,6 +57,16 @@ When no person is picked, you can turn on **Decided by a vote**, which suits a c
 ![A vote's Who tab: Done by A person or a queue, A queue Committee, Decided by a vote on, Votes needed 2, Out of 2, and "2 of 2 votes decide".](../../../../assets/screenshots/keel-builder-step-vote.png)
 
 Give every person step a queue or a person. A step with neither opens with nobody to work it: no one can take it in the business app, and a supervisor has to [move the case by hand](/keel/business/supervisors/#move-a-case-by-hand).
+
+#### Taken from a field
+
+A step can take its queue, its person, or both from the case when it opens, in place of a queue or a person you pick here.
+
+- **Queue from a field**: one of the case type's **Queue** fields, then its text fields. The step opens in the queue the case holds in that field. Picking one clears **A queue**, and picking **A queue** clears it.
+- **Person from a field**: one of the case type's **Person** fields, then its text fields. The step opens for that person alone, in the queue it names; the rest of the queue neither sees nor takes it. For each **Person** field it also offers **Manager of** it and **Head of the unit of** it, as the organisation chart of your DMS has them: the manager the chart names or, when it names none, the head of the person's unit (for the head of a unit, the head of the unit above). A step for "the initiator's manager" is **Manager of** a **Person** field the starter fills; Keel does not fill it, so the form must ask for it. With no chart, for someone the chart does not hold, and in a dry run or a scenario, which hold no chart, they name no one, and the step goes where it goes when it cannot be assigned.
+- **Where it goes when it cannot be assigned**: a queue. It shows once either field is picked, and the panel says "Pick where it goes when it cannot be assigned." until you pick one. When the field is empty, holds a queue the project does not have, holds a person who is not on the staff, or names a person who could not complete the step (they made a step its maker-checker names, or their authority limit is below the amount), the step opens in this queue instead, for no one, and the case goes on. A supervisor, or a member of that queue, moves it on.
+
+The step reads the field once, when it opens. Changing the field afterwards moves nothing. A step decided by a vote takes neither from a field: **Decided by a vote** is off while a field is picked, and picking a field turns it off. The same controls are on **Finished by** of an agent with a person.
 
 ### An agent with a person
 
@@ -125,6 +135,8 @@ Outcomes live on the **Outcomes** tab. They're how a step finishes, and they dec
 
 When the step writes fields, each outcome also lists the fields it **Requires** beyond those that are always required, or **Nothing more.** Its **Add** menu adds one. For example, a **Decline** outcome might require a reason that **Approve** doesn't.
 
+Each outcome also has a **Counts as rejection** switch. Switch it on for an outcome that turns something down, such as **Ask for more information** or **Decline**. A case that a step ended with such an outcome shows a red **Rejected** label in the [Cases](/keel/business/cases/#what-a-row-shows) list, in [Work](/keel/business/work/#what-a-row-shows), on the case's page and beside the case's DMS documents, until that step is taken up again. Taking it up again removes the label; a later rejecting outcome of another step replaces it. The switch applies to the cases that run on the version you publish it in, and to cases moved to that version: a case still on an earlier version shows no label. Viewers see the switch but cannot change it.
+
 When a step in a stage has two or more outcomes, **Main path** picks the one the board follows: "The board follows this outcome to the next step."
 
 To add an outcome, type a label in **Name an outcome** and press **Add outcome**. A step always keeps at least one outcome.
@@ -154,6 +166,12 @@ An authority check, on the **Rules** tab, stops people from approving amounts ab
 
 Until both are set, the panel says **An authority check needs its amount field and its scope.** Whoever completes the step, or votes on it, needs a limit in that scope at least as large as the amount, counting the step's own values. Someone with no limit in the scope is refused. Supervisors set limits on the business app's [Team page](/keel/business/supervisors/#authority-limits). **Clear** removes the check.
 
+## Ruling
+
+**Rules on the case**, on the **Rules** tab, marks a step whose completion rules on the case: "Whoever completes this step has ruled on the case: they cannot rule on another case of the same procedure." Only a step one person completes can be marked: an agent's, a system's or a vote's cannot.
+
+A case type names its procedure under **Procedure field** in the [Allocation](/keel/builder/case-type-settings/#allocation) section: cases with the same value there are one procedure. When a ruling step opens on a case, Keel looks among the other cases of that procedure for the people who completed a ruling step on them. If one of them may take the new step, as its person or as a member of its queue, Keel warns on the step and on the case, and writes it to the case's history. Nothing stops them: the warning is for the people who decide. Keel notes it when the step opens, only for cases it allocated.
+
 ## Service level
 
 The service level, on the **Rules** tab, sets how long the step should take: a **Goal** and a **Deadline**, each a number and **Minutes**, **Hours** or **Days**. A goal without a deadline isn't saved: "A service level needs a deadline."
@@ -164,6 +182,10 @@ Once there's a deadline:
 - **Past the deadline, escalate to** picks a queue. When the deadline passes, an escalation opens there, and the step stays with whoever is working it.
 
 **Clear** removes the service level.
+
+## Document template
+
+A step can name the **Default template** its documents are made from: the name the DMS gives the template, such as `Notice of refusal`. "When a person generates a document on this step, this template is picked first. Leave it empty to pick from the DMS's library." A person who works the step and presses **Generate document** on the case page finds the template already picked, and may pick another. **Clear** takes the name away. Keel does not check the name against the DMS: a name the DMS lacks is simply not picked. See [Generate a document from a template](/keel/business/open-case/#generate-a-document-from-a-template).
 
 ## Test an agent step
 
