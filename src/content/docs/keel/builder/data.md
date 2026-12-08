@@ -45,7 +45,7 @@ Editors and owners press **Add field** to add one. Anyone can press a row to ope
 | **Computed** | For text, a whole number, a decimal or yes or no: the field's value is worked out by Keel from other fields, and no one fills it in. See [Computed fields](#computed-fields). |
 | **Formula** | For a computed field: how its value is worked out. "Worked out from the case's other fields each time the case changes; no one fills it in. For example: sum(items, i, i.price)." |
 | **Default value** | For a field that is not computed, and is not a file, a list, an object or a queue: what a form opens with for the person using it. See [Default values](#default-values). |
-| **Personal data** | Marks the field as holding personal data. A field of personal data cannot be searchable. |
+| **Personal data** | Marks the field as holding personal data. A field of personal data cannot be searchable. A person a supervisor has withheld personal data from reads `•••` in its place, wherever the case shows it. See [Personal data](#personal-data). |
 | **Searchable** | For text, a number, yes or no, a choice, a person or a date: staff can search the cases of this type by the field. "Staff can search the cases of this type by this field in Advanced search on the Cases page." Not a field inside a list or an object, and not a field of personal data, because a search would tell what it holds. See [Searchable fields](#searchable-fields). |
 | **Calendar invitation** | For a date or a date and time: mails the people the case concerns an invitation for it. "Mail the people the case concerns an invitation for this date, and an update when it changes." A field of personal data cannot be one, because its value is mailed, and neither can a field inside a list or an object. |
 
@@ -123,3 +123,13 @@ Open the field and press **Remove field**. Keel Builder asks first, **Remove *la
 ## Files and documents
 
 A **File** field holds one file. A list of **File** items holds several. **Accepts** limits which files the field takes. A file's kind comes from its name: a `.pdf` file is `application/pdf`, whatever the browser says. A file of another kind is refused when the step is completed, and already when it is added if no file field of the step takes it, with the list of what the step takes. In the business app, a step that writes a file field lets the person add the file from the step's form, and the case's files panel lists every file in the case. Office documents open there in the web editor. See [Files and documents](/keel/business/open-case/#files-and-documents).
+
+## Personal data
+
+A field marked **Personal data**, and an object or a list that has one inside, holds personal data. Keel treats it in three ways.
+
+- **Who reads it.** Everyone on the staff, and every service key, reads it unless a supervisor withholds the right. A person without the right reads `•••` for each such value: in the case, its data, its history, the history of a field, an export, the cases list and the titles and summaries the lists show. A search never matches it. Supervisors give or withhold the right on the Team page, see [Personal data](/keel/business/supervisors/#personal-data); you give or withhold it for a service key when you [create it](/keel/builder/settings/#create-a-key). The case itself, its rules and its agents work on the real values.
+- **Anonymizing a case.** A supervisor can anonymize a closed case: each value of its personal data fields is replaced for good, and nobody reads it again.
+- **Keeping it for a time.** A case type can anonymize its closed cases by itself after some days. See [Personal data retention](/keel/builder/case-type-settings/#personal-data-retention).
+
+What a person types in free text, such as a question to an agent or a note, may name someone and is not searched for personal data. Keep personal data in fields marked as such.

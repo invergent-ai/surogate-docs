@@ -153,6 +153,20 @@ Each person on the staff has a **clearance**: their level of access to classifie
 
 A case type can give each of its cases a **special panel**: Keel draws a few people with the clearance the case type asks for, who are present and not already on another special panel of an open case, and makes a queue of them for the case. Nobody is put in such a queue by hand. The case is seen by them alone, supervisors included, when the case type's Access setting takes the supervisors out. The queue is listed only to its members. When the case closes, its panel's people are free for the next case. See [Allocation](/keel/builder/case-type-settings/#allocation).
 
+## Personal data
+
+The fields a case type marks as [personal data](/keel/builder/data/#personal-data) are read by everyone on the staff until you withhold the right. On the **Staff** tab, each row has a **May read personal data** switch. Turn it off for a person, and from their next request they read `•••` for each such value: in the case and its data, in its history, in an export, in the cases list and in the titles and summaries of the lists and the Work page, and a search does not match them. Turn it on to give the right back. Each change is kept in the [Audit](/keel/business/audit/) with who made it. A service key has the same right, which an owner sets when creating the key.
+
+![The Staff tab with a May read personal data switch on each row: on for Elena, Ioana and Mihai, off for Andrei Ionescu.](../../../../assets/screenshots/keel-business-team-personal-data.png)
+
+**Anonymize…** is in the **More actions** menu of the case page of a closed case, for supervisors. It asks "Anonymize this case?" and tells you the values of its personal data fields are replaced for good.
+
+![The confirmation: Anonymize this case? The values of its personal data fields are replaced for good. This cannot be undone. Cancel and Anonymize.](../../../../assets/screenshots/keel-business-case-anonymize.png)
+ Afterwards the case shows **Anonymized** beside its title, every reader, supervisors included, reads `•••` for those values, and nobody can read them again.
+
+![A closed case after it was anonymized: the title reads Loan for •••, the Applicant reads •••, and an Anonymized tag sits in the header.](../../../../assets/screenshots/keel-business-case-anonymized.png)
+ Keel keeps who did it and when in the Audit. It refuses a case that is open, one a failed step closed (you may still reopen it), one already anonymized, and one that still has calls to send or that a process still waits on: try again in a few minutes. A case type can also anonymize its closed cases by itself after some days, see [Personal data retention](/keel/builder/case-type-settings/#personal-data-retention).
+
 ## Planning
 
 The **Planning** tab of the Team page holds each panel's **duty plan** for a year: for each ISO week, the member **On duty** and the one **In reserve**. Pick the **Panel** and the **Year**; the grid shows every week of the year, with its Monday, and two lists of the staff for each week, **Nobody** for an empty one. Edit the weeks, add a **Note** if you like, and press **Save plan**: "Plan saved as version N". Each save is a new version; the latest is the one in force.
