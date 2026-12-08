@@ -58,6 +58,20 @@ If a filter is too wide for the data, Keel says the journal could not answer in 
 
 **Export CSV**, at the top right, saves what the filters keep as `audit.csv`: one row for each entry, with the columns at, kind, actor, actor_kind, actor_name, case_id, subject, detail, source and id. It saves up to the newest 10,000 entries; when there are more, Keel tells you it saved only the newest. Use the period to export the rest. A cell that a spreadsheet could take for a formula starts with a quote, so opening the file never runs anything.
 
+## Archived months
+
+Your organisation may keep the audit in the database only for so many months. The older audit is moved to an archive, and the page stops showing it. When a month has been archived, an **Archive** section appears above the filters. It lists each archived month with how many entries it holds, its size and when it was archived.
+
+![The Archive section of the Audit page: March 2026 with its entries and size, and a Restore button.](../../../../assets/screenshots/keel-business-audit-archive.png)
+
+- Press **Restore** on a month to read it back. Keel checks each part of the archive against the checksum it wrote down when it archived it, then adds the month's entries to the audit. They show a small **Restored** tag next to what they say, and the filters, the paging and the export treat them like any other entry. The audit also records who restored the month.
+- A restored month has a **Restored** tag, and a **Remove** button. Press it when you are done: the entries leave the audit and the archive keeps the month.
+- If a month gets more archived entries after you restored it (a case that ended later brings its old events), it is not restored any more. Restore it again.
+
+If Keel says "A part of this month is not what was written, so nothing was restored", the archive has been changed or damaged: tell whoever looks after it. "The archive could not be read. Try again shortly." is usually a passing problem. "No audit archive is configured." means your installation does not archive its audit.
+
+Restoring brings the audit entries back to the audit only. A case that ended before the retention keeps its data, its outline and its decision on its own page, but its **History** tab, its explanation and its system calls are empty, and it cannot be exported or replayed ("This case ended before the audit retention: its log was archived…"). Cases that are still open, cases a step's failure closed, and cases whose panel was drawn under a procedure keep their history whatever their age.
+
 ## Cases an access policy hides
 
 If a case type has an access policy that keeps supervisors out (see [Access](/keel/builder/case-type-settings/#access)), the audit does not show that case's entries to a supervisor the policy keeps out. The audit does not tell what the case itself does not.
@@ -68,4 +82,4 @@ A project's owner can make a service key that may read the audit, for another sy
 
 ## What the audit does not hold
 
-Absences, duty plans, the links between queues and your organisation chart, the settings of notices, invitations sent and a retry of an effect are not in the audit.
+Absences, duty plans, the links between queues and your organisation chart, the settings of notices, invitations sent and a retry of an effect are not in the audit. What was archived is in the archive, and in the audit once its month is restored.
