@@ -90,6 +90,14 @@ To hand a case to a panel, give the case type a step that Keel's system runs, at
 
 **Dissolving a panel.** Under **Case type of the decision**, pick the case type of the decision to dissolve a panel, and under **Its panel field** the Queue field of that case type that names the panel. A supervisor can then dissolve a panel from the [Allocation page](/keel/business/supervisors/#allocation) once a case of that type names it and holds a document.
 
+## Personal data retention
+
+**Personal data retention** sets how long a closed case keeps the values of its [personal data](/keel/builder/data/#personal-data) fields. Type a number of days, from 1 to 36500: Keel then anonymizes each closed case of the type that many days after it last moved, by itself, and a supervisor sees it in the [Audit](/keel/business/audit/) as done by Keel. Leave it empty to keep the values until a supervisor anonymizes a case. The setting shows only when a field of the case type is marked as personal data; publishing refuses it for a case type that has none.
+
+It counts from the day of the case's last move, and it follows the case type's current version, so a case closed under an older version is anonymized by the newest version's number. A case Keel cannot anonymize yet, because it still has calls to send, waits and is done on a later round. A case a failed step closed is never anonymized by it: a supervisor may still reopen it.
+
+![The Personal data retention setting of a case type, set to 90 days.](../../../../assets/screenshots/keel-builder-personal-data-retention.png)
+
 ## Case events
 
 A case event is a named signal another system can send to a case of this type, such as `documents_received`. Each event has:

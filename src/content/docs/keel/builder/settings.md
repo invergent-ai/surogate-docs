@@ -23,16 +23,19 @@ A **service key** lets another system start cases on the project's behalf, and, 
 1. Press **New service key** in the page header.
 2. Type a **Name**. The dialog says: "Systems sign in to Keel with a service key. Name it after the system that uses it."
 3. Tick **May read the audit journal** only for a system that shows the project's audit, such as the administration area of a portal. The key can then read every entry of the [Audit](/keel/business/audit/), whatever a case's access policy says. Leave it off for any other system. The right cannot be changed later: create another key to change it.
-4. Press **Create**.
-5. The dialog shows the **Service key**: "Copy the key now. It is not shown again." Copy it, then press **Done**. The dialog stays open until you do, so a stray click cannot lose the key.
+4. Leave **May read personal data** ticked unless the system must not read the values of the fields marked as [personal data](/keel/builder/data/#personal-data): it then reads `•••` in their place, wherever it reads a case. The right cannot be changed later: create another key to change it.
+5. Press **Create**.
+6. The dialog shows the **Service key**: "Copy the key now. It is not shown again." Copy it, then press **Done**. The dialog stays open until you do, so a stray click cannot lose the key.
 
-![The New service key dialog: a Name field, Cancel and Create](../../../../assets/screenshots/keel-builder-new-service-key.png)
+![The New service key dialog: a Name field, the May read the audit journal and May read personal data checkboxes, Cancel and Create](../../../../assets/screenshots/keel-builder-new-service-key.png)
 
 Keel cannot show the key again. If you lose it, create a new key and revoke the old one.
 
+![The Service keys table: Core banking sync, Reporting export with a No personal data tag, and Portal administration with an Audit tag.](../../../../assets/screenshots/keel-builder-service-keys-personal-data.png)
+
 ### Revoke a key
 
-The table lists each key with its **Name**, an **Audit** tag when it may read the audit, when it was **Created** and when it was **Revoked**. Until you create the first key, it reads "No service keys yet."
+The table lists each key with its **Name**, an **Audit** tag when it may read the audit, a **No personal data** tag when it may not read personal data, when it was **Created** and when it was **Revoked**. Until you create the first key, it reads "No service keys yet."
 
 To revoke a key, press **Revoke** on it. Keel asks **Revoke *name*?**: "Systems using it can no longer sign in." Press **Revoke** to confirm. A revoked key stays in the list with its revoke date. You cannot turn it back on.
 

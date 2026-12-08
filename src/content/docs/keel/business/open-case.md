@@ -193,6 +193,10 @@ The side panel has four tabs. It sits beside the steps on a wide screen and unde
 
 A case that ended before your organisation's audit retention shows an empty **History**, and it cannot be exported: Keel archived its events. A supervisor can read them in the [Audit](/keel/business/audit/#archived-months) by restoring their month.
 
+### Personal data
+
+If a supervisor withheld the right to read personal data from you, each value of a field marked as personal data reads `•••` in the case, its data, its history and an export, and in the lists. A case a supervisor anonymized shows **Anonymized**, and its personal data reads `•••` for everyone. See [Personal data](/keel/business/supervisors/#personal-data).
+
 ## When Keel refuses
 
 Keel checks every submission before it accepts it. When it refuses one, the form tells you why:
