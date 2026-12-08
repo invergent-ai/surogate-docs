@@ -18,6 +18,18 @@ The sign-in page is titled **Sign in to Keel Builder**, with the line "Use your 
 
 If your Surogate installation offers them, you can use **Continue with Google** or **Continue with GitHub** instead.
 
+## Signing in with your organisation's account
+
+If your organisation signs people in through its own identity provider, the page also shows **Sign in with your organisation**, above the form and separated from it by **or**.
+
+![The Keel Builder sign-in page with Sign in with your organisation above the Surogate account form.](../../../../assets/screenshots/keel-builder-sign-in-organisation.png)
+
+Press it, sign in on your organisation's page, and Keel Builder opens when you come back. You need no Surogate account for this. The projects you see, and your role in each, **Viewer**, **Editor** or **Owner**, come from the groups your organisation gives your account. To change them, ask whoever looks after your organisation's accounts.
+
+The refusals and what to do are the same as in the business app. See [Signing in with your organisation's account](/keel/business/sign-in/#signing-in-with-your-organisations-account).
+
+This sign-in does not reach Studio. As with a [sign-in from a portal](#signing-in-from-a-portal), the designer agent, the agents and knowledge bases lists and the project's helpers are not offered, and a draft that names an agent or a knowledge base cannot be tested or published from it. A service key cannot be created either: you can see the project's keys and revoke one. Sign in with your Surogate account for those.
+
 If sign-in fails, the page tells you why:
 
 | Message | What to do |
