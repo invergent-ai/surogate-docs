@@ -410,6 +410,7 @@ export default defineConfig({
                 'keel/reference/node-kinds',
                 'keel/reference/roles',
                 'keel/reference/accessibility',
+                'keel/reference/language',
                 'keel/reference/faq',
               ],
             },

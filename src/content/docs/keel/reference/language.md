@@ -1,0 +1,45 @@
+---
+title: Language of the apps
+description: Keel's business app and Keel Builder speak Romanian and English. How the language is chosen, how to change it, what follows it and what stays as it was written.
+sidebar:
+  label: Language
+---
+
+The Keel business app and Keel Builder speak **Romanian** and **English**. Every screen, every message that says an action is not allowed, the drawing tools of the process editor and the problems Keel finds when you publish are written in the language you use. Romanian is the default.
+
+## How the language is chosen
+
+Keel takes the first of these that applies:
+
+1. **The language you chose.** It is kept in your browser, so the app uses it the next time you open it.
+2. **Your browser's languages.** If you never chose, Keel reads the languages your browser prefers, in order, and takes the first one it speaks: Romanian or English.
+3. **Romanian**, when your browser prefers neither.
+
+The choice belongs to the browser, not to your account: a person who works in two browsers chooses once in each.
+
+## Change the language
+
+At the bottom of the left rail, beside the theme switch, there is a button named after the **other** language: **English** while the app is in Romanian, and **Română** while it is in English. Press it.
+
+The app redraws in the new language at once. You are not signed out and the page does not reload. Whatever you were typing in a form that you had not saved is lost, so change the language before you start something, not in the middle of it.
+
+## Numbers, dates and times
+
+Numbers and dates are written the way the language writes them:
+
+| | Romanian | English |
+| --- | --- | --- |
+| A number | 1.234,5 | 1,234.5 |
+| A date | 7 dec. 2026 | 7 Dec 2026 |
+| A count of things | 1 caz, 3 cazuri, 20 de cazuri | 1 case, 3 cases, 20 cases |
+
+## What stays as it was written
+
+- **Words people wrote.** The name of a case type, its fields, queues and rules, a case's title, a comment, a document's text and the names of people stay as their authors wrote them, whatever language you read in.
+- **Some reasons inside a problem.** When Keel refuses a file because its text cannot be read, the sentence around the reason is in your language, but the reason itself, which comes from the tool that read the file, is in English. A few phrases inside a problem, such as the kind of an element, are English too.
+- **A few sentences the server sends as text.** A handful of messages, such as the notice that your access is suspended and who is away on a panel, reach the screen as the server wrote them, in English.
+- **A few words that belong to a component Keel does not own.** The **Cancel** button of a confirmation dialog is always in English, and the Forms tab's form designer page keeps its own English text.
+
+## Emails
+
+The language of the emails Keel sends is not the language of the screens: it is a setting of the project. The project's owner picks Romanian or English under **Notifications** in Keel Builder's settings, and until then the installation's language applies, which is Romanian unless your administrator chose English. The email that invites a person to join the project follows the same setting. See [Settings](/keel/builder/settings/) for the language of the emails.
