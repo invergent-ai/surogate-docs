@@ -18,7 +18,7 @@ The folder tree is on the left. Press the arrow beside a folder to open it, or t
 
 A dosar's page starts with its key facts: the **Nomenclator** entry, the **Year**, the **Retention** and whether it is open or closed. Below them is the table of documents, with the columns **Title**, **Type**, **State**, **Version**, **Size** and **Modified**. **Columns** picks which columns to show, and the box on the left sorts the table. Any user folders inside the dosar are listed above the table.
 
-Each row has a button to download the document, plus **Move into a user folder** and **More actions**.
+Each row has a button to download the document, plus **Move into a user folder** and **More actions**. A document marked as rejected shows the red **Rejected** pill beside its title ([The Rejected mark](/dms/work/workflows/#the-rejected-mark)).
 
 ![The More actions menu of a row: Open, Download, Move into a user folder, Add to favorites and Copy link](../../../../assets/screenshots/dms-library-row-menu.png)
 
@@ -35,6 +35,10 @@ If you can add documents to a library folder, you can also create a **New folder
 A closed dosar accepts no new documents and lets none go. Its page says "The dosar has been closed since" followed by the date. You can still read everything in it. For closing and reopening, see [Folders and dosare](/dms/admin/folders/).
 
 ![A closed dosar: its closed notice and its two archived documents](../../../../assets/screenshots/dms-library-closed.png)
+
+## Deleting a draft
+
+A draft is the one state a person can delete a document from, with **Delete** on its page or in its row in the library, when they hold "Deletes drafts". The deletion is final and leaves no record in the archive, so the DMS refuses a draft that was ever used (registered, signed, asked to sign, in a Keel flow) and one that is held, checked out or being read. The reasons are in [The document page](/dms/work/document-page/#deleting-a-draft). A document in any other state leaves the DMS only through a [selection](/dms/archive/selection/).
 
 ## Moving documents
 

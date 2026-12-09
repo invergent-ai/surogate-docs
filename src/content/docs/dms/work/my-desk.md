@@ -23,7 +23,7 @@ For everyone: the first page you see after signing in. It shows what is waiting 
 - **Documents by state**: a single bar split by state, with each state's count and share.
 - **By document type**: the types with the most documents, plus **No type**.
 - **Proposed filings**: the proposals waiting for a decision.
-- **Recently modified**: the documents changed most recently, with their folder and state. Click a title to open the document.
+- **Recently modified**: the documents changed most recently, with their folder and state. Click a title to open the document. A document marked as rejected shows the red **Rejected** pill here, as everywhere ([The Rejected mark](/dms/work/workflows/#the-rejected-mark)).
 - **Favorites**: your favorite documents, with **All** to open the Favorites page.
 
 **Upload documents** at the top right opens the Library, where you choose the folder to upload into.

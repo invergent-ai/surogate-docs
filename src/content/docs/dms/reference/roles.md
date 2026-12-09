@@ -8,10 +8,10 @@ What each built-in role may do, as the **Roles and permissions** page shows it o
 
 ## The built-in roles
 
-- **Standard user**: files, edits, comments on and validates documents, and asks for signatures.
+- **Standard user**: files, edits, comments on and validates documents, and asks for signatures. Also deletes drafts, has a rejection recorded in their name from a Keel step, and starts ad-hoc circuits.
 - **Registrar**: registers documents and reads the registry and its registrations. Also reads, uploads and comments on documents, and works the captures of its units.
 - **Capture operator**: works the captures of its units. Reads, uploads and comments on documents, with access to documents with personal data, but has no registry permissions.
-- **Electronic archivist**: everything a standard user does, plus approving, publishing, archiving and reopening documents. Also manages folders, runs the selection and the handover, and accepts documents that failed their reception checks.
+- **Electronic archivist**: everything a standard user does, plus approving, publishing, archiving and reopening documents. Also manages folders, runs the selection and the handover, and accepts documents that failed their reception checks. Like a standard user, deletes drafts, has rejections recorded and starts ad-hoc circuits.
 - **Archive administrator**: everything an archivist does, plus administering the DMS: document types, the org chart, people, roles, collections, signatures, the nomenclator, the audit log, and the capture channels, separator sheets, templates and flows.
 - **Auditor**: reads documents and the audit log, the archive, the integrity checks and the alerts.
 - **Data protection officer (DPO)**: sees the personal-data register, the reasons for access, the alerts and the audit log, and manages the personal-data categories. Does not read documents.
@@ -35,6 +35,9 @@ What each built-in role may do, as the **Roles and permissions** page shows it o
 | Reopens |  |  |  | yes | yes |  |  |  |  |
 | Manages folders |  |  |  | yes | yes |  |  |  |  |
 | Asks for signatures | yes |  |  | yes | yes |  |  |  |  |
+| Deletes drafts | yes |  |  | yes | yes |  |  |  |  |
+| Has a rejection at approval recorded in their name (from a Keel step) | yes |  |  | yes | yes |  |  |  |  |
+| Starts ad-hoc circuits in Keel | yes |  |  | yes | yes |  |  |  |  |
 | Access to documents with personal data | yes | yes | yes | yes | yes | yes | yes |  |  |
 | Access to documents with special data (GDPR art. 9 and 10) |  |  |  |  | yes |  | yes | yes |  |
 | Classifies a document's personal data |  |  |  | yes | yes |  |  |  |  |

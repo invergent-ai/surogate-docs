@@ -9,6 +9,17 @@ Everything new in Surogate DMS, newest first. Each change links to the page that
 
 <!-- releases -->
 
+## December 9, 2026: Keel can read the org chart, and drafts can be deleted
+
+### Keel and the DMS
+- **Organisation chart.** Keel reads your units, their heads and each person's manager from the DMS, so its queues follow units and a step can name a manager. Mark the head post of each unit on the Org chart page. See [The org chart](/dms/admin/org-chart/#the-head-of-a-unit) and [Keel integration](/dms/admin/keel-integration/#the-organisation-chart).
+- **Ad-hoc circuit.** A person starts one circuit for one document from its page, with **Start an ad-hoc circuit**. See [Workflows and cases with Keel](/dms/work/workflows/#starting-an-ad-hoc-circuit).
+- **Rejected.** A document that a Keel reviewer rejected, or that a signer refused to sign, shows a red **Rejected** pill, and search finds it with `respins:da`. See [The Rejected mark](/dms/work/workflows/#the-rejected-mark).
+- **Keel's refusals.** When Keel refuses to start a process, the document's **Workflows** tab shows Keel's own words. See [When Keel refuses a start](/dms/admin/keel-integration/#when-keel-refuses-a-start).
+
+### Deleting a draft
+A person who holds "Deletes drafts" can delete a draft nothing holds, from its page or its row in the library. A draft that was registered, signed, asked to sign, or put in a Keel flow is kept. See [Deleting a draft](/dms/work/document-page/#deleting-a-draft).
+
 ## November 6, 2026: Capture reads forms and follows flows
 
 ### Templates and the data read from forms

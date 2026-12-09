@@ -10,7 +10,9 @@ For everyone: the page of a single document, with its header, the Life of the do
 
 ## The header
 
-The header shows the title, the kind of file, the **state**, a **Personal data** pill when it applies, the star for adding the document to your favorites, and a line with the type, folder, version, size and date. On the right are the buttons you are allowed to use: **Validate**, **Approve**, **Publish**, **Archive** or **Reopen**; **Check out**; **Move**.
+The header shows the title, the kind of file, the **state**, a **Personal data** pill when it applies, the star for adding the document to your favorites, and a line with the type, folder, version, size and date. On the right are the buttons you are allowed to use: **Validate**, **Approve**, **Publish**, **Archive** or **Reopen**; **Check out**; **Start an ad-hoc circuit**, when your administrator has set one up and you may start it ([Workflows and cases with Keel](/dms/work/workflows/#starting-an-ad-hoc-circuit)); **Move**; and, last and in red, **Delete**, only for a draft you may delete.
+
+A document that a Keel reviewer rejected, or a signer refused to sign, shows the red **Rejected** pill beside its title. Point at it to read who rejected it and when. See [The Rejected mark](/dms/work/workflows/#the-rejected-mark).
 
 A few extra lines appear when they apply. A document held by a registration shows **Registered as** and its numbers under the header; see [Registering documents](/dms/work/registry/). A document filed from a capture says "Captured through {channel} on {date}", with the channel and date filled in. One whose data failed a check at capture shows **Not conforming at capture**; see [Checking the data read from forms](/dms/work/capture-validate/#the-document-afterwards).
 
@@ -33,6 +35,26 @@ The viewer shows the file page by page. Its toolbar zooms and moves between page
 | **Audit log** | For people allowed to consult the audit log: the entries about this document |
 
 The **Workflows** tab appears when your institution has connected the DMS to Keel. See [Workflows and cases with Keel](/dms/work/workflows/).
+
+### Deleting a draft
+
+**Delete** shows on a draft that nobody has checked out, for a person who holds "Deletes drafts". It asks "Delete the draft?" and says the draft is deleted for good, with all its versions. Confirm, and the page closes: you are back in the draft's folder, and the application says "The draft was deleted." Nothing can bring the document back, and no record of it stays in the archive. The audit log keeps that you deleted a draft, with the number of versions and nothing of its title.
+
+A draft that something holds is not deleted. The window stays open and says what holds it:
+
+| What you read | What holds the draft |
+|---|---|
+| Only documents in the Draft state are deleted. | The document is no longer a draft. A document past Draft leaves the DMS only through a [selection](/dms/archive/selection/). |
+| The DMS drew up this document (a proces-verbal), so it is not deleted. | The DMS made it, and it belongs to the archive. |
+| The document is checked out or open in the editor; give it back before deleting it. | Someone has it checked out. Return it or cancel the check-out, then delete. |
+| The document is in a registration and is not deleted. Take it out of the registration first. | A registration holds it. Ask the registrar to take it out. |
+| The document has signatures and is not deleted. | A version is signed. |
+| Signing was asked for this document, so it is not deleted. | A signature was asked for, even if the request was cancelled. |
+| The document is in an open Keel workflow, or a workflow is starting with it; it is not deleted. | A Keel case or process holds it, or one is starting. Wait for the flow to end. |
+| A file of the document is in quarantine; the document is not deleted. | An integrity check found a file damaged. Ask an archivist. |
+| The document is being processed right now (its text is being read, for example). Try again in a minute. | A job is working on it. |
+
+A draft in a dosar that is on hold or closed is refused with the dosar's own message ([Folders and dosare](/dms/admin/folders/)).
 
 ### Edit the metadata
 

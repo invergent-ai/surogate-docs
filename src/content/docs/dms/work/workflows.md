@@ -17,7 +17,7 @@ A flow can read a document, move it through its states (validate, approve, publi
 - A flow acts **for a person**, with that person's access. If you cannot approve a document, a flow acting for you cannot either, and the refusal goes to whoever the flow routes it to. A step that no person completes, such as a timer, acts as a service account with only the rights an administrator gave it.
 - A flow never signs for you. Only you can sign or refuse to sign.
 
-A flow can also **start** on its own when a document is filed in a folder your administrators picked, or when a dosar's retention term ends. You don't need to do anything: the new process holds the document from the start. The rules behind this are in [Keel integration](/dms/admin/keel-integration/). A capture flow can start one too: its **Keel** step starts a process for each document it files, as described in [Capture flows](/dms/admin/capture-flows/#the-keel-step).
+A flow can also **start** on its own when a document is filed in a folder your administrators picked, or when a dosar's retention term ends. You don't need to do anything: the new process holds the document from the start. The rules behind this are in [Keel integration](/dms/admin/keel-integration/). A capture flow can start one too: its **Keel** step starts a process for each document it files, as described in [Capture flows](/dms/admin/capture-flows/#the-keel-step). You can also start one yourself, for a single document, with an [ad-hoc circuit](#starting-an-ad-hoc-circuit).
 
 ## The Workflows tab
 
@@ -28,8 +28,10 @@ When the DMS is connected to Keel, every document has a **Workflows** tab, after
 Each row is one case or process, with open ones first and the newest at the top:
 
 - **Case MPA-000008** or **Process P-000123**, the key of its type, and whether it is **Open** or **Closed**.
-- Who added the document, when, and at which step of the flow, for example "Added on 2 Nov 2026, 14:29 by Mihai Dobre, at step file". A flow started by a folder's rule says "Started on … by the rule of the folder …".
+- Who added the document, when, and at which step of the flow, for example "Added on 2 Nov 2026, 14:29 by Mihai Dobre, at step file". A flow started by a folder's rule says "Started on … by the rule of the folder …", and an ad-hoc circuit says "Added on … by" the person who started it.
 - **Open in Keel**, which opens the case or process in Keel in a new browser tab. This link is missing if your institution has not given the DMS the address of Keel's console.
+
+Under the rows, a start that has not made a process yet is listed too: "The process … is being started in Keel." while it waits to be sent, and "Keel refused to start the process …" with Keel's own words when it refused, for example that Keel does not take documents of this type in this flow. A folder rule's start, a capture flow's start and an ad-hoc start all show here.
 
 A closed case or process stays on the list but no longer receives anything from the DMS. The tab is for viewing only: Keel decides which documents a case holds, so you cannot attach or remove anything here. Anyone who can read the document sees its rows.
 
@@ -42,6 +44,20 @@ When a flow acts for you, the audit log entry is in your name, with an extra lin
 ![The audit log filtered to actions that start with keel: the link was made for Mihai Dobre through Keel, with the case and the step](../../../../assets/screenshots/dms-keel-audit.png)
 
 A signature request made by a flow on a colleague's behalf says "through Keel, process P-000123, step …" beside the person who asked. Signers are notified as for any other request, and nobody can sign or refuse through a flow.
+
+## Starting an ad-hoc circuit
+
+When your administrator has set up an ad-hoc circuit and you may start it, the header of a document has **Start an ad-hoc circuit**. It asks first ("Keel opens the circuit; in Keel you choose its levels and recipients."). Confirm, and the **Workflows** tab opens.
+
+The circuit is Keel's. You choose its levels and who receives the document in Keel, from the link **Open in Keel** on the new row. Until Keel has taken the start, the tab says the process is being started. Starting a second circuit while the first has not been taken yet is refused: "An ad-hoc circuit for this document is already waiting for Keel's answer." If you are told your account is not linked to a Surogate user, sign in to the DMS once with your Surogate account and try again.
+
+If the button is missing, your administrator has not set up the circuit, the DMS is not connected to Keel, or you do not hold the permission to start one.
+
+## The Rejected mark
+
+A reviewer at a step of a Keel flow can reject a document, and a person who refuses to sign a request has rejected it too. The document then shows the red **Rejected** pill on its page, in the library, in search results, on **My desk** and on your sent signature requests. On the document's page, point at the pill to read who rejected it and when.
+
+The mark tells readers where the work stands and **changes nothing else**: the state stays the same, and the flow decides what a rejection means. It clears when a new version is saved (an upload, a check-in, going back to an older version or the online editor) or when the document is approved. To find marked documents, press **Rejected** in the search filters, or type `respins:da` ([Searching for documents](/dms/work/search/)).
 
 ## When a flow cannot go on
 
@@ -60,4 +76,4 @@ A message that mentions a header, a key or an account points to a configuration 
 
 ## When a document is deleted
 
-A document can only be deleted through a selection, once its dosar's retention term has ended, and an open case does not prevent this. On the **Selection** page, the commission sees how many of a dosar's documents are in open Keel cases and can choose to hold the dosar. When the document is deleted, the open cases are informed, and the deletion record keeps the links the document had. See [Selection](/dms/archive/selection/).
+A document is deleted through a selection, once its dosar's retention term has ended, and an open case does not prevent this. The one exception is a draft: a person who may delete drafts can delete it from its page ([Deleting a draft](/dms/work/document-page/#deleting-a-draft)), but never while it is in an open case or while Keel has not yet taken the start of a flow for it. For a selection, on the **Selection** page, the commission sees how many of a dosar's documents are in open Keel cases and can choose to hold the dosar. When the document is deleted, the open cases are informed, and the deletion record keeps the links the document had. See [Selection](/dms/archive/selection/).

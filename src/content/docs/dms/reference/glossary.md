@@ -8,6 +8,7 @@ Every term this guide uses, including the Romanian words the DMS keeps on purpos
 
 | Term | Meaning |
 |---|---|
+| **Ad-hoc circuit** | A Keel process a person starts for one document from its page, with no folder rule behind it, when the administrator has set one up; in Keel the starter chooses its levels and recipients |
 | **Approved** | The state after **Validated**: someone with the right to approve has approved the document, and its content is fixed |
 | **Archival copy** | A copy of a version in a format meant to last, made when the file arrives |
 | **Archived** | The last state of a document: closed and read only, though comments are still allowed |
@@ -32,6 +33,7 @@ Every term this guide uses, including the Romanian words the DMS keeps on purpos
 | **Favorite** | A document you marked with a star |
 | **Grant** | The act of giving a role to a person, a position or a unit, for the whole institution or one unit |
 | **Handover** | The process by which permanent dosare are given to the National Archives |
+| **Head** (of a unit) | The post an administrator marked as the head of its unit; whoever holds it is the unit's head in the organisation chart Keel reads |
 | **Hold** | A mark on a dosar that keeps it out of every selection |
 | **Holder** | The person who holds a position |
 | **Indicativ** | The code of an entry of the nomenclator |
@@ -55,6 +57,7 @@ Every term this guide uses, including the Romanian words the DMS keeps on purpos
 | **Recognition text** | Text a form always has in the same place, which tells a scan of that form apart from any other |
 | **Registrar** | The built-in role of the staff who register documents and work the captures of their units |
 | **Registration** | A document that comes in, goes out or stays inside the institution, numbered in the main register and, if made in a service register, given a second number there |
+| **Rejected** (mark) | The red pill on a document that a reviewer rejected at a step of a Keel flow, or that a signer refused to sign; it changes nothing else and clears when a new version is saved or the document is approved |
 | **Retention term** | How long a dosar's documents are kept, in years, or permanently |
 | **Role** | A set of permissions |
 | **Selection** | The process by which dosare whose term has ended are proposed, confirmed by the National Archives and deleted |

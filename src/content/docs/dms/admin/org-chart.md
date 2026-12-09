@@ -24,6 +24,12 @@ A position has a title and at most one holder. Its menu (**Actions for the posit
 
 ![Choosing the holder of the position Secretary General](../../../../assets/screenshots/dms-org-holder.png)
 
+### The head of a unit
+
+The menu of a position also has **Make head of unit** and, on the head, **No longer head of unit**. A unit has at most one **head post**, shown as a mark on the position: marking another post of the unit takes the mark off the first. You need the right to manage the org chart for the whole institution.
+
+The person who holds the head post is the head of the unit in the chart that Keel reads ([The Keel integration](/dms/admin/keel-integration/#the-organisation-chart)): Keel's queues follow the unit, and the head is the manager of the people of the unit and the one the people of the units below report to. A head post that nobody holds, or whose holder has never signed in to the DMS or is deactivated, gives the unit no head. **Moving a head post to another unit takes the mark off**: it is the head of the unit it leaves, not of the one it goes to. The audit log records making and taking off a head post.
+
 A position nobody holds reads "Vacant". Deleting a unit, a position or a unit type cannot be undone.
 
 ![The whole org chart: units with positions and holders, and Vacant positions](../../../../assets/screenshots/dms-org-chart.png)

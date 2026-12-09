@@ -61,4 +61,4 @@ When the case ends, its link closes by itself the next time the DMS asks Keel, a
 - The audit log says "Through Keel" with the case and the step.
 - **Keel integration** shows whether the DMS and Keel are talking, and what has not reached Keel.
 
-To start a process automatically when a document arrives, see [Keel integration](/dms/admin/keel-integration/#the-start-rules-tab).
+To start a process automatically when a document arrives, see [Keel integration](/dms/admin/keel-integration/#the-start-rules-tab). A person can also start one circuit for one document from its page, when the administrator has set up the [ad-hoc circuit](/dms/admin/keel-integration/#the-ad-hoc-circuit).
