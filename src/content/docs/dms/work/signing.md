@@ -42,6 +42,8 @@ When a request or a document calls for a qualified signature, you sign with a ce
 
 Press **Refuse** on the To sign page or the Signatures tab, write the **Reason for refusing** and confirm. The person who asked is notified.
 
+A refusal also marks the document as **Rejected**, with your name and the date: its page, the library, search and My desk show the red pill until a new version is saved or the document is approved ([The Rejected mark](/dms/work/workflows/#the-rejected-mark)). The state of the document does not change. The pill also shows beside a document in your **Sent requests**.
+
 ## Read the signatures
 
 For each version, the **Signatures** tab lists who signed or refused, when, how (**Internal**, or with a certificate) and the status. After an internal signature the status reads "Being checked" at first, then **Valid · internal (not qualified)**. **Check again** reruns the check.

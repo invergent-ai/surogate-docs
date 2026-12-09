@@ -57,3 +57,9 @@ Every change of state is recorded in the **History** tab and in the audit log.
 | Check out | yes | yes | no | no | no |
 | Move to another folder | yes | yes | yes | yes | no |
 | Ask for signatures, sign or refuse | yes | yes | yes | yes | no |
+| Delete (a draft nothing holds, by a person who may delete drafts) | yes | no | no | no | no |
+| Start an ad-hoc circuit | yes | yes | yes | yes | yes |
+
+## Deleting a draft
+
+A draft is the one state a person can delete a document from, with **Delete** on its page or in its row in the library, when they hold "Deletes drafts". The deletion is final and leaves no record in the archive, so the DMS refuses a draft that was ever used (registered, signed, asked to sign, in a Keel flow) and one that is held, checked out or being read. The reasons are in [The document page](/dms/work/document-page/#deleting-a-draft). A document in any other state leaves the DMS only through a [selection](/dms/archive/selection/).

@@ -26,6 +26,7 @@ The **Search tips** card on the page lists what the box understands. Use the fie
 | `tip=Contract` | documents of a type |
 | `creat>=01.10.2026` | documents by date |
 | `semnat:da` | signed versions |
+| `respins:da` | documents marked as rejected at approval (`respins:nu` for the ones that are not) |
 | `semnatar:"Ana Pop"` | what a person signed |
 | `pastrare=permanent` | documents kept permanently |
 | `pastrare_pana<=2030` | documents whose term ends by 2030 |
@@ -39,6 +40,8 @@ Your search text is kept in the audit log for 12 months. When the month is archi
 ## Filters
 
 The **Filters** card narrows the results by **State**, **Retention**, **Type**, the dates **Created from** and **Created until**, **Kept until the year**, **Indicativ** and **Compartment**. Each filter you set adds its part to the search box, so you can see and edit it.
+
+**Approval** has a single button, **Rejected**. Press it to add `respins:da` to the search, and press it again to take it out. It finds documents that a Keel reviewer rejected or that a signer refused to sign, until a new version is saved or the document is approved; see [The Rejected mark](/dms/work/workflows/#the-rejected-mark).
 
 **Capture** has a single button, **Not conforming at capture**. It lists documents filed from a capture whose data failed a check and that nobody has marked as checked yet; see [Checking the data read from forms](/dms/work/capture-validate/#the-document-afterwards).
 
