@@ -33,8 +33,30 @@ const current = productFor(id);
     <Search />
     <ThemeToggle />
     <a class="sign-in" href="https://ops.surogate.ai">Sign in<span aria-hidden="true">→</span></a>
+    {
+      /* Pages with a sidebar get Starlight's menu on phones. The home page has none, so it gets this one. */
+      !hasSidebar && (
+        <details class="mnav">
+          <summary aria-label="Menu">
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" /></svg>
+          </summary>
+          <nav aria-label="Products">
+            {PRODUCTS.map((product) => <a href={PRODUCT_HOME[product]}>{PRODUCT_LABEL[product]}</a>)}
+            <a class="mnav-sign-in" href="https://ops.surogate.ai">Sign in →</a>
+          </nav>
+        </details>
+      )
+    }
   </div>
 </div>
+
+<script>
+  // Close the phone menu on a tap outside it or on Escape.
+  for (const menu of document.querySelectorAll<HTMLDetailsElement>('.mnav')) {
+    document.addEventListener('click', (e) => menu.open && !menu.contains(e.target as Node) && (menu.open = false));
+    menu.addEventListener('keydown', (e) => e.key === 'Escape' && (menu.open = false));
+  }
+</script>
 
 <style>
   .docs-header {
@@ -138,14 +160,63 @@ const current = productFor(id);
     }
   }
 
-  /* On phones the products and Sign in move to the menu; pages without a menu keep Sign in. */
+  .mnav {
+    display: none;
+    position: relative;
+  }
+  .mnav summary {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 999px;
+    border: 1px solid var(--d-cardline);
+    background: var(--d-raised);
+    cursor: pointer;
+    list-style: none;
+  }
+  .mnav summary::-webkit-details-marker {
+    display: none;
+  }
+  .mnav nav {
+    position: absolute;
+    top: calc(100% + 0.6rem);
+    right: 0;
+    width: min(18rem, calc(100vw - 2rem));
+    display: grid;
+    padding: 0.4rem;
+    border: 1px solid var(--d-cardline);
+    border-radius: var(--d-r-lg);
+    background: var(--d-bg);
+    box-shadow: 0 12px 32px rgb(0 0 0 / 0.18);
+  }
+  .mnav nav a {
+    padding: 0.7rem 0.8rem;
+    border-radius: var(--d-r-sm);
+    color: var(--d-ink);
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .mnav nav a:hover {
+    background: var(--d-raised);
+  }
+  .mnav .mnav-sign-in {
+    margin-top: 0.3rem;
+    border-top: 1px solid var(--d-cardline);
+    border-radius: 0;
+    color: var(--d-link);
+    font-weight: 600;
+  }
+
+  /* On phones the products and Sign in move to a menu: Starlight's on pages with a sidebar, .mnav on the rest. */
   @media (max-width: 50rem) {
     .products,
-    [data-has-menu='true'] .sign-in {
-      display: none;
-    }
+    .sign-in,
     .tag {
       display: none;
+    }
+    .mnav {
+      display: block;
     }
   }
 </style>

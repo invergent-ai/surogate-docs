@@ -4,6 +4,8 @@ title: Troubleshooting & known issues
 
 When something isn't working, look for it here. This page lists known platform bugs and failures whose cause isn't obvious. Questions about where things are or what a button does are answered in the relevant chapters.
 
+<!-- faq -->
+
 ## Agents
 
 **Stuck on `deploying` past 90s.** Look for the latest error message on the agent's Overview page. To force a restart, click STOP, then START.

@@ -6,6 +6,8 @@
 // - a row whose first cell is one option name in code (`run_name`, `--port`) becomes linkable, as on an API
 //   reference: id "opt-<name>", class "opt", and a "#" link in the cell. The option filter (OptionFilter.astro) uses
 //   those rows.
+// - on a phone a table of three or more columns stacks: each row becomes a card, each cell labelled with its column
+//   name (data-label, read by custom.css), so nothing hides off the right edge.
 import { toString } from 'hast-util-to-string';
 import { visit } from 'unist-util-visit';
 
@@ -54,6 +56,8 @@ export default function rehypeTables() {
           else if (c.cell.tagName === 'td' && c.text.length <= SHORT) addClass(c.cell, 'nowrap');
         }
       }
+      const head = rows.find((r) => r.every((c) => c.cell.tagName === 'th'))?.map((c) => c.text) ?? [];
+      for (const r of body) r.forEach((c, col) => head[col] && (c.cell.properties.dataLabel = head[col]));
       for (const row of trs) {
         const opt = optionOf(row);
         if (!opt) continue;
@@ -73,7 +77,7 @@ export default function rehypeTables() {
       parent.children[index] = {
         type: 'element',
         tagName: 'div',
-        properties: { className: ['table-wrap'], tabIndex: 0 },
+        properties: { className: width >= 3 && head.length ? ['table-wrap', 'stack'] : ['table-wrap'], tabIndex: 0 },
         children: [node],
       };
     });

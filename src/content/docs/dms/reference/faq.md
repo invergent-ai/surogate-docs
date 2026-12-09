@@ -6,6 +6,8 @@ sidebar:
 
 Short answers for when a message or an empty screen in the DMS leaves you wondering what happened.
 
+<!-- faq -->
+
 ## Signing in and seeing documents
 
 ### I signed in and I see no folder

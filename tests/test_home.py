@@ -60,6 +60,13 @@ class Home(unittest.TestCase):
         self.assertIn('href="/work/whats-new/"', band)
         self.assertNotIn('API reference', band)
 
+    def test_phone_menu_on_home(self):
+        # The home page has no sidebar, so Starlight gives it no menu button on phones; the header adds one.
+        self.assertRegex(self.doc, r'<details class="mnav[^"]*"')
+        for product in ('Surogate Agents', 'Surogate Engine', 'Surogate Keel', 'Surogate DMS', 'Surogate Portal', 'Superstar'):
+            self.assertRegex(self.doc, rf'class="mnav[\s\S]*?>{product}</a>')
+        self.assertNotIn('class="mnav', page('/work/'))
+
     def test_old_home_is_gone(self):
         for old in ('Multiply yourself', 'Vibecode', 'The improvement loop'):
             self.assertNotIn(old, self.doc)
