@@ -4,13 +4,28 @@ title: Office documents
 
 Word documents, spreadsheets, presentations and PDFs in an agent's workspace open in an office editor beside the chat. Everyone who has a document open edits it together, and the agent can work in the same document live, with each change it makes shown under its name.
 
-This page is the reference. For step-by-step tasks, see [Work with documents](/work/workflow/work-with-documents/).
+<!-- summary -->
+- `.docx`, `.xlsx`, `.pptx` and `.pdf` open for editing; older and OpenDocument formats open read-only.
+- Edits save as you type. While a document is open, only the editor writes to it.
+- The agent edits live with `office_read` and `office_edit`, in chats that can show a document beside them.
+- Mention the agent with `@` in a comment, and it replies in the thread.
+- Elsewhere (Slack, WhatsApp, a phone call and more) the agent builds files with scripts and hands you the result.
 
+This page is the reference. For the tasks step by step, start from the guide:
+
+<!-- cards -->
+- [Work with documents](/work/workflow/work-with-documents/): open, draft, edit, comment on and fill in documents with your agent, step by step.
+- [Tool catalog](/develop/reference/tool-catalog/#office-documents): `office_read` and `office_edit` for developers.
+
+:::note
 If an office file in the chat only offers a download, with the message *Preview not available. Download the file to open it.*, the editor isn't available on this platform. Ask your administrator about it.
+:::
 
 ## Opening a document
 
-Open **Files** above the composer to see the chat's workspace and click a file, or click a file named in the conversation. It opens in the editor, in the file pane beside the chat, using your light or dark theme. The editor is the same in Studio's Work chat, in the agent's own web app and in [Surogate Desktop](/work/desktop/overview/).
+Open **Files** above the composer to see the chat's workspace and click a file, or click a file named in the conversation. It opens in the editor, in the file pane beside the chat, using your light or dark theme.
+
+The editor is the same in Studio's Work chat, in the agent's own web app and in [Surogate Desktop](/work/desktop/overview/).
 
 | Files | In the editor |
 |---|---|
@@ -19,7 +34,9 @@ Open **Files** above the composer to see the chat's workspace and click a file, 
 
 A document also opens read-only when the chat is read-only: a scheduled run's conversation, or a chat you can read but not write in.
 
-Documents in a folder on a computer connected through Surogate Desktop open too. Your saves go to that computer, and they wait if it is offline or hasn't allowed the save yet. A file over 50 MB on a computer won't open in the pane, so open it from its folder on the computer instead.
+Documents in a folder on a computer connected through Surogate Desktop open too. Your saves go to that computer, and they wait if it is offline or hasn't allowed the save yet.
+
+A file **over 50 MB** on a computer won't open in the pane, so open it from its folder on the computer instead.
 
 ### The file pane
 
@@ -33,11 +50,11 @@ You can also download and print from the editor's own menus. Notices about saves
 
 ## Editing and saving
 
-What you type is saved to the workspace file as you work, so there is no Save button to press. A document the agent edited is saved when its turn ends.
+- **No Save button.** What you type is saved to the workspace file as you work. A document the agent edited is saved when its turn ends.
+- **Shared editing.** Everyone with the document open sees each other's edits as they happen, each under that person's name.
+- **Only the editor writes.** While a document is open in the editor, the agent changes it through its own editor session, and a direct write with `write_file` or `patch` is refused.
 
-Everyone with the document open sees each other's edits as they happen, each under that person's name.
-
-While a document is open in the editor, only the editor writes to it. The agent changes it through its own editor session, and a direct write with `write_file` or `patch` is refused. If the file changes some other way in the meantime, for example on the computer it lives on, you don't lose your edits. They are saved to a copy next to it, named like `report (edited 2026-10-25 14.30 UTC).docx`, and the editor reopens the file as it now is.
+If the file changes some other way in the meantime, for example on the computer it lives on, you don't lose your edits. They are saved to a copy next to it, named like `report (edited 2026-10-25 14.30 UTC).docx`, and the editor reopens the file as it now is.
 
 ### Save notices
 
@@ -56,10 +73,11 @@ These moments are also recorded in the session's events as `office.conflict`, `o
 
 ## What the agent can do live
 
-In a Word document (`.docx`), spreadsheet (`.xlsx`), presentation (`.pptx`) or PDF (`.pdf`), the agent works alongside you through its own editor session:
+In a Word document (`.docx`), spreadsheet (`.xlsx`), presentation (`.pptx`) or PDF (`.pdf`), the agent works alongside you through its own editor session, with two tools:
 
-- **`office_read`** reads the document as it stands, with everyone's latest edits: an outline of its blocks (a spreadsheet's sheets, a presentation's slides, a PDF's pages and form fields), one block, range, slide or page in full, or a search for words. It also returns the comment threads, who else has the document open and, in Word, the tracked changes by author.
-- **`office_edit`** changes the document, or creates it. A missing `.docx`, `.xlsx`, `.pptx` or `.pdf` is created blank and opens in your pane.
+<!-- cards -->
+- **`office_read`.** Reads the document as it stands, with everyone's latest edits: an outline of its blocks (a spreadsheet's sheets, a presentation's slides, a PDF's pages and form fields), one block, range, slide or page in full, or a search for words. It also returns the comment threads, who else has the document open and, in Word, the tracked changes by author.
+- **`office_edit`.** Changes the document, or creates it. A missing `.docx`, `.xlsx`, `.pptx` or `.pdf` is created blank and opens in your pane.
 
 | Document | What `office_edit` does |
 |---|---|
@@ -69,28 +87,38 @@ In a Word document (`.docx`), spreadsheet (`.xlsx`), presentation (`.pptx`) or P
 | PDF | Fills form fields, adds text or checkbox fields, adds, removes or rotates pages, places notes or stamps, and redacts text. |
 | Comments | Replies to and resolves comment threads in every document type. It can only start a new comment in Word. |
 
-When the agent edits a document, the document opens beside the chat on its own, once per document, unless you are looking at another file. On a phone the chat stays in view. Each call's changes appear all at once, under the agent's name, and the agent posts a short line in the chat between calls. In **Simple** view a call shows as *Edited report.docx*.
+When the agent edits a document, the document opens beside the chat on its own, once per document, unless you are looking at another file. On a phone the chat stays in view.
+
+Each call's changes appear all at once, under the agent's name, and the agent posts a short line in the chat between calls. In **Simple** view a call shows as *Edited report.docx*.
 
 ### Rules and limits
 
-- **Your edits win.** All the changes in one call apply together or not at all. If you changed the part the agent was about to edit, none of them apply. The agent reads the document again and works from your version.
-- **Time.** An edit can take up to five minutes (a deck's slides are measured first). An edit that times out may still have gone through, so the agent is told to read the document again.
-- **Pictures** come from the workspace: PNG or JPEG up to 5 MB each (SVG is also allowed on slides), and at most 12 MB in one call.
-- **Slides** don't shrink to fit. A slide whose text doesn't fit its boxes is refused, and the agent splits it across two slides instead.
-- **PDFs.** A PDF's existing text can't be changed. A redaction is permanent once the document is saved. To create a new PDF with content, or to merge, split or encrypt PDFs, the agent uses the `pdf` skill and produces a new file (see [Files the agent builds with scripts](#files-the-agent-builds-with-scripts)).
-- **Protected Word documents.** A document protected with Restrict Editing, in Word or in the editor, refuses the agent's edits. Only you can remove the protection.
-- **Busy.** If the platform already has as many documents open for agents as it can handle, the agent is told *The office service has as many documents open as it can hold; try again in a minute.*
-- **Idle sessions.** The agent's editor session on a document closes after 10 minutes without a call, and the agent drops off the document's list of editors.
+| Rule | Detail |
+|---|---|
+| **Your edits win** | All the changes in one call apply together or not at all. If you changed the part the agent was about to edit, none of them apply. The agent reads the document again and works from your version. |
+| **Time** | An edit can take up to five minutes (a deck's slides are measured first). An edit that times out may still have gone through, so the agent is told to read the document again. |
+| **Pictures** | They come from the workspace: PNG or JPEG up to 5 MB each (SVG is also allowed on slides), and at most 12 MB in one call. |
+| **Slides** | They don't shrink to fit. A slide whose text doesn't fit its boxes is refused, and the agent splits it across two slides instead. |
+| **PDFs** | A PDF's existing text can't be changed. A redaction is permanent once the document is saved. To create a new PDF with content, or to merge, split or encrypt PDFs, the agent uses the `pdf` skill and produces a new file (see [Files the agent builds with scripts](#files-the-agent-builds-with-scripts)). |
+| **Protected Word documents** | A document protected with Restrict Editing, in Word or in the editor, refuses the agent's edits. Only you can remove the protection. |
+| **Busy** | If the platform already has as many documents open for agents as it can handle, the agent is told *The office service has as many documents open as it can hold; try again in a minute.* |
+| **Idle sessions** | The agent's editor session on a document closes after 10 minutes without a call, and the agent drops off the document's list of editors. |
 
 ### Where the agent edits live
 
-The agent only has `office_read` and `office_edit` in a chat that can show documents beside it:
+The agent only has `office_read` and `office_edit` in a chat that can show documents beside it.
 
-- the web chat, Studio's Work chat and Surogate Desktop, including a chat on a folder of your computer;
-- a project's threads, where `office_edit` works on the project's real document, never a thread's copy;
-- a chat your own app creates through the API with `"config": {"file_pane": true}` (see [Show the workspace and editor in your own app](/develop/features/sessions/#show-the-workspace-and-editor-in-your-own-app)).
-
-The agent does not have them on Slack, Telegram, WhatsApp, Discord, Teams or a phone call, in the website widget, in a chat your app creates through the API without `file_pane`, in a project's coordinator or a `/mission` chat, or when the agent uses an allowed-tools list (the two tools can't be included in one). In those places it builds files with scripts instead.
+<!-- cards -->
+- **Has the live tools.** In these chats:
+  - the web chat, Studio's Work chat and Surogate Desktop, including a chat on a folder of your computer
+  - a project's threads, where `office_edit` works on the project's real document, never a thread's copy
+  - a chat your own app creates through the API with `"config": {"file_pane": true}` (see [Show the workspace and editor in your own app](/develop/features/sessions/#show-the-workspace-and-editor-in-your-own-app))
+- **Builds files with scripts instead.** In these places:
+  - Slack, Telegram, WhatsApp, Discord, Teams or a phone call
+  - the website widget
+  - a chat your app creates through the API without `file_pane`
+  - a project's coordinator or a `/mission` chat
+  - an agent that uses an allowed-tools list (the two tools can't be included in one)
 
 ### Tracked changes
 
@@ -100,6 +128,8 @@ In Word, turn on track changes for everyone (in the editor's **Collaboration** t
 
 In a Word document, spreadsheet, presentation or PDF open in the file pane, type `@` in a comment or a reply and pick the agent from the list. The comment shows the agent's address, which ends in `@agent.invalid`. No mail is ever sent to that address.
 
+What happens next:
+
 1. The mention reaches the chat as your message, quoting the comment and naming the file.
 2. The agent posts *On it, I'll reply here when done.* in the comment's thread.
 3. It does the work with `office_read` and `office_edit`.
@@ -107,7 +137,9 @@ In a Word document, spreadsheet, presentation or PDF open in the file pane, type
 
 If the agent can't do what the comment asks, it explains why in the thread and leaves the thread open.
 
-The agent only appears in the mention list in a chat where it has the office tools, and only in a document you can edit. Mentions work the same in Studio's Work chat and in the agent's own web app. A mention never answers a question the agent is waiting on in the chat. If a mention can't reach the chat, the pane shows *The agent was not told about your comment: …* with the reason.
+- **Who sees the agent in the list.** It appears only in a chat where it has the office tools, and only in a document you can edit. Mentions work the same in Studio's Work chat and in the agent's own web app.
+- **Pending questions.** A mention never answers a question the agent is waiting on in the chat.
+- **Failed mentions.** If a mention can't reach the chat, the pane shows *The agent was not told about your comment: …* with the reason.
 
 ## Templates for new files
 
@@ -119,13 +151,18 @@ When the agent creates a new Word document, spreadsheet or presentation, it star
 | Spreadsheet | Budget, invoice, tracker |
 | Presentation | Slide kinds: title, statement, big number, cards, table, chart, timeline, closing. Deck outlines for a pitch, an onboarding and a review, used when you don't list the slides |
 
-The agent adapts the sections to your request. Anything you asked for without giving details, it drafts as a proposal and flags in the chat for you to check. It leaves out names, dates, figures and other specifics you didn't give it, so a section that needs them comes out shorter. A spreadsheet template's sample rows go in only when you gave no rows, and the agent says in the chat that they are samples. A new PDF is created blank.
+You don't pick a template yourself. Ask the agent for the kind of document you want, and it adapts the sections to your request:
 
-You don't pick a template yourself. Just ask the agent for the kind of document you want.
+- **Undetailed parts** are drafted as a proposal and flagged in the chat for you to check.
+- **Missing specifics** are left out: names, dates, figures and other details you didn't give it. A section that needs them comes out shorter.
+- **Sample rows** from a spreadsheet template go in only when you gave no rows, and the agent says in the chat that they are samples.
+- **A new PDF** is created blank.
 
 ## Files the agent builds with scripts
 
-Where the agent has no live editor tools, it can still create and change office files, using built-in skills and scripts in its sandbox. The result is a file in the workspace that the agent hands you when it is done. You don't watch it being built, and you can't edit it alongside the agent.
+Where the agent has no live editor tools, it can still create and change office files, using built-in skills and scripts in its sandbox. The result is a file in the workspace that the agent hands you when it is done.
+
+You don't watch it being built, and you can't edit it alongside the agent.
 
 | Skill | What it covers | Offered |
 |---|---|---|
@@ -139,6 +176,7 @@ Where it has `office_edit`, the agent creates and changes `.docx`, `.xlsx` and `
 
 ## What's next
 
+<!-- cards -->
 - [Work with documents](/work/workflow/work-with-documents/): the tasks, step by step.
 - [Run an agent](/work/workflow/run-agent/): the chat and its workspace.
 - [Tool catalog](/develop/reference/tool-catalog/#office-documents): `office_read` and `office_edit`.

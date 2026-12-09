@@ -4,7 +4,13 @@ sidebar:
   label: Voice
 ---
 
-Give your agent a phone number and it answers calls. A caller dials, the agent greets them, listens and talks back, and each call becomes a conversation on the Voice channel. This page covers calls coming in.
+Give your agent a phone number and it answers calls. Each call becomes a conversation on the Voice channel. This page covers calls coming in.
+
+<!-- summary -->
+- You pick one of the numbers Surogate provides. An agent has one number, and a number belongs to one agent at a time.
+- Surogate's own speech is included for Romanian. Any other language needs a speech provider on your own account.
+- You can reword the fixed phone lines, add background sound, set call limits and teach pronunciations.
+- **Recent calls** lists the last 50 calls with their outcome.
 
 ## What you need
 
@@ -16,11 +22,23 @@ Give your agent a phone number and it answers calls. A caller dials, the agent g
 
 Open the agent → [**Publish** → **Channels**](/work/workflow/publish-agent/#channels) → **Voice** under **Add a channel** → **Connect**.
 
-1. Under **Number**, open **Phone number** and choose a number.
-2. Adjust the sections below, or leave the defaults.
-3. Click **Save and connect**. The status at the top changes from **Off** to **Active**, and calls to the number now reach this agent. (Once connected, the button reads **Save**.)
+<!-- steps -->
 
-An agent has one number, and a number belongs to one agent at a time. If someone else takes the number before you save, or an admin retires it in the meantime, Surogate says *This number was just taken. Choose another one.* Choosing a different number and saving frees the old one.
+### Choose a number
+
+Under **Number**, open **Phone number** and choose a number.
+
+### Adjust the settings
+
+Change the sections below, or leave the defaults.
+
+### Save and connect
+
+Click **Save and connect**. The status at the top changes from **Off** to **Active**, and calls to the number now reach this agent. Once connected, the button reads **Save**.
+
+<!-- /steps -->
+
+Choosing a different number and saving frees the old one.
 
 ## Language and voice
 
@@ -28,19 +46,25 @@ An agent has one number, and a number belongs to one agent at a time. If someone
 
 You set listening and speaking separately:
 
-- **Hears callers with** turns speech into text. Choices: **Surogate, Romanian, included**, ElevenLabs, Cartesia, Deepgram, OpenAI, Gradium, and **Hugging Face or your own server**.
-- **Speaks with** turns the agent's answers into speech. It has the same choices, plus Fish Audio.
+| Setting | What it does | Choices |
+|---|---|---|
+| **Hears callers with** | Turns speech into text | **Surogate, Romanian, included**, ElevenLabs, Cartesia, Deepgram, OpenAI, Gradium, and **Hugging Face or your own server** |
+| **Speaks with** | Turns the agent's answers into speech | The same choices, plus Fish Audio |
 
 With **Surogate, Romanian, included**, the only extra choice is **Voice**: **Female** or **Male**. Surogate won't save any other language with its own speech.
 
 Any other provider runs on your own account: that provider bills you, and callers' audio goes to it. Each side shows:
 
-- **Server URL**, for **Hugging Face or your own server** only: an OpenAI-compatible address such as `https://your-endpoint/v1`.
-- The provider's **key**, chosen from the project's Vault. A key is needed for every provider except **Hugging Face or your own server**, where it is optional. **Test** checks that the provider accepts the key and shows *Connected*, or the reason it failed.
-- **Model**, from a list, or typed in for **Hugging Face or your own server**.
-- For **Speaks with**: the voice. **Choose a voice** opens a list of the account's voices, with a preview, a search and an **Any language** box. ElevenLabs, Cartesia, Gradium and Fish Audio also have a **Library** tab next to **My voices**. For **Hugging Face or your own server** you type the voice name your server uses.
+| Field | Details |
+|---|---|
+| **Server URL** | For **Hugging Face or your own server** only: an OpenAI-compatible address such as `https://your-endpoint/v1`. |
+| **Key** | Chosen from the project's Vault. Needed for every provider except **Hugging Face or your own server**, where it is optional. **Test** checks that the provider accepts the key and shows *Connected*, or the reason it failed. |
+| **Model** | From a list, or typed in for **Hugging Face or your own server**. |
+| Voice (**Speaks with** only) | **Choose a voice** opens a list of the account's voices, with a preview, a search and an **Any language** box. ElevenLabs, Cartesia, Gradium and Fish Audio also have a **Library** tab next to **My voices**. For **Hugging Face or your own server** you type the voice name your server uses. |
 
+:::caution
 You can't save a line whose key is missing from the Vault. If the key is removed later, callers hear two beeps and the call ends (**Provider unavailable**).
+:::
 
 ## How it answers
 
@@ -69,10 +93,12 @@ This is what callers hear around the agent's voice. The default is **Silent**, w
 
 Once you choose a place, these settings appear:
 
-- **Room**: **Off**, **Low** or **Normal**. The quiet hum of the place under the call. Default **Normal**.
-- **Background events**: **Off**, **Rare** or **Normal**. Short sounds far away, such as a door or a phone in another room. **Rare** is about two a minute and **Normal** about four. Default **Rare**.
-- **Typing and writing**: keys and clicks while the agent checks something, and a pen while the caller gives a name or a number. On by default.
-- **Hold music**: **Off**, **Soft piano**, **Acoustic guitar** or **Calm ambient**. It plays only when a lookup takes longer than about eight seconds, and stops the moment the agent answers. Default **Off**.
+| Setting | What it is | Choices | Default |
+|---|---|---|---|
+| **Room** | The quiet hum of the place under the call | **Off**, **Low**, **Normal** | **Normal** |
+| **Background events** | Short sounds far away, such as a door or a phone in another room. **Rare** is about two a minute and **Normal** about four | **Off**, **Rare**, **Normal** | **Rare** |
+| **Typing and writing** | Keys and clicks while the agent checks something, and a pen while the caller gives a name or a number | On or off | On |
+| **Hold music** | Plays only when a lookup takes longer than about eight seconds, and stops the moment the agent answers | **Off**, **Soft piano**, **Acoustic guitar**, **Calm ambient** | **Off** |
 
 If the sounds can't be loaded, Studio says so and the line works without them.
 
@@ -88,11 +114,18 @@ Studio won't save a value outside the allowed range.
 
 ## Pronunciations
 
-Teach the agent how names should sound. Fill in **Written as** and **Said as** (each up to 64 characters), for example "Nvidia" said as "Envidia", then click **Add pronunciation**. You can add up to 100. The list shows the first 12 as chips and **Show all** opens the rest. Once there are more than 12, a search box appears. Click the cross on a chip to remove it.
+Teach the agent how names should sound.
+
+1. Fill in **Written as** and **Said as** (each up to 64 characters), for example "Nvidia" said as "Envidia".
+2. Click **Add pronunciation**.
+
+You can add up to 100. The list shows the first 12 as chips and **Show all** opens the rest. Once there are more than 12, a search box appears. Click the cross on a chip to remove it.
 
 ## Callers
 
-**Remember callers** is off by default. Turn it on and the agent remembers what a caller said the next time they call from the same number. Calls from a hidden number are never remembered. Because a number can be faked, the agent never treats it as proof of who is calling.
+**Remember callers** is off by default. Turn it on and the agent remembers what a caller said the next time they call from the same number.
+
+Calls from a hidden number are never remembered. Because a number can be faked, the agent never treats it as proof of who is calling.
 
 ## Try it
 
@@ -109,14 +142,16 @@ Once a number is connected, **Recent calls** lists the latest calls, newest firs
 | **Length** | Minutes and seconds. |
 | **Outcome** | One of the four below. |
 
-- **Completed**: The call took place and ended.
-- **Lines busy**: Every line was taken, so the caller heard the busy line and the call ended.
-- **Error**: The call couldn't start. The caller hears the **When the call cannot start** line, or two beeps if speech setup failed.
-- **Provider unavailable**: Your provider's key is missing or unreadable, or the provider failed mid-call (for example a revoked key, no credits, or an outage). The caller hears two beeps.
+| Outcome | What happened |
+|---|---|
+| **Completed** | The call took place and ended. |
+| **Lines busy** | Every line was taken, so the caller heard the busy line and the call ended. |
+| **Error** | The call couldn't start. The caller hears the **When the call cannot start** line, or two beeps if speech setup failed. |
+| **Provider unavailable** | Your provider's key is missing or unreadable, or the provider failed mid-call (for example a revoked key, no credits, or an outage). The caller hears two beeps. |
 
 ## Limits
 
-- The number of calls on the line at the same time is capped platform-wide. Anyone who calls past the cap hears the busy line (**Lines busy**).
+The number of calls on the line at the same time is capped platform-wide. Anyone who calls past the cap hears the busy line (**Lines busy**).
 
 ## Reconnecting and disconnecting
 
@@ -125,4 +160,28 @@ Once a number is connected, **Recent calls** lists the latest calls, newest firs
 
 ## With the Copilot
 
-The [Copilot](/work/tools/copilot/#phone-lines) can read a line, its recent calls and the free numbers, give an agent a number, change its settings and disconnect it. It can't switch the line to another speech provider, because that needs your key. It asks you to confirm each change first.
+The [Copilot](/work/tools/copilot/#phone-lines) can read a line, its recent calls and the free numbers, give an agent a number, change its settings and disconnect it. It asks you to confirm each change first.
+
+It can't switch the line to another speech provider, because that needs your key.
+
+## When calls go wrong
+
+<!-- faq -->
+
+### Surogate says the number was taken
+
+Someone else took the number before you saved, or an admin retired it in the meantime. Surogate says *This number was just taken. Choose another one.* Choose another number and save.
+
+### Callers hear two beeps and the call ends
+
+Your provider's key is missing or unreadable, or the provider failed mid-call (**Provider unavailable**). Two beeps also mean speech setup failed on a call that couldn't start (**Error**). Check the key in the Vault and press **Test**.
+
+### Callers hear the busy line
+
+Every line was taken (**Lines busy**). The number of calls at the same time is capped platform-wide.
+
+### The fixed lines play in English
+
+The language has no default lines. Write the [phone lines](#phone-lines-it-says-on-its-own) yourself.
+
+<!-- /faq -->

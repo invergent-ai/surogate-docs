@@ -4,7 +4,18 @@ sidebar:
   label: Web
 ---
 
-The Web channel is **always on** for every deployed agent. Once the agent is `running`, anyone with the URL `https://<slug>.cloud.surogate.ai` can sign in and chat. On monetized agents, the web app is also the one channel a buyer's package can never exclude: every purchase includes it.
+The Web channel is **always on** for every deployed agent. Once the agent is `running`, anyone with the URL `https://<slug>.cloud.surogate.ai` can sign in and chat.
+
+<!-- summary -->
+- Visitors chat anonymously by default, or you allow only the users you authorise.
+- Signed-in users get their own **Settings** page, with password controls that depend on how they sign in.
+- The same endpoint speaks the OpenAI chat API, with per-agent keys.
+- On monetized agents, the web app is the one channel a buyer's package can never exclude: every purchase includes it.
+
+## What you need
+
+- A deployed agent in the `running` state. There is nothing to connect.
+- To limit who can chat: the users you authorise on the **Users** tab, or [self-registration](/work/channels/self-registration/).
 
 ## What users see
 
@@ -25,28 +36,41 @@ If the agent's **AI disclosure** is on (Configure → Governance), a disclosure 
 
 ### Answering the agent's questions
 
-When the agent asks something with `ask_user_question`, a tabbed question widget appears. Users can also just **type their reply in the composer**, and it counts as the answer: an exact match on a choice label picks that choice, and anything else is recorded as "Other". A message with images or attachments stays an ordinary message, and this shortcut expires along with the question (30 minutes; see [When nobody answers](/work/tools/inbox/#when-nobody-answers)).
+When the agent asks something with `ask_user_question`, a tabbed question widget appears. Users can also **type their reply in the composer**, and it counts as the answer:
+
+- An exact match on a choice label picks that choice. Anything else is recorded as "Other".
+- A message with images or attachments stays an ordinary message.
+- The shortcut expires along with the question (30 minutes; see [When nobody answers](/work/tools/inbox/#when-nobody-answers)).
 
 ### The inbox spans a user's agents
 
-A user's inbox belongs to **the user**, not to the agent whose app they happen to be in. Someone with accounts on several of your agents sees every agent's items in one list. An item that belongs to a *different* agent opens that agent's app in a new browser tab, at that session. Items for the current agent open in place.
+A user's inbox belongs to **the user**, not to the agent whose app they happen to be in. Someone with accounts on several of your agents sees every agent's items in one list.
+
+An item that belongs to a *different* agent opens that agent's app in a new browser tab, at that session. Items for the current agent open in place.
 
 ### Single-session agents
 
-When the agent's **Multi session** capability is off, each user gets one conversation and always comes back to it. There is no "New chat" and no session list. Instead, the sidebar has a **Chat** button that reopens their conversation from anywhere in the app. Their other sessions stay hidden until you turn the capability back on.
+When the agent's **Multi session** capability is off, each user gets one conversation and always comes back to it. There is no "New chat" and no session list.
+
+The sidebar has a **Chat** button that reopens their conversation from anywhere in the app. Their other sessions stay hidden until you turn the capability back on.
 
 ### Messages from Programs
 
-Web chat can't interrupt anyone. So when a [Programs](/work/tools/programs/) journey step is due for a signed-in person you reach only here, it waits in their conversation and shows up as the agent's message on their next visit. A single-session agent opens that conversation, and a multi-session one lists it. Their reply answers the step, just as on any other channel.
+Web chat can't interrupt anyone. When a [Programs](/work/tools/programs/) journey step is due for a signed-in person you reach only here, it waits in their conversation and shows up as the agent's message on their next visit. A single-session agent opens that conversation, and a multi-session one lists it. Their reply answers the step, as on any other channel.
 
-When the agent's **Browser notifications** switch is on (Programs → Settings → Channels → Web chat), the chat offers to **Notify me** when the agent writes, even with the page closed. The offer appears after the person's first message, never on a first visit, and **Not now** hides it for 30 days. People can turn notifications on or off for that browser under **Settings → Profile → Notifications**. Clicking a notification opens that conversation. While the tab is in the background, a new message from the agent makes the tab title flash until they look.
+When the agent's **Browser notifications** switch is on (Programs → Settings → Channels → Web chat), the chat offers to **Notify me** when the agent writes, even with the page closed.
+
+- The offer appears after the person's first message, never on a first visit.
+- **Not now** hides it for 30 days.
+- People turn notifications on or off for that browser under **Settings → Profile → Notifications**.
+- Clicking a notification opens that conversation.
+- While the tab is in the background, a new message from the agent makes the tab title flash until they look.
 
 ## Who can sign in
 
-There are two modes:
-
-1. **Anonymous** (default): visitors use the agent without an account. Each browser session gets a UUID stored locally, and later visits resume the same Surogate session.
-2. **Authorised users only**: open the agent → **Publish** in the left nav → the **Users** tab → **Add user** for each authorised email, or turn on [self-registration](/work/channels/self-registration/).
+<!-- cards -->
+- **Anonymous (default).** Visitors use the agent without an account. Each browser session gets a UUID stored locally, and later visits resume the same Surogate session.
+- **Authorised users only.** Open the agent → **Publish** in the left nav → the **Users** tab → **Add user** for each authorised email, or turn on [self-registration](/work/channels/self-registration/).
 
 Authorised users sign in with the credentials you set (email and password, Google SSO, or GitHub SSO). Their turns count against the user's [per-user allowance](/work/monetize/#how-usage-is-spent). When they hit a limit, the composer shows a clear message, with a buy link on monetized agents.
 
@@ -64,19 +88,33 @@ Signed-in users get their own **Settings** page with up to five tabs. Three of t
 
 ### Password controls, by account type
 
-The password options a user sees depend on how they sign in. The server records this, so it stays correct even after an SSO session expires:
+The password options a user sees depend on how they sign in. The server records this, so it stays correct even after an SSO session expires.
 
-- **Accounts you created on the Users tab** (local accounts) get an in-app change-password form (current, new and confirm, with an 8-character minimum).
-- **Self-registered with email/password** (Firebase) get a **Send reset email** button. The confirmation message is deliberately neutral, so it never reveals whether an address is registered.
-- **Signed in with Google or GitHub** see no password controls at all, because their provider holds the credential. If one of them asks how to change their password, point them to Google or GitHub.
+| Account type | Password controls |
+|---|---|
+| **Accounts you created on the Users tab** (local accounts) | An in-app change-password form (current, new and confirm, with an 8-character minimum) |
+| **Self-registered with email/password** (Firebase) | A **Send reset email** button. The confirmation message is deliberately neutral, so it never reveals whether an address is registered |
+| **Signed in with Google or GitHub** | None, because their provider holds the credential. If one of them asks how to change their password, point them to Google or GitHub |
 
 ### Linking a messaging channel (`/link`)
 
-When a channel runs in **Personal assistant** mode, users pair their Slack, Telegram or WhatsApp identity with their web account:
+When a channel runs in **Personal assistant** mode, users pair their Slack, Telegram or WhatsApp identity with their web account.
 
-1. The user messages the agent on the messaging channel, and the bot replies privately with an **8-character code** (like `A3F7-K9M2`) and a link to `<agent-url>/link`.
-2. On the `/link` page they enter the code (**Verify code** shows which platform it's from), then click **Link account**. A link that includes `?code=` fills in and verifies the code automatically.
-3. The identity appears under **Connected Channels**. If they unlink it, they are warned that they'll need a new pairing code to link it again.
+<!-- steps -->
+
+### Get a code
+
+The user messages the agent on the messaging channel. The bot replies privately with an **8-character code** (like `A3F7-K9M2`) and a link to `<agent-url>/link`.
+
+### Enter the code
+
+On the `/link` page they enter the code (**Verify code** shows which platform it's from), then click **Link account**. A link that includes `?code=` fills in and verifies the code automatically.
+
+### Confirm the link
+
+The identity appears under **Connected Channels**. If they unlink it, they are warned that they'll need a new pairing code to link it again.
+
+<!-- /steps -->
 
 Codes last **10 minutes**, work once, and a user gets at most one new code every 10 minutes. See [Users](/work/channels/users/#identity-across-channels) for the operator-side picture.
 
@@ -84,9 +122,7 @@ Codes last **10 minutes**, work once, and a user gets at most one new code every
 
 `https://<agent-slug>.cloud.surogate.ai`
 
-You set the slug when you deploy the agent. Your team and customers will see it in the URL, so pick something readable.
-
-After deployment, the only way to change the slug is the **Rename** button on the agent's Configure page.
+You set the slug when you deploy the agent. Your team and customers will see it in the URL, so pick something readable. After deployment, the only way to change the slug is the **Rename** button on the agent's Configure page.
 
 ## API access
 
@@ -98,9 +134,11 @@ Open the agent → **Publish** → **Channels** → the **Web chat & API** row u
 
 **Connection** shows three values, each with a **Copy** button:
 
-- **Base URL**: `https://<agent-slug>.cloud.surogate.ai/v1/api`.
-- **Model**: the agent's name.
-- **Python**: a ready snippet that uses the `openai` package with that base URL and model, sends "Hello" and prints the reply. Replace `YOUR_KEY` with a key from below.
+| Value | What it is |
+|---|---|
+| **Base URL** | `https://<agent-slug>.cloud.surogate.ai/v1/api` |
+| **Model** | The agent's name |
+| **Python** | A ready snippet that uses the `openai` package with that base URL and model, sends "Hello" and prints the reply. Replace `YOUR_KEY` with a key from below |
 
 Requests get an answer only while the agent is running. A stopped agent refuses them (HTTP 503) until you start it again.
 
@@ -110,17 +148,23 @@ Each key belongs to one agent and works only on that agent.
 
 1. Type a name in **Name this key (e.g. production)**. A name is required, up to 128 characters.
 2. Click **Create key**.
-3. **Copy your key now** shows the key once. Surogate stores only a hash, so it can't show the key again. Copy it, then click **I've saved it**. If you lose it, revoke the key and make a new one.
+3. **Copy your key now** shows the key once. Copy it, then click **I've saved it**.
+
+Surogate stores only a hash, so it can't show the key again. If you lose it, revoke the key and make a new one.
 
 Each key in the list shows its name, the start of the key, when it was created and when it was last used (**never** until it is first used). **Revoke** stops a key at once, on every copy of the agent that is serving it. With no keys, the list says "No keys yet. Create one to start calling this agent."
 
+:::caution
 A key spends from your own plan, so treat it like staff access. Anyone holding it can spend on your behalf.
+:::
 
 Anyone on the project can see the key list. Creating and revoking keys needs the **editor** role or higher ([what each role can do](/work/settings/members/#what-each-role-can-do)).
 
 ### Conversations
 
-The agent remembers a conversation across requests. Send the whole message history as usual and it carries on from there. If you edit or regenerate a message, it starts a clean branch. If one key serves several of your own end users, send a different `user` on each request, or set the `X-Surogate-Conversation` header, so their conversations stay apart.
+The agent remembers a conversation across requests. Send the whole message history as usual and it carries on from there. If you edit or regenerate a message, it starts a clean branch.
+
+If one key serves several of your own end users, send a different `user` on each request, or set the `X-Surogate-Conversation` header, so their conversations stay apart.
 
 ### Programs API
 
@@ -130,11 +174,35 @@ Below the keys is **Programs API**, where each key gets its scopes for journeys 
 
 For now, you can brand:
 
-- The agent's **name** (shown at the top of the chat)
-- The agent's **avatar** (uploaded in Settings → Profile or via a preset picker)
-- The **favicon** (tied to the agent slug)
+| What | Where it shows or comes from |
+|---|---|
+| The agent's **name** | Shown at the top of the chat |
+| The agent's **avatar** | Uploaded in Settings → Profile or via a preset picker |
+| The **favicon** | Tied to the agent slug |
 
 Full white-label (custom domain, your logo, your colours) is on the roadmap. If you need it sooner, embed the **Website widget** on your own domain instead. See [Website widget](/work/channels/website-widget/).
+
+## When something doesn't work
+
+<!-- faq -->
+
+### API requests return HTTP 503
+
+The agent is stopped. Requests get an answer only while the agent is running. Start it again.
+
+### You lost an API key
+
+Surogate can't show it again. Revoke the key and make a new one.
+
+### Two of your users share one conversation through the API
+
+Send a different `user` on each request, or set the `X-Surogate-Conversation` header.
+
+### A user can't find a password option
+
+People who sign in with Google or GitHub see no password controls. Point them to Google or GitHub.
+
+<!-- /faq -->
 
 ## What's next
 

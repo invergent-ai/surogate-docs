@@ -2,17 +2,29 @@
 title: Monetize your agents
 ---
 
-You can charge end users for access to any of your public agents. You set the price and decide what each purchase includes: usage, channels, capabilities, knowledge bases, tools, skills, even the model tier. Payments go straight into your Stripe account, and Surogate keeps a 5% platform fee per sale.
+You can charge end users for access to any of your public agents. You set the price and decide what each purchase includes: usage, channels, capabilities, knowledge bases, tools, skills, even the model tier.
+
+<!-- summary -->
+- **Selling needs the Pro plan or higher.** A Free plan for your buyers needs neither Pro nor Stripe.
+- **Payments go through Stripe Connect** straight into your own Stripe account. Surogate keeps a 5% platform fee per sale.
+- Pick a pricing model (Free, Subscription, One-time packs or Both), then create offers with a price, usage and a package.
+- Buyers sign in, pay and manage their plan on a hosted buy page that Surogate provides.
+- You handle refunds and buyer support yourself. Payouts and earnings show in your Stripe dashboard.
+
+<!-- facts -->
+- **5%** Surogate platform fee per sale
+- **5** live offers of each kind
+- **7** currencies, EUR by default
+- **90** days, the longest free trial on a paid plan
 
 ## What it is
 
 Three parties are involved:
 
-| Role | What they do |
-|---|---|
-| **You** (the builder) | You built an agent and want to charge for it. |
-| **Your buyer** | Pays you to use the agent. Doesn't need a Surogate account. |
-| **Surogate** | Hosts the agent, handles the payment through Stripe, and enforces the buyer's usage and package on every message. |
+<!-- cards -->
+- **You (the builder).** You built an agent and want to charge for it.
+- **Your buyer.** Pays you to use the agent. Doesn't need a Surogate account.
+- **Surogate.** Hosts the agent, handles the payment through Stripe, and enforces the buyer's usage and package on every message.
 
 And six terms you'll see throughout:
 
@@ -20,14 +32,14 @@ And six terms you'll see throughout:
 |---|---|
 | **Pricing model** | How your agent charges: Free, Subscription, One-time packs, or Both. |
 | **Offer** | A specific plan or pack you sell: a price, plus what it includes (usage, browsing time, media credits and a package). |
-| **Package** | What a purchase unlocks beyond usage: capabilities, channels, knowledge bases, connected tools, skills and the model tier. |
+| **Package** | What a purchase gives beyond usage: capabilities, channels, knowledge bases, connected tools, skills and the model tier. |
 | **Entitlement** | What a specific buyer holds: subscription status, balances and their effective package. |
 | **Message** | The usage unit you see everywhere: 1 message ≈ 1,000 tokens (a question plus the agent's answer). Amounts are stored in tokens, but you enter and read them as messages. |
 | **Per-user allowance** | The usage budget each end user draws from. It's funded by their purchases, your free-trial grant, or your per-user limit on a free agent. |
 
 ## Who can use it
 
-**Selling requires the Pro plan or higher.** *Spending* is never blocked, though: buyers keep using the balances they've already paid for, whatever plan you're on.
+**Selling requires the Pro plan or higher.** *Spending* is never blocked: buyers keep using the balances they've already paid for, whatever plan you're on.
 
 | Plan | Agent commerce |
 |---|---|
@@ -37,9 +49,12 @@ And six terms you'll see throughout:
 | Max | Yes |
 | Enterprise | Yes |
 
-If you drop below Pro, your agent's paid offers come off sale. An agent with a [Free plan](#the-free-plan) keeps offering that plan, on the buy page and in the app. Without a Free plan, the storefront falls back to **free mode**: the buy page shows no offers ("This agent is not currently accepting purchases."), the Monetize panel shrinks to an **Upgrade to Pro** prompt, and the agent behaves as a free agent.
+If you drop below Pro, your agent's paid offers come off sale.
 
-You can still take things down below Pro. Setting the mode to Free, deactivating or deleting offers and disconnecting Stripe all keep working. Meanwhile Stripe goes on charging existing subscriptions and granting what they paid for, and when you upgrade again your catalog comes back exactly as it was.
+- **With a [Free plan](#the-free-plan)**, the agent keeps offering that plan, on the buy page and in the app.
+- **Without a Free plan**, the storefront falls back to **free mode**. The buy page shows no offers ("This agent is not currently accepting purchases."), the Monetize panel shrinks to an **Upgrade to Pro** prompt, and the agent behaves as a free agent.
+- **You can still take things down** below Pro. Setting the mode to Free, deactivating or deleting offers and disconnecting Stripe all keep working.
+- **Stripe goes on charging existing subscriptions** and granting what they paid for. When you upgrade again your catalog comes back exactly as it was.
 
 Upgrade under [Settings → Billing](/work/settings/billing/).
 
@@ -47,7 +62,9 @@ Upgrade under [Settings → Billing](/work/settings/billing/).
 
 You'll need a project on the **Pro plan or higher** with **BYO Firebase Auth** set up (see [Self-registration](/work/channels/self-registration/)). The platform operator must also have finished the platform-side Stripe Connect setup. If Stripe Connect isn't enabled for the platform, the Monetize tab tells you it isn't available on this deployment.
 
-### Step 1 — Connect your Stripe account
+<!-- steps -->
+
+### Connect your Stripe account
 
 ![The Monetize tab: the five selling steps and the Stripe Connect status](../../../assets/screenshots/work-monetize-stripe.png)
 
@@ -61,13 +78,11 @@ Click **Connect Stripe** and follow Stripe's Express onboarding:
 
 When you're done, Stripe sends you back to Surogate. Once Stripe has cleared you to take payments, the status pill changes to **Active** and the **Open dashboard** button starts working. If anything is still pending, you'll see exactly which step to finish.
 
-A few things to know:
-
 - **One Stripe account per project**, not per agent. If you monetize several agents in the same project, they all share one Stripe account and one payout schedule.
-- Your buyers' payments land in **your** Stripe balance. Stripe pays you out on your normal schedule (daily by default).
-- The buyer's card statement shows **your** business name, because you're the merchant of record on each charge.
+- **Your buyers' payments land in your Stripe balance.** Stripe pays you out on your normal schedule (daily by default).
+- **The buyer's card statement shows your business name**, because you're the merchant of record on each charge.
 
-### Step 2 — Set up buyer sign-in
+### Set up buyer sign-in
 
 Buyers have to sign in before they can pay. Surogate uses **Firebase Authentication** for this, the same setup that lets end users [self-register](/work/channels/self-registration/).
 
@@ -75,7 +90,7 @@ Under **Settings → Authentication tab → BYO Firebase auth**, set up your pro
 
 If you skip this step, the buyer paywall shows *"buyer authentication is not configured."*
 
-### Step 3 — Pick a pricing model
+### Pick a pricing model
 
 ![The four pricing models: free, subscription, one-time packs, or both](../../../assets/screenshots/work-monetize-pricing.png)
 
@@ -88,22 +103,26 @@ Back on the Monetize tab, the **Pricing model** cards offer four choices:
 | **One-time packs** | Usage or feature packs, bought once. They never expire. Best for occasional users and add-ons. |
 | **Both** | Buyers subscribe, and packs top up their plan. A buyer needs a plan first (the Free plan counts), and until they have one the buy page locks the packs (*Packs top up a plan. Pick a plan above first — the Free plan counts.*). Subscription usage is spent first, and pack usage takes over when it runs out. |
 
-You can change the mode at any time. Offers that the current mode doesn't sell are folded away in the list behind a note: *"N live plans hidden — not sold under this pricing model, but still active for existing buyers"*. You can show them again (dimmed), so **Edit / Deactivate stay reachable** without switching the mode back, which would put them on sale again. Existing buyers keep being billed either way.
+You can change the mode at any time. Offers that the current mode doesn't sell are folded away in the list behind a note: *"N live plans hidden — not sold under this pricing model, but still active for existing buyers"*.
 
-### Step 4 — Create offers
+You can show them again (dimmed), so **Edit / Deactivate stay reachable** without switching the mode back, which would put them on sale again. Existing buyers keep being billed either way.
+
+### Create offers
 
 Once you've picked a paid mode, the offer forms appear. They stay disabled until Stripe is connected. You can keep up to **5 live offers of each kind**, and exact duplicates (same price, usage, interval *and* package) are refused.
 
 Plans and packs have the same fields:
 
-- **Name**: defaults to `Monthly access` or `Top-up pack`. It shows on the buy page and on the buyer's statement.
-- **Price** and **Currency**: seven currencies (USD, EUR, GBP, RON, CHF, CAD, AUD). **New offers default to EUR.**
-- **Usage included**: set in **messages**, from presets (~100 up to ~10,000 messages) or **Custom**. Packs can also choose **No extra usage (feature only)**. A pack that sells only features is fine, and so is a plan with no usage (`Access included`).
-- **Interval**: Monthly or Yearly (plans only, since packs are one-time).
-- **Browsing time included**: its own **Browser use** block, shown only when the agent's Browser use capability is on. Choose none, 30 min / 1 h / 2 h / 5 h, or a custom number of minutes. Browsing is metered in real time while the buyer's browser is open. See [How browsing time works](#browsing-time-and-media-credits).
-- **Media credits included**: a **Media generation** block, shown only when the agent has an image or video model set up. Choose none, $1 / $3 / $10 / $25 of generation, or a custom amount in cents. See [Media credits](#browsing-time-and-media-credits).
-- **Description (shown on your buy page)**: up to 2,000 characters, kept in Surogate only (never copied to Stripe). The **Generate description** button drafts it with AI from what the offer contains, and the **Instructions** field steers the draft (for example *"friendly tone, write it in Romanian"*).
-- **What's included**: the package. See the next section.
+| Field | What you set |
+|---|---|
+| **Name** | Defaults to `Monthly access` or `Top-up pack`. It shows on the buy page and on the buyer's statement. |
+| **Price** and **Currency** | Seven currencies (USD, EUR, GBP, RON, CHF, CAD, AUD). **New offers default to EUR.** |
+| **Usage included** | Set in **messages**, from presets (~100 up to ~10,000 messages) or **Custom**. Packs can also choose **No extra usage (feature only)**. A pack that sells only features is fine, and so is a plan with no usage (`Access included`). |
+| **Interval** | Monthly or Yearly (plans only, since packs are one-time). |
+| **Browsing time included** | Its own **Browser use** block, shown only when the agent's Browser use capability is on. Choose none, 30 min / 1 h / 2 h / 5 h, or a custom number of minutes. Browsing is metered in real time while the buyer's browser is open. See [How browsing time works](#browsing-time-and-media-credits). |
+| **Media credits included** | A **Media generation** block, shown only when the agent has an image or video model set up. Choose none, $1 / $3 / $10 / $25 of generation, or a custom amount in cents. See [Media credits](#browsing-time-and-media-credits). |
+| **Description (shown on your buy page)** | Up to 2,000 characters, kept in Surogate only (never copied to Stripe). **Generate description** drafts it with AI from what the offer contains, and the **Instructions** field steers the draft (for example *"friendly tone, write it in Romanian"*). |
+| **What's included** | The package. See the next section. |
 
 **Editing offers.** You can change the name, usage, minutes, media, package and description **in place**. Changing the price, currency or interval **replaces** the offer in one step: Surogate creates a new Stripe Price, retires the old offer, and confirms with *"Offer updated — new buyers see the new terms."* Current subscribers keep their price until they cancel.
 
@@ -112,9 +131,11 @@ Two checks may stop you when you save:
 - *"this offer sells browsing time but its package excludes Browser use — include it or remove the minutes"* (same rule for media credits vs. Image/Video generation).
 - *"this agent's browser capability is off — enable it before selling browsing time"* (and *"this agent has no image or video model configured — wire one before selling media credits"*).
 
+<!-- /steps -->
+
 ## What's included: packages
 
-Every offer carries a package: what the purchase unlocks beyond usage. A switch lets you choose between **Everything the agent offers** (plans) or **Extra usage only** (packs), and **Custom package**. A custom package picks from:
+Every offer carries a package: what the purchase gives beyond usage. A switch lets you choose between **Everything the agent offers** (plans) or **Extra usage only** (packs), and **Custom package**. A custom package picks from:
 
 | Group | Sellable items |
 |---|---|
@@ -125,44 +146,55 @@ Every offer carries a package: what the purchase unlocks beyond usage. A switch 
 | **Skills** | The agent's attached skills (built-in platform skills are always available and not sellable) |
 | **Model** | Plans: a **Basic** / **Pro** choice, starting from the agent's own tier. Packs: an optional **Include the Pro model** checkbox. Left unchecked, the pack doesn't affect the model |
 
-Notes:
-
 - **Compress and multi-session always come with every purchase.** They're deliberately not for sale.
-- You can only sell what the agent actually has switched on. Items turned off for the agent disappear from the form, unless an offer already includes them, in which case they stay visible so you can remove them.
-- An amber warning appears when a custom package leaves out a capability that the offer's minutes or media credits depend on.
+- **You can only sell what the agent has switched on.** Items turned off for the agent disappear from the form, unless an offer already includes them, in which case they stay visible so you can remove them.
+- **An amber warning** appears when a custom package leaves out a capability that the offer's minutes or media credits depend on.
 
 ### How packages combine
 
-- A **subscription with no custom package** includes everything the agent offers. A **pack with no custom package** is pure extra usage. It never widens a restricted plane.
-- Inside a custom package, any group you don't restrict stays open, and a group with nothing ticked grants nothing.
-- Each buyer holds two planes. The **subscription plane** resets to the offer's package on every renewal and counts only while the subscription is active. The **pack plane** is everything from every pack they've ever bought, and it keeps growing and never expires. The buyer gets everything in either plane, and the **strongest model tier wins**, so a Pro pack survives a basic plan's resets.
+- **No custom package.** A subscription includes everything the agent offers. A pack is pure extra usage: it never widens a restricted plane.
+- **Inside a custom package**, any group you don't restrict stays open, and a group with nothing ticked grants nothing.
+- **Each buyer holds two planes.** The **subscription plane** resets to the offer's package on every renewal and counts only while the subscription is active. The **pack plane** is everything from every pack they've ever bought, and it keeps growing and never expires.
+- **The buyer gets everything in either plane**, and the **strongest model tier wins**, so a Pro pack survives a basic plan's resets.
 - **Packages are fixed at purchase.** Editing an offer only changes future purchases and renewals: *what a buyer already holds stays as bought.* Buyers who subscribed before packages existed count as unrestricted.
 
 ### What the package does at runtime
 
 Surogate enforces the package on every turn, based on what the payment receipt says:
 
-- A message on an **excluded channel** is refused *before any usage is spent*, with *"Your current plan doesn't include this channel."* and the buyer's buy link.
-- **Excluded KBs** are invisible to the agent (with no KBs in the package, the KB tools disappear completely), and every KB call checks again.
-- **Excluded capabilities** lose their tools (the browser tools, the coding agent, image and video generation), and excluded MCP servers and Composio toolkits disappear too. If Surogate can't tell whether a tool is allowed, it blocks it.
-- **Excluded skills** behave exactly as if they didn't exist. A slash command for an excluded capability answers *"/x is disabled for this agent."* (the same wording as when you disable it for the whole agent).
-- A pinned **model tier** moves the buyer's session onto the matching platform model.
+| Excluded | What happens |
+|---|---|
+| **A channel** | A message on it is refused *before any usage is spent*, with *"Your current plan doesn't include this channel."* and the buyer's buy link. |
+| **KBs** | Invisible to the agent (with no KBs in the package, the KB tools disappear completely), and every KB call checks again. |
+| **Capabilities** | They lose their tools (the browser tools, the coding agent, image and video generation). Excluded MCP servers and Composio toolkits disappear too. If Surogate can't tell whether a tool is allowed, it blocks it. |
+| **Skills** | Behave exactly as if they didn't exist. A slash command for an excluded capability answers *"/x is disabled for this agent."* (the same wording as when you disable it for the whole agent). |
+
+A pinned **model tier** moves the buyer's session onto the matching platform model.
 
 ## The Free plan and trials without a card
 
 ### The Free plan
 
-In Subscription and Both modes, **Add a Free plan** (*People sign up with no card and get a monthly allowance; they can upgrade anytime.*) creates a plan with no price, with the same fields and **What's included** package as a paid plan. There's no Stripe product behind it, so it needs **neither a connected Stripe account nor the Pro plan**. You can pick a pricing model and offer a Free plan before you connect Stripe. Paid plans and packs still need both. An agent can have one Free plan at most. It's listed first, with a **Free** badge and the price *Free · renews monthly*.
+In Subscription and Both modes, **Add a Free plan** (*People sign up with no card and get a monthly allowance; they can upgrade anytime.*) creates a plan with no price. It has the same fields and **What's included** package as a paid plan.
 
-On the buy page it comes first, marked *No card needed · upgrade anytime*. **Start free** puts the signed-in buyer on it straight away, with no checkout. Inside the agent's web app, **Settings → Plan & Usage** also lists it first, with the same **Start free**. The allowance renews monthly, counted from the day the person started, the first time they use the agent after the month is up. When a month's allowance is used up, the chat says *You have used this month's free allowance. Upgrade to keep chatting.* along with the buy link.
+- **It needs neither a connected Stripe account nor the Pro plan**, because there's no Stripe product behind it. You can pick a pricing model and offer a Free plan before you connect Stripe. Paid plans and packs still need both.
+- **One per agent at most.** It's listed first, with a **Free** badge and the price *Free · renews monthly*.
+- **On the buy page** it comes first, marked *No card needed · upgrade anytime*. **Start free** puts the signed-in buyer on it straight away, with no checkout. Inside the agent's web app, **Settings → Plan & Usage** also lists it first, with the same **Start free**.
+- **The allowance renews monthly**, counted from the day the person started, the first time they use the agent after the month is up. When a month's allowance is used up, the chat says *You have used this month's free allowance. Upgrade to keep chatting.* along with the buy link.
 
-Buying a paid plan replaces the Free plan. When a paid plan ends (it was cancelled, or a trial ran out without a card), the buyer drops back to the Free plan if the agent still has one. A Free plan also takes the place of the one-time **Free trial** allowance described below. While a Free plan is live, everyone signs up for it instead, and the Free trial card is hidden.
+Buying a paid plan replaces the Free plan. When a paid plan ends (it was cancelled, or a trial ran out without a card), the buyer drops back to the Free plan if the agent still has one.
+
+A Free plan also takes the place of the one-time **Free trial** allowance described below. While a Free plan is live, everyone signs up for it instead, and the Free trial card is hidden.
 
 ### People you bring in never need a plan
 
-Some people skip plans entirely. Your own team on [Programs](/work/tools/programs/), anyone who has ever been enrolled in a journey on the agent, and their confirmed contacts pass every plan and package check on every channel. Their usage isn't metered against a plan. That holds even after a journey has ended, so someone whose follow-up is over can still write in an emergency.
+Some people skip plans entirely: your own team on [Programs](/work/tools/programs/), anyone who has ever been enrolled in a journey on the agent, and their confirmed contacts. They pass every plan and package check on every channel, and their usage isn't metered against a plan. That holds even after a journey has ended, so someone whose follow-up is over can still write in an emergency.
 
-Plans are for strangers who find the agent on their own. When the agent has a Free plan, a stranger with no plan who writes first on WhatsApp, Telegram, Slack, Teams or a [phone call](/work/channels/voice/) is put on the Free plan by that first message, and the conversation carries on. In the agent's web app they're offered the plan instead: *Choose a plan to keep chatting with this assistant; there is a free one.* with a **Start free** link. Without a Free plan, a stranger is told they need a subscription.
+Plans are for strangers who find the agent on their own:
+
+- **With a Free plan**, a stranger with no plan who writes first on WhatsApp, Telegram, Slack, Teams or a [phone call](/work/channels/voice/) is put on the Free plan by that first message, and the conversation carries on.
+- **In the agent's web app** they're offered the plan instead: *Choose a plan to keep chatting with this assistant; there is a free one.* with a **Start free** link.
+- **Without a Free plan**, a stranger is told they need a subscription.
 
 You can add an emergency line to every refusal (empty by default), for example telling someone who writes about an emergency to call the emergency number. Set it as **Emergency line**, alongside the other plan wording, under Programs → Settings → Messages.
 
@@ -172,9 +204,9 @@ A refused message isn't lost. Once the person has a plan, their next message bri
 
 A paid plan can offer a **Free trial (days)** of up to 90 days. On the buy page the plan reads *N days free, no card needed*, and its button says **Start N days free**. Checkout starts the trial without asking for a card:
 
-- While it runs, the buy page shows *Free trial · N days left* and *Add a card under Manage subscription to keep your plan when the trial ends.*
-- A few days before the end, the buyer gets one reminder, on a channel where they agreed to be contacted: *Your free trial of {plan} ends on {date}. To keep it, add a card here: {link}* If Programs is on, you can change the wording under Programs → Settings → Messages.
-- **If they add a card**, the plan simply carries on and is charged from then on.
+- **While it runs**, the buy page shows *Free trial · N days left* and *Add a card under Manage subscription to keep your plan when the trial ends.*
+- **A few days before the end**, the buyer gets one reminder, on a channel where they agreed to be contacted: *Your free trial of {plan} ends on {date}. To keep it, add a card here: {link}* If Programs is on, you can change the wording under Programs → Settings → Messages.
+- **If they add a card**, the plan carries on and is charged from then on.
 - **If they don't**, the trial is cancelled when it ends and they move to your Free plan, or lose access if you don't have one. The buy page then says *Your free trial has ended. Pick a plan below to keep chatting.*
 
 Each person gets one trial per plan. A buyer who has already had a plan's trial sees a plain **Subscribe** button for it.
@@ -187,14 +219,16 @@ The **Subscribers** card lists *everyone on a plan, on a trial, or holding extra
 
 ![The per-user usage cap and the What’s included package selector](../../../assets/screenshots/work-monetize-limits.png)
 
-Depending on your pricing model, the Monetize tab shows one of two cards. Each has its own **What's included** selector, which sets the **default package** for users with no active purchase. Both cards save the moment you change them.
+Depending on your pricing model, the Monetize tab shows one of two cards. Each has its own **What's included** selector, which sets the **default package** for users with no active purchase. Both cards save the moment you change them. One-time-packs-only mode shows neither card.
 
-- **Free trial** (Subscription and Both modes, when there's no Free plan): a switch and a size picker (default **50,000 tokens ≈ 50 messages**). The trial is *one-time*. When a user's trial usage runs out, they're asked to subscribe (or buy usage) to keep going. It never refills, and a **lapsed subscriber gets no second trial**. The buy page advertises it: *"Try it free first: every new user gets ~N messages of one-time trial usage."*
-- **Per-user usage limit** (Free mode): caps how much each user can chat per month, paid from your own subscription. **Unlimited** (the default) means no per-user cap.
+| Card | Shown in | What it does |
+|---|---|---|
+| **Free trial** | Subscription and Both modes, when there's no Free plan | A switch and a size picker (default **50,000 tokens ≈ 50 messages**). The trial is *one-time*: when a user's trial usage runs out, they're asked to subscribe (or buy usage) to keep going. It never refills, and a **lapsed subscriber gets no second trial**. The buy page advertises it: *"Try it free first: every new user gets ~N messages of one-time trial usage."* |
+| **Per-user usage limit** | Free mode | Caps how much each user can chat per month, paid from your own subscription. **Unlimited** (the default) means no per-user cap. |
 
-This one catches people out: on a **monetized** agent, leaving the trial off means **zero free usage**. Buyers have to purchase before their first message. Only free-mode agents are uncapped by default.
-
-One-time-packs-only mode shows neither card.
+:::caution
+On a **monetized** agent, leaving the trial off means **zero free usage**. Buyers have to purchase before their first message. Only free-mode agents are uncapped by default.
+:::
 
 ## Your buy page
 
@@ -208,9 +242,14 @@ Here's what buyers go through:
 4. **Use the agent.** Right after purchase, a hint points them to the messaging channels their package includes: *"Chat on Slack and Telegram: open the agent app and link your account under Settings, Connected Channels."*
 5. **Manage subscription.** Takes them to Stripe's hosted Customer Portal, where they can cancel, change plan, update their card and download invoices.
 
-Inside the agent's web app, buyers get a **Settings → Plan & Usage** tab. It shows their plan and renewal date, **Included usage left this period**, **Extra usage** (top-ups, which never expire), **Browsing time left** and **Media generation left** where those are metered, **"Your plan includes …"**, and your offers under **Plans** / **One-time packs**. In the chat, a balance chip shows what's left (for example `~120 messages · 45 min browsing · $2.40 media left`).
+Inside the agent's web app, buyers get a **Settings → Plan & Usage** tab. It shows:
 
-Surogate provides all of these screens, so you don't build any of them.
+- their plan and renewal date;
+- **Included usage left this period** and **Extra usage** (top-ups, which never expire);
+- **Browsing time left** and **Media generation left**, where those are metered;
+- **"Your plan includes …"**, and your offers under **Plans** / **One-time packs**.
+
+In the chat, a balance chip shows what's left (for example `~120 messages · 45 min browsing · $2.40 media left`). Surogate provides all of these screens, so you don't build any of them.
 
 ## How usage is spent
 
@@ -226,8 +265,19 @@ The buyer's card is charged only at Checkout, never per message.
 
 As soon as *any* active offer sells **browsing time** or **media credits**, that resource becomes **metered for every buyer of the agent**, including buyers on offers that don't sell it. Leave those fields at zero on every offer and the resource stays unmetered.
 
-- **Browsing time** is real time. Minutes add up while the agent has a browser open for that buyer, rounded up to the minute, with a 1-minute minimum per browser. An idle open browser still costs, so closing it with `browser_close` is a good habit. A block of minutes is held before a browser opens and extended while it runs. When the balance can't cover the next block, the browser closes within about half a minute and only the time actually used is billed. Period minutes reset at each renewal and don't roll over. Pack minutes never expire. Remember that a buyer's browsing also draws on your own project's web-browsing wallet, so price above your own cost.
-- **Media credits** are dollars of provider spend: an image costs a few cents, a short video around fifty. Credits are held before generating and settled at the actual price, so a failed generation costs nothing. Buyers without credits are asked to top up before the next generation. You can also include or exclude images and videos per package (the Image / Video generation capabilities).
+**Browsing time** is real time.
+
+- Minutes add up while the agent has a browser open for that buyer, rounded up to the minute, with a 1-minute minimum per browser.
+- An idle open browser still costs, so closing it with `browser_close` is a good habit.
+- A block of minutes is held before a browser opens and extended while it runs. When the balance can't cover the next block, the browser closes within about half a minute and only the time used is billed.
+- Period minutes reset at each renewal and don't roll over. Pack minutes never expire.
+- A buyer's browsing also draws on your own project's web-browsing wallet, so price above your own cost.
+
+**Media credits** are dollars of provider spend: an image costs a few cents, a short video around fifty.
+
+- Credits are held before generating and settled at the real price, so a failed generation costs nothing.
+- Buyers without credits are asked to top up before the next generation.
+- You can include or exclude images and videos per package (the Image / Video generation capabilities).
 
 Your own sessions (Studio chat, API calls, scheduled runs) are **exempt** from buyer metering. Testing your agent never uses up a buyer's balance or shows you a paywall.
 
@@ -247,7 +297,14 @@ On the web these appear in the message box. On Slack, Telegram and WhatsApp they
 
 ## Let buyers embed your agent on their own site
 
-Buyers with a **funded purchase** (an active subscription or a positive pack balance) can create their own website-widget key from the buy page ("Embed on your website") and put the agent on their own site. Their visitors' chats draw on the **buyer's** purchased usage. Two conditions apply: you must have the Website channel enabled, and your project must still be on Pro+ when a buyer creates their first key (refreshing an existing key keeps working). Details are in [Website widget](/work/channels/website-widget/#buyer-minted-embed-keys).
+Buyers with a **funded purchase** (an active subscription or a positive pack balance) can create their own website-widget key from the buy page ("Embed on your website") and put the agent on their own site. Their visitors' chats draw on the **buyer's** purchased usage.
+
+Two conditions apply:
+
+- You must have the Website channel enabled.
+- Your project must still be on Pro+ when a buyer creates their first key (refreshing an existing key keeps working).
+
+Details are in [Website widget](/work/channels/website-widget/#buyer-minted-embed-keys).
 
 ## Subscription lifecycle
 
@@ -271,11 +328,25 @@ Buyers with a **funded purchase** (an active subscription or a positive pack bal
 
 ## FAQ
 
+<!-- faq -->
+
+**How fast do I get paid?**
+Stripe's default is daily payouts with a 2-day rolling reserve in most countries. You can change the schedule in your Stripe dashboard.
+
+**What if my buyer asks for a refund?**
+You handle refunds yourself in your Stripe dashboard. Stripe refunds the buyer, but Surogate doesn't take back what they bought automatically, so it's up to you whether to turn off that buyer's access.
+
+**Where do I see how much I've earned?**
+In your Stripe dashboard (Express). It shows every charge, payout, dispute and refund. Surogate doesn't add these up for you; your Stripe account is the record to trust.
+
 **What if I downgrade off Pro after creating offers?**
 Your storefront falls back to free mode: no offers are shown and the agent behaves as a free agent. Stripe keeps charging existing subscribers and they keep their access. You can still take offers down, and upgrading again brings your catalog back exactly as it was.
 
 **Can I use a single Stripe account across multiple Surogate projects?**
 No. Each project connects its own Stripe account. If you want payouts from several projects in one place, arrange it on the Stripe side (for example, by paying them all into one business bank account).
+
+**Can I sell in currencies other than EUR?**
+Yes. Each offer can use USD, EUR, GBP, RON, CHF, CAD or AUD. Either way, Stripe converts to the buyer's local currency at checkout, so the buyer pays in their currency and you're paid in yours.
 
 **Can a buyer try the agent before paying?**
 Yes. Turn on the **Free trial** card (Subscription and Both modes). Every new user gets a one-time trial of the size you pick, advertised on the buy page, and is asked to buy when it runs out. If you want something that stays free for good, a separate free demo agent is still an option.
@@ -292,23 +363,15 @@ It's almost always the Connect webhook. If no Stripe webhook endpoint points at 
 **I sold the Pro model but the buyer's answers didn't change.**
 Older agents need one server restart after the platform upgrade (a one-off backfill sets up their tier model slots). Agents on a BYO model don't support tier swaps.
 
-**What if my buyer asks for a refund?**
-You handle refunds yourself in your Stripe dashboard. Stripe refunds the buyer, but Surogate doesn't take back what they bought automatically, so it's up to you whether to turn off that buyer's access.
-
-**How fast do I get paid?**
-Stripe's default is daily payouts with a 2-day rolling reserve in most countries. You can change the schedule in your Stripe dashboard.
-
-**Can I sell in currencies other than EUR?**
-Yes. Each offer can use USD, EUR, GBP, RON, CHF, CAD or AUD. Either way, Stripe converts to the buyer's local currency at checkout, so the buyer pays in their currency and you're paid in yours.
-
-**Where do I see how much I've earned?**
-In your Stripe dashboard (Express). It shows every charge, payout, dispute and refund. Surogate doesn't add these up for you; your Stripe account is the record to trust.
+<!-- /faq -->
 
 ## Platform setup (one-time, by the Surogate operator)
 
-This section is for the operator who runs the Surogate platform. It explains how to turn agent commerce on for the whole platform so individual builders can use it. **Skip if you're a builder configuring your own agent.** Your platform operator has already done this.
+This section is for the operator who runs the Surogate platform. It explains how to turn agent commerce on for the whole platform so individual builders can use it. **Skip it if you're a builder configuring your own agent:** your platform operator has already done this.
 
 You'll work in two places: the Stripe Dashboard (a one-time Stripe Connect setup) and the Surogate server config. Allow about 20 minutes from start to finish.
+
+<!-- steps -->
 
 ### A. Enable Stripe Connect
 
@@ -328,7 +391,7 @@ You'll work in two places: the Stripe Dashboard (a one-time Stripe Connect setup
 | **OAuth** | OAuth toggle, redirect URIs | **Skip both.** OAuth is the old *connect existing Stripe account* flow, and Surogate uses Account Links instead. The *you must define a redirect URI* warning is misleading and safe to ignore. |
 | **Tax** | Show tax during signup | **ON** (default). Free Stripe Tax for Connect, which tracks each builder's tax registration thresholds. Stripe's data shows no effect on sign-up rates. |
 | **Regional → Singapore** | Connected-account declaration | *"None of my platform's connected accounts are used to facilitate financial services, rewards-based crowdfunding or receive donations."* |
-| **Regional → Japan** | Installment Sales Act question | **No** unless Surogate has actually lost a Japanese consumer-protection lawsuit. |
+| **Regional → Japan** | Installment Sales Act question | **No** unless Surogate has lost a Japanese consumer-protection lawsuit. |
 | **Climate programs** | Optional Stripe Climate contribution | Off by default. Turn it on later if you like. |
 | **Public details** | Collect public details | **ON** with all four fields (statement descriptor, support email, support phone, support address). Buyer receipts and invoices then show the builder's contact details instead of Surogate's. |
 
@@ -380,7 +443,9 @@ Builders can change these for their own account from their Express dashboard.
 
 After you create the endpoint, Stripe shows its signing secret (`whsec_…`). You'll need it in the next step.
 
+:::caution
 Don't skip this endpoint: **without it, checkouts succeed but buyers never get what they paid for.** At startup, the server checks that the platform account has an enabled webhook endpoint for the Connect path and warns loudly if it doesn't. The server can't see a running `stripe listen` session, so expect the warning during local development.
+:::
 
 ### F. Add the secrets and flags to your Surogate config
 
@@ -415,7 +480,12 @@ base_llm_extra_body:
   enable_thinking: false               # DashScope shape; vLLM wants chat_template_kwargs
 ```
 
-Restart the server. The boot log line `Stripe Connect agent commerce enabled` confirms everything is connected. Look out for two more messages at startup: the Connect **webhook delivery warning** (step E), and a one-off **LLM tier-slot backfill** that updates older agents so Pro-model packages you sell actually take effect (agents on BYO models are skipped).
+Restart the server. The boot log line `Stripe Connect agent commerce enabled` confirms everything is connected. Look out for two more messages at startup:
+
+- the Connect **webhook delivery warning** (step E);
+- a one-off **LLM tier-slot backfill** that updates older agents so Pro-model packages you sell take effect (agents on BYO models are skipped).
+
+<!-- /steps -->
 
 ### Smoke test
 
