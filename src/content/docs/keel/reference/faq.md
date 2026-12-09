@@ -6,6 +6,8 @@ sidebar:
 
 Got a Keel message you don't understand, or a screen that's emptier than you expected? The answer is probably here.
 
+<!-- faq -->
+
 ## Working cases
 
 ### Why was my submission refused with "This is beyond your authority limit."?

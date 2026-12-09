@@ -738,3 +738,172 @@ nav:has(#starlight__on-this-page--mobile) {
 .sl-markdown-content a.d-card.is-link:hover {
   background: color-mix(in srgb, var(--d-ink) 8%, var(--d-raised));
 }
+
+/* rehype-blocks <!-- faq --> and <!-- releases -->: the heading inside a summary reads as the question or the
+   release line, not as a section heading. Starlight wraps headings (.sl-heading-wrapper) with an anchor link;
+   that link stays, so a question can still be shared. */
+.sl-markdown-content details > summary > :is(h2, h3, p, .sl-heading-wrapper) {
+  display: inline;
+  margin: 0;
+  font: inherit;
+  color: inherit;
+}
+.sl-markdown-content details > summary .sl-heading-wrapper > :is(h2, h3) {
+  display: inline;
+  font: inherit;
+}
+.sl-markdown-content .d-faq-body,
+.sl-markdown-content .d-release-body {
+  padding: 0 0 1.1rem;
+}
+.sl-markdown-content .d-faq-body > :first-child,
+.sl-markdown-content .d-release-body > :first-child {
+  margin-top: 0;
+}
+
+/* Releases on a timeline: a rail on the left, a dot per release, the date line in the summary. */
+.sl-markdown-content details.d-release {
+  position: relative;
+  border: 0;
+  margin: 0;
+  padding-inline-start: 1.6rem;
+}
+.sl-markdown-content details.d-release::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0.3rem;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--d-cardline);
+}
+.sl-markdown-content details.d-release > summary {
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+.sl-markdown-content details.d-release > summary > .sl-heading-wrapper::before,
+.sl-markdown-content details.d-release > summary > h2::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: -1.6rem;
+  top: 1.45rem;
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 999px;
+  background: var(--d-bg);
+  border: 2px solid var(--d-muted);
+}
+.sl-markdown-content details.d-release[open] > summary > .sl-heading-wrapper::before,
+.sl-markdown-content details.d-release[open] > summary > h2::before {
+  border-color: var(--d-accent);
+  background: var(--d-accent);
+}
+.sl-markdown-content details.d-release > summary > :is(h2, .sl-heading-wrapper) {
+  position: relative;
+}
+.sl-markdown-content .d-release-body h3 {
+  font-size: 1rem;
+  margin-top: 1.25rem;
+}
+
+/* <!-- summary -->: "In short", a quiet box with an amber rule. */
+.sl-markdown-content .d-summary {
+  margin: 1.5rem 0 2rem;
+  padding: 1rem 1.25rem;
+  border-radius: var(--d-r);
+  background: var(--d-raised);
+  border-inline-start: 3px solid var(--d-accent);
+}
+.sl-markdown-content .d-summary-t {
+  margin: 0 0 0.4rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--d-muted);
+}
+.sl-markdown-content .d-summary ul {
+  margin: 0;
+}
+
+/* Screenshots open full size on a tap (src/scripts/content.ts). */
+.sl-markdown-content img.zoomable {
+  cursor: zoom-in;
+}
+dialog.shot-view {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: rgb(0 0 0 / 0.88);
+  overflow: auto;
+  cursor: zoom-out;
+}
+dialog.shot-view[open] {
+  display: grid;
+  place-items: center;
+}
+dialog.shot-view::backdrop {
+  background: transparent;
+}
+dialog.shot-view img {
+  display: block;
+  max-width: 96vw;
+  max-height: 94dvh;
+  object-fit: contain;
+}
+/* A phone shows the screenshot at a readable size; pan sideways to see the rest. */
+@media (max-width: 50rem) {
+  dialog.shot-view[open] {
+    place-items: center start;
+  }
+  dialog.shot-view img {
+    max-width: none;
+    max-height: none;
+    width: 900px;
+  }
+}
+
+/* On a phone a table of three or more columns (rehype-tables: .stack) becomes one card per row, each cell
+   under its column name, so no column hides off the right edge. */
+@media (max-width: 40rem) {
+  .sl-markdown-content .table-wrap.stack table,
+  .sl-markdown-content .table-wrap.stack tbody,
+  .sl-markdown-content .table-wrap.stack tr,
+  .sl-markdown-content .table-wrap.stack td {
+    display: block;
+    width: auto;
+    white-space: normal;
+  }
+  .sl-markdown-content .table-wrap.stack thead {
+    display: none;
+  }
+  .sl-markdown-content .table-wrap.stack tr {
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--d-cardline);
+  }
+  .sl-markdown-content .table-wrap.stack td {
+    padding: 0.15rem 0;
+    border: 0;
+    text-align: start;
+  }
+  .sl-markdown-content .table-wrap.stack td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--d-muted);
+  }
+  .sl-markdown-content .table-wrap.stack td:first-child::before {
+    display: none; /* the first cell names the row; it reads as the card's title */
+  }
+  .sl-markdown-content .table-wrap.stack td:first-child {
+    font-weight: 600;
+    color: var(--d-ink);
+  }
+}

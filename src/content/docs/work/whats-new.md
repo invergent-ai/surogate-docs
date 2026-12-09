@@ -2,6 +2,8 @@
 title: What's new
 ---
 
+<!-- releases -->
+
 ## November 11, 2026: Surogate 1.31.0 (runtime 2.42.0)
 
 ### Simulate, redone

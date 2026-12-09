@@ -8,13 +8,7 @@ import { PRODUCTS, PRODUCT_HOME, PRODUCT_LABEL, PRODUCT_LINE, PRODUCT_QUICKSTART
   <div class="inner">
     <div class="intro">
       <h2>Six products, built to work together.</h2>
-      <p>
-        Surogate Agents is where you build and run agents: each one has its own computer, browser and files, and works
-        with your skills and knowledge. Surogate Engine trains and serves the models underneath, on your own GPUs.
-        Surogate Keel runs your business processes, with agents, people and systems each doing their step. Surogate DMS
-        keeps an institution's documents, and Surogate Portal runs its websites and portals. Superstar is where a sales
-        and marketing team works with its agents.
-      </p>
+      <p>Pick the one you need. Each has its own quickstart, guides and reference.</p>
     </div>
     <div class="grid">
       {
@@ -144,13 +138,35 @@ import { PRODUCTS, PRODUCT_HOME, PRODUCT_LABEL, PRODUCT_LINE, PRODUCT_QUICKSTART
       border-left: 1px solid var(--d-line);
     }
   }
+  /* On a phone each product is one compact row: logo, name and line, then its two links. */
   @media (max-width: 42rem) {
+    .inner {
+      padding: 64px 20px;
+      gap: 32px;
+    }
     .grid {
       grid-template-columns: 1fr;
     }
+    .cell,
     .cell:nth-child(2n) {
-      padding-left: 0;
+      display: grid;
+      grid-template-columns: 34px 1fr;
+      column-gap: 14px;
+      row-gap: 4px;
+      padding: 18px 0;
       border-left: 0;
+    }
+    .cell :global(.logo) {
+      grid-row: span 3;
+      margin: 2px 0 0;
+    }
+    .cell > p {
+      font-size: 0.88rem;
+      line-height: 1.5;
+    }
+    .actions {
+      padding-top: 4px;
+      gap: 18px;
     }
   }
 </style>

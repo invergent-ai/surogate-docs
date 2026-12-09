@@ -7,6 +7,8 @@ sidebar:
 
 Everything new in Surogate DMS, newest first. Each change links to the page that explains it.
 
+<!-- releases -->
+
 ## November 6, 2026: Capture reads forms and follows flows
 
 ### Templates and the data read from forms

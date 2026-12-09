@@ -7,6 +7,8 @@ sidebar:
 
 Here is what changed in Surogate Keel, newest first. Each change links to the page that explains it.
 
+<!-- releases -->
+
 ## December 9, 2026: Surogate Keel 0.17.0
 
 - **Romanian and English.** Both apps speak Romanian and English, Romanian by default, and you switch with a button, with no reload. See [Language of the apps](/keel/reference/language/).

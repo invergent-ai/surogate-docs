@@ -230,7 +230,7 @@ The agent can work on files on your own computer, such as invoices, data exports
 
 ### Connect Desktop
 
-Install [Surogate Desktop](/work/desktop/get-started/#1-install-the-app) and connect it to your agent.
+Install [Surogate Desktop](/work/desktop/get-started/#install-the-app) and connect it to your agent.
 
 ### Ask for the work
 

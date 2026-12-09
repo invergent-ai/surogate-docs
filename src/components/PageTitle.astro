@@ -75,6 +75,8 @@ const actions = [
 <OptionFilter />
 
 <script>
+  import '../scripts/content.ts';
+
   class PageActions extends HTMLElement {
     connectedCallback() {
       const button = this.querySelector<HTMLButtonElement>('.copy')!;

@@ -121,3 +121,31 @@ test('columns without a closing marker end at the next H2', async () => {
     '<div class="d-columns"><div class="d-column"><p>l</p></div><div class="d-column"><p>r</p></div></div><h2>Next</h2><p>after</p>',
   );
 });
+
+test('summary boxes the next list', async () => {
+  assert.equal(
+    await run('<!-- summary --><ul><li>a</li></ul>'),
+    '<div class="d-summary"><p class="d-summary-t">In short</p><ul><li>a</li></ul></div>',
+  );
+});
+
+test('faq turns H3 questions into details, keeping the heading and H2 sections', async () => {
+  assert.equal(
+    await run('<!-- faq --><h2>Cases</h2><h3>Why?</h3><p>Because.</p><h3>How?</h3><p>So.</p><!-- /faq --><p>out</p>'),
+    '<h2>Cases</h2><details class="d-faq"><summary><h3>Why?</h3></summary><div class="d-faq-body"><p>Because.</p></div></details>' +
+      '<details class="d-faq"><summary><h3>How?</h3></summary><div class="d-faq-body"><p>So.</p></div></details><p>out</p>',
+  );
+});
+
+test('faq splits a bold-lead paragraph into question and answer, and keeps what follows', async () => {
+  assert.equal(
+    await run('<!-- faq --><p><strong>Stuck?</strong> Restart it.</p><ul><li>x</li></ul>'),
+    '<details class="d-faq"><summary><p>Stuck?</p></summary><div class="d-faq-body"><p>Restart it.</p><ul><li>x</li></ul></div></details>',
+  );
+});
+
+test('releases collapse each H2 and open only the newest two', async () => {
+  const out = await run('<!-- releases --><h2>3</h2><p>c</p><h2>2</h2><p>b</p><h2>1</h2><p>a</p>');
+  assert.equal((out.match(/<details class="d-release" open>/g) ?? []).length, 2);
+  assert.match(out, /<details class="d-release"><summary><h2>1<\/h2><\/summary>/);
+});

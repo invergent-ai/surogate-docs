@@ -6,9 +6,22 @@ sidebar:
 
 This page takes you from installing [Surogate Desktop](/work/desktop/overview/) to having an agent work on a folder on your computer, and then to your first project. It takes about ten minutes.
 
-You need a Surogate agent that you can sign in to, and its address (for example `https://agent.example.com`). For the agent to work on your folders, its **Multi session** switch must be on. It's on by default (see [Capabilities](/work/workflow/configure-agent/#capabilities)).
+<!-- summary -->
+- Install the app, connect it to your agent and sign in through your browser.
+- Start a chat on a folder, and choose **Ask every time** for a first try.
+- Answer the agent's requests, then let it use your browser.
+- Start a project for larger work, and keep the app running so the agent can reach your folders.
 
-## 1. Install the app
+## Before you start
+
+- A Surogate agent that you can sign in to, and its address (for example `https://agent.example.com`).
+- The agent's **Multi session** switch on, so it can work on your folders. It's on by default (see [Capabilities](/work/workflow/configure-agent/#capabilities)).
+
+## From install to first project
+
+<!-- steps -->
+
+### Install the app
 
 On Ubuntu 24.04 LTS or later, run:
 
@@ -22,7 +35,7 @@ The script asks for `sudo` once. Then open **Surogate** from your applications.
 Builds for macOS and Windows aren't published yet. See [Requirements](/work/desktop/overview/#requirements) for what each one will need.
 :::
 
-## 2. Connect to your agent
+### Connect to your agent
 
 The first time it opens, the app shows **Connect to your agent**.
 
@@ -32,7 +45,7 @@ The first time it opens, the app shows **Connect to your agent**.
 
 Your computer now belongs to that agent's list of computers. You can see it, and revoke it, in the agent's web app under [Settings > Devices](/work/desktop/overview/#devices).
 
-## 3. Start a chat on a folder
+### Start a chat on a folder
 
 1. Press **New** in the sidebar.
 2. Check the line under the composer. It should say the chat works in a folder on this computer. If it offers **Choose another folder**, the chat is set to reuse the folder you used last; press it to pick a new one.
@@ -41,18 +54,27 @@ Your computer now belongs to that agent's list of computers. You can see it, and
 5. Under **How it works in this folder**, choose **Work freely** or **Ask every time**. For a first try, choose **Ask every time**, so you see each command and each file change before it happens.
 6. Press **Use this folder**.
 
-The agent reads the folder and works on it. Its commands run in a sandbox on your computer. It can't see any of your other folders unless you let it read one (see [Files outside the chat's folder](/work/desktop/overview/#files-outside-the-chats-folder)). Some folders are refused, such as your home folder or a credentials folder (see [Folders that are refused](/work/desktop/overview/#folders-that-are-refused)).
+The agent reads the folder and works on it. Its commands run in a sandbox on your computer.
 
-## 4. Answer its requests
+It can't see any of your other folders unless you let it read one (see [Files outside the chat's folder](/work/desktop/overview/#files-outside-the-chats-folder)). Some folders are refused, such as your home folder or a credentials folder (see [Folders that are refused](/work/desktop/overview/#folders-that-are-refused)).
+
+### Answer its requests
 
 While the agent works, it checks with you when it needs to:
 
 - **In Ask every time**, each command and each file change waits for your answer. Reading files never asks.
 - **In both modes**, any site beyond the package registries asks first, including your local network. So does the first use of your browser in a chat.
 
-For a command or a file change, **Allow once** lets that one through and **Deny** refuses it. **Allow and stop asking** lets it through and switches the chat to working freely. For a site, **Allow** lets through the connections waiting right now. The chat's bar shows its mode, and you can change it there at any time (see [Approvals](/work/desktop/overview/#approvals)).
+| Button | What it does |
+|---|---|
+| **Allow once** | Lets that command or file change through. |
+| **Deny** | Refuses it. |
+| **Allow and stop asking** | Lets it through and switches the chat to working freely. |
+| **Allow** (for a site) | Lets through the connections waiting right now. |
 
-## 5. Let it use your browser
+The chat's bar shows its mode, and you can change it there at any time (see [Approvals](/work/desktop/overview/#approvals)).
+
+### Let it use your browser
 
 Ask for something on the web, for example "Download last month's statements from the supplier portal into this folder".
 
@@ -62,7 +84,7 @@ To step in (to sign in to a site, say), press **Take over** in the chat. The age
 
 To choose which browser it uses, open **Settings**, then **Browser**.
 
-## 6. Start a project
+### Start a project
 
 A project is a coordinator chat that splits a larger goal into threads, each a chat of its own.
 
@@ -75,7 +97,7 @@ A project is a coordinator chat that splits a larger goal into threads, each a c
 
 Each thread works in its own copy of the folder. When a thread's turn ends, its changes land in the folder. See [Projects in Surogate Desktop](/work/desktop/projects/) for the details.
 
-## 7. Keep it available
+### Keep it available
 
 The agent can only work on your folders while the app is running. If the computer sleeps or the app quits, the chats that need it wait, then carry on when it's back.
 
@@ -83,7 +105,10 @@ The agent can only work on your folders while the app is running. If the compute
 - Turn on **Start at login** so the app starts with your computer.
 - Use **Quick entry** to start a chat from anywhere: press Ctrl+Alt+Space in an X11 session, or open it from the tray.
 
+<!-- /steps -->
+
 ## Next steps
 
+<!-- cards -->
 - [Surogate Desktop](/work/desktop/overview/): what the app can do, how it keeps your computer safe, and every setting.
 - [Projects in Surogate Desktop](/work/desktop/projects/): the coordinator, its threads and the Overview panel.

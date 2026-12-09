@@ -4,26 +4,52 @@ sidebar:
   label: Projects
 ---
 
+A project in [Surogate Desktop](/work/desktop/overview/) is a coordinator chat plus the threads it hands work to. Use one when a goal is too big for one chat: the coordinator splits it into threads, and you follow them all from one place.
+
+<!-- summary -->
+- You tell the coordinator what you want. It plans, starts a thread for each piece of the work, and keeps track.
+- Each thread is a chat of its own, with its own sandbox and its own copy of the project's folder. Its changes land in the folder when its turn ends.
+- The **Overview** panel groups threads into **Waiting on you**, **Working**, **Idle** and **Resolved**.
+- Reply to a thread in the thread itself, and press **Resolve** when its work is done.
+- The agent needs **Multi session** on, which it is by default.
+
 :::note
 These projects are different from Studio projects, the workspace you share with your team (see [Members and roles](/work/settings/members/)). They exist only in Surogate Desktop; the agent's web app has no Projects page.
 :::
 
-A project in [Surogate Desktop](/work/desktop/overview/) is a coordinator chat plus the threads it hands work to. You tell the coordinator what you want, and it splits the work into threads. Each thread is a chat of its own with its own piece of the job. You follow them all from one place, answer the ones that need you, and mark them done.
-
 ## What you need
 
-The agent needs **Multi session** turned on (it is by default). It's a switch under **Capabilities** on the agent's **Configure** page, and anyone who can edit the agent can change it (see [Capabilities](/work/workflow/configure-agent/#capabilities)). With it off, the agent keeps one conversation per user and has no projects. If you ask for one, it tells you so.
+The agent needs **Multi session** turned on (it is by default). It's a switch under **Capabilities** on the agent's **Configure** page, and anyone who can edit the agent can change it (see [Capabilities](/work/workflow/configure-agent/#capabilities)).
+
+With it off, the agent keeps one conversation per user and has no projects. If you ask for one, it tells you so.
 
 ## Create a project
 
-Open **Projects** in the sidebar, then press **New project**. The dialog asks for:
+<!-- steps -->
 
-- **Name.** Up to 256 characters.
-- **Goal.** What the project is for, up to 2000 characters. The coordinator and its threads see it.
-- **Folder.** Press **Choose…** and pick a folder on this computer. The coordinator works in the folder itself, and each thread works in a copy of it. The field only appears when the agent lets chats work on folders on this computer; otherwise the project lives in the cloud.
-After you pick the folder, Surogate shows its usual sheet, where you confirm it and choose **Work freely** or **Ask every time** (see [Approvals](/work/desktop/overview/#approvals)). The threads follow the same mode as the coordinator. Some folders are refused (see [Folders that are refused](/work/desktop/overview/#folders-that-are-refused)).
+### Open the dialog
 
-Press **Create project**, and its conversation opens.
+Open **Projects** in the sidebar, then press **New project**.
+
+### Fill in the fields
+
+| Field | What goes in it |
+|---|---|
+| **Name** | Up to 256 characters. |
+| **Goal** | What the project is for, up to 2000 characters. The coordinator and its threads see it. |
+| **Folder** | Press **Choose…** and pick a folder on this computer. The coordinator works in the folder itself, and each thread works in a copy of it. The field only appears when the agent lets chats work on folders on this computer; otherwise the project lives in the cloud. |
+
+### Confirm the folder
+
+After you pick the folder, Surogate shows its usual sheet, where you confirm it and choose **Work freely** or **Ask every time** (see [Approvals](/work/desktop/overview/#approvals)). The threads follow the same mode as the coordinator.
+
+Some folders are refused (see [Folders that are refused](/work/desktop/overview/#folders-that-are-refused)).
+
+### Press Create project
+
+Its conversation opens.
+
+<!-- /steps -->
 
 The sidebar lists your projects under **Projects**. A dot on a project's mark means a thread is waiting on you. The **Projects** page shows them as cards, with a search box and **Sort by** **Activity**, **Created** or **Name**.
 
@@ -31,26 +57,28 @@ The sidebar lists your projects under **Projects**. A dot on a project's mark me
 
 The gear in the project's header opens **Project settings**. It has the same **Name** and **Goal**, and:
 
-- **Instructions.** How the project's threads should work: the tone, the format, what to leave out. Threads started after you change these follow the new version; threads already running keep the instructions they began with.
+- **Instructions.** How the project's threads should work: the tone, the format, what to leave out. Threads started after you change these follow the new version. Threads already running keep the instructions they began with.
 - **The conversation's model** and **The threads' model.** Choose **The agent's own**, **Basic** or **Pro**. The dialog notes that if you pick a model above your plan, it runs as your plan's model.
 
-**Archive project…** is in the same dialog. It removes the project and its threads from your list, but keeps the files the project made and the agent's memory of it.
+**Archive project…** is in the same dialog. It removes the project and its threads from your list. The files the project made and the agent's memory of it are kept.
 
 ## The coordinator and its threads
 
-The coordinator doesn't do the work itself. It plans, hands work out and keeps track. It doesn't make documents either: a Word, Excel, PowerPoint or PDF file is a thread's job.
+<!-- cards -->
+- **The coordinator.** Plans, hands work out and keeps track. It doesn't do the work itself, and it doesn't make documents either: a Word, Excel, PowerPoint or PDF file is a thread's job.
+- **A thread.** A full chat, with its own sandbox, working on one piece of the project. In a project with a folder, it works in its own copy of it, which keeps threads from tripping over each other's files.
 
-Ask for what you want in the project's conversation. The coordinator starts a thread for each piece of the work and tells you which ones. Before starting work you didn't ask for, it checks with you in the conversation. If you'd like to approve every thread before it starts, tell the coordinator and it will remember.
+Ask for what you want in the project's conversation. The coordinator starts a thread for each piece of the work and tells you which ones.
 
-In a project with a folder on your computer, a thread starts once Surogate Desktop has set up its copy of the folder. That happens right away while the app is running, or as soon as your computer is back. If the copy can't be set up, for example because the project's folder was moved or replaced, the coordinator tells you and the thread doesn't start.
+Before starting work you didn't ask for, the coordinator checks with you in the conversation. If you'd like to approve every thread before it starts, tell the coordinator and it will remember.
 
-Each thread is a full chat, with its own sandbox, working on one piece of the project. In a project with a folder, each thread works in its own copy of it, which keeps threads from tripping over each other's files. When a thread's turn ends, its changes are applied to the folder. If the same file changed in the folder in the meantime, the thread asks you what to do.
+### How a thread uses the folder
 
-A thread's copy leaves out `.env` files, `node_modules/`, `.venv/`, build output and caches, and none of these come back from the thread. For work that needs them, use a chat on the folder.
-
-A thread can't work with [files outside its folders](/work/desktop/overview/#files-outside-the-chats-folder). Ask the coordinator for that, or use a chat on the folder.
-
-A thread saves the files it makes under `threads/<title>/`. They appear in the project's **Library**.
+- **Starting.** In a project with a folder on your computer, a thread starts once Surogate Desktop has set up its copy of the folder. That happens right away while the app is running, or as soon as your computer is back. If the copy can't be set up, for example because the project's folder was moved or replaced, the coordinator tells you and the thread doesn't start.
+- **Finishing a turn.** When a thread's turn ends, its changes are applied to the folder. If the same file changed in the folder in the meantime, the thread asks you what to do.
+- **Left out of the copy.** `.env` files, `node_modules/`, `.venv/`, build output and caches, and none of these come back from the thread. For work that needs them, use a chat on the folder.
+- **Outside the folder.** A thread can't work with [files outside its folders](/work/desktop/overview/#files-outside-the-chats-folder). Ask the coordinator for that, or use a chat on the folder.
+- **Files it makes.** A thread saves them under `threads/<title>/`. They appear in the project's **Library**.
 
 Threads can't start deep research, auto research or experiments yet. Ask for those outside a project.
 
@@ -85,7 +113,7 @@ A new message to a resolved thread, from you or from the coordinator, reopens it
 
 ## Threads and sub-agents
 
-[Sub-agents](/work/tools/sub-agents/) are helpers an agent calls on inside its own chat, and you don't talk to them. A thread is different:
+[Sub-agents](/work/tools/sub-agents/) are helpers an agent calls on inside its own chat, and you don't talk to them. A thread works another way:
 
 - It is a chat of its own that you can open and talk to.
 - It is kept in the project after it finishes, and you can bring it back.
@@ -95,4 +123,12 @@ A new message to a resolved thread, from you or from the coordinator, reopens it
 
 A thread on a computer that is off or offline shows **Computer away** and carries on when the computer is back (see [When the computer is away](/work/desktop/overview/#when-the-computer-is-away)).
 
-If a project's folder can no longer be reached on its computer, the Overview says why and offers **Use this computer for this project**. That moves the project to this computer and to a folder you choose here. Threads that already started keep their copies where they were made; new threads work in the new folder.
+If a project's folder can no longer be reached on its computer, the Overview says why and offers **Use this computer for this project**. That moves the project to this computer and to a folder you choose here.
+
+Threads that already started keep their copies where they were made. New threads work in the new folder.
+
+## What's next
+
+<!-- cards -->
+- [Surogate Desktop](/work/desktop/overview/): folders, approvals, the browser and every setting.
+- [Get started](/work/desktop/get-started/): install the app and run your first project.

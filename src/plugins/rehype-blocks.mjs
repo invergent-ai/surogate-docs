@@ -8,6 +8,13 @@
 //                       card whose title is its only link becomes one big link
 //   <!-- bars -->       the next table becomes before/after bars: first column the name, middle columns a note,
 //                       the last two columns two numbers (their headers name the bars)
+//   <!-- summary -->    the next list becomes an "In short" box
+//   <!-- faq -->        until <!-- /faq -->: each H3, or each paragraph that starts with **bold**, becomes a question
+//                       that opens to its answer. H2s stay as section headings.
+//   <!-- releases -->   until <!-- /releases -->: each H2 becomes a release on a timeline; the newest two start open
+//
+// Collapsed headings stay headings inside <summary>, so "On this page" and links to their ids keep working
+// (src/scripts/content.ts opens the one a link points into).
 //
 // Comments that mark nothing are left alone.
 
@@ -17,7 +24,7 @@ import { toString as text } from 'hast-util-to-string';
 const marker = (node) =>
   node?.type === 'comment' ? node.value.trim() : node?.type === 'raw' ? (node.value.match(/^\s*<!--([\s\S]*?)-->\s*$/)?.[1].trim() ?? null) : null;
 const isEl = (node, ...tags) => node.type === 'element' && tags.includes(node.tagName);
-const el = (tagName, className, children) => ({ type: 'element', tagName, properties: { className }, children });
+const el = (tagName, className, children) => ({ type: 'element', tagName, properties: className.length ? { className } : {}, children });
 
 // Takes children[start+1 ...] up to the end condition; returns [taken, index after the block].
 function take(children, start, isEnd) {
@@ -153,7 +160,58 @@ function cards(children, i) {
   return [[el('div', ['d-cards'], items)], j + 1];
 }
 
-const BLOCKS = { steps, columns, facts, bars, cards };
+function summary(children, i) {
+  const [list, j] = after(children, i, 'ul');
+  if (!list) return [[], i + 1];
+  return [[el('div', ['d-summary'], [el('p', ['d-summary-t'], [t('In short')]), list])], j + 1];
+}
+
+// One collapsible entry: the opening node (a heading, or a question's bold start) as the summary, the rest inside.
+const entry = (cls, head, open) => {
+  const d = el('details', [cls], [el('summary', [], [head]), el('div', [`${cls}-body`], [])]);
+  if (open) d.properties.open = true;
+  return d;
+};
+
+function collapse(children, i, name, opens) {
+  const [body, end] = take(children, i, (n) => marker(n) === `/${name}`);
+  const out = [];
+  let cur = null;
+  for (const node of body) {
+    const q = opens(node, out);
+    if (q) out.push((cur = q));
+    else if (isEl(node, 'h1', 'h2')) {
+      out.push(node);
+      cur = null;
+    }
+    else if (cur) cur.children[1].children.push(node);
+    else out.push(node);
+  }
+  return [out, end + (marker(children[end]) === `/${name}` ? 1 : 0)];
+}
+
+const boldLead = (n) => isEl(n, 'p') && isEl(n.children.find((c) => !(c.type === 'text' && !c.value.trim())) ?? {}, 'strong');
+
+function faq(children, i) {
+  return collapse(children, i, 'faq', (n) => {
+    if (isEl(n, 'h3')) return entry('d-faq', n);
+    if (!boldLead(n)) return null;
+    // "**Question.** Answer" splits into the question (summary) and the answer (first paragraph of the body).
+    const k = n.children.findIndex((c) => isEl(c, 'strong'));
+    const d = entry('d-faq', el('p', [], n.children[k].children));
+    const rest = n.children.slice(k + 1);
+    if (rest[0]?.type === 'text') rest[0] = t(rest[0].value.replace(/^\s+/, ''));
+    if (rest.some((c) => c.type !== 'text' || c.value.trim())) d.children[1].children.push(el('p', [], rest));
+    return d;
+  });
+}
+
+function releases(children, i) {
+  let seen = 0;
+  return collapse(children, i, 'releases', (n) => (isEl(n, 'h2') ? entry('d-release', n, seen++ < 2) : null));
+}
+
+const BLOCKS = { steps, columns, facts, bars, cards, summary, faq, releases };
 
 function walk(parent) {
   const out = [];

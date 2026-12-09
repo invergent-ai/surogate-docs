@@ -7,6 +7,8 @@ sidebar:
 
 Here's what changed in Surogate Portal, newest first. Each change links to the page that explains it.
 
+<!-- releases -->
+
 ## November 17, 2026: Surogate Portal 0.123.0
 
 ### Data models that do the work

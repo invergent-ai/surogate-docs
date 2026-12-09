@@ -7,6 +7,8 @@ sidebar:
 
 What changed in Superstar, newest first, with a link to the page that explains each change.
 
+<!-- releases -->
+
 ## December 2, 2026: Posts from the calendar
 
 ### Finish a post without leaving the calendar
