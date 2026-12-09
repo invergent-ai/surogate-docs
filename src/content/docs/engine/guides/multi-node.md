@@ -1,6 +1,6 @@
 ---
 title: "Multi-Node Training"
-lastUpdated: 2026-12-08
+lastUpdated: 2026-12-09
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/docs/guides/multi-node.md"
 ---
 When one machine isn't enough, you can train across several. Surogate uses [Ray](https://www.ray.io/) to manage the cluster and NCCL for fast GPU-to-GPU communication. This guide shows how to set up and run a multi-node job.
@@ -97,6 +97,13 @@ Surogate configures NCCL for you:
 - It uses InfiniBand/RoCE when available, for maximum bandwidth.
 - It falls back to TCP sockets over standard network interfaces.
 - It detects the right network interface on each node.
+
+### Models that need dispatch-PP
+
+The path above is data parallelism for a model whose base weights fit on each GPU. A model trained with
+[dispatch-PP](/engine/guides/dispatch-pp/) can instead run one pipeline per host, with the pipelines' LoRA gradients summed
+at every optimizer step. That runs through the native Python API, not the `distributed` section: see
+[Data parallelism across pipelines](/engine/guides/dispatch-pp/#data-parallelism-across-pipelines).
 
 ## Monitoring
 
