@@ -38,7 +38,7 @@ Numbers and dates are written the way the language writes them:
 
 - **Words people wrote.** The name of a case type, its fields, queues and rules, a case's title, a comment, a document's text and the names of people stay as their authors wrote them, whatever language you read in.
 - **Some reasons inside a problem.** When Keel refuses a file because its text cannot be read, the sentence around the reason is in your language, but the reason itself, which comes from the tool that read the file, is in English. A few phrases inside a problem, such as the kind of an element, are English too.
-- **A few sentences the server sends as text.** A handful of messages, such as the notice that your access is suspended and who is away on a panel, reach the screen as the server wrote them, in English.
+- **A few sentences the server sends as text.** Most messages that say why something was refused (the notice that your access is suspended, a file that is too large or of a type the step does not take, a document of the wrong type, a case type or process that does not exist, a filter that does not fit, a duty plan Keel cannot keep, a panel that cannot be dissolved) are written in your language. A few still reach the screen as the server wrote them, in English: who is away on a panel, the lines of a duty-plan file that Keel cannot read, why a value you typed in a form is not accepted, and the refusals only builders meet when they work with a connection, an agent test or the audit.
 - **A few words that belong to a tool Keel does not own.** The Forms tab's form designer page keeps its own English text, and the diagram viewer inside an agent's reply, with the link to its maker, keeps a few English words.
 
 ## Emails
