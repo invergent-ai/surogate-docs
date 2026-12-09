@@ -5,7 +5,7 @@ sidebar:
   label: Language
 ---
 
-The Keel business app and Keel Builder speak **Romanian** and **English**. Every screen, every message that says an action is not allowed, the drawing tools of the process editor and the problems Keel finds when you publish are written in the language you use. Romanian is the default.
+The Keel business app and Keel Builder speak **Romanian** and **English**. Every screen, every message that says an action is not allowed, the drawing tools of the process editor, the problems Keel finds when you publish and the agent chats (the message box, its buttons, what the agent did and the panels around it) are written in the language you use. Romanian is the default.
 
 ## How the language is chosen
 
@@ -38,7 +38,7 @@ Numbers and dates are written the way the language writes them:
 - **Words people wrote.** The name of a case type, its fields, queues and rules, a case's title, a comment, a document's text and the names of people stay as their authors wrote them, whatever language you read in.
 - **Some reasons inside a problem.** When Keel refuses a file because its text cannot be read, the sentence around the reason is in your language, but the reason itself, which comes from the tool that read the file, is in English. A few phrases inside a problem, such as the kind of an element, are English too.
 - **A few sentences the server sends as text.** A handful of messages, such as the notice that your access is suspended and who is away on a panel, reach the screen as the server wrote them, in English.
-- **A few words that belong to a component Keel does not own.** The **Cancel** button of a confirmation dialog is always in English, and the Forms tab's form designer page keeps its own English text.
+- **A few words that belong to a tool Keel does not own.** The Forms tab's form designer page keeps its own English text, and the diagram viewer inside an agent's reply, with the link to its maker, keeps a few English words.
 
 ## Emails
 
