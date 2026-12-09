@@ -16,7 +16,7 @@ Keel takes the first of these that applies:
 3. **Your browser's languages.** If you never chose, Keel reads the languages your browser prefers, in order, and takes the first one it speaks: Romanian or English.
 4. **Romanian**, when your browser prefers neither.
 
-The business app and Keel Builder keep a choice each: a person who uses both chooses once in each, because the two apps sign you in through different accounts. A choice you made before Keel kept it in your account stays in your browser; press the language button once more to keep it in your account too. If Keel cannot reach your account at that moment, the choice still holds in the browser.
+The business app and Keel Builder keep a choice each: a person who uses both chooses once in each. A choice you made before Keel kept it in your account stays in your browser; press the language button once more to keep it in your account too. If Keel cannot reach your account at that moment, the choice still holds in the browser.
 
 ## Change the language
 
