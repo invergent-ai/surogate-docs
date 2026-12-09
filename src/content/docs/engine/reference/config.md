@@ -1,6 +1,6 @@
 ---
 title: "Configuration Reference"
-lastUpdated: 2026-12-08
+lastUpdated: 2026-12-09
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/docs/reference/config.md"
 ---
 This page lists Surogate's training configuration options, with what each does, its default and the values it accepts. The GRPO orchestrator's keys (`orch.yaml`) are in the [GRPO training guide](/engine/guides/rl-training/).
@@ -628,6 +628,7 @@ falling out of sync. Set `resume_from_checkpoint: false` to force a fresh run.
 | --------------------- | ------ | --------- | -------------------------------------------------------------------------- |
 | `lora`                | bool   | `true`    | Whether to use LoRA adapters for training.                                 |
 | `lora_rank`           | int    | `16`      | Rank for LoRA adapters.                                                    |
+| `lora_expert_rank`    | int    | `0`       | Rank of the routed experts' adapters on MoE models; `0` means `lora_rank`. Every other target keeps `lora_rank`, and each adapter's scale is `lora_alpha` over its own rank. The export records it as PEFT `rank_pattern`. Native GRPO co-locate refuses a value other than `0` or `lora_rank`. See [Routed experts at their own rank](/engine/guides/moe/#routed-experts-at-their-own-rank). |
 | `lora_alpha`          | int    | `32`      | Alpha value for LoRA adapters.                                             |
 | `lora_dropout`        | float  | `0`       | Dropout rate for LoRA adapters.                                            |
 | `lora_dtype`          | string | `"fp32"`  | Data type for LoRA adapters: `"bf16"` or `"fp32"`.                         |

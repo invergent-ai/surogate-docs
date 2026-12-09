@@ -1,6 +1,6 @@
 ---
 title: "CLI reference"
-lastUpdated: 2026-12-08
+lastUpdated: 2026-12-09
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/docs/reference/cli.md"
 ---
 Surogate has a small CLI, with one subcommand per workflow.
@@ -251,7 +251,9 @@ as Qwen3.5/3.6-MoE and GPT-OSS ship them), and the adapter's `model.layers.*` / 
 names are matched to the checkpoint's own (`model.language_model.layers.*`, `mlp.shared_expert.*`). If any
 pair has no target, or does not fit the tensor it names, the merge exits non-zero and writes nothing:
 the output is assembled next to `--output` and moved into place only when complete. Tensors no pair
-targets keep their exact bytes.
+targets keep their exact bytes. An adapter with a PEFT `rank_pattern` (from
+[`lora_expert_rank`](/engine/guides/moe/#routed-experts-at-their-own-rank)) merges each pair at `lora_alpha` over
+its own rank; an adapter with an `alpha_pattern` is refused.
 
 ### `quantize`
 

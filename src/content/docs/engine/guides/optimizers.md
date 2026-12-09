@@ -1,6 +1,6 @@
 ---
 title: "Optimizers"
-lastUpdated: 2026-12-08
+lastUpdated: 2026-12-09
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/docs/guides/optimizers.md"
 ---
 Surogate gives you three optimizers: AdamW 8-bit (the default), plain AdamW, and NorMuon. AdamW 8-bit and NorMuon store their state in 8-bit quantized form, which cuts memory use without hurting training stability; `adamw` keeps full-precision state.
@@ -183,6 +183,30 @@ To train on several GPUs:
 gpus: 4  # Number of GPUs to use
 zero_level: 1  # ZeRO optimization level (1, 2, or 3)
 ```
+
+---
+
+## LoRA checkpoints and the optimizer step
+
+Adam's bias correction depends on how many updates built its moments. A LoRA checkpoint therefore records the
+optimizer's own step, `optimizer_step`, in the JSON file beside its optimizer state. A resume continues from it:
+the next update runs at the recorded step + 1, whatever step the training loop passes, so the bias correction
+matches the restored moments.
+
+When a load cannot restore the moments, the optimizer restarts: zero moments, and the next update runs at step 1.
+That happens for:
+
+- a checkpoint without optimizer state (saved before the first update);
+- a checkpoint saved before the shared expert's `gate_proj` had an adapter (see [MoE](/engine/guides/moe/#adapters-saved-before-the-shared-expert-gate_proj-adapter));
+- expert adapters sharded by [expert parallelism](/engine/guides/moe/#expert-parallelism-ep).
+
+A trainer that already holds optimizer state refuses a load that would restart it; load such a checkpoint into
+a fresh trainer. On several GPUs the decision is taken by all of them together, and a checkpoint in which only
+some GPUs have their optimizer state file is refused. Resume with the optimizer the checkpoint was saved with.
+
+Checkpoints from earlier versions have no `optimizer_step`; their resume uses the training loop's step, as
+before. The [native API](/engine/reference/python-api/)'s `reset_lora_optimizer()` restarts the LoRA optimizer on
+purpose (AdamW and 8-bit AdamW; NorMuon state is refused), for one process that trains several adapters in turn.
 
 ---
 
