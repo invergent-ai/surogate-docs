@@ -7,6 +7,21 @@ sidebar:
 
 Here is what changed in Surogate Keel, newest first. Each change links to the page that explains it.
 
+## Coming in the next release
+
+These changes are in Keel and described in this guide, but they are not in a numbered release yet: a Keel at 0.16.1 or older does not have them.
+
+- **Romanian and English.** Both apps speak Romanian and English, Romanian by default, and you switch with a button, with no reload. See [Language of the apps](/keel/reference/language/).
+- **Sign in with your organisation's account**, in both apps. See [Sign in](/keel/business/sign-in/).
+- **Panels, allocation by chance and classified cases.** Limit a case type's cases to a panel, draw cases to panels by chance from an **Allocation** page, plan who is on duty, and give a classified case a clearance level and a special panel. See [Supervisors](/keel/business/supervisors/) and [Case type settings](/keel/builder/case-type-settings/).
+- **The Audit page and personal data.** The Audit page lists what happened in the project, and nothing in it can be changed. Personal data can be kept from people who should not read it, a closed case can be anonymized, and a case's data can be kept for a set time. See [Audit](/keel/business/audit/) and [Case type settings](/keel/builder/case-type-settings/).
+- **Emails you control.** The project's settings hold which emails Keel sends, in which language, and the words of each one, with notices before a goal or a deadline passes and calendar invitations for a case's dates. See [Settings](/keel/builder/settings/).
+- **The organisation chart.** Queues can follow a unit, a person has a manager, and absences have a kind and can come from the HR system. See [Supervisors](/keel/business/supervisors/).
+- **Documents.** Generate a document from a template on a case, say which kinds of file a field takes, and let processes file, mark and mail a DMS document. See [Steps](/keel/builder/steps/) and [Processes](/keel/builder/processes/).
+- **Rejected cases.** An outcome can count as a rejection, and a case that ends with it wears a red **Rejected** label. See [Steps](/keel/builder/steps/).
+- **Processes on a schedule.** Repeating timers, and a process that starts on a schedule. See [Processes](/keel/processes/).
+- **Search, export and history.** Search the Cases page by a field's value, export the lists as CSV or Excel files, and read the history of work. See [Cases](/keel/business/cases/) and [Work](/keel/business/work/).
+
 ## November 17, 2026: Surogate Keel 0.16.1
 
 ### Keel Builder inside Surogate Portal
