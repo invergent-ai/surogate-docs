@@ -12,11 +12,11 @@ For staff looking for a registration: the list and its filters, finding one by n
 
 ![The list of registrations with their numbers in the main register and in the service register, and one cancelled registration struck through](../../../../assets/screenshots/dms-registry-list.png)
 
-The columns are **Number**, **Date**, **Number in the register**, **Kind**, **Register**, **Document type**, **Origin or addressee**, **CNP/CUI**, **Unit**, **Description**, **Thread** and **Status**. Click a heading to sort by it. A cancelled registration is struck through and marked **Cancelled**. The list shows only the last four digits of a CNP, but a CUI in full. The last column, **Actions**, has **Open**, **Print the receipt** and, if you are allowed to use them, **Reply**, **Add to the thread** and **Cancel the registration**.
+The columns are those of the register you filter on, and those of the main register when you filter on none: your administrator chooses them for each register ([Columns](/dms/admin/registers/#columns)). The default ones are **Number**, **Date**, **Number in the register**, **Kind**, **Source**, **Register**, **Document type**, **Origin or addressee**, **CNP/CUI**, **Unit**, **Description**, **Reply to**, **Thread**, **Status** and **Notes**. A register may also show a column of a document's metadata, under the heading the administrator gave it. Click a heading to sort by it. A cancelled registration is struck through and marked **Cancelled**. The list shows only the last four digits of a CNP, but a CUI in full. The last column, **Actions**, has **Open**, **Print the receipt** and, if you are allowed to use them, **Reply**, **Add to the thread** and **Cancel the registration**.
 
 ## Find by number or by QR code
 
-Type a number in **Number or QR code** and choose **Find**. Any form of the number works: `12/03.11.2026` from the main register, or `UP-10/2026` from a service register. Receipts carry a QR code, and a scanner types its content into the same field. When exactly one registration matches, its page opens.
+Type a number in **Number or QR code** and choose **Find**. Any form of the number works: `12/03.11.2026` from the main register, or `UP-10/2026` from a service register. Receipts carry a QR code, and a scanner types its content into the same field. The code holds several lines of text, and the field reads the first line, which is the number. When exactly one registration matches, its page opens.
 
 ## Filters
 
@@ -28,7 +28,7 @@ Choose **Filters** to narrow the list. The filters combine, so a registration ha
 - **Unit**, with **and subunits**, and **Issuing unit**.
 - **Correspondence thread**, **Description** and **Status**.
 - **Petitioner or addressee name**, **CNP**, **Company name** and **CUI**.
-- **Source**, and **Kind**: **Incoming**, **Outgoing**, **Internal**, **Reply**, **For information**. **No reply** keeps only the incoming registrations nobody has answered yet.
+- **Source** (**E-mail**, **Post**, **Courier**, **Delivered in person**, **Portal**, **Fax**, **Military post** or **Picked up in person**), and **Kind**: **Incoming**, **Outgoing**, **Internal**, **Reply**, **For information**. **No reply** keeps only the incoming registrations nobody has answered yet, and **Registered by me** keeps the registrations you made yourself. For all that you did and were asked, see [My register](/dms/work/my-register/).
 
 Choose **Filter** to apply them and **Clear the filters** to start over. The filters are saved in the page address, so you can send the link to a colleague.
 

@@ -26,7 +26,7 @@ For everyone: the first page you see after signing in. It shows what is waiting 
 - **Recently modified**: the documents changed most recently, with their folder and state. Click a title to open the document. A document marked as rejected shows the red **Rejected** pill here, as everywhere ([The Rejected mark](/dms/work/workflows/#the-rejected-mark)).
 - **Favorites**: your favorite documents, with **All** to open the Favorites page.
 
-**Upload documents** at the top right opens the Library, where you choose the folder to upload into.
+**Upload documents** at the top right opens the Library, where you choose the folder to upload into. For one list of what you registered, made, were asked to sign and hold in a workflow, see [My register](/dms/work/my-register/).
 
 ## For archivists and administrators
 

@@ -23,7 +23,9 @@ Every term this guide uses, including the Romanian words the DMS keeps on purpos
 | **Capture template** | A description of one kind of form: where each value is, how it is read and which checks it must pass |
 | **Case** | A long-lived file in Keel that moves through stages and can hold DMS documents |
 | **Check** (of a template field) | A rule a value read from a form must pass, such as being required or having the right control digit |
+| **Circuit** (of registers) | The registers that a register takes documents from, so that one document can hold a number in each of them |
 | **Collection** | Documents from different folders shared with some people for a limited time |
+| **Column** (of a register) | One of the columns that the list, the export and the print of a register show; it may show a document's metadata |
 | **Compartment** | The unit an entry of the nomenclator belongs to |
 | **Correspondence thread** | The registrations that belong together, such as an incoming registration, its reply and a later letter |
 | **Correspondent** | The person, company or institution a registration comes from or goes to, kept in the directory of correspondents |
@@ -45,9 +47,10 @@ Every term this guide uses, including the Romanian words the DMS keeps on purpos
 | **Library folder** | A library folder that belongs to a unit; an administrator makes it |
 | **Main register** | The register of the institution that gives every registration its first number, such as 12/03.11.2026 |
 | **Metadata** | The values a person fills in for the fields of a document's type |
+| **My register** | One list of what you registered, made, were asked to sign and hold in a workflow |
 | **Nomenclator** | The list, approved by the National Archives, of the dosare an institution keeps and for how long |
 | **Not conforming at capture** | The mark on a document whose data, read from a form, failed a check |
-| **Numbered copy** | A copy of a registered PDF with the registration's number stamped on its first page; made on request and never stored |
+| **Numbered copy** | A copy of a registered PDF with the number of the registration you chose stamped on its first page; made on request and never stored |
 | **Part** (of a capture) | The pages of a capture that become one document |
 | **Party** | A correspondent of the directory in a role on an outgoing registration or a reply, with a registered-mail number and a day sent; a letter and a label are made for each |
 | **Permanent** | A term meaning the dosar is kept for good and is handed over to the National Archives |
@@ -57,12 +60,13 @@ Every term this guide uses, including the Romanian words the DMS keeps on purpos
 | **Proces-verbal** (plural **procese-verbale**) | The record of a meeting or an act; the DMS issues one for a selection and for a handover |
 | **Published** | The state after **Approved**: released for use |
 | **Reason for access** | The text you write to open a document with certain personal data; it goes into the audit log |
-| **Receipt** | The PDF of a registration with its numbers, its units and a QR code |
+| **Receipt** | The PDF of a registration with its numbers, a QR code and the rows its register's administrator chose |
 | **Reception** | The checks a file goes through when it arrives |
 | **Recognition text** | Text a form always has in the same place, which tells a scan of that form apart from any other |
 | **Registrar** | The built-in role of the staff who register documents and work the captures of their units |
 | **Registration** | A document that comes in, goes out or stays inside the institution, numbered in the main register and, if made in a service register, given a second number there |
 | **Rejected** (mark) | The red pill on a document that a reviewer rejected at a step of a Keel flow, or that a signer refused to sign; it changes nothing else and clears when a new version is saved or the document is approved |
+| **Reset period** | When a register's numbers start again: every year, every month or never |
 | **Retention term** | How long a dosar's documents are kept, in years, or permanently |
 | **Role** | A set of permissions |
 | **Scanned signature** | A picture of a handwritten signature that a person uploads for themselves. It is a picture, not a signature that is checked |

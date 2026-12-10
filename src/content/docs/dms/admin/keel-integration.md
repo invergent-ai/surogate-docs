@@ -127,6 +127,17 @@ Two more calls of a step are made as a person, never as Keel alone.
 
 Two samples in Keel's own guide use these calls and can now be published: one for the approver's mark and one for the answer mailed to the sender. See [Approval marks and replies by e-mail](/dms/work/workflows/#approval-marks-and-replies-by-e-mail) for what a person sees.
 
+## What the DMS reads from Keel
+
+One page of the DMS reads Keel's own work lists: [My register](/dms/work/my-register/). Keel's work routes refuse a service key, because a service key owns no work items. The DMS therefore calls them with the signed-in person's own token, the one it received at sign-in, and never with its own key.
+
+- **The person's open items**, with no cap. My register lists the ones that came to the person in the period shown.
+- **What the person closed or voted on in the period.** The DMS follows Keel's pages for at most 20 pages, which is 2,000 entries. When more would be needed, the page says so.
+
+All the calls of one read share a budget of 5 seconds. Several items of the same case or process are one entry, with the latest time. The entries are matched to the links between documents and Keel cases and processes, open and closed, to find the documents. A person who signed in through the Surogate Portal or through a service account has no token of their own for Keel, so their page shows no workflow entries.
+
+This needs Keel to accept the token the person signed in to the DMS with. If Keel refuses it, every person sees that on My register until the cause is fixed. Keel records each read in its own log as a list view of each case or process it answers for, once a day for each.
+
 ## Documents from templates, two more calls
 
 A step that makes a document from a template (a letter, a decision) calls two routes, with the person's own login or with a service key acting for the person. A step needs no other header for them. The people who build the templates read [Document templates](/dms/admin/templates/).

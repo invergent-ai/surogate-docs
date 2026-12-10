@@ -79,7 +79,7 @@ A page counts as blank when it has no marks beyond the grain of the paper and fa
 
 ## Registration labels
 
-Labels are printed from a registration. Anyone who can read a registration can print its label: choose **Print labels** in the Registry list, or **Print the label** on a registration. See [Print labels](/dms/work/registry-lists/#print-labels). A label carries the registration's QR code, its numbers, the register's name and your institution's name. It never carries a correspondent's name or a document's title.
+Labels are printed from a registration. Anyone who can read a registration can print its label: choose **Print labels** in the Registry list, or **Print the label** on a registration. See [Print labels](/dms/work/registry-lists/#print-labels). A label carries the registration's QR code, its numbers, the register's name and your institution's name. It never carries a correspondent's name or a document's title. The label keeps the short code, because a label is small. A registration's receipt carries a longer QR code with more text, and Capture reads that too, so a receipt used as a cover sheet works as before.
 
 ## When a sheet or a label stops a capture
 

@@ -444,6 +444,7 @@ export default defineConfig({
               items: [
                 'dms/work/sign-in',
                 'dms/work/my-desk',
+                'dms/work/my-register',
                 'dms/work/library',
                 'dms/work/templates',
                 'dms/work/upload',

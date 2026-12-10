@@ -35,6 +35,8 @@ Work with [document templates](/dms/admin/templates/) and with the parties of a 
 | **Address labels printed** | The registration and how many labels. |
 | **Postal docket printed** | The day, the filters and how many rows. The target is the register. |
 
+Registers have two more entries: **Register configuration exported** and **Register imported from a configuration**. They hold ids and counts only. The entry of a grant of a role names its kinds of registration, when it has any.
+
 The target of these entries is **Template** (the template document), **Party role**, a registration, a folder or a register. Each document a generation makes has its own entry for its creation, and a document linked to a Keel case has one for the link.
 
 ## Other tabs

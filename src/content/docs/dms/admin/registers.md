@@ -11,7 +11,7 @@ Registers give each registration its official number. This page shows administra
 Every registration takes a number in the **main register**. When it is made in a service register, it also gets a second number from that register. People register in the [Registry](/dms/work/registry/), and that page explains how a registration works. This page covers what you set up.
 
 - The **main register** comes with the DMS, and the institution has exactly one. It cannot be added to, renamed, switched off or deleted, and it has no prefix, suffix or step. Its numbers show the number within the year and the day it was given: `12/03.11.2026`.
-- A **service register** is one you make for a unit, for example a register for the Urban Planning Department. Its numbers are made of the **Prefix**, the number and the **Suffix**, with `{an}` standing for the year. With the prefix `UP-` and the suffix `/{an}`, a number reads `UP-10/2026`.
+- A **service register** is one you make for a unit, for example a register for the Urban Planning Department. Its numbers are made of the **Prefix**, the number and the **Suffix**, with `{an}` standing for the year and `{luna}` for the month in two digits. With the prefix `UP-` and the suffix `/{an}`, a number reads `UP-10/2026`.
 
 The DMS never leaves gaps in a register. A number is given when a registration is saved and is never given again, and a cancelled registration keeps its numbers.
 
@@ -21,9 +21,9 @@ The DMS never leaves gaps in a register. A number is given when a registration i
 
 ![The Registers page: the main register with its unit and folder, and two service registers with their prefix, suffix, step, types and next number](../../../../assets/screenshots/dms-registry-registers.png)
 
-Each card shows which unit keeps the register, its **Folder for documents**, the **Series** currently open with the last number given, and the **Next number**. The buttons are **Edit**, **Reset**, **History**, **Print the register** and **Deactivate** (or **Activate**).
+Each card shows which unit keeps the register, its **Folder for documents**, the **Series** currently open with the last number given, and the **Next number**. The buttons are **Edit**, **Reset**, **History**, **Export configuration**, **Print the register** and **Deactivate** (or **Activate**). Above the cards, **New register** makes a register and **Import a register** makes one from a saved configuration ([below](#move-a-register-to-another-installation)).
 
-The main register has only **Edit**, **History** and **Print the register**. Its **Edit** dialog sets the unit that keeps it, its folder and its description. Until the first number of the current year is given, you can also set that year's start number. That is how an institution switches over from a paper register part-way through a year.
+The main register has only **Edit**, **History**, **Export configuration** and **Print the register**. Its **Edit** dialog sets the unit that keeps it, its folder and its description. Until the first number of the current year is given, you can also set that year's start number. That is how an institution switches over from a paper register part-way through a year.
 
 ### Make a register
 
@@ -37,21 +37,27 @@ Choose **New register**.
 | **Unit that keeps it** | The unit. Anyone who holds **Registers documents** in that unit can register in this register. |
 | **Folder for documents** | A library folder of that unit or of a unit below it. Files uploaded to its registrations are filed there. |
 | **Description** | Free text. |
-| **Prefix**, **Suffix** | Up to 20 characters each. `{an}` stands for the year. A prefix or suffix may not put a digit next to the number. |
+| **Prefix**, **Suffix** | Up to 20 characters each. `{an}` stands for the year and `{luna}` for the month. A prefix or suffix may not put a digit next to the number. |
 | **Step** | How much each number goes up by, 1 to 1,000. |
 | **Start number** | The number the first series starts at, from 1. |
-| **Yearly reset** | Whether each year starts a new series. |
+| **Numbers start again** | **Every year**, **Every month** or **Never**. See [The automatic reset](#the-automatic-reset). |
 | **Active** | An inactive register takes no registrations. Registers are never deleted. |
 | **Kinds of registration** | The kinds it takes, at least one: **Incoming**, **Outgoing**, **Internal**, **Reply**, **For information**. |
 | **Document types** | The types it takes. An active register needs at least one. |
+| **Accepts documents from** | The other registers whose documents this one also takes, up to 50. A service register only. See [Documents in several registers](#documents-in-several-registers). |
 
 Changes to the prefix, suffix, step or start number apply from the next number on. Numbers already given never change.
 
 If a register has no folder, its registrations cannot take uploaded files, though they can still link documents already in the DMS. You cannot delete a folder that a register names, a unit that keeps a register, or a unit that a registration names.
 
-### The yearly reset
+### The automatic reset
 
-The main register, and every service register with **Yearly reset**, starts a new series with the first registration of a new year. Nothing happens at midnight; that first registration closes the old series and opens the next one from the **Start number**. A register without **Yearly reset** keeps one series until you reset it. **History** lists a register's series with the year, the numbers, who opened and closed each one and when, and why: the first registration, the start of a year or a manual reset.
+A register's numbers start again by itself, at the period you chose under **Numbers start again**: **Every year**, **Every month** or **Never**. Nothing happens at midnight. The first registration of a new period closes the old series and opens the next one from the **Start number**. A register that never starts again keeps one series until you reset it by hand. **History** lists a register's series with the period (a year, or a month such as `03.2026`), the numbers, who opened and closed each one and when, and why: the first registration, the start of a year, the start of a month or a manual reset.
+
+- **Every year** is the only period of the main register, because its number in the year and the day it was given is the one a paper register had. A service register may have any of the three.
+- **Every month** is for a service register. Put `{luna}` in the prefix or the suffix, so that two months never give the same number: with the prefix `RU-{luna}-`, the twelfth registration of March reads `RU-03-12`. The dialog says so under the choice, and the DMS refuses a monthly register without `{luna}`.
+- **Turning a register to monthly** keeps its numbers going through the month you turn it in, and the first registration of the next month opens a new series.
+- **Changing the prefix, the suffix or the period** is refused when the new number would already belong to a registration of the open period. The message names the year or month and the highest number.
 
 ### Reset a register
 
@@ -62,6 +68,57 @@ Two refusals protect the numbering. "The new series would repeat numbers given i
 ### Switch a register off
 
 **Deactivate** stops a register from taking registrations. The numbers it already gave stay, and **Activate** opens it again.
+
+### Columns
+
+Each register has its own **Columns**: what the list, the export and the print of that register show, in the order you choose. A new register starts with the default columns: the number, the date, the number in the register, the kind, the source, the register, the document type, the origin or addressee, the CNP/CUI, the unit, the description, the reply, the thread, the status and the notes. The main register has the same default and you may change it.
+
+- Choose **Add a column** and pick one from the list, or add a column of the document's metadata with **Add a metadata column**: the **Key of the metadata field** and the **Heading of the column** (1 to 100 characters, written in the language your institution uses; it is not translated). Use the arrows to move a column and the bin to remove it. You may have from 1 to 20 columns, none twice. The number always stays.
+- The list **Registrations** shows the columns of the register you filter on, and those of the main register when you filter on none. **For my unit** shows those of the main register.
+- The CSV and Excel exports follow the columns. A **CNP/CUI** column becomes two columns in the file, so a person's CNP never sits in a company's column. The CNP is masked as in the list.
+- On the printed register, the description and the notes are wide and the numbers and dates narrow.
+
+### Take from the document's metadata
+
+A registration can be made from a document ([Registering a document you already have](/dms/work/registry/#register-from-a-document)). Under **Take from the document's metadata** you name, for each of five fields, the key of the metadata field it starts from. A key left empty means the field is not taken from the document.
+
+| Field | What the key must hold |
+|---|---|
+| **Registration description** | Text, cut to 2,000 characters. Without a key, or when the document has no value, the description starts as the document's title. |
+| **Correspondent CNP or CUI** | A CNP (13 digits) or a CUI (2 to 10 digits). The directory entry that holds it is chosen. |
+| **Correspondent name** | A name. When no code matched, the one active entry with the same name (capitals and accents ignored) is chosen. |
+| **Sender's number** | Text. |
+| **Sender's date** | A date. |
+
+- Only active correspondents are matched. A code that matches nobody, and a name that matches none or several, choose nobody: the form's search box starts with the name so the registrar picks the entry. The DMS never creates a correspondent from this.
+- What the form fills in is a suggestion. The registrar may change everything, and registering takes what the form sends.
+- For every metadata column of the register, the registration keeps the value that its first document had when it was registered, and never changes it. The list, the export, the print and the **Metadata** card of the registration show that same value, whatever happens to the document afterwards. A registration made without a document, or from a document without that key, shows an empty cell. A person, a unit or a choice is kept as its text at that time.
+- A field that its document type shows only to some roles is left out of a registrar's snapshot when the registrar is not shown it. When the registrar is shown it, every reader of the register then sees the value: do not give a register a column for such a field.
+- The person needs the right to register in the register and to read the document. Someone who may not read the document is told it does not exist.
+
+### The receipt
+
+The receipt is a PDF with both numbers, the register, the date and time, the cancellation when there is one, and a QR code. Under **Receipt** in the register's dialog you choose the rest:
+
+- **The rows.** The kind, the document type, the source, the description, the correspondent, the issuing unit, the destination unit, the units in copy, the reply, the thread, the documents, who registered it, the sender's number and date, the registered-mail number, the date sent, and each metadata column of the register. They are printed in this fixed order, whatever order you ticked them in, and a row the registration has no value for is left out. A register that has chosen nothing prints the first twelve (up to who registered it). Taking a metadata column off the register's columns takes its row off the receipt.
+- **Never printed.** A CNP, an identity document, an address and the notes are not offered, because a receipt is handed to the person at the counter and leaves the institution.
+- **Header under the institution's name.** Up to 5 lines and 500 characters of plain text. Empty prints nothing.
+- **The QR code.** It holds several lines of text: the registration's identifier, the number (and the service number), the date and time, the sender's name for an incoming registration or for information (else the issuing unit), the description cut to 80 characters and, when the DMS has a public address, the link to the registration. A phone shows the text. The DMS and Capture read only its first line, so the **Number or QR code** field of the list takes what a scanner types from the code, and a scan with a receipt on it is linked to the registration. The labels keep a short code, because a label is small.
+
+### Documents in several registers
+
+A document belongs to one registration in each register. When it is already in a registration of one register, it may also be registered in another and then holds a number from each. You decide which registers take documents from which, with **Accepts documents from** on the register that receives them:
+
+- The document must not already be in a registration of the receiving register.
+- Every register the document is in must be one that the receiving register accepts documents from. If one is not, nothing is registered and the message names the document, the registration that holds it and the receiving register.
+
+The list is not symmetric: if register B accepts documents from A, A does not accept them from B. The main register accepts none, and a register never lists itself. Changing the list does not touch documents already registered; it applies to the next registration.
+
+### Move a register to another installation
+
+**Export configuration** on a register's card saves a file with every setting the register has: its name and description, its unit and folder, its prefix, suffix, step, start number and period, its kinds and document types, its columns, its map from metadata, its receipt, the names of the registers it accepts documents from, and whether it is active. The file holds no number and no series: the numbers a register gave stay where they were given. The main register's file can be saved too, but not imported.
+
+**Import a register** makes a new service register from such a file. It never changes a register that exists, and a name already in use is refused. The DMS looks for what the file names: the **unit** by its code and then by its name, the **folder** by the names of its path from the root, each **document type** by name, and each register it accepts documents from by name. A code or a name that two units share counts as not found. When something is not found, nothing is made, and the dialog says which of the four parts is missing and what is missing in it (**Not found here:**). Make the unit, the type or the folder, or import first the register it accepts documents from, and import again. A file of the main register, a file of another format and one larger than 256 KiB are refused. Both actions need the permission to manage the registers.
 
 ## Who may register and cancel
 
@@ -107,7 +164,7 @@ The same page has a section **Roles of the parties**: the roles a party may have
 
 ## What is recorded
 
-Every one of these actions writes an entry in the audit log: **Registration made**, **Registration consulted**, **Registration corrected**, **Document added to a registration**, **Document removed from a registration**, **Comment on a registration**, **Registration cancelled**, **Registration receipt downloaded**, **Registry search**, **Registry export**, **Register created**, **Register changed**, **Register reset**, **Register printed**, **Labels printed**, **Correspondent created**, **Correspondent changed**, **Correspondent consulted**, **Address changed** and **Address lists imported**. The entries hold ids, codes and counts, never a description, note, name, CNP, CUI or address. **Registry search** is written only when a list looks a person up by CNP, CUI or name.
+Every one of these actions writes an entry in the audit log: **Registration made**, **Registration consulted**, **Registration corrected**, **Document added to a registration**, **Document removed from a registration**, **Comment on a registration**, **Registration cancelled**, **Registration receipt downloaded**, **Registry search**, **Registry export**, **Register created**, **Register changed**, **Register reset**, **Register printed**, **Register configuration exported**, **Register imported from a configuration**, **Labels printed**, **Correspondent created**, **Correspondent changed**, **Correspondent consulted**, **Address changed** and **Address lists imported**. The entries hold ids, codes and counts, never a description, note, name, CNP, CUI or address. **Registry search** is written only when a list looks a person up by CNP, CUI or name.
 
 ## Before real use
 

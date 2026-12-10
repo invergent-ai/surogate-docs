@@ -26,13 +26,20 @@ A role does nothing until it is **granted**. Choose the role and press **Grant t
 2. Choose the recipient.
 3. Under **The unit it applies to**, leave it empty to apply across the whole institution, or choose a unit and tick **Include the subunits**.
 4. Under **Document types** and **States of the document**, tick the types and states the role applies to. If you tick nothing, it applies to all of them.
-5. Press **Grant**.
+5. If the role holds a registry permission, tick the **Kinds of registration** the grant covers. If you tick nothing, it covers all kinds.
+6. Press **Grant**.
 
 ![Granting the role Standard user to the unit Urban Planning Department and its subunits](../../../../assets/screenshots/dms-roles-grant.png)
 
-Administration permissions only take effect when the role is granted for the whole institution, with no limits on type or state.
+Administration permissions only take effect when the role is granted for the whole institution, with no limits on type, state or kind of registration.
 
-**Who the role was granted to** lists each grant with its recipient, where it applies, its types and its states. **Revoke** removes a grant.
+**Who the role was granted to** lists each grant with its recipient, where it applies, its types, its states and its kinds of registration. **Revoke** removes a grant.
+
+### Kinds of registration
+
+A grant of a role that holds **Sees registrations**, **Registers documents** or **Cancels registrations** may be limited to some kinds of registration: **Incoming**, **Outgoing**, **Internal**, **Reply** or **For information**. The limit narrows all three together. A grant for incoming registrations only reads, registers and cancels incoming registrations and does none of it for an outgoing one, and the register's form offers it for incoming ones only. A grant with kinds is not for the whole institution, so a role that holds an administration permission or **Manages the registers** gives none of it through that grant.
+
+To let a person read every kind but register only incoming ones, make two grants of two roles: one role with **Sees registrations** for all kinds, and one role with **Registers documents** for **Incoming**. The DMS refuses a grant with kinds when the role holds none of the three permissions.
 
 ![The grants of Standard user: a person, a unit and a unit with its subunits](../../../../assets/screenshots/dms-roles-grants.png)
 
