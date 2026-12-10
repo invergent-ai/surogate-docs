@@ -38,6 +38,7 @@ Every term this guide uses, including the Romanian words the DMS keeps on purpos
 | **Entry** | One line of the nomenclator: an indicativ, a compartment, a short description of the content and a term |
 | **Favorite** | A document you marked with a star |
 | **Grant** | The act of giving a role to a person, a position or a unit, for the whole institution or one unit |
+| **Group** | A named set of people that a role or a collection can be given to in one step: made by hand, or following a group of your identity directory |
 | **Handover** | The process by which permanent dosare are given to the National Archives |
 | **Head** (of a unit) | The post an administrator marked as the head of its unit; whoever holds it is the unit's head in the organisation chart Keel reads |
 | **Hold** | A mark on a dosar that keeps it out of every selection |

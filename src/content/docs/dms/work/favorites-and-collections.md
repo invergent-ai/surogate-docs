@@ -26,6 +26,6 @@ Until a collection expires, its members can read each document in it, download i
 
 ### Make a collection
 
-If you hold the **Manages collections** permission, press **New collection**. Fill in the **Collection name**, a **Description** and the date it **Expires at**, add the **Recipients** (each one a **Person**, a **Position** or a **Unit**, using **Add**) and press **Create**. You then add documents from the collection's page.
+If you hold the **Manages collections** permission, press **New collection**. Fill in the **Collection name**, a **Description** and the date it **Expires at**, add the **Recipients** (each one a **Person**, a **Position**, a **Unit** or a **Group**, using **Add**) and press **Create**. You then add documents from the collection's page.
 
 ![The New collection dialog: name, description, expiry and a recipient](../../../../assets/screenshots/dms-collection-new.png)

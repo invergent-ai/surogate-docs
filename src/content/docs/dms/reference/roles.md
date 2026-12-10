@@ -72,6 +72,6 @@ What each built-in role may do, as the **Roles and permissions** page shows it o
 
 ## How grants narrow a role
 
-You give someone a role through a **grant**. A grant can cover the whole institution, or one unit with or without its subunits, and it can be limited to certain document types and states.
+You give someone a role through a **grant**, to a person, a position, a unit or a [group](/dms/admin/roles/#groups). A grant can cover the whole institution, or one unit with or without its subunits, and it can be limited to certain document types and states.
 
-Administration permissions work only when the grant covers the whole institution with no such limits. The same goes for **Manage capture**. **Process captures** works in a unit only if the person also holds **Access to documents with personal data** in that same unit, because a capture's pages may show personal data. See [Roles and permissions](/dms/admin/roles/).
+A person who is switched to **Read only** keeps only the permissions that read, whatever their grants give ([A person's page](/dms/admin/people/#a-persons-page)). Administration permissions work only when the grant covers the whole institution with no such limits. The same goes for **Manage capture**. **Process captures** works in a unit only if the person also holds **Access to documents with personal data** in that same unit, because a capture's pages may show personal data. See [Roles and permissions](/dms/admin/roles/).

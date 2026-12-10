@@ -22,7 +22,7 @@ Press **New role**, type a **Role name** and press **Create**. Then tick the per
 
 A role does nothing until it is **granted**. Choose the role and press **Grant the role**:
 
-1. Under **Type of recipient**, choose a **Person**, a **Position** (whoever holds it) or a **Unit** (everyone who holds a position in that unit).
+1. Under **Type of recipient**, choose a **Person**, a **Position** (whoever holds it), a **Unit** (everyone who holds a position in that unit) or a **Group** (everyone in the group; see [Groups](#groups)).
 2. Choose the recipient.
 3. Under **The unit it applies to**, leave it empty to apply across the whole institution, or choose a unit and tick **Include the subunits**.
 4. Under **Document types** and **States of the document**, tick the types and states the role applies to. If you tick nothing, it applies to all of them.
@@ -35,17 +35,35 @@ Administration permissions only take effect when the role is granted for the who
 
 **Who the role was granted to** lists each grant with its recipient, where it applies, its types, its states and its kinds of registration. **Revoke** removes a grant.
 
+![The grants of Standard user: a person, a unit and a unit with its subunits](../../../../assets/screenshots/dms-roles-grants.png)
+
 ### Kinds of registration
 
 A grant of a role that holds **Sees registrations**, **Registers documents** or **Cancels registrations** may be limited to some kinds of registration: **Incoming**, **Outgoing**, **Internal**, **Reply** or **For information**. The limit narrows all three together. A grant for incoming registrations only reads, registers and cancels incoming registrations and does none of it for an outgoing one, and the register's form offers it for incoming ones only. A grant with kinds is not for the whole institution, so a role that holds an administration permission or **Manages the registers** gives none of it through that grant.
 
 To let a person read every kind but register only incoming ones, make two grants of two roles: one role with **Sees registrations** for all kinds, and one role with **Registers documents** for **Incoming**. The DMS refuses a grant with kinds when the role holds none of the three permissions.
 
-![The grants of Standard user: a person, a unit and a unit with its subunits](../../../../assets/screenshots/dms-roles-grants.png)
+## Groups
+
+A **group** is a named set of people that a role, or a [collection](/dms/work/favorites-and-collections/), can be given to in one step, instead of person by person. A group is made one of two ways:
+
+- **Members added by hand**: an administrator adds and removes the members one at a time.
+- **From the identity directory**: the group carries the exact name of a group in your institution's identity directory, written as the directory writes it. Its members are the people whose last sign-in named that group. Nobody adds or removes them by hand. A name the DMS has no group for grants nothing.
+
+Two groups cannot have the same name, nor the same name in the directory.
+
+Open **Administration › Groups**; it is for people who manage access for the whole institution. The page lists the groups by name with their **Source** and how many people are in each now.
+
+- **Add a group** asks for the **Group name** and **Where the members come from**: **I add them one by one** or **From the identity directory**. The second adds **Name of the group in the directory**, to be written exactly as the directory writes it. A refused name is shown under its field.
+- **Members** opens the list under the row. In a group made by hand, **Remove {name}** takes a person out, and **Add a member** adds an active person. In a directory group the list has no controls, and the page says that the members come from the sign-in. Taking the last person who can manage access out of a group that gives them that right is refused.
+- **Edit** changes the name and, for a directory group, its name in the directory. The source of a group never changes: make a new group instead.
+- **Delete** asks first. A group that a grant or a collection still names cannot be deleted, and the page says which.
+
+Every change to a group is recorded in the audit log. A group is chosen as a recipient wherever a person, a position or a unit is: when you grant a role, and among the recipients of a collection.
 
 ## How grants add up
 
-A person may do everything that any of their grants allows. In the demo city hall, Andrei Ionescu holds Standard user for the General Secretariat and its subunits, and again for the Finance Department. He also holds Access to special data for the General Secretariat. Radu Florea holds Standard user through the unit Legal Department, because he holds a position in it. Mihai Stan holds the custom role Approver through the position Secretary General, for the whole institution.
+A person may do everything that any of their grants allows. A person also holds what is granted to a group they belong to, from their next request after they join it. In the demo city hall, Andrei Ionescu holds Standard user for the General Secretariat and its subunits, and again for the Finance Department. He also holds Access to special data for the General Secretariat. Radu Florea holds Standard user through the unit Legal Department, because he holds a position in it. Mihai Stan holds the custom role Approver through the position Secretary General, for the whole institution.
 
 ### Four permissions for drafts, Keel and mail
 
