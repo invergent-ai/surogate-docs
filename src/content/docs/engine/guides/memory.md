@@ -1,6 +1,6 @@
 ---
 title: "Memory"
-lastUpdated: 2026-12-08
+lastUpdated: 2026-12-10
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/docs/guides/memory.md"
 ---
 Out of memory? This page lists the knobs that change GPU memory use, roughly in the order to try them: the cheap ones first, the ones that cost speed or change your setup later. Each knob is a config key; the [config reference](/engine/reference/config/) has the full list and defaults.
@@ -50,7 +50,7 @@ long_context: true
 lora_dropout: 0
 ```
 
-For sequences far longer than activation memory allows, `sequence_chunks: N` runs the layer stack over N chunks of `sequence_len / N` tokens and carries attention KV between them, with exact gradients. It requires `per_device_train_batch_size: 1`, BF16 attention and `lora_dropout: 0`, and disables CUDA graphs. See [Chunked-Sequence Training](/engine/reference/config/#chunked-sequence-training-long-sequences).
+For sequences far longer than activation memory allows, `sequence_chunks: N` runs the layer stack over N chunks of `sequence_len / N` tokens and carries attention KV between them, with exact gradients. It requires `per_device_train_batch_size: 1`, BF16 attention and `lora_dropout: 0`, disables CUDA graphs, and is refused for models with Mamba2 layers (Nemotron-H). See [Chunked-Sequence Training](/engine/reference/config/#chunked-sequence-training-long-sequences).
 
 ```yaml
 sequence_len: 32768

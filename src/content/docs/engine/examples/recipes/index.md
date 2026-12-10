@@ -99,7 +99,7 @@ architecture definitions with deferred training components are not advertised as
 ready-to-run recipes. See the [compatibility guide](/engine/appendix/compatibility/).
 
 One-step/benchmark duplicates and the GPU thermal soak were removed. The few configs
-used by regression/capture tooling moved to [training fixtures](https://github.com/invergent-ai/surogate/tree/main/tests/fixtures/training).
+used by regression/capture tooling moved to [training fixtures](https://github.com/invergent-ai/surogate/blob/main/tests/fixtures/training).
 Laguna uses one chunked-sequence recipe, reverse-text uses one model, and TurnOPD uses
 one student with configurable depth budgeting. To do a smoke run, copy a recipe and
 change its step/evaluation/save budget as described in the training guide.

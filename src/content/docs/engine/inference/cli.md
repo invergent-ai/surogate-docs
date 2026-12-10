@@ -1,6 +1,6 @@
 ---
 title: "Inference CLI"
-lastUpdated: 2026-12-09
+lastUpdated: 2026-12-10
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/docs/inference/cli.md"
 ---
 ```bash
@@ -901,9 +901,11 @@ See [CPU embedding examples](/engine/inference/serving-models/#on-cpu).
 | `SUROGATE_SERVE_SHARED_HOST_FILES` | `1`: the engines on a host share one copy of a host-resident n-gram table (Qwen4-35B-A3B, Qwen3.8-Flash-Next) through a tmpfs file instead of pinning one each. The last engine that stops cleanly removes it; after a crash remove the directory's `surogate-host-<uid>/` by hand while no engine runs |
 | `SUROGATE_SERVE_SHARED_HOST_DIR` | Directory of those shared copies; default `/dev/shm`. It must not be writable by other users unless it has the sticky bit, as `/dev/shm` has. Copies live in its `surogate-host-<uid>/` subdirectory, which must be the user's own directory that no other user can enter or write; a copy is used only if it is the same user's complete file that no other user can write |
 | `SUROGATE_SERVE_QWEN4_NATIVE_CHAT` | `0` renders Qwen4-35B-A3B chat prompts with the checkpoint's compatibility template instead of the port of its own encoder (the default; token-exact with the release's encoder) |
+| `SUROGATE_SERVE_PREFILL_GRAPH` | `0` / `1` overrides whether prompts replay prefill CUDA graphs. On by default, except for models with the QSA indexer (Qwen4-35B-A3B, Qwen3.8-Flash-Next) at a context limit (`--max-model-len`) above 262,144: the graphs size the block selection by the limit, the ordinary path by the prompt |
 | `SUROGATE_SERVE_MTP_PREFILL_GRAPH` | `0` / `1` overrides whether MTP engines replay prefill CUDA graphs; on by default for Qwen4-35B-A3B (the checkpoint it was validated on), off for other models, Qwen3.8-Flash-Next included |
 | `SUROGATE_SERVE_MTP_PACKED_PREFILL` | `0` / `1` overrides whether MTP engines prefill several waiting prompts in one round; same defaults as the prefill graphs |
 | `SUROGATE_SERVE_PROMPT_ATTENTION_FP4_STAGED` | `0` makes prompt attention over a packed FP4 K/V cache widen the codes from global memory instead of staging them in shared memory (same results, slower; for A/B) |
+| `SUROGATE_SERVE_PROMPT_ATTENTION_GATHER` | `0` makes sparse prompt attention (the QSA models: Qwen4-35B-A3B, Qwen3.8-Flash-Next) over a BF16 or FP4 K/V cache read the whole history and mask it, instead of reading only the blocks each 64-token query tile selected (same keys, rounding-level differences, slower on long prompts; for A/B) |
 | `SUROGATE_SERVE_DEBUG_FORCED_TOKENS` | `1` accepts a request's `debug_forced_token_ids` (a list of token IDs the output must follow) for measurements of decode against prefill arithmetic; refused otherwise. Not for public endpoints |
 | `SUROGATE_SERVE_DEBUG_ADMIT_GATE` | `N` (2 or more): while no request is running, admission waits until N requests are pending (at most 20 s a wait), so tests can fix batch composition. Not for production |
 | `SUROGATE_SERVE_LORA_MODULES` | Comma-separated fragments of adapter module names, such as `experts.,shared_expert`. Only layer modules whose name contains one get an adapter bank; embeddings, the output head and a mixture's router and expert tables keep theirs. Projections without a bank keep their fused base kernels in adapter rounds and run no delta. An adapter that covers another module then fails to load, naming it. Unset: every module. See [LoRA adapters](#lora-adapters) |

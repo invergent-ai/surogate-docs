@@ -4,7 +4,9 @@ sidebar:
   label: Keel integration
 ---
 
-The **Keel integration** page shows administrators how the DMS and Keel are linked, which rules start Keel processes when documents arrive, and which events the DMS sends to Keel. This page also covers what the DMS gives Keel besides events: its organisation chart, the rejection mark and the ad-hoc circuit. It describes the DMS against Keel 0.17.0.
+The **Keel integration** page shows administrators how the DMS and Keel are linked, which rules start Keel processes when documents arrive, and which events the DMS sends to Keel.
+
+This page also covers what the DMS gives Keel besides events: its organisation chart, the rejection mark and the ad-hoc circuit. It describes the DMS against Keel 0.17.0.
 
 [Keel](/keel/) runs the processes and cases of your institution, and the DMS keeps the documents. A flow in Keel can read and move documents, and the DMS tells any flow that holds a document when something happens to it. For what your colleagues see of this, read [Workflows and cases with Keel](/dms/work/workflows/).
 
@@ -64,9 +66,9 @@ Each rule reads as a sentence, for example "For each new document in Contracts 2
 
 ### The ad-hoc circuit
 
-A person can also start one circuit for one document, without a rule. Set `DMS_KEEL_ADHOC_PROCESS` to the key of a Keel process (it is empty by default, and the action is then hidden everywhere; Keel's sample process is `circuit`). The page of a document then offers **Start an ad-hoc circuit** to anyone who holds "Starts ad-hoc circuits in Keel" and may read the document. After a confirmation the DMS starts that process for the document, with the person as its initiator. In Keel the initiator chooses the levels and the recipients.
+A person can also start one circuit for one document, without a rule. The people who run your installation choose the Keel process it starts (none by default, and the action is then hidden everywhere; Keel's sample process is `circuit`). The page of a document then offers **Start an ad-hoc circuit** to anyone who holds "Starts ad-hoc circuits in Keel" and may read the document. After a confirmation the DMS starts that process for the document, with the person as its initiator. In Keel the initiator chooses the levels and the recipients.
 
-Keel makes the process, and the DMS links it to the document as the person's: the **Workflows** tab says "Added on … by" the person, where a rule's start says "Started on … by the rule of the folder". The audit log records the start under the person's name. A person who has never signed in to the DMS with a Surogate account cannot start one, since Keel names the initiator by that account, and a second start while Keel has not yet taken the first is refused, so a double click makes one process. Set the key, and check that the process exists in Keel.
+Keel makes the process, and the DMS links it to the document as the person's: the **Workflows** tab says "Added on … by" the person, where a rule's start says "Started on … by the rule of the folder". The audit log records the start under the person's name. A person who has never signed in to the DMS with a Surogate account cannot start one, since Keel names the initiator by that account, and a second start while Keel has not yet taken the first is refused, so a double click makes one process. Before they set the process, check that it exists in Keel.
 
 ### When Keel refuses a start
 

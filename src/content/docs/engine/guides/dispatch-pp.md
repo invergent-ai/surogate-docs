@@ -1,6 +1,6 @@
 ---
 title: "Dispatch Pipeline Parallelism (dispatch-PP)"
-lastUpdated: 2026-12-09
+lastUpdated: 2026-12-10
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/docs/guides/dispatch-pp.md"
 ---
 Dispatch Pipeline Parallelism lets you train a model whose base weights do not fit on one GPU,
@@ -60,6 +60,7 @@ parallelism: dispatch_pp     # opt in to model-parallel mode
 offload_master: true         # stream the frozen base from pinned CPU per block (required)
 gpus: 4                       # the round-robin GPU pool
 
+sample_packing: false        # one document per row (see Constraints)
 recipe: fp8_hybrid           # or bf16
 
 lora: true                   # frozen base + trained adapters (the supported mode)
@@ -123,7 +124,7 @@ through every stage, and each stage carries the row's chunk state from window to
 GPU: the attention K/V of the earlier windows, plus the Gated DeltaNet state (kept in FP32) and conv tails of
 hybrid models (in the activation dtype; their gradient carry is FP32). Gradients are exact. The backward walks each row's windows last to first and
 accumulates dK/dV. A row only costs the windows up to its last target; later windows are skipped in
-every stage and pass.
+every stage and pass. Models with Mamba2 layers (Nemotron-H) are refused: their scan state is not carried.
 
 ```yaml
 sequence_len: 131072
@@ -378,6 +379,8 @@ open or a one-step-stale update is pending.
   it also needs `qlora_recompute: false`.
 - One-step-stale updates (native API only) need replicated LoRA (`SUROGATE_DISPATCH_LORA_LOCAL=0`).
 - Chunked sequences need `per_device_train_batch_size: 1` and `lora_dropout: 0`.
+- A row is one sequence for every layer, attention included, in supervised training too: document starts inside a row
+  are not read. Do not pack several documents into a row (`sample_packing: false`).
 
 ## Example
 
@@ -390,6 +393,7 @@ gpus: 4
 per_device_train_batch_size: 1
 gradient_accumulation_steps: 8     # M = gpus*GA = 32 microbatches/step
 
+sample_packing: false               # one document per row: a row is one sequence for every layer
 sequence_len: 2048
 recipe: fp8_hybrid                  # FP8 weight streaming (half the PCIe bytes)
 

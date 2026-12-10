@@ -1,6 +1,6 @@
 ---
 title: "Multi-Node Training"
-lastUpdated: 2026-12-09
+lastUpdated: 2026-12-10
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/docs/guides/multi-node.md"
 ---
 When one machine isn't enough, you can train across several. Surogate uses [Ray](https://www.ray.io/) to manage the cluster and NCCL for fast GPU-to-GPU communication. This guide shows how to set up and run a multi-node job.
@@ -144,7 +144,7 @@ If nodes can't communicate:
 
 - Use InfiniBand or other high-bandwidth networking.
 - Give all nodes identical GPU configurations.
-- Put `worker_output_dir` on a shared filesystem (NFS, Lustre) so tokenized data is cached across runs.
+- Put `worker_output_dir` on a shared filesystem (NFS, Lustre) so tokenized data is cached across runs. Runs at the same time need a folder each: a run with other data settings replaces the files.
 - Increase `gradient_accumulation_steps` to communicate less often.
 
 ### Ray cluster management

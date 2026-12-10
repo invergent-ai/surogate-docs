@@ -1,6 +1,6 @@
 ---
 title: "GRPO training"
-lastUpdated: 2026-12-09
+lastUpdated: 2026-12-10
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/docs/guides/rl-training.md"
 ---
 You can fine-tune a model with reinforcement learning in Surogate using [GRPO](/engine/appendix/glossary/) (Group Relative Policy Optimization). The pipeline ties together three parts: Surogate's own inference server, a GRPO orchestrator, and the Surogate trainer.
@@ -374,7 +374,9 @@ first chunks of every sample hold no loss token at all.
 Pair it with `single_sample_bins: true`. Under chunks, gated-delta-rule and causal-conv layers
 (Qwen3.5/3.6/Qwen4) carry their state from one packed sample into the next. The trainer refuses such a
 row on those models unless `allow_packed_chunked_gdn: true`. The dispatch-PP path does not isolate packed samples
-at all, so it needs one sample per row as well.
+at all, so it needs one sample per row as well. Models with Mamba2 layers (Nemotron-H) are refused under
+chunks: their scan state is not carried from chunk to chunk. Without chunks they train one sample per row, because the
+same state would run from one packed sample into the next.
 
 ```yaml
 # train.yaml
