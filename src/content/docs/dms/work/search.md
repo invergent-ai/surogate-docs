@@ -69,13 +69,13 @@ The **Filters** card narrows the results by **State**, **Retention**, **Type**, 
 
 ## The results
 
-The results table shows each document's title, type, state, folder and date. **Columns** picks the columns and their order, and **Group** groups the rows. **Export** saves the results. **Download the files** bundles the files into a download that you collect from **My downloads**.
+The results table shows each document's title, type, state, folder and date. **Columns** picks the columns and their order, and **Group** groups the rows. **Export** saves the results. **Download the files** bundles the files into a download that you collect from **My downloads**; documents you see only as a card are left out.
 
 The best match comes first. Among equal matches, the documents that were opened or downloaded recently, and the newer ones, come first. An empty box lists everything by last change.
 
 **Columns** lists the shown columns from left to right. Beside each is an arrow to **Move {name} up** or **Move {name} down**, and the title is always first. The order is kept in your browser and in a saved search.
 
-When you open a result, the viewer highlights the matches. The bar above it shows your place, such as "1 of 10 matches", and steps through them.
+When you open a result, the viewer highlights the matches. A result marked **Card only** opens the card instead: you find such a document by its title and metadata, never by words of its content, its labels, its signatures or its reception. The bar above it shows your place, such as "1 of 10 matches", and steps through them.
 
 ![The viewer with the matches of the search marked](../../../../assets/screenshots/dms-viewer-matches.png)
 

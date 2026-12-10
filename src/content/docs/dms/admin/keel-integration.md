@@ -110,6 +110,10 @@ The filter above the list shows **All** events, or only those that are **Waiting
 
 **Send again** appears on rows that failed, were refused or were not awaited. Each use is recorded in the audit log.
 
+## The panel of a case
+
+A case may be heard by a panel, and the documents of each panel should be read only by its members. Keel writes the panel on the documents of the case after the case is assigned, in a field such as `complet`. The document type must have that field: a type without it refuses the write. The [access rule](/dms/admin/roles/#access-rules) on that field then decides who reads: the people of the panel it names read the document and the others do not. Lock the field with **Changed by** only to a role the Keel clerk holds, because Keel acts as an ordinary clerk.
+
 ## A scan that differs from the approved copy
 
 When someone adds the [scan of a signed paper](/dms/work/versions/#add-the-signed-scan) to an approved document and the comparison finds that it differs from the approved copy, the DMS tells every open case or process that holds the document, by the event `dms.document.mismatch`. A scan that is the same tells nobody anything. The event carries no payload: the process reads the document, and the document's answer gives the scan check with the counts and the two versions.

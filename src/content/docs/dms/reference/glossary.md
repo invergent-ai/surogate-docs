@@ -8,6 +8,7 @@ Every term this guide uses, including the Romanian words the DMS keeps on purpos
 
 | Term | Meaning |
 |---|---|
+| **Access rule** | A rule that reads one metadata field of documents and, from its value, gives a role to some people, or leaves a document to them only, or both |
 | **Ad-hoc circuit** | A Keel process a person starts for one document from its page, with no folder rule behind it, when the administrator has set one up; in Keel the starter chooses its levels and recipients |
 | **Approval mark** | A picture of an approver's scanned signature, or of their unit's stamp, put on a document by a Keel flow as a new version |
 | **Approved** | The state after **Validated**: someone with the right to approve has approved the document, and its content is fixed |
@@ -21,6 +22,7 @@ Every term this guide uses, including the Romanian words the DMS keeps on purpos
 | **Capture flow** | The steps a channel's captures go through, with rules that send each part to a folder, a type and a title |
 | **Capture operator** | The built-in role of the staff who work the captures of their units |
 | **Capture template** | A description of one kind of form: where each value is, how it is read and which checks it must pass |
+| **Card** | A document's title, type, state, metadata and file name, without its content; a person may be given the right to see only this, and the page shows **Card only** |
 | **Case** | A long-lived file in Keel that moves through stages and can hold DMS documents |
 | **Check** (of a template field) | A rule a value read from a form must pass, such as being required or having the right control digit |
 | **Circuit** (of registers) | The registers that a register takes documents from, so that one document can hold a number in each of them |
@@ -70,6 +72,7 @@ Every term this guide uses, including the Romanian words the DMS keeps on purpos
 | **Registration** | A document that comes in, goes out or stays inside the institution, numbered in the main register and, if made in a service register, given a second number there |
 | **Rejected** (mark) | The red pill on a document that a reviewer rejected at a step of a Keel flow, or that a signer refused to sign; it changes nothing else and clears when a new version is saved or the document is approved |
 | **Reset period** | When a register's numbers start again: every year, every month or never |
+| **Restricted** | A mark on a document that takes it out of the rights its unit gives, so that only those given access reach it |
 | **Retention term** | How long a dosar's documents are kept, in years, or permanently |
 | **Role** | A set of permissions |
 | **Scan check** | The automatic comparison of a signed scan with the approved copy of its document |

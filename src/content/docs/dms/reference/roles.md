@@ -23,6 +23,7 @@ What each built-in role may do, as the **Roles and permissions** page shows it o
 | Permission | Standard user | Registrar | Capture operator | Electronic archivist | Archive administrator | Auditor | Data protection officer (DPO) | Access to special data | Integration |
 |---|---|---|---|---|---|---|---|---|---|
 | Reads documents | yes | yes | yes | yes | yes | yes |  |  |  |
+| Sees the card only |  |  |  |  | yes |  |  |  |  |
 | Uploads documents | yes | yes | yes | yes | yes |  |  |  |  |
 | Edits documents | yes |  |  | yes | yes |  |  |  |  |
 | Moves documents |  |  |  | yes | yes |  |  |  |  |

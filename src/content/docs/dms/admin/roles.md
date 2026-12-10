@@ -61,9 +61,51 @@ Open **Administration › Groups**; it is for people who manage access for the w
 
 Every change to a group is recorded in the audit log. A group is chosen as a recipient wherever a person, a position or a unit is: when you grant a role, and among the recipients of a collection.
 
+## Access on a folder or a document
+
+A grant gives a role by unit, document type and state. An **access entry** gives a role to one recipient, a person, a position, a unit or a group, over one folder or one document, whichever unit owns it, on top of the grants. The two add up: a person reads a document when a grant or an entry allows it.
+
+If you manage access for the whole institution, you find **Access** on a document, in the bar of actions above it, and on a folder, in the folder's menu. Both open the same dialog:
+
+- **Given access** lists the entries that reach the folder or the document, each with its recipient, its **Role** and **Take away**. An entry that comes from a folder above says **From the folder {folder}** and has no button: take it away on that folder.
+- **Give access** adds an entry. Choose the kind of recipient (**Person**, **Position**, **Unit** or **Group**) and the recipient, then the **Role**, then press the button.
+- **Restricted** (a document only) is a switch; see [Restricted documents](#restricted-documents).
+
+An entry on a folder covers the folder, every folder below it and all the documents in them: a document moved into the folder is covered at once, and one moved out is not. An entry on a document covers that document only. The recipient is matched as in a grant. An entry gives the permissions of the role that act on documents, over the documents reached, and nothing else: read, read the card, edit, move, comment, unlock, the steps of the lifecycle, ask for a signature, delete, mark as rejected, start a Keel process and send by e-mail. It does not let anyone create a document in the folder, manage the folder or open personal data above their clearance. A role with no permission that acts on documents is refused. The same role to the same recipient over the same folder or document is refused too.
+
+A folder or a document takes its entries with it when it is deleted. A role, a unit, a position or a group that an entry still names cannot be deleted: take the entry away first. Every change is recorded in the audit log.
+
+### Restricted documents
+
+An administrator can mark a document **Restricted**. It then leaves the rights its unit gives: the grants, of any scope and any role, the Archive administrator's included, and the lending of a registration no longer reach it. What still reaches it: access entries, access rules, collections, an open request to sign, and the person who filed a document that has no type. The clearance for personal data still applies to all of them. Clearing the switch gives the rights back. The line under the switch says: "Only the people given access here, by a rule or by a collection can open it; the unit's rights no longer reach it." When an access rule restricts the document, the dialog says "Restricted by the rule on {field}" and the switch is off, because it shows the mark set by hand. Switching it on adds that mark, so that clearing the rule's cause later does not open the document to the unit.
+
+An administrator who restricts a document by mistake can clear it, since the same permission reads and clears the mark, but cannot open the document through a grant until then.
+
+## Access rules
+
+An **access rule** reads one metadata field of the documents and decides who reaches a document from the value it holds. It is how a case with several panels keeps each panel's files apart: the documents carry the panel in a field, and the rule reads it.
+
+**Access rules** is in the administration menu, after **Groups**, for people who manage access for the whole institution. The page lists the rules, each with the **Field key** it reads, what it **Matches**, the role it gives (empty for a rule that only restricts), **Only these people** (Yes for a rule that restricts) and how many **Documents** it applies to now. **Delete** asks first and then takes the rule away at once. A rule cannot be changed on the page: delete it and add it again.
+
+Choose **Add a rule** and fill in:
+
+| Field | What it does |
+|---|---|
+| **Field key** | The key of a text or list-of-options field that some document type defines. The rule applies to every document, of any type, that holds a non-empty value under that key. A key that no type has is refused under the field. |
+| **Matches** | **a unit of the person**: whoever holds a position in a unit whose name or code is the field's value. **a group of the person**: the members of a group whose name, or name in the identity directory, is the field's value. **a set value**: the rule's own **Value**, which the document's value must equal. |
+| **Value** | Only for a set value. Once a role is chosen, a set value also asks for the recipient of the role, a **Person**, **Position**, **Unit** or **Group**. |
+| **Role** | The role it gives, with the permissions that act on documents. **No role** makes a rule that only restricts. |
+| **Only these people** | A document the rule applies to leaves the unit's rights, as a restricted document does. |
+
+The button stays off until the rule gives a role, restricts, or both, and has what its match needs. Values are compared without regard to capitals or the spaces around them, and capitals and accents of the Latin, Greek and Cyrillic alphabets are treated the same, so "ÎNVĂȚĂMÂNT" equals "Învățământ". A rule's change takes effect for every document at once, and the search follows. A document whose field is edited later follows the rule from that edit. A role, person, position, unit or group that a rule names cannot be deleted: delete the rule first.
+
+**An example.** The documents of a case carry a field `complet` with the value `C1` or `C2`. The groups `C1` and `C2` hold the members of each panel. One rule, **a group of the person** on `complet`, with a role that reads and **Only these people** on, shows each member the files of their own panel and none of the other's, while the documents with no `complet` stay with the unit as before.
+
+**Whoever may change the field decides the restriction.** A person who edits `complet` on a document moves it between panels, so give a field that a restricting rule names **Changed by** the roles that may change it ([Document types](/dms/admin/document-types/#fields)). The one exception is the field Keel writes after a case is assigned ([The panel of a case](/dms/admin/keel-integration/#the-panel-of-a-case)): Keel acts as an ordinary clerk, so lock such a field only to a role the clerk holds.
+
 ## How grants add up
 
-A person may do everything that any of their grants allows. A person also holds what is granted to a group they belong to, from their next request after they join it. In the demo city hall, Andrei Ionescu holds Standard user for the General Secretariat and its subunits, and again for the Finance Department. He also holds Access to special data for the General Secretariat. Radu Florea holds Standard user through the unit Legal Department, because he holds a position in it. Mihai Stan holds the custom role Approver through the position Secretary General, for the whole institution.
+A person may do everything that any of their grants allows. A person also holds what is granted to a group they belong to, from their next request after they join it. Access given on a folder or a document, and access rules, add to the grants. A **Restricted** document leaves the rights its unit gives. In the demo city hall, Andrei Ionescu holds Standard user for the General Secretariat and its subunits, and again for the Finance Department. He also holds Access to special data for the General Secretariat. Radu Florea holds Standard user through the unit Legal Department, because he holds a position in it. Mihai Stan holds the custom role Approver through the position Secretary General, for the whole institution.
 
 ### Four permissions for drafts, Keel and mail
 

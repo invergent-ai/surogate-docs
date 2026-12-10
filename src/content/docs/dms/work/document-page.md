@@ -22,7 +22,7 @@ A few extra lines appear when they apply. A document held by a registration show
 
 ## The viewer
 
-The viewer shows the file page by page. Its toolbar zooms and moves between pages. **Full screen** fills the window, and Escape takes you back. **Download** saves the file. See [Viewing, editing and versions](/dms/work/versions/).
+The viewer shows the file page by page. Its toolbar zooms and moves between pages. **Full screen** fills the window, and Escape takes you back. **Download** saves the file. When you may see only the document's card, there is no viewer and no **Download** ([below](#when-you-see-only-the-card)). See [Viewing, editing and versions](/dms/work/versions/).
 
 ## The tabs
 
@@ -59,6 +59,18 @@ A draft that something holds is not deleted. The window stays open and says what
 | The document is being processed right now (its text is being read, for example). Try again in a minute. | A job is working on it. |
 
 A draft in a dosar that is on hold or closed is refused with the dosar's own message ([Folders and dosare](/dms/admin/folders/)).
+
+### When you see only the card
+
+Some people are given the right to see a document's **card** and not the document: its title, type, state, metadata and the name of its file. The page then shows the card, with the line "You can see this document's card, not its content." There is no viewer and no **Download**, and none of what the file holds is shown: no comment or label on a version, no signatures, no reception, no registrations, no history, no mails and no versions list. A person who may also edit the metadata changes it as on any page, but never opens the file in the online editor. Any other way to get the content, a link to it, a copy by e-mail or its text, is refused with "You can see only this document's card, not its content."
+
+What you see on the screen:
+
+- A **Card only** mark beside the title, in the folder's list and in the search results, so a card is told from a document you may read.
+- One tab, **Metadata**. The Versions, History, Attachments, Comments, Signatures, Workflows, Archive and Audit log tabs are not shown.
+- None of the buttons that read or change the file: **Check out**, **Return**, **Cancel the check-out**, **Unlock**, **Add the signed scan**, **Send by e-mail** and **Generate from a template**. A move that your roles allow stays. A change of state needs the right to read the document, so it is not offered.
+
+Opening a card is written to the audit log like opening a document, marked as a card.
 
 ### Edit the metadata
 
