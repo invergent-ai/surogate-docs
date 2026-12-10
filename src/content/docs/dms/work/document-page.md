@@ -10,15 +10,19 @@ For everyone: the page of a single document, with its header, the Life of the do
 
 ## The header
 
-The header shows the title, the kind of file, the **state**, a **Personal data** pill when it applies, the star for adding the document to your favorites, and a line with the type, folder, version, size and date. On the right are the buttons you are allowed to use: **Validate**, **Approve**, **Publish**, **Archive** or **Reopen**; **Check out**; **Start an ad-hoc circuit**, when your administrator has set one up and you may start it ([Workflows and cases with Keel](/dms/work/workflows/#starting-an-ad-hoc-circuit)); **Move**; and, last and in red, **Delete**, only for a draft you may delete.
+The header shows the title, the kind of file, the **state**, a **Personal data** pill when it applies, the star for adding the document to your favorites, and a line with the type, folder, version, size and date. On the right are the buttons you are allowed to use: **Validate**, **Approve**, **Publish**, **Archive** or **Reopen**; **Check out**; **Start an ad-hoc circuit**, when your administrator has set one up and you may start it ([Workflows and cases with Keel](/dms/work/workflows/#starting-an-ad-hoc-circuit)); **Move**; **Register**, when you may register in some register and the document is not archived ([Register from a document](/dms/work/registry/#register-from-a-document)); **Download with the number**, when the document is a PDF held by a registration you may read; **Generate from a template**, when you can read at least one published template ([Generating documents from templates](/dms/work/templates/)); and, last and in red, **Delete**, only for a draft you may delete.
+
+A document whose current version is the scan of a signed paper shows a pill of the scan check beside **Rejected**: **Being compared** while the text is read, **Differs from the approved copy** when the two texts differ, with **See the differences** to open them, or **Not compared** with the reason ([Add the signed scan](/dms/work/versions/#add-the-signed-scan)). On an approved document, the actions also offer **Add the signed scan** to a person who may edit it. The Versions tab marks the scan **Signed by hand**.
 
 A document that a Keel reviewer rejected, or a signer refused to sign, shows the red **Rejected** pill beside its title. Point at it to read who rejected it and when. See [The Rejected mark](/dms/work/workflows/#the-rejected-mark).
 
-A few extra lines appear when they apply. A document held by a registration shows **Registered as** and its numbers under the header; see [Registering documents](/dms/work/registry/). A document filed from a capture says "Captured through {channel} on {date}", with the channel and date filled in. One whose data failed a check at capture shows **Not conforming at capture**; see [Checking the data read from forms](/dms/work/capture-validate/#the-document-afterwards).
+On a document of the type «Șablon», whose file is a Word or Excel template, the actions also offer **Template settings**: the places found in the file, the fields they are bound to and the published versions ([Document templates](/dms/admin/templates/)). A line says **The file changed after publication** when the template should be published again.
+
+A few extra lines appear when they apply. A document held by a registration shows **Registered as** and its numbers under the header, and one for each registration when the document is in several; see [Registering documents](/dms/work/registry/). Choose **Download with the number** to get a copy of the PDF with a registration's number on its first page; with several registrations, the menu asks which number to stamp, each shown as the register and its number. A document filed from a capture says "Captured through {channel} on {date}", with the channel and date filled in. One whose data failed a check at capture shows **Not conforming at capture**; see [Checking the data read from forms](/dms/work/capture-validate/#the-document-afterwards).
 
 ## The viewer
 
-The viewer shows the file page by page. Its toolbar zooms and moves between pages. **Full screen** fills the window, and Escape takes you back. **Download** saves the file. See [Viewing, editing and versions](/dms/work/versions/).
+The viewer shows the file page by page. Its toolbar zooms and moves between pages. **Full screen** fills the window, and Escape takes you back. **Download** saves the file. When you may see only the document's card, there is no viewer and no **Download** ([below](#when-you-see-only-the-card)). See [Viewing, editing and versions](/dms/work/versions/).
 
 ## The tabs
 
@@ -56,9 +60,21 @@ A draft that something holds is not deleted. The window stays open and says what
 
 A draft in a dosar that is on hold or closed is refused with the dosar's own message ([Folders and dosare](/dms/admin/folders/)).
 
+### When you see only the card
+
+Some people are given the right to see a document's **card** and not the document: its title, type, state, metadata and the name of its file. The page then shows the card, with the line "You can see this document's card, not its content." There is no viewer and no **Download**, and none of what the file holds is shown: no comment or label on a version, no signatures, no reception, no registrations, no history, no mails and no versions list. A person who may also edit the metadata changes it as on any page, but never opens the file in the online editor. Any other way to get the content, a link to it, a copy by e-mail or its text, is refused with "You can see only this document's card, not its content."
+
+What you see on the screen:
+
+- A **Card only** mark beside the title, in the folder's list and in the search results, so a card is told from a document you may read.
+- One tab, **Metadata**. The Versions, History, Attachments, Comments, Signatures, Workflows, Archive and Audit log tabs are not shown.
+- None of the buttons that read or change the file: **Check out**, **Return**, **Cancel the check-out**, **Unlock**, **Add the signed scan**, **Send by e-mail** and **Generate from a template**. A move that your roles allow stays. A change of state needs the right to read the document, so it is not offered.
+
+Opening a card is written to the audit log like opening a document, marked as a card.
+
 ### Edit the metadata
 
-Press **Edit**, change the title, type or values, and press **Save**. You can do this while the document is a draft or validated. Switching to a type that has a default folder can move the document into that folder.
+Press **Edit**, change the title, type or values, and press **Save**. A text field lists the values already used in documents you may read, the most used first, when you click in it: choose one, or keep typing. A screen reader announces the list as "Values already used". You can do this while the document is a draft or validated. Switching to a type that has a default folder can move the document into that folder.
 
 ![The Metadata tab in edit mode](../../../../assets/screenshots/dms-doc-metadata-edit.png)
 
@@ -85,3 +101,16 @@ The **Archive** tab explains why the document is kept and for how long. It shows
 If you are allowed to consult the audit log, a last tab shows the entries about this document.
 
 ![The Audit log tab of a document](../../../../assets/screenshots/dms-doc-audit-tab.png)
+
+## Send a document by e-mail
+
+**Send by e-mail** is shown when your administrator has set up mail and you hold the right to send documents. You also need to be able to read the document, and it must not be in quarantine. It sends the **current version**, in your name.
+
+1. Write the **Recipients**: from 1 to 20 addresses, separated by commas, semicolons or new lines.
+2. The **Subject** is the document's title unless you write another, up to 200 characters. The **Message** is yours, up to 5,000 characters; the DMS adds a short text with the document's title and your name.
+3. Under **How the file goes** choose **As an attachment**, the usual way, or **As a download link**. A link works for the number of days you choose, from 1 to 30 (7 by default), and after that it says it has expired. Whoever has the link can download the file until then, without signing in, and the download is recorded in the audit log as yours, so send a link only to people you trust with the document. Use a link when the file is too large to attach: your administrator sets the limit, 20 MiB unless changed.
+4. Press **Send**. The message says "The e-mail leaves in a few moments."
+
+Replies come to your own e-mail address, not to the DMS. The message goes out through your institution's mail server, so it can arrive a few minutes after you press the button. A document with personal data asks for the reason for access first, as a download does.
+
+Under the **History** tab the card **Sent by e-mail** lists what the document has had sent, newest first, with who sent it, the addresses and whether it went as an attachment or a link. Each message says **Sending**, **Sent** with the date, **Sent** with the note that the mail server refused some addresses, or **Not sent** with the reason: the mail server could not be reached, it refused the message or the addresses, the file is too large, links are not set up, or the file is in quarantine. A message that was **Not sent** stays in the list; send the document again once the reason is cleared. The card is shown to people who may send documents, since it holds addresses.

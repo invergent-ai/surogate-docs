@@ -36,9 +36,11 @@ A flow can have the steps below, each at most once and always in this order. Eve
 | **Split** | Cuts the files into parts. | **Documents**: **As the capture says**, **One document** or **One document per file**. |
 | **OCR** | Reads the text of the pages. | None. |
 | **Extraction** | Reads the data of each part with a [capture template](/dms/admin/capture-templates/). | **Template** (**Automatic** or one template) and **Required**. |
+| **Service call** | Sends the part's fields to a service your institution runs and takes back corrected fields, a type or a title. | **Service connection**, **Send the page text**, **Send the sender and the subject**; see [The Service call step](#the-service-call-step). |
 | **Validation** | Asks a person to check what was read. | **Validation by a person**: **Never**, **When it does not conform** or **Always**. |
 | **Routing** | Chooses the folder, type, title and data of each part by rules. | The rules and **Otherwise**, see below. |
 | **Filing** | Files the parts. | **Filing**: **Automatic filing** or **A person files**. |
+| **Registration** | Registers each filed part in a register. | The register, the kind, the source, the type, the principal unit, **Correspondent from**, the correspondent to use otherwise, **Send the receipt to the sender**; see [The Registration step](#the-registration-step). |
 | **Keel** | Starts a Keel process for each filed document. | The **Keel process**. |
 
 **Extraction** reads the page text itself, so a flow that has it needs no **OCR** step. In a flow without **Extraction**, add **OCR** if you want the page text read before filing.
@@ -58,7 +60,7 @@ A rule has these parts.
 - Conditions. Choose **Add a condition**, then a **Fact**, then an **Operator**, then the value. For **A field read**, also choose the **Field**. **Remove the condition** takes one out.
 - **Then**: what to do with the part; see [Where a part goes](#where-a-part-goes).
 
-A condition looks at one fact about the part.
+A condition looks at one fact about the part. A rule on **The text of the pages** needs an **OCR** or an **Extraction** step before it.
 
 | Fact | Of | Operators |
 |---|---|---|
@@ -73,6 +75,7 @@ A condition looks at one fact about the part.
 | **The sender's domain** | What follows the @ in the sender of a message. | is, is one of |
 | **The message's subject** | The subject of a message. | contains |
 | **The file name** | The name of the part's file. | matches (a pattern with * and ?) |
+| **The text of the pages** | The text read from the part's pages; a rule reads its first 200,000 characters. | matches (a regular expression found anywhere in the text) |
 
 Text comparisons ignore case, accents and extra white space. **is greater than** and **is less than** compare numbers and dates, and are false for anything else.
 
@@ -110,6 +113,10 @@ Errors stop you from publishing and switching on the flow. Warnings do not.
 | **Rule never applies** | The rule {rule} never applies: a rule before it always fits. | Warning |
 | **The type's folder wins** | The type {type} has its own default folder; the document goes there, not to the rule's destination. | Warning |
 | **Dosar closed** | The destination's dosar is closed. | Warning |
+| **No text to read** | The rule looks at the page text, but the flow has no step that reads it: add the OCR step or the Extraction step. | Error |
+| **Connection unavailable** | The connection of the Service call step does not exist, is switched off or is not a service. | Error |
+| **Register unavailable** | The register of the Registration step does not exist or is closed. | Error |
+| **You may not register there** | You may not register in the register {register}; automatic filing would use your own rights. | Error |
 | **Keel off** | Keel is not configured; the Keel step will be skipped. | Warning |
 | **Two processes** | The destination folder already starts the process {process} for every document; two processes would start. | Warning |
 
@@ -130,6 +137,68 @@ Your edits are a **draft**, and **Save** keeps them. **Discard the draft** delet
 ![The flow Incoming mail tried on the evening scan: for each part, the rule that takes it, the folder it would go to and whether the author may file there](../../../../assets/screenshots/dms-capture-flow-dry-run.png)
 
 For each part it says which rule takes it ("Rule {name}", or "No rule fits; Otherwise"), the folder and unit it would go to, and whether "The author may file here". If the part would wait, it says "Waits at {step}: {reason}". If a step did not run on that capture, it says "The steps {steps} did not run on this capture." **Show the path** marks the part's steps on the drawing. **Facts** lists the facts the rules saw. Those facts are personal data, so only people who manage flows and may also work on the capture can run a try.
+
+## The Service call step
+
+The step sends each part to a service of your institution and takes from the answer the values of fields and the part's route (its type, folder, title and data). Use it where what a part is cannot be said in rules: a classifier of letters, an internal system that knows which dosar a number belongs to. It runs after **Extraction** and before **Validation**, so the template's checks judge the fields the service sets like any others, and **Routing** sees them. The service is a [capture connection](/dms/admin/capture-connections/) of the kind **Service**.
+
+| Setting | Default | What it does |
+|---|---|---|
+| **Service connection** | None, required | A service connection that is on. A connection that is gone, off or not a service is refused when the flow is checked. |
+| **Send the page text** | No | Adds the first 20,000 characters of the part's text to the request. The flow needs **OCR** or **Extraction** before the step, or the text is empty. |
+| **Send the sender and the subject** | No | Adds the sender's address and the subject of the message, for a part that came by mail. |
+
+**What leaves the DMS.** One request for each part, sent within 10 seconds, with the connection's secret in its header and a key that is the same on every retry, so the service can tell a repeat from a new part. It holds the capture's and the part's identifiers, the channel's name and kind, the time of arrival, the part's file name, its type and title so far, and the values of its fields. With the two settings on, it also holds the page text, the sender and the subject. No file and no page picture is sent, and nothing the service answers is written to the log. Your IT team has the exact format of the request and of the answer.
+
+**What the service may answer.** Values for the part's fields, and a route: a type, a library folder, a title and data. The value is read as typed text would be, so a date field must be given a date it can read. A field a person typed is not changed. The template's checks then judge the field again, a required field included. Of the route, what a person set on the part stays, a rule's type or title wins over the service's, and the service's folder is used when the rule that takes the part names no destination. A part that no rule takes still waits for a person to choose its folder. An answer with anything else in it is refused, so a misspelled name does not pass unseen.
+
+**When the service fails**, the capture waits for a person at the first part that fails. The page says why:
+
+| The page says | What happened |
+|---|---|
+| The service did not answer. Try again, or skip the step. | No answer in time, an error from the service, or a connection that is off. The step asks again by itself before it gives up. |
+| The service refused part {n} (status {status}). Fix the service, or skip the step. | The service answered that it refuses the part. |
+| The service's answer for part {n} is not valid at {path}. Fix the service, or skip the step. | The answer is too large, a value is too long, a type or folder does not exist, or the shape is wrong. {path} says where. |
+
+Fix the service or the connection and choose **Try again**, or choose **Continue without Service call** and the capture goes on with the parts as they are. **Check** reports a step whose connection is gone, off or not a service.
+
+## The Registration step
+
+After the parts are filed, the step registers each filed document in a register of the [registry](/dms/work/registry/), so that it has a number as soon as it is filed: a letter that came by mail, a form from a counter. It runs before the Keel step, so a process that starts for the document finds it registered. A part with no document, or whose document is already in a registration of the same register, is passed over.
+
+| Setting | Default | What it does |
+|---|---|---|
+| **Register** | None, required | The register that gives the number; only open registers are offered. A register that is closed, or one that you may not register in when the flow files by itself, is refused when the flow is checked. |
+| **Kind of registration** | Incoming | **Incoming** or **For information**. A person makes the other kinds. |
+| **Source** | Post | How the document arrived. A capture that came by a mailbox is always registered with the source **E-mail**. |
+| **Type when the document has none** | None | The registration's type when the document has none. A type chosen by a rule or a template wins. |
+| **Principal unit** | The register's unit, else the channel's unit | The unit the registration is for. |
+| **Correspondent from** | **The sender of the message** | **The sender of the message**, or **Fields read** from the part's data. |
+| **Field with the CNP or the tax code**, **Field with the name** | None | With **Fields read**: the field that holds a CNP or a CUI, the field that holds a name, or both. The fields offered are those the templates in use read. |
+| **Correspondent when none is found** | None | A correspondent of the directory, chosen by search, used when the sender or the fields name nobody or name more than one row. **Remove** clears it. |
+| **Send the receipt to the sender** | Off | Sends the sender the receipt of the registration. Only for a capture that came by a mailbox. |
+
+The description of the registration is the subject of the message, or the document's title when the capture has no subject.
+
+**Whom it registers as.** The registration is made by the person who filed the part, when a person filed it, and otherwise by the person the flow files as. That person's access is worked out again at each registration: they must be allowed to register in that register and in the unit. The registration is like one made by hand, with its number, its link to the document and its entries in the audit log, which also name the capture, the part and the flow.
+
+**The correspondent.** An incoming registration needs one; one for information may have none.
+
+- *From the sender:* the row of the directory that has the sender's address, when exactly one active row has it. When no row has it and the message gives a name of two words or more, a new natural person is made from the name with the sender's address, unless the step names a correspondent. When two or more rows have the address, nothing is made: the step's correspondent is used, and without one the capture waits. Merge the rows of the directory.
+- *From fields:* the row whose CNP or CUI is the value of the code field (the check digit is verified), otherwise the row whose name is the value of the name field, when exactly one active row has it (capitals and accents do not matter). The step never makes a row from fields. Otherwise the step's correspondent.
+
+A capture with no sender, such as a scan or a watched folder, takes the step's correspondent, or waits.
+
+**The receipt by e-mail.** With **Send the receipt to the sender** on, each registration sends one e-mail to the capture's sender: the subject «Înregistrarea {number} din {date}», a short text that says the message was registered and was sent by itself, and the registration's receipt as a PDF. The receipt has the rows the register chose, as **Print the receipt** prints it. It needs the mail server of your installation ([E-mail](/dms/admin/email/)); without it nothing is sent and the registration stands. If the server is down, the DMS tries again.
+
+It is not sent when it could start a loop or has nobody to go to; the registration is made in every case. A scan or a watched folder has no sender. The sender may be the mailbox's own address, the address the DMS sends from, a mail system such as `mailer-daemon`, `postmaster`, `noreply` or `no-reply`, or an address that starts with `bounce`. The message is marked as automatic, which a mailbox of the DMS never captures, so two mailboxes cannot answer each other.
+
+**When a capture waits.** Two reasons stop it at the step, naming the part:
+
+- **Part {n} could not be registered: {why}. Register it by hand, or skip the step.** The reason is the registry's own sentence: the person has no right in that register, the register is closed, the unit does not exist. Nothing of the earlier parts is lost: each keeps its number.
+- **Part {n} cannot be registered by itself: {what}. Register it by hand, or skip the step.** What is missing is **no correspondent is known for it**, **the document has no type** or **no unit is named for it**.
+
+Set what is missing in the directory, in the registry or in the person's rights, then choose **Try again**, or choose **Continue without Registration** and register by hand. A capture is planned when it arrives, so a change to the settings of the step, the channel or a flow does not reach a capture planned already; for a capture with a flow, **Apply a flow** processes it again from the start with the flow's current version. A run that is tried again numbers nothing twice: a document already in a registration of the step's register is reported with its number and left alone. A registration in another register does not count, since a document may hold a number from several registers.
 
 ## The Keel step
 

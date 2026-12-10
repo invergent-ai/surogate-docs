@@ -54,6 +54,10 @@ On the **Connection** tab Irina presses **Check the connection**. Keel answers t
 
 When the case ends, its link closes by itself the next time the DMS asks Keel, and the row on the document says **Closed**.
 
+## A letter for the case
+
+A step can also make a document. Suppose the case asks the applicant for more papers. The step lists the templates Mihai may use, chooses the shipped letter «Adresă de solicitare a documentelor», and sends the case's fields (the number, the authority, the documents asked for and the answer date). The DMS fills the letter, files it as a draft in the template's folder, and the flow links it to the case, all for Mihai. Mihai reads it online and corrects a line. When a later step puts his approval mark on it, his signature lands in the letter's signature place. How a template is made is in [Document templates](/dms/admin/templates/).
+
 ## What to take from the example
 
 - A flow acts for a person and is held to that person's access.

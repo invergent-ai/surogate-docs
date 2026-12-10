@@ -15,6 +15,8 @@ For staff who file documents: uploading one or more files into a folder, followi
 5. Fill in the type's required fields, and any others you like.
 6. Press **Upload**.
 
+If you may register documents and you chose one file, the dialog also has **Register after upload**. Tick it and the registration form opens with the document in it as soon as the upload is done ([Register from a document](/dms/work/registry/#register-from-a-document)). If you close the dialog first, the file still uploads but the form does not open.
+
 ![The Upload a document dialog: file, title, document type and the type's fields](../../../../assets/screenshots/dms-upload-dialog.png)
 
 You can also drag files onto a folder in the Library to file them there.

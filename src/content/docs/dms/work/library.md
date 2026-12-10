@@ -18,11 +18,13 @@ The folder tree is on the left. Press the arrow beside a folder to open it, or t
 
 A dosar's page starts with its key facts: the **Nomenclator** entry, the **Year**, the **Retention** and whether it is open or closed. Below them is the table of documents, with the columns **Title**, **Type**, **State**, **Version**, **Size** and **Modified**. **Columns** picks which columns to show, and the box on the left sorts the table. Any user folders inside the dosar are listed above the table.
 
-Each row has a button to download the document, plus **Move into a user folder** and **More actions**. A document marked as rejected shows the red **Rejected** pill beside its title ([The Rejected mark](/dms/work/workflows/#the-rejected-mark)).
+Each row has a button to download the document, plus **Move into a user folder** and **More actions**. A document you may see only as a card is marked **Card only** and has no download: you read its title, type, state and fields, not its content ([The document page](/dms/work/document-page/#when-you-see-only-the-card)). A document marked as rejected shows the red **Rejected** pill beside its title ([The Rejected mark](/dms/work/workflows/#the-rejected-mark)).
 
 ![The More actions menu of a row: Open, Download, Move into a user folder, Add to favorites and Copy link](../../../../assets/screenshots/dms-library-row-menu.png)
 
 The **Folder actions** menu at the top right lists what you can do with the folder: **New folder** and **Export the dosar**. People who manage dosare also see **Hold the dosar**, **Close the dosar** and **Choose the nomenclator entry**.
+
+**Generate from a template** is there too, for a folder where you may create documents: it makes a new document from a published template and files it here ([Generating documents from templates](/dms/work/templates/)). An administrator who may create and edit documents in the folder also sees **Install the shipped templates**, which files the ready-made templates in the folder and publishes them ([Document templates](/dms/admin/templates/#the-shipped-set)).
 
 ![The Folder actions menu with New folder and Export the dosar](../../../../assets/screenshots/dms-library-folder-menu.png)
 

@@ -48,12 +48,12 @@ Choose **Add a field** for each value you want read. **Delete the field** remove
 | **Label** | The name a person sees on the part. |
 | **Key** | A short, unique name for the field: a lowercase letter, then lowercase letters, digits and underscores. Flows use the key to refer to the field. |
 | **Page of the field** | The page of the form where the field sits. |
-| **Reading** | **OCR**, for printed or typed text, or **Handwriting** (see [below](#handwriting)). |
+| **Reading** | **OCR**, for printed or typed text, **Handwriting** (see [below](#handwriting)), or **From a connection**: the field has no zone on the page and takes its value from the answer of another field's connection ([below](#fill-other-fields-from-a-connection)). |
 | **Read the zone again** | For small print: the zone is cut out and read on its own, which takes longer. |
 | **Interpretation** | How the text is interpreted; see the table below. |
 | **Where the value goes** | **Nowhere**, **The document's title**, or a field of the document type. |
 
-**Interpretation** has seven choices.
+**Interpretation** has eight choices.
 
 | Choice | Reads | Settings |
 |---|---|---|
@@ -64,8 +64,11 @@ Choose **Add a field** for each value you want read. **Delete the field** remove
 | **Personal numeric code** | The 13 digits of a CNP. | None. |
 | **Tax code** | The digits of a CUI, with or without the letters RO before them. | None. |
 | **Value from a list** | The text, matched to the closest value of a list. | **List**: **The field's choices**, **The organisation's units** or **A list of my own**, with **The values, one per line**. |
+| **A text found with a pattern** | The part of the text that the **Pattern** finds: the text of its one group, or the whole match when it has no group. | **Pattern**, a regular expression of 1 to 200 characters with at most one group. |
 
-When the text cannot be interpreted as asked, the part says so: "The text read is not a date.", "The text read is not a number." or "The text read does not match."
+When the text cannot be interpreted as asked, the part says so: "The text read is not a date.", "The text read is not a number." or "The text read does not match." The last one is also what **A text found with a pattern** says when the pattern finds nothing.
+
+A zone may cover the whole page. A field with **A text found with a pattern** then finds what the pattern says wherever it stands on the page, for example `CUI\s*:?\s*(?:RO)?(\d{2,10})` for the tax code printed after the word «CUI», with or without `RO`. Write a group that is not the one to read as `(?:…)`. The page refuses a pattern that has more than one group.
 
 **Where the value goes** offers only document type fields that fit the interpretation: a date goes into a date or text field, a number into a number or text field, and so on. **The document's title** takes text only, up to 300 characters. A template with a field that does not fit its target cannot be published.
 
@@ -82,12 +85,36 @@ To add a check to a field, choose **Add a check** and pick one of these.
 | **Control digit** | The control digit of a CNP or a CUI is right. | The control digit of the CNP does not match, or the control digit of the CUI does not match. |
 | **Equal to another field** | The value equals that of the **Field** you choose. | The value is not the same as that of another field. |
 | **One of the values** | The value is one of **The values, one per line**. | The value is not one of those allowed. |
+| **Found in a connection** | The [connection](/dms/admin/capture-connections/) finds the field's value in its outside source. A field has at most one such check. | The value is not found in the outside source. |
 
-Checks on an empty optional field are skipped. A part **conforms** when every check on every field passed, and does **not conform** when any one failed. A part read without a template is not judged. Patterns are matched against the whole text. Some kinds of pattern, such as a reference to an earlier group, are not accepted, and the page tells you when you save.
+Checks on an empty optional field are skipped. A part **conforms** when every check on every field passed, and does **not conform** when any one failed. A part read without a template is not judged. The check **Matches a pattern** matches the whole text. **A text found with a pattern** and the flow fact [The text of the pages](/dms/admin/capture-flows/#rules) search inside the text. Some kinds of pattern, such as a reference to an earlier group, are not accepted, and the page tells you when you save.
+
+### Found in a connection
+
+The check names a database or a web address connection that is on, never a service. When the part is read, the DMS asks the connection for the field's value and keeps the answer in the field. The check passes when the source has the value. Otherwise the part says one of three things:
+
+- **The value is not found in the outside source.** The source answered and has no such value. Look at the value and correct it.
+- **The outside source did not answer; check the value yourself.** The source was off, slow or refused the call, or the part used its 50 calls. The DMS never lets a value through that nobody could check, so the part waits for a person. Check the value by other means, or ask your administrator to see to the connection.
+- **The value changed after it was looked up in the outside source.** A person typed another value than the one that was asked about. Nothing is asked again from the page; try the part again so that the DMS reads it and asks again.
+
+A check is skipped on a field with no value. One run asks each connection and value once, however many fields hold it, and at most 50 times for one part.
+
+### Fill other fields from a connection
+
+A field can look its value up in a connection and fill **other** fields from what it finds. On the field that is looked up (the tax code, say), choose **Fill other fields from a connection**. The box **Fills other fields** asks for the **Connection asked** and rows of **Answer path** and **Field filled**: the path is a column of a database or a name in the answer of a web address (`firma.adresa` for a nested one), and the field is another field of the template. The field that is filled has **From a connection** as its **Reading**, has no zone, and its own interpretation reads the value and its own checks judge it, a required check included.
+
+The DMS asks the connection once for the field's value, and:
+
+- when the source finds **one row**, each field gets that row's value, and the part shows **Filled from the row found by “{field}”.**;
+- when it finds **no row**, nothing is filled: **The source found no row; nothing was filled.**;
+- when it finds **several rows**, nothing is filled: **The source gave several rows; nothing was filled.** A person says which is meant and types the values;
+- when it does not answer, nothing is filled.
+
+Nothing is guessed. A filled field that stays empty fails its required check and the part waits for a person. A field a person has typed is never filled over. **Stop filling** removes the block. The draft is refused when a field read from a connection has a zone, when a field read from the page has none, or when a field has more than one connection check; publishing also refuses a check or a fill that names a connection that is gone, off or a service, and a field read from a connection that no row fills.
 
 ## Try
 
-In the **Try** section, the page says "A try reads the saved draft and saves nothing." Under **Try it on**, choose **The sample**, or choose **A capture** and then the **Capture** and the **Part**. Then choose **Try**.
+In the **Try** section, a field read **From a connection** says that it is read by the server, from a connection. A try never asks a connection: the check **Found in a connection** is skipped and the filled fields are shown as read by the server. The page says "A try reads the saved draft and saves nothing." Under **Try it on**, choose **The sample**, or choose **A capture** and then the **Capture** and the **Part**. Then choose **Try**.
 
 ![A try of the template on part 3 of a capture: the recognition text found, and for each field the value, the text read and the checks](../../../../assets/screenshots/dms-capture-template-try.png)
 

@@ -18,6 +18,27 @@ The log records what people do to documents (open, download, change, move, sign,
 
 Open **Details** on any line to see the values that changed. **Export CSV**, **Export JSON** and **PDF (report)** save whatever the filters show.
 
+## Templates and postal documents
+
+Work with [document templates](/dms/admin/templates/) and with the parties of a registration is recorded under these actions:
+
+| Action as the page shows it | What it records |
+| --- | --- |
+| **Template definition changed** | A draft was saved: the template and how many fields it has. |
+| **Template published** | The version made and how many fields it has. |
+| **Document generated from a template** | The template, its version, the formats, the documents made, how many fields were filled, and how many documents were linked to a Keel case. For a postal document it also names the registration and how many parties; for a combination, the templates joined. |
+| **Template derived** | The template it came from and the new template. |
+| **Visual identity changed** | The document chosen as the identity, or none when it was cleared. |
+| **Shipped templates installed** | How many templates were installed and how many were skipped because they were there already. The target is the folder. |
+| **Party role changed** | A role of the parties was added, renamed or taken out of the offer. |
+| **Party added to a registration**, **Registration party changed**, **Party removed from a registration** | The registration and the party. |
+| **Address labels printed** | The registration and how many labels. |
+| **Postal docket printed** | The day, the filters and how many rows. The target is the register. |
+
+Capture connections have three: **Capture connection created**, **Capture connection changed** and **Capture connection tried** (the outcome and the number of rows, never the value or a row, and never the secret). A hand-signed scan has two: **Hand-signed scan added** and **Scan compared with the approved copy**. Registers have two more entries: **Register configuration exported** and **Register imported from a configuration**. They hold ids and counts only. The entry of a grant of a role names its kinds of registration, when it has any.
+
+The target of these entries is **Template** (the template document), **Party role**, a registration, a folder or a register. Each document a generation makes has its own entry for its creation, and a document linked to a Keel case has one for the link.
+
 ## Other tabs
 
 - **Log integrity** shows whether the log's checks found a mismatch.

@@ -62,7 +62,7 @@ class DmsContent(unittest.TestCase):
             self.assertLessEqual(f.stat().st_size, 300_000, f.name)
             self.assertIn(f.name, used, f'{f.name} is used by no page')
         self.assertLessEqual(len(files), 165)
-        self.assertLessEqual(len(pages()), 50)
+        self.assertLessEqual(len(pages()), 70)
 
     def test_faq_no_longer_rules_out_scanning(self):
         text = (PAGES / 'reference/faq.md').read_text(encoding='utf-8')

@@ -32,9 +32,20 @@ Each field has a **Field label**, a **Field key** (the name its values are store
 
 ![A type with a list of options and personal-data defaults](../../../../assets/screenshots/dms-types-permit.png)
 
+Two more controls are on each field's row, **Shown to** and **Changed by**. Each is a button that shows what is chosen now, such as "Shown to: Everyone", and opens a menu of **Everyone** and the roles. Tick **Everyone** to clear the roles, or tick roles to take the field off **Everyone**; the menu stays open while you tick several. You see the two buttons only if you also hold **Manages roles and permissions**. If you manage types without it, you see no buttons, and a save keeps the roles the fields already have.
+
+- **Shown to**: by default **Everyone**, so whoever reads the document sees the field. With roles chosen, only people who hold one of those roles (through a grant, in any scope) see it. For everyone else the field is left out of the document's page, the forms, the folder list, the attachments, the search results, the history and exports. A field shown to some roles is not searchable by anyone, the people who see it included, and a query that names it is refused. Whoever does not see it cannot change it either. A holder of **Manages document types** for the whole institution sees and changes every field.
+- **Changed by**: by default **Everyone**, so whoever may edit the document changes the field. With roles chosen, only people who hold one of them change it. The field stays visible and searchable, but the others see it greyed out with "Your roles cannot change this field." and a request that changes it is refused with "Your roles do not let you change some of the fields." A value sent back as it is stored is not a change, so a form that sends all the fields still saves. A role that changes a field also sees it.
+
+A required field cannot be limited to roles, because a person who files a document fills in every required field. A role that a field names cannot be deleted until the field stops naming it. Give a field that is filled when a document is filed no restriction on who changes it.
+
 ## Default folder
 
 A document filed with a type that has a default folder goes to that folder. If you change a document's type to one with a default folder, the document moves there too.
+
+## The type «Șablon»
+
+The DMS comes with a type named «Șablon». Its documents are [document templates](/dms/admin/templates/): Word or Excel files that the DMS fills when someone generates a document. You cannot delete this type, and a template whose document changes to another type is no longer offered for generating.
 
 ## Changing a type that has documents
 

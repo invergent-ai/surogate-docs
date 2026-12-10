@@ -39,6 +39,12 @@ It holds a category of personal data that requires a reason for access. Whatever
 ### Why do I not see a document in a search or a collection?
 Search and collections show only the documents you may read. To see documents with personal data, you also need the permission **Access to documents with personal data**.
 
+### Why does the signed scan say it differs?
+The DMS reads the scan's text and compares it, word by word, with the approved copy. It ignores line breaks, capitals, accents, a misread letter in a long word and a stamp or a footer, and counts the words that only one of the two has. When the two numbers together reach 8 words (or the limit your administrator set), the pill says **Differs from the approved copy**. Choose **See the differences** to read both texts. A page may have been swapped, or the scan may be a poor one: add a better scan, or ask the people who signed. One changed figure stays below the limit, so the pill helps but proves nothing. See [Add the signed scan](/dms/work/versions/#add-the-signed-scan).
+
+### Can the DMS write a letter for me?
+Yes, from a template. Choose **Generate from a template** on a document, on a registration or in a folder, fill in the fields and the DMS files the Word, Excel or PDF document as a draft. See [Generating documents from templates](/dms/work/templates/). Without a template for your letter, ask your administrator ([Document templates](/dms/admin/templates/)).
+
 ## The registry
 
 ### I do not see the Registry section
@@ -70,13 +76,16 @@ Look at the capture: a sentence on it says what is wrong and what to do. See [Pr
 ### Where are the captures of my printer?
 Your own printer's captures are in **Capture** › **My captures**. A unit's printer sends its captures to **To process** instead.
 
+### Can capture find a firm's data by its CUI?
+Yes, when your administrator has made a connection to a source that holds it. A template field can look the CUI up and fill other fields, such as the name and the address, from the row it finds. The part shows where each filled value came from, and when the source has no row, has several, or does not answer, nothing is filled and you type the values. See [Capture connections](/dms/admin/capture-connections/) and [Capture templates](/dms/admin/capture-templates/#fill-other-fields-from-a-connection).
+
 ## What the DMS does not do
 
 A few things the DMS does not do:
 
 - editing the older Office formats (`.doc`, `.xls`, `.ppt`, `.odt`) in the browser, two people editing one file at once, and printing from the viewer;
 - deleting a document that is past Draft, or a draft that was ever used (registered, signed, asked to sign, in a Keel flow): such a document is archived, and dosare are deleted together after a selection. A draft nothing holds is deleted by a person who may delete drafts ([Deleting a draft](/dms/work/document-page/#deleting-a-draft));
-- following a document, and sending or sharing a document by link or by e-mail;
+- following a document and a page of shared documents. Sending a document by e-mail, as an attachment or as a link that expires, does exist ([Send by e-mail](/dms/work/document-page/#send-a-document-by-e-mail));
 - approval workflows of its own (a flow that spans people and systems runs in Keel: see [Workflows and cases with Keel](/dms/work/workflows/));
 - scanning from the program of a scanner on your computer (TWAIN and WIA), printing labels in the language of a label printer (the DMS makes PDFs), and printing to the DMS printer from a phone (photograph the pages with **New capture** instead);
 - creating accounts, setting passwords or a second factor: sign-in belongs to your institution's sign-in service.

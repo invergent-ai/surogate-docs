@@ -9,6 +9,43 @@ Everything new in Surogate DMS, newest first. Each change links to the page that
 
 <!-- releases -->
 
+## December 10, 2026: documents from templates, finer access, groups and a smarter registry
+
+### Documents from templates
+- **Generate from a template.** Fill a template's fields on a document, a registration or a folder, and the DMS files the Word, Excel or PDF document as a draft. See [Generating documents from templates](/dms/work/templates/).
+- **The shipped case templates.** Administrators install 19 ready-made letters, decisions and postal templates with one action, and adjust them. See [Document templates](/dms/admin/templates/#the-shipped-set).
+- **Parties and postal documents.** An outgoing registration or a reply may have several parties in roles. Make a letter for each, print address labels and the day's postal docket. See [Parties and postal documents](/dms/work/registry/#parties-and-postal-documents).
+- **The template factory.** Visual identity, formulas, pictures, signature places, derived templates and combining several Word templates into one document. See [Document templates](/dms/admin/templates/).
+- **Keel's generation step.** A Keel step lists the templates and generates a document with the case's fields. See [Documents from templates](/dms/admin/keel-integration/#documents-from-templates-two-more-calls).
+
+### Registers and the registry
+- **Configurable registers.** Each register has its own columns, receipt rows and map from a document's metadata, can be saved as a file and imported elsewhere, and can take documents from other registers. See [Registers](/dms/admin/registers/#columns).
+- **Rights by kind of registration.** A grant of a registry role may cover only some kinds. See [Kinds of registration](/dms/admin/roles/#kinds-of-registration).
+- **Register from a document.** Start a registration from a document's page, or tick **Register after upload**. See [Register from a document](/dms/work/registry/#register-from-a-document).
+- **New sources, receipts and numbering.** Fax, military post and picked up in person; a receipt whose QR code carries the number, the sender and a link; numbers that start again every month; one document in several registers with a number from each. See [Registers](/dms/admin/registers/#the-automatic-reset).
+- **My register.** One list of what you registered, made, were asked to sign and hold in a workflow. See [My register](/dms/work/my-register/).
+
+### Capture
+- **Registering from capture.** A flow's **Registration** step, or a mailbox's **Register automatically**, registers what it files and can send the sender the receipt. See [The Registration step](/dms/admin/capture-flows/#the-registration-step).
+- **Connections.** Look a value up in a database or a web address and fill other fields, and call a service from a flow step. See [Capture connections](/dms/admin/capture-connections/) and [The Service call step](/dms/admin/capture-flows/#the-service-call-step).
+- **Patterns on the page text.** A template field can find its value with a pattern, and a flow rule can read the text of the pages. See [Capture templates](/dms/admin/capture-templates/#fields).
+- **The signed scan.** Add the scan of a paper copy signed by hand to an approved document, and the DMS compares it with the approved copy. See [Add the signed scan](/dms/work/versions/#add-the-signed-scan).
+
+### Mail and approval marks
+- **Send by e-mail, mail a reply, and approval marks.** Send a document by e-mail from its page, let an approved reply go to the correspondent, and let a Keel step put your scanned signature or your unit's stamp on a document. See [E-mail](/dms/admin/email/) and [Scanned signatures and stamps](/dms/admin/signatures/).
+
+### Search
+- **Search suggests as you type.** Titles and labels appear under the box, with **Did you mean:** for a misspelled word and a setting for typos. See [Suggestions as you type](/dms/work/search/#suggestions-as-you-type).
+- **Better ordering.** Documents opened recently rank higher among equal matches, and the order of the columns is kept in saved searches. See [The results](/dms/work/search/#the-results).
+- **Values already used.** A text field of the metadata lists the values already used. See [Edit the metadata](/dms/work/document-page/#edit-the-metadata).
+
+### Access, groups and people
+- **Finer access.** Give a role on one folder or one document, restrict a document to the people given access, let a person see only a document's card, and let access rules read a metadata field to decide who reads. See [Access on a folder or a document](/dms/admin/roles/#access-on-a-folder-or-a-document) and [Access rules](/dms/admin/roles/#access-rules).
+- **Fields shown to or changed by some roles.** See [Fields](/dms/admin/document-types/#fields).
+- **Groups.** Make a group by hand or follow a group of your identity directory, and grant roles and share collections to it. See [Groups](/dms/admin/roles/#groups).
+- **A person's page and active connections.** See the groups, the last sign-in and the positions of a person, switch a person to read only, and see who was active lately. See [A person's page](/dms/admin/people/#a-persons-page).
+- **Encrypted files.** Files are encrypted in storage with a key only the DMS holds. Nothing changes for people.
+
 ## December 9, 2026: Keel can read the org chart, and drafts can be deleted
 
 ### Keel and the DMS

@@ -8,9 +8,23 @@ For staff looking for documents: the search box and what you can type in it, the
 
 ## Search
 
-Choose **Search**, type in the box and press Enter. You only see documents you are allowed to read. Open **How to search** under the box for a reminder of what you can type.
+Choose **Search**, type in the box and press Enter. As you type, a list of [suggestions](#suggestions-as-you-type) opens under the box. You only see documents you are allowed to read. Open **How to search** under the box for a reminder of what you can type.
 
 ![Search results for a phrase, with the filters on the left](../../../../assets/screenshots/dms-search-results.png)
+
+### Suggestions as you type
+
+When you stop typing in the box, a list opens under it with up to 8 documents whose title has words that begin with what you typed, and up to 5 labels that begin with it. Type `contr` and you see "Contract de închiriere"; type `sedinta` and you see "Ședința consiliului local" (capitals and accents do not matter). Each line says whether it is a **Document** or a **Label**. The list opens only after 2 characters, only while the cursor is in the box, and not for text that is already the search you ran. A search in the query language (a field name such as `titlu:`, a phrase in quotes, `OR`, `NOT`, a word that ends in `*`) shows no list: press Enter as before.
+
+- Choose a document, with the mouse or with the arrow keys and Enter, and it opens. Nothing is searched, so no search is recorded in the audit log; the opening is recorded as any opening of a document is.
+- Choose a label and the search runs for it.
+- Press Enter with no line chosen and the text in the box is searched, as it always was. Escape closes the list.
+
+The list shows only documents you may read, and the title is the one the document has now. A document someone moved out of your reach a moment ago is not offered, and a label is offered only if a document you may read has it.
+
+**Did you mean:** after you search for one to ten plain words, a line can appear under the box with the text you may have meant, the corrected words marked. For example `contarct de închiriere` gives "contract de închiriere". Press it to search that text. It is shown only for words that are not in any document you may read, only on the first page of the results, and never for a query in the query language or in a virtual folder. The correction always finds a document you may read, and the words you typed correctly keep your spelling.
+
+Under the box, **Allow typos in suggestions** is a switch that belongs to you. It lets the list offer a document title even when you mistype it, such as `cpntract` for "Contract de închiriere". It is off until you turn it on, stays on your account whichever browser you use, and never changes the results of a search you run. Labels are always offered from their first letters, without typos.
 
 ### What to type
 
@@ -55,15 +69,19 @@ The **Filters** card narrows the results by **State**, **Retention**, **Type**, 
 
 ## The results
 
-The results table shows each document's title, type, state, folder and date. **Columns** picks the columns and **Group** groups the rows. **Export** saves the results. **Download the files** bundles the files into a download that you collect from **My downloads**.
+The results table shows each document's title, type, state, folder and date. **Columns** picks the columns and their order, and **Group** groups the rows. **Export** saves the results. **Download the files** bundles the files into a download that you collect from **My downloads**; documents you see only as a card are left out.
 
-When you open a result, the viewer highlights the matches. The bar above it shows your place, such as "1 of 10 matches", and steps through them.
+The best match comes first. Among equal matches, the documents that were opened or downloaded recently, and the newer ones, come first. An empty box lists everything by last change.
+
+**Columns** lists the shown columns from left to right. Beside each is an arrow to **Move {name} up** or **Move {name} down**, and the title is always first. The order is kept in your browser and in a saved search.
+
+When you open a result, the viewer highlights the matches. A result marked **Card only** opens the card instead: you find such a document by its title and metadata, never by words of its content, its labels, its signatures or its reception. The bar above it shows your place, such as "1 of 10 matches", and steps through them.
 
 ![The viewer with the matches of the search marked](../../../../assets/screenshots/dms-viewer-matches.png)
 
 ## Save a search
 
-**Save the search** stores the query under a name. Tick **Show in the sidebar as a virtual folder** to have it appear under **Virtual folders** in the sidebar. **Saved searches** lists all the searches you have saved.
+**Save the search** stores the query under a name, with the order of the columns. When you move a column on a saved search, **Update the saved search** appears. Tick **Show in the sidebar as a virtual folder** to have it appear under **Virtual folders** in the sidebar. **Saved searches** lists all the searches you have saved.
 
 ![The Save the search dialog with the name and the virtual folder option](../../../../assets/screenshots/dms-search-save.png)
 
