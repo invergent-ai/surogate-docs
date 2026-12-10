@@ -104,6 +104,10 @@ Ioana Dobre opens **Building permits 2026**. The application is there, titled "A
 
 When your institution has Keel, a **Keel** step at the end of the flow starts a Keel process for each document the flow files, for example the review of an application by the department. The step sends Keel only the identifiers of the document, its folder, the capture and the flow. See [Capture flows](/dms/admin/capture-flows/#the-keel-step) and [The Keel integration](/dms/admin/keel-integration/). In this demo Keel is not connected, so no Keel process starts.
 
+## Registering the mail by itself
+
+The demo does not register the petitions, but a mailbox could. With **Register automatically** on the channel, or a **Registration** step in the flow, each message that is filed is registered in a register of the registry as an incoming registration with the source **E-mail**. Its description is the subject of the message, and its correspondent is the sender, found in the directory by the address, or made from the sender's name. When **Send the receipt to the sender** is on, the sender gets an e-mail with the registration's receipt attached. See [Capture channels](/dms/admin/capture-channels/#mailbox) and [The Registration step](/dms/admin/capture-flows/#the-registration-step).
+
 ## What to take from the example
 
 - Labels and separator sheets let one scan hold several documents. The DMS cuts them apart, so nobody has to do it by hand.

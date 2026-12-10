@@ -27,6 +27,7 @@ Every term this guide uses, including the Romanian words the DMS keeps on purpos
 | **Collection** | Documents from different folders shared with some people for a limited time |
 | **Column** (of a register) | One of the columns that the list, the export and the print of a register show; it may show a document's metadata |
 | **Compartment** | The unit an entry of the nomenclator belongs to |
+| **Connection** (capture) | A link to an outside source that Capture asks: a database, a web address that answers a lookup, or a service that a flow step calls |
 | **Correspondence thread** | The registrations that belong together, such as an incoming registration, its reply and a later letter |
 | **Correspondent** | The person, company or institution a registration comes from or goes to, kept in the directory of correspondents |
 | **Document template** | A Word or Excel file, kept as a document of the type «Șablon», with areas the DMS fills to make a new document; not the same as a capture template, which describes a form to read |
@@ -51,6 +52,7 @@ Every term this guide uses, including the Romanian words the DMS keeps on purpos
 | **Nomenclator** | The list, approved by the National Archives, of the dosare an institution keeps and for how long |
 | **Not conforming at capture** | The mark on a document whose data, read from a form, failed a check |
 | **Numbered copy** | A copy of a registered PDF with the number of the registration you chose stamped on its first page; made on request and never stored |
+| **Page text** | The text read from a part's pages, which a flow rule and a service call may use |
 | **Part** (of a capture) | The pages of a capture that become one document |
 | **Party** | A correspondent of the directory in a role on an outgoing registration or a reply, with a registered-mail number and a day sent; a letter and a label are made for each |
 | **Permanent** | A term meaning the dosar is kept for good and is handed over to the National Archives |
@@ -69,11 +71,14 @@ Every term this guide uses, including the Romanian words the DMS keeps on purpos
 | **Reset period** | When a register's numbers start again: every year, every month or never |
 | **Retention term** | How long a dosar's documents are kept, in years, or permanently |
 | **Role** | A set of permissions |
+| **Scan check** | The automatic comparison of a signed scan with the approved copy of its document |
 | **Scanned signature** | A picture of a handwritten signature that a person uploads for themselves. It is a picture, not a signature that is checked |
 | **Selection** | The process by which dosare whose term has ended are proposed, confirmed by the National Archives and deleted |
 | **Separator sheet** | A printed page put between two documents of a scanned stack to cut it |
+| **Service call** | The flow step that sends each part's fields to a service your institution runs and takes back values and a route |
 | **Service register** | A register kept by one unit, with its own prefix, suffix and numbers, below the main register |
 | **Signature place** | The words `[[semnatura]]` or `[[stampila]]` written in a Word document: an approval mark goes there |
+| **Signed scan** | The scan of the paper copy of an approved document, signed by hand, added to it as a new version marked **Signed by hand** |
 | **Stamp** | A picture of a unit's stamp, uploaded by an administrator who manages signatures |
 | **Start rule** | A rule that makes the DMS start a Keel process when a document is filed in a folder or when a dosar's term ends |
 | **Unit** | A part of the institution in the org chart, such as a department or an office |

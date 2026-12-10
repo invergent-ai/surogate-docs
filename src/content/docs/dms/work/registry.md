@@ -131,6 +131,10 @@ Each document is filled with that party's name, address and role and the registr
 
 **Postal docket** on the list of registrations prints the day's docket (borderou de predare la poștă), a PDF for the post office. Choose the **Day**, and if you wish part of a **Registered-mail number** or of a **Recipient**'s name (accents and capitals ignored). The PDF carries the institution's name and the day, a numbered row for each item sent that day with the columns **Nr.**, **Număr recomandată**, **Destinatar**, **Adresa** and **Înregistrare**, and lines for the signatures of the person who hands the mail over and of the one who receives it. It lists only registrations you may read, never a cancelled one, up to 2,000 rows. If nothing was sent that day with these filters, the DMS says **No postal item on the chosen day with these filters.** A day in the future is refused.
 
+## A registration made by capture
+
+A scanner, a watched folder, a mailbox or the upload page may register what arrives, without anyone opening the form ([Capturing documents](/dms/work/capture/)). The registration is the same as one you make: it has its number, its documents and its thread. Its **Changes** card says who made it: the person who filed the document, or the person the capture's flow files as. For a message, the source is **E-mail** and the description is the subject. When the flow is set to, the sender gets an e-mail that the document is registered, with the same receipt you print. It is never sent to a mail system or to the mailbox's own address. When a capture cannot decide by itself, for instance because it has no correspondent or the person has no right in the register, it waits in the inbox and says why. A registration you make by hand for that document settles it.
+
 ## When something is refused
 
 | What the DMS says | Why | What to do |

@@ -94,7 +94,7 @@ A step in Keel can tell the DMS that a person rejected a document. The DMS shows
 
 ## The Events tab
 
-The DMS tells Keel what happens to a document that a case or process holds: a change of state, a new version, a move to another folder, the result of the reception, the deletion of the document, and the end of a signature request that a flow made. An event carries only its name and the case it is for. When Keel needs more, it reads the document through the DMS.
+The DMS tells Keel what happens to a document that a case or process holds: a change of state, a new version, a move to another folder, the result of the reception, the deletion of the document, the end of a signature request that a flow made, and a signed scan that differs from the approved copy (`dms.document.mismatch`, described [below](#a-scan-that-differs-from-the-approved-copy)). An event carries only its name and the case it is for. When Keel needs more, it reads the document through the DMS.
 
 ![The Events tab: events for three cases, two that nobody waited for and six refused, with their tries and last code](../../../../assets/screenshots/dms-keel-events.png)
 
@@ -109,6 +109,12 @@ The filter above the list shows **All** events, or only those that are **Waiting
 | **Failed** | Keel answered that the event was not valid, or the answer could not be read. | Look at the last code, then press **Send again**. |
 
 **Send again** appears on rows that failed, were refused or were not awaited. Each use is recorded in the audit log.
+
+## A scan that differs from the approved copy
+
+When someone adds the [scan of a signed paper](/dms/work/versions/#add-the-signed-scan) to an approved document and the comparison finds that it differs from the approved copy, the DMS tells every open case or process that holds the document, by the event `dms.document.mismatch`. A scan that is the same tells nobody anything. The event carries no payload: the process reads the document, and the document's answer gives the scan check with the counts and the two versions.
+
+A process that must stop when a signed scan does not match what was approved has to **wait** for it: a message catch event, or, in a case type, a wait on the case event of that name, on a branch beside the one that waits for the document's next step. A process that does not wait for it shows the event on the **Events** tab as **Nobody waited for it**. That is normal: a flow takes only the events it needs.
 
 ## Links over time
 

@@ -120,6 +120,10 @@ The list is not symmetric: if register B accepts documents from A, A does not ac
 
 **Import a register** makes a new service register from such a file. It never changes a register that exists, and a name already in use is refused. The DMS looks for what the file names: the **unit** by its code and then by its name, the **folder** by the names of its path from the root, each **document type** by name, and each register it accepts documents from by name. A code or a name that two units share counts as not found. When something is not found, nothing is made, and the dialog says which of the four parts is missing and what is missing in it (**Not found here:**). Make the unit, the type or the folder, or import first the register it accepts documents from, and import again. A file of the main register, a file of another format and one larger than 256 KiB are refused. Both actions need the permission to manage the registers.
 
+## Registrations made by a capture
+
+A [capture flow](/dms/admin/capture-flows/#the-registration-step), or a mailbox channel that has no flow ([Capture channels](/dms/admin/capture-channels/#mailbox)), can register what it files. Such a registration is an ordinary one. The registrar is the person who filed the part or, when a rule filed it, the person the flow files as, and that person needs the right to register in the register and the unit, worked out at each registration. The audit entry names the capture, the part and the flow. A correspondent made from the sender's name is a new row of the directory, a natural person with the sender's address, which a person may merge or correct afterwards. The receipt e-mail has the subject «Înregistrarea {number} din {date}» and the same receipt PDF that **Print the receipt** makes.
+
 ## Who may register and cancel
 
 Four permissions govern the registry.

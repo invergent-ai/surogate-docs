@@ -60,6 +60,16 @@ The capture's page tells you in words where it stands:
 | **Filed** | Filed as the number of documents it made. | Open the documents. |
 | **Discarded** | Who discarded it, when and why. | A person who processes captures may restore it. |
 
+### When a flow registers or asks a service
+
+A flow may register what it files and may ask a service of your institution about each part ([Capture flows](/dms/admin/capture-flows/)). A capture then waits for you in these cases, each naming the part:
+
+- **Part {n} could not be registered: {why}. Register it by hand, or skip the step.** The registry refused and says why in its own words, for instance that the person the flow files as may not register in that register or unit. The parts before it are registered already. Ask for what is missing, then choose **Try again**.
+- **Part {n} cannot be registered by itself: {what}. Register it by hand, or skip the step.** What is missing is **no correspondent is known for it** (for example because the message came with no sender name), **the document has no type** or **no unit is named for it**. Open the registry and register the document by hand, choosing the correspondent, then choose **Try again**: a document you registered in that register is not numbered again. Or choose **Continue without Registration**, and the capture goes on with the document left unregistered.
+- **The service did not answer. Try again, or skip the step.** The service could not be reached, or was slow, after the DMS asked several times. Choose **Try again** when it is back, or **Continue without Service call**, and the capture goes on with the parts as they were read. The fields the service would have filled stay empty, and the checks of the template may ask you to type them.
+- **The service refused part {n} (status {status}). Fix the service, or skip the step.** The service will not take the part. Tell the person who runs it.
+- **The service's answer for part {n} is not valid at {path}. Fix the service, or skip the step.** The service answered with something the DMS cannot use. Tell your administrator; you can also continue without the step and fill the fields yourself.
+
 A unit's processors see its captures in **To process**. Captures you sent to yourself or printed appear in your **My captures**. A processor's daily work is described in [Processing captures](/dms/work/capture-inbox/).
 
 ## My captures and My printer

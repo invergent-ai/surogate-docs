@@ -33,4 +33,4 @@ A notification tells you that something needs your attention. **Notifications** 
 
 ![The Notifications page: a signature request and a mention](../../../../assets/screenshots/dms-notifications.png)
 
-**Mark all as read** clears the count. Some roles also get notifications about integrity checks, the audit log and unusual activity.
+**Mark all as read** clears the count. The person who added a signed scan and the document's creator also get a notification when the scan differs from the approved copy ([Add the signed scan](/dms/work/versions/#add-the-signed-scan)). Some roles also get notifications about integrity checks, the audit log and unusual activity.

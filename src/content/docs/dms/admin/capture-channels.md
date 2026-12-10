@@ -87,7 +87,9 @@ If your institution has this option, a channel can read a mailbox. The DMS signs
 
 Once saved, the password and the client secret are never shown again. The field stays empty, with **Set** beside it to show that one is stored. Type a new value to replace it, or leave the field empty to keep it.
 
-Each message becomes one capture. If the DMS cannot open a message, for example because it is encrypted, the capture waits and says why. For Microsoft 365, the mailbox must first be set up for the application in Microsoft's own administration pages. Go through Microsoft's current instructions with the person who runs your Microsoft 365.
+Each message becomes one capture. If the DMS cannot open a message, for example because it is encrypted, the capture waits and says why.
+
+**Register automatically.** A mailbox channel with no flow can still register what it files. Switch on **Register automatically** in the channel's form (only a mailbox has it) and fill in the same settings as the [Registration step](/dms/admin/capture-flows/#the-registration-step) of a flow: the register, the kind, the source, the type, the principal unit, where the correspondent comes from, and whether to send the receipt. The register must exist and be open when you save the channel. The registration is made after the filing, whoever files, and a channel that has a flow follows the flow's steps and not these. The receipt goes only to a capture that has a sender, so only to one that came by a mailbox: the sender gets an e-mail with the registration's receipt attached. For Microsoft 365, the mailbox must first be set up for the application in Microsoft's own administration pages. Go through Microsoft's current instructions with the person who runs your Microsoft 365.
 
 ## Virtual printer
 

@@ -78,6 +78,10 @@ A message that mentions a header, a key or an account points to a configuration 
 
 A document is deleted through a selection, once its dosar's retention term has ended, and an open case does not prevent this. The one exception is a draft: a person who may delete drafts can delete it from its page ([Deleting a draft](/dms/work/document-page/#deleting-a-draft)), but never while it is in an open case or while Keel has not yet taken the start of a flow for it. For a selection, on the **Selection** page, the commission sees how many of a dosar's documents are in open Keel cases and can choose to hold the dosar. When the document is deleted, the open cases are informed, and the deletion record keeps the links the document had. See [Selection](/dms/archive/selection/).
 
+## A signed scan that differs
+
+When someone adds the hand-signed scan of an approved document and it [differs from the approved copy](/dms/work/versions/#the-comparison-with-the-approved-copy), every case or process the document is attached to is told. A process that was modelled to wait for it can then stop or send the document for a check. A scan that is the same tells them nothing.
+
 ## Approval marks and replies by e-mail
 
 Two steps of a flow put work of the DMS on a document, in the name of a person.

@@ -39,6 +39,9 @@ It holds a category of personal data that requires a reason for access. Whatever
 ### Why do I not see a document in a search or a collection?
 Search and collections show only the documents you may read. To see documents with personal data, you also need the permission **Access to documents with personal data**.
 
+### Why does the signed scan say it differs?
+The DMS reads the scan's text and compares it, word by word, with the approved copy. It ignores line breaks, capitals, accents, a misread letter in a long word and a stamp or a footer, and counts the words that only one of the two has. When the two numbers together reach 8 words (or the limit your administrator set), the pill says **Differs from the approved copy**. Choose **See the differences** to read both texts. A page may have been swapped, or the scan may be a poor one: add a better scan, or ask the people who signed. One changed figure stays below the limit, so the pill helps but proves nothing. See [Add the signed scan](/dms/work/versions/#add-the-signed-scan).
+
 ### Can the DMS write a letter for me?
 Yes, from a template. Choose **Generate from a template** on a document, on a registration or in a folder, fill in the fields and the DMS files the Word, Excel or PDF document as a draft. See [Generating documents from templates](/dms/work/templates/). Without a template for your letter, ask your administrator ([Document templates](/dms/admin/templates/)).
 
@@ -72,6 +75,9 @@ Look at the capture: a sentence on it says what is wrong and what to do. See [Pr
 
 ### Where are the captures of my printer?
 Your own printer's captures are in **Capture** › **My captures**. A unit's printer sends its captures to **To process** instead.
+
+### Can capture find a firm's data by its CUI?
+Yes, when your administrator has made a connection to a source that holds it. A template field can look the CUI up and fill other fields, such as the name and the address, from the row it finds. The part shows where each filled value came from, and when the source has no row, has several, or does not answer, nothing is filled and you type the values. See [Capture connections](/dms/admin/capture-connections/) and [Capture templates](/dms/admin/capture-templates/#fill-other-fields-from-a-connection).
 
 ## What the DMS does not do
 

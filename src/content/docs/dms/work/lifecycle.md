@@ -53,6 +53,7 @@ Every change of state is recorded in the **History** tab and in the audit log.
 | Comment | yes | yes | yes | yes | yes |
 | Edit title, type and metadata | yes | yes | no | no | no |
 | Add a version or go back to one | yes | yes | no | no | no |
+| Add the signed scan | no | no | yes | no | no |
 | Attach or detach a document | yes | yes | no | no | no |
 | Check out | yes | yes | no | no | no |
 | Move to another folder | yes | yes | yes | yes | no |

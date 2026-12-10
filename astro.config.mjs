@@ -484,6 +484,7 @@ export default defineConfig({
                 'dms/admin/capture-channels',
                 'dms/admin/separator-sheets',
                 'dms/admin/capture-templates',
+                'dms/admin/capture-connections',
                 'dms/admin/templates',
                 'dms/admin/capture-flows',
                 'dms/admin/audit-log',
