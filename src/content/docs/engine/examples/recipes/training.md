@@ -1,6 +1,6 @@
 ---
 title: "Training features"
-lastUpdated: 2026-12-08
+lastUpdated: 2026-12-10
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/examples/training/README.md"
 ---
 
@@ -62,7 +62,7 @@ and [Qwen3.6 MoE recipe](https://github.com/invergent-ai/surogate/blob/main/exam
 `sequence_chunks: 8`. The chunk count must divide `sequence_len`, the batch size must
 be one, and LoRA dropout must be zero. On a model with gated-delta-rule or causal-conv layers (Qwen3.5/3.6/Qwen4),
 chunked rows hold one document each (`sample_packing: false`): those layers carry their state across packed
-documents. Tiled MLP (`long_context`) is a separate
+documents. Models with Mamba2 layers (Nemotron-H) are refused. Tiled MLP (`long_context`) is a separate
 way to save memory on dense models; see [long context](/engine/guides/long-context/).
 
 ## Continue an adapter, stack an adapter, or resume a run

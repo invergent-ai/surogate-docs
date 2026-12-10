@@ -1,6 +1,6 @@
 ---
 title: "Release notes"
-lastUpdated: 2026-12-09
+lastUpdated: 2026-12-10
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/docs/appendix/release-notes.md"
 ---
 Here is what changed in each Surogate Engine release, newest first.
@@ -9,15 +9,17 @@ The full list of changes in every release is on the [GitHub Releases](https://gi
 
 <!-- releases -->
 
-## December 9, 2026: QSA training, a PPO critic, dispatch-PP across pipelines
+## December 10, 2026: Surogate Engine 1.5.19
 
-Merged on `main` after 1.5.18; they ship in the next release.
+QSA training, a PPO critic, dispatch-PP data parallelism across pipelines, and faster long prompts on Qwen4-35B-A3B.
 
 ### Qwen4-35B-A3B
 
 - **Training attends as served.** Past 2,051 positions, the trainer's full-attention layers follow the model's frozen QSA indexer, so long rows train the sparse attention the serving engine runs instead of dense attention. This covers one unpacked row per micro-batch; other layouts warn and train dense. `SUROGATE_TRAIN_QSA=0` trains dense. See [Qwen4-35B-A3B: sparse attention as served](/engine/guides/dispatch-pp/#qwen4-35b-a3b-sparse-attention-as-served). ([#400](https://github.com/invergent-ai/surogate/pull/400))
 - **A DFlash 2 drafter.** Convert with `--dflash-model` and serve with `--spec dflash`. See [Qwen4-35B-A3B in NVFP4](/engine/inference/serving-models/#qwen4-35b-a3b-in-nvfp4). ([#398](https://github.com/invergent-ai/surogate/pull/398))
 - **Decode on smaller GPUs such as the DGX Spark (GB10)**: faster FP4 K/V cache appends, hyper-connection projections in one pass over the rows, and, on GPUs with fewer than 96 SMs, a batch-consistent kernel for W8 projections of hidden size 2048 at 5-16 columns, which speeds up batched decode, MTP included. ([#398](https://github.com/invergent-ai/surogate/pull/398))
+- **Long prompts prefill faster over the FP4 and BF16 K/V caches.** The sparse prompt attention of the QSA models read the whole history and masked it; it now reads only the blocks the indexer selected, as the FP8 cache already did. On a DGX Spark with an FP4 cache and a 262,144 context limit, the first token of a 114k-token prompt comes after 40 s instead of 64 s. `SUROGATE_SERVE_PROMPT_ATTENTION_GATHER=0` restores the earlier path. ([#425](https://github.com/invergent-ai/surogate/pull/425))
+- **A context limit above 262,144 no longer slows every prompt.** Prefill CUDA graphs size the QSA block selection by `--max-model-len`, not by the prompt, so models with the QSA indexer now prefill without them above that limit. At a 1M limit on a DGX Spark, a 114k-token prompt takes 38 s instead of 57 s. `SUROGATE_SERVE_PREFILL_GRAPH=0` or `1` overrides the choice. See [Environment](/engine/inference/cli/#environment). ([#426](https://github.com/invergent-ai/surogate/pull/426))
 - **`None` and `null` tool arguments are null** where the parameter's schema admits null (`"nullable": true`, or a `null` type, union branch, enum member or const), as vLLM's Qwen4 parser reads them. See [Qwen4-35B-A3B in NVFP4](/engine/inference/serving-models/#qwen4-35b-a3b-in-nvfp4). ([#402](https://github.com/invergent-ai/surogate/pull/402))
 
 ### LoRA
@@ -44,6 +46,10 @@ Merged on `main` after 1.5.18; they ship in the next release.
 ### Training fixes
 
 - **The convolution tail gradient is carried in FP32 between chunks.** Under chunked-sequence training (`sequence_chunks`, dispatch-PP windows), the gradient a GDN layer's short convolution hands back to the previous window was kept in the activation dtype (BF16) and added with stochastic rounding. It is now kept in FP32 and added with one round-to-nearest; columns without a carry are unchanged. ([#417](https://github.com/invergent-ai/surogate/pull/417))
+- **The bias of a causal convolution is trained.** The backward of the short convolution did not get the layer's bias. With SiLU after the convolution (Nemotron-H's Mamba2 blocks, which have a bias by default), the slope was taken at the output without the bias, so the gradients of the input, the weight and the bias were off. In rows that hold one document the bias had no gradient at all, for LFM2 with `conv_bias: true` too. Gated-DeltaNet layers have no such bias and are unchanged. ([#427](https://github.com/invergent-ai/surogate/pull/427))
+- **Sequence chunks are refused on models with Mamba2 layers.** The state of Nemotron-H's selective scan was not carried from one chunk to the next, so with `sequence_chunks > 1` every chunk started from an empty state, and the loss and the gradients were wrong without a word. The trainer now stops at its start with an error. See [Chunked-sequence training](/engine/reference/config/#chunked-sequence-training-long-sequences). ([#428](https://github.com/invergent-ai/surogate/pull/428))
+- **Nemotron-H trains one document per row.** The state of its Mamba2 selective scan ran from one packed document into the next, so with `sample_packing`, which is on by default, every document but the first of a row was trained from the state of the one before. On models with Mamba2 layers packing is now off unless the configuration sets it, and refused where it does; the same holds for GRPO rows of several samples (`single_sample_bins`). The trainer also refuses such a row when it gets one. Without packing, documents longer than `sequence_len` are cut off at that length, so check it for long texts. The Nemotron examples no longer pack. Tokenizing again into the same `output_dir` now removes the shards of the earlier configuration, and multi-node workers tokenize again when the configuration or the number of nodes changed. A Nemotron-H run that started with packing does not resume at its place in the data: start it anew. See [`sample_packing`](/engine/reference/config/#dataset-settings). ([#429](https://github.com/invergent-ai/surogate/pull/429))
+- **Nemotron-H's `use_conv_bias: false` is followed.** The setting was not read from `config.json`: the model was built with a convolution bias that such a checkpoint does not have, and its weights did not load. ([#428](https://github.com/invergent-ai/surogate/pull/428))
 - **Router losses keep their weight under `sequence_chunks`.** Each chunk carried the full router aux / z-loss weight, so a step with N chunks had N times the unchunked weight; each chunk now carries 1/N. See [Chunked-sequence training](/engine/reference/config/#chunked-sequence-training-long-sequences). ([#403](https://github.com/invergent-ai/surogate/pull/403))
 - **Exports keep `layer_types`.** `export_model` and full-weight checkpoints of hybrid linear-attention models (Qwen3.5/3.6) wrote every layer back as `full_attention`; they now keep the names `config.json` had. ([#403](https://github.com/invergent-ai/surogate/pull/403))
 - **Chunked SFT steps replay each chunk's own routing rows.** With routing replay set and `sequence_chunks > 1`, `step` and `validate` replayed the first chunk's rows for every chunk. `train_step_graphed` and the dispatch-PP multi-GPU forward and train step now refuse replay. ([#407](https://github.com/invergent-ai/surogate/pull/407))
