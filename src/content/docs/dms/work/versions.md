@@ -33,3 +33,7 @@ On a version, **Compare with the previous version** shows what changed in the te
 ![Comparing versions 1 and 2 of a contract](../../../../assets/screenshots/dms-versions-compare.png)
 
 You can edit a document and add new versions only while it is a draft or validated.
+
+## Approval mark versions
+
+When a Keel flow puts a person's scanned signature or their unit's stamp on a document, the result is a new version labelled **Approval mark**, with the same file name. The version before it is kept. See [Approval marks and replies by e-mail](/dms/work/workflows/#approval-marks-and-replies-by-e-mail).

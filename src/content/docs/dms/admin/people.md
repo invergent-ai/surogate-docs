@@ -19,7 +19,7 @@ Press **Add a person**, type the **Email address** and the **Display name**, and
 ## Change a person
 
 - **Rename** changes the display name of someone who has not signed in yet. Once a person has signed in, their name comes from their account and has to be changed there.
-- **Deactivate** stops the person from signing in, starting with their next request. Their documents and history stay. **Reactivate** lets them sign in again.
+- **Deactivate** stops the person from signing in, starting with their next request. Their documents and history stay, but their scanned signature is removed. **Reactivate** lets them sign in again; they upload the signature again.
 
 ## Roles
 

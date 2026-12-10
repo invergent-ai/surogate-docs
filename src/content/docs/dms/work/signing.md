@@ -51,3 +51,9 @@ For each version, the **Signatures** tab lists who signed or refused, when, how 
 ![The Signatures tab: an internal signature, valid](../../../../assets/screenshots/dms-signatures-tab.png)
 
 A new version of a signed document starts with no signatures. **Re-send without signatures** starts a new round of signing for the new version. While a document has open requests, you can only change it after they are cancelled or answered.
+
+## My scanned signature
+
+On **To sign**, the **My certificates** tab has a card **My scanned signature**. Upload a picture of your handwritten signature: a PNG or a JPEG of at most 512 KiB, at least 50 by 20 and at most 2,000 by 2,000 pixels. A picture on a transparent ground looks best. Press **Upload your signature**; **Replace your signature** changes it and **Remove your signature** takes it away. The picture is kept as a small PNG with no information about the scanner or the phone.
+
+It is used in two places: in the box of your internal signatures, where it is drawn on the right of the text, and when a Keel flow that you approve in puts your signature on the document. It is a picture, not a signature: it is not checked and it proves nothing alone. Only you and an administrator who manages signatures can see it. When you are deactivated it is removed, and you upload it again once you are reactivated.

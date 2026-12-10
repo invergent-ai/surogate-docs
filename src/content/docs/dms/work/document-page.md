@@ -85,3 +85,16 @@ The **Archive** tab explains why the document is kept and for how long. It shows
 If you are allowed to consult the audit log, a last tab shows the entries about this document.
 
 ![The Audit log tab of a document](../../../../assets/screenshots/dms-doc-audit-tab.png)
+
+## Send a document by e-mail
+
+**Send by e-mail** is shown when your administrator has set up mail and you hold the right to send documents. You also need to be able to read the document, and it must not be in quarantine. It sends the **current version**, in your name.
+
+1. Write the **Recipients**: from 1 to 20 addresses, separated by commas, semicolons or new lines.
+2. The **Subject** is the document's title unless you write another, up to 200 characters. The **Message** is yours, up to 5,000 characters; the DMS adds a short text with the document's title and your name.
+3. Under **How the file goes** choose **As an attachment**, the usual way, or **As a download link**. A link works for the number of days you choose, from 1 to 30 (7 by default), and after that it says it has expired. Whoever has the link can download the file until then, without signing in, and the download is recorded in the audit log as yours, so send a link only to people you trust with the document. Use a link when the file is too large to attach: your administrator sets the limit, 20 MiB unless changed.
+4. Press **Send**. The message says "The e-mail leaves in a few moments."
+
+Replies come to your own e-mail address, not to the DMS. The message goes out through your institution's mail server, so it can arrive a few minutes after you press the button. A document with personal data asks for the reason for access first, as a download does.
+
+Under the **History** tab the card **Sent by e-mail** lists what the document has had sent, newest first, with who sent it, the addresses and whether it went as an attachment or a link. Each message says **Sending**, **Sent** with the date, **Sent** with the note that the mail server refused some addresses, or **Not sent** with the reason: the mail server could not be reached, it refused the message or the addresses, the file is too large, links are not set up, or the file is in quarantine. A message that was **Not sent** stays in the list; send the document again once the reason is cleared. The card is shown to people who may send documents, since it holds addresses.

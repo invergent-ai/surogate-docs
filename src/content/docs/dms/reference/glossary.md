@@ -9,6 +9,7 @@ Every term this guide uses, including the Romanian words the DMS keeps on purpos
 | Term | Meaning |
 |---|---|
 | **Ad-hoc circuit** | A Keel process a person starts for one document from its page, with no folder rule behind it, when the administrator has set one up; in Keel the starter chooses its levels and recipients |
+| **Approval mark** | A picture of an approver's scanned signature, or of their unit's stamp, put on a document by a Keel flow as a new version |
 | **Approved** | The state after **Validated**: someone with the right to approve has approved the document, and its content is fixed |
 | **Archival copy** | A copy of a version in a format meant to last, made when the file arrives |
 | **Archived** | The last state of a document: closed and read only, though comments are still allowed |
@@ -60,9 +61,12 @@ Every term this guide uses, including the Romanian words the DMS keeps on purpos
 | **Rejected** (mark) | The red pill on a document that a reviewer rejected at a step of a Keel flow, or that a signer refused to sign; it changes nothing else and clears when a new version is saved or the document is approved |
 | **Retention term** | How long a dosar's documents are kept, in years, or permanently |
 | **Role** | A set of permissions |
+| **Scanned signature** | A picture of a handwritten signature that a person uploads for themselves. It is a picture, not a signature that is checked |
 | **Selection** | The process by which dosare whose term has ended are proposed, confirmed by the National Archives and deleted |
 | **Separator sheet** | A printed page put between two documents of a scanned stack to cut it |
 | **Service register** | A register kept by one unit, with its own prefix, suffix and numbers, below the main register |
+| **Signature place** | The words `[[semnatura]]` or `[[stampila]]` written in a Word document: an approval mark goes there |
+| **Stamp** | A picture of a unit's stamp, uploaded by an administrator who manages signatures |
 | **Start rule** | A rule that makes the DMS start a Keel process when a document is filed in a folder or when a dosar's term ends |
 | **Unit** | A part of the institution in the org chart, such as a department or an office |
 | **User folder** | A plain folder inside a library folder; anyone who may file there can make one |

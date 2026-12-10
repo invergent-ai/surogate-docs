@@ -76,7 +76,7 @@ A few things the DMS does not do:
 
 - editing the older Office formats (`.doc`, `.xls`, `.ppt`, `.odt`) in the browser, two people editing one file at once, and printing from the viewer;
 - deleting a document that is past Draft, or a draft that was ever used (registered, signed, asked to sign, in a Keel flow): such a document is archived, and dosare are deleted together after a selection. A draft nothing holds is deleted by a person who may delete drafts ([Deleting a draft](/dms/work/document-page/#deleting-a-draft));
-- following a document, and sending or sharing a document by link or by e-mail;
+- following a document and a page of shared documents. Sending a document by e-mail, as an attachment or as a link that expires, does exist ([Send by e-mail](/dms/work/document-page/#send-a-document-by-e-mail));
 - approval workflows of its own (a flow that spans people and systems runs in Keel: see [Workflows and cases with Keel](/dms/work/workflows/));
 - scanning from the program of a scanner on your computer (TWAIN and WIA), printing labels in the language of a label printer (the DMS makes PDFs), and printing to the DMS printer from a phone (photograph the pages with **New capture** instead);
 - creating accounts, setting passwords or a second factor: sign-in belongs to your institution's sign-in service.

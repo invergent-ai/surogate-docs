@@ -108,3 +108,9 @@ Its numbers stay used and are never given to another registration. The documents
 | The registration was changed meanwhile by …; reload the page and make the correction again. | Someone corrected it while you had it open. | Reload the page and correct again. |
 | Write the decision (at least 10 characters) and the order or instruction that gives effect to the cancellation. | The cancellation needs both. | Fill in both fields. |
 | The registration does not exist or you may not read it. | The link is wrong, or no unit you hold a right in is named by it. | Ask the person who registered it. |
+
+## Mailing a reply
+
+For a **Reply** or an **Outgoing** registration whose correspondent has an e-mail address, the page of the registration has an **E-mail** section with a switch: **Send to the correspondent by e-mail when the document is approved**. While it is on, the document goes to the correspondent as an attachment, in the version current when it is approved, and the section shows **Sent {date} to {address}**. If it cannot go (no address, no mail server) the section says why and nothing else is held up.
+
+It goes once for each version: a Keel flow that also mails the reply does not send it a second time. When the mail server has taken the message, the registration's **Source** becomes **E-mail** and its **Date sent** is filled in by the DMS, as a correction with the reason "Trimis pe e-mail de DMS." (sent by e-mail by the DMS).

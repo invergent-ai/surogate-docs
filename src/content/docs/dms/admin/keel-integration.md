@@ -117,3 +117,12 @@ Keel does not tell the DMS when a case closes, so the DMS asks Keel about open l
 ## The audit log
 
 The audit log records when a document is linked to a Keel workflow, when a link is removed, when a start rule is added, changed or deleted, when an event is sent again, when a person starts an ad-hoc circuit, when a rejection is recorded, and when a head post is set or taken off. When a flow acts for a person, the entry is under that person's name, with the line "Through Keel". See [Audit log](/dms/admin/audit-log/).
+
+## Approval marks and replies, two more calls
+
+Two more calls of a step are made as a person, never as Keel alone.
+
+- **Approval mark.** The step puts the approver's scanned signature or their unit's stamp on a document. The call names the document, the approver and the kind (a signature or a stamp), and is made as the approver. It is refused when the approver has no image, when the document carries signatures, is encrypted, published or archived, or is checked out.
+- **Reply by e-mail.** The step mails a reply to the sender of the incoming document it answers, as the person who wrote the reply. It is refused when mail is off, when the correspondent has no address, or when the person cannot read both documents.
+
+Two samples in Keel's own guide use these calls and can now be published: one for the approver's mark and one for the answer mailed to the sender. See [Approval marks and replies by e-mail](/dms/work/workflows/#approval-marks-and-replies-by-e-mail) for what a person sees.

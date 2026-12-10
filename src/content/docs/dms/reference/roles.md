@@ -38,6 +38,7 @@ What each built-in role may do, as the **Roles and permissions** page shows it o
 | Deletes drafts | yes |  |  | yes | yes |  |  |  |  |
 | Has a rejection at approval recorded in their name (from a Keel step) | yes |  |  | yes | yes |  |  |  |  |
 | Starts ad-hoc circuits in Keel | yes |  |  | yes | yes |  |  |  |  |
+| Sends documents by e-mail | yes | yes |  | yes | yes |  |  |  |  |
 | Access to documents with personal data | yes | yes | yes | yes | yes | yes | yes |  |  |
 | Access to documents with special data (GDPR art. 9 and 10) |  |  |  |  | yes |  | yes | yes |  |
 | Classifies a document's personal data |  |  |  | yes | yes |  |  |  |  |

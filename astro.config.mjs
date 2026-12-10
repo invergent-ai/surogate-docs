@@ -484,6 +484,8 @@ export default defineConfig({
                 'dms/admin/capture-templates',
                 'dms/admin/capture-flows',
                 'dms/admin/audit-log',
+                'dms/admin/email',
+                'dms/admin/signatures',
                 'dms/admin/keel-integration',
               ],
             },

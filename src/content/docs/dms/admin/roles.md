@@ -40,16 +40,17 @@ Administration permissions only take effect when the role is granted for the who
 
 A person may do everything that any of their grants allows. In the demo city hall, Andrei Ionescu holds Standard user for the General Secretariat and its subunits, and again for the Finance Department. He also holds Access to special data for the General Secretariat. Radu Florea holds Standard user through the unit Legal Department, because he holds a position in it. Mihai Stan holds the custom role Approver through the position Secretary General, for the whole institution.
 
-### Three permissions for drafts and Keel
+### Four permissions for drafts, Keel and mail
 
-Three permissions are held over a document, like the document permissions: within a unit, for some types and some states.
+Four permissions are held over a document, like the document permissions: within a unit, for some types and some states.
 
 | Permission | What it lets a person do |
 |---|---|
 | **Deletes drafts** | Delete a draft for good, with its versions, when nothing holds it. The reasons a draft is kept are in [The document page](/dms/work/document-page/#deleting-a-draft). It also needs the right to read the document. |
 | **Marks rejections at approval** | Have a rejection recorded in their name from a step of a Keel flow, so the document shows the red **Rejected** pill. A reviewer who may only read and comment holds it. |
 | **Starts ad-hoc circuits in Keel** | Start the ad-hoc circuit for a document from its page ([The Keel integration](/dms/admin/keel-integration/#the-ad-hoc-circuit)). |
+| **Sends documents by e-mail** | Send a document from its page, as an attachment or a link that expires, and see what the document has had mailed, with the addresses ([Send a document by e-mail](/dms/work/document-page/#send-a-document-by-e-mail)). It also needs the right to read the document. |
 
-The Archive administrator, the Electronic archivist and the Standard user hold all three. A custom role that edits drafts does not delete them until you tick **Deletes drafts** on it. An installation that already has a role with one of these permissions must take it off before it moves to this version: the upgrade stops before it changes anything.
+The Archive administrator, the Electronic archivist and the Standard user hold all four, and the Registrar holds **Sends documents by e-mail**, since the Registrar sends the replies. A custom role that edits drafts does not delete them until you tick **Deletes drafts** on it. An installation that already has a role with one of these permissions must take it off before it moves to this version: the upgrade stops before it changes anything. A custom role does not send documents by e-mail until you tick **Sends documents by e-mail** on it.
 
 See [Built-in roles](/dms/reference/roles/) for what each built-in role may do.
