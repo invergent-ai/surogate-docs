@@ -126,3 +126,35 @@ Two more calls of a step are made as a person, never as Keel alone.
 - **Reply by e-mail.** The step mails a reply to the sender of the incoming document it answers, as the person who wrote the reply. It is refused when mail is off, when the correspondent has no address, or when the person cannot read both documents.
 
 Two samples in Keel's own guide use these calls and can now be published: one for the approver's mark and one for the answer mailed to the sender. See [Approval marks and replies by e-mail](/dms/work/workflows/#approval-marks-and-replies-by-e-mail) for what a person sees.
+
+## Documents from templates, two more calls
+
+A step that makes a document from a template (a letter, a decision) calls two routes, with the person's own login or with a service key acting for the person. A step needs no other header for them. The people who build the templates read [Document templates](/dms/admin/templates/).
+
+- **The list**, `GET /api/templates`, answers the templates the person may read that have a published version, by title. Each has an id, a name, the formats it can make (the file's own, and `pdf` while the online editor is on) and its fields: name, label, type (`string`, `number`, `date`, `bool` or `choice`), whether it is required, the choices, and, when it starts with `case.` or `user.`, the source, which is where Keel reads the value from. Formulas, pictures and signature places are filled by the DMS and are not listed. The `case.` names of the shipped templates are in [The shipped set](/dms/admin/templates/#the-shipped-set).
+- **The generation**, `POST /api/templates/{id}/generate`, takes the `data` for the fields (at most 200 keys; a date is `YYYY-MM-DD`, a number is a JSON number or a string with `.` or `,`), the `formats` (one or two of `docx`, `xlsx` and `pdf`, each once), and optionally a `folder_id` that replaces the template's output folder, a `context` (a document, a registration and one of its parties, whose data fill the `document.*`, `registration.*` and `party.*` sources) and a `link`. It answers one document for each format, in the order asked, each with its id, title, format and the address to edit it online. The documents are drafts made by the person the step acts for.
+
+`link` names a case or a process (`subject`, `id`, `number`, `type`). With it, each document is linked to the case or process, as the link call of a step does. A step that links the documents itself may leave it out.
+
+Send an `Idempotency-Key` with the generation. A person's own login is otherwise not affected by that header, but on these routes a call that Keel sends again after a timeout answers what the first call answered and makes one document for each format. The same key with another body is refused. A failure stores no answer, so a retry runs again.
+
+### What a step can be refused
+
+| The answer | Why | What the step does |
+|---|---|---|
+| `invalid` | The body cannot be read, or a party is named without its registration. | Fix the step. |
+| `template-not-found` | The template does not exist, is not published, or is archived. | Publish it, or choose another. |
+| `forbidden` | The person may not read the template, or may not file in the folder. | Act for another person, or choose another folder. |
+| `invalid-data` | A value is missing, of the wrong kind, fails a check, or a format is not offered. The answer names each field. | Correct the data. |
+| `document-not-found`, `registration-not-found`, `party-not-found` | The context names something the person may not read, or that does not exist. | Fix the context. |
+| `keel-subject-invalid` | The `link` is not a case or a process Keel can name. | Fix the link. |
+| `dosar-closed`, `folder-not-found`, `invalid-metadata` | The folder is closed or missing, or the output type's other fields are not valid. | Choose another folder, or fix the template's type. |
+| `template-unreadable` | The template's file, a picture it pins or the visual identity cannot be read, or the converter refused the file itself. | A person repairs the template. A retry will not help. |
+| `too-large` | The template or the filled file passes the largest size. | A person makes the template smaller. |
+| `office-unavailable` | The online editor did not make the PDF in time, or is not available. Nothing was filed. | Retry with the same key. |
+
+A refusal files nothing and keeps nothing.
+
+### The time a step waits
+
+A PDF is made while the call waits, and Keel waits at most 30 seconds for one call. When a step asks for `pdf`, set `KEEL_DMS_TIMEOUT_SECONDS=30` in Keel; its default is 5. The DMS gives the converter 20 seconds by default and never more than 25, and then answers `office-unavailable`, so the answer always comes before Keel gives up.

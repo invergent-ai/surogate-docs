@@ -22,6 +22,8 @@ There are five kinds of registration:
 
 Incoming, outgoing and reply registrations also ask for the **Source**: **E-mail**, **Post**, **Courier**, **Delivered in person** or **Portal**.
 
+An outgoing registration or a reply has one addressee, and may also have **parties**: the bodies and people it is addressed to, each in a role and with its own address. See [Parties and postal documents](#parties-and-postal-documents).
+
 The **Registry** section of the sidebar holds **Registrations**, **For my unit** and **Correspondents**. A registration can be read by the people who hold the right in a unit it names, and by the person who registered it. See [Finding registrations](/dms/work/registry-lists/).
 
 ## Register a document
@@ -47,7 +49,7 @@ When you save, the registration's page opens with both numbers: "Registered as 1
 
 ## The page of a registration
 
-The header shows the registration's number or numbers, its kind and status, and the buttons you are allowed to use: **Reply** (on an incoming registration), **Add to the thread**, **Correct**, **Cancel the registration**, **Print the receipt** and **Print the label**. Below come the cards **Registration**, the correspondent (**Origin** or **Addressee**, as saved), **Destination**, **Documents** and **Notes**, with **Correspondence thread**, **Comments** and **Changes** on the right. If the correspondent's directory entry has changed since, the card says "The directory's data changed since."
+The header shows the registration's number or numbers, its kind and status, and the buttons you are allowed to use: **Reply** (on an incoming registration), **Add to the thread**, **Correct**, **Cancel the registration**, **Print the receipt** and **Print the label**. Below come the cards **Registration**, the correspondent (**Origin** or **Addressee**, as saved), **Destination**, **Parties** (for an outgoing registration, a reply, or any registration that has parties), **Documents** and **Notes**, with **Correspondence thread**, **Comments** and **Changes** on the right. If the correspondent's directory entry has changed since, the card says "The directory's data changed since."
 
 ![The page of an incoming registration with its correspondence thread: the registration, its reply and a later incoming one](../../../../assets/screenshots/dms-registry-thread.png)
 
@@ -94,6 +96,31 @@ You cannot correct the kind, the register, the type, the numbers or the registra
 ![The dialog Cancel registration 12/03.11.2026 with a decision and an order written](../../../../assets/screenshots/dms-registry-cancel.png)
 
 Its numbers stay used and are never given to another registration. The documents stay in the DMS and can be registered again. A cancelled registration cannot be replied to, corrected or used to add to its thread. In the list it is struck through and marked **Cancelled**, and its page gains a **Cancellation** card showing who cancelled it, when, the decision and the order.
+
+## Parties and postal documents
+
+A registration that goes out, or that answers, may be addressed to several **parties**: an authority, the other side, an intervener, a court. The **Parties** card lists them in the order they were added, and offers **Add a party**. Without parties it says **No party added yet.**
+
+- **Add a party**: search the directory of correspondents (**Search the directory**), choose one, choose the **Role** (the roles your administrator offers) and save. A correspondent is a party once on a registration. The party keeps the name and address as they were when you added it, so a later change in the directory does not change a letter already made.
+- A party's **Registered-mail number** and **Day sent** (not in the future) are set with **Edit**. **Remove** takes the party off. Nothing about parties changes on a cancelled registration.
+- Whoever may correct the registration may add, change and remove its parties.
+
+### Postal documents
+
+**Postal documents** on the card makes one document for each party you choose:
+
+1. Choose the template, the role (or all the parties) and tick the parties that get a letter. At least one, at most 50.
+2. Choose **Make the documents**.
+
+Each document is filled with that party's name, address and role and the registration's number, date and description, filed with the registration in its register's folder, and left as a draft that you read, change and sign. The documents are in the template's own format, Word or Excel; no PDF is made here. A registration holds at most 100 documents: when the documents it already holds and the parties you chose would pass that, the DMS refuses before it makes anything. The shipped set has three postal templates for this: a letter to a party, a covering letter and a confirmation of receipt ([Generating documents from templates](/dms/work/templates/)).
+
+### Address labels
+
+**Address labels** prints a PDF of labels for the parties you choose: the name, the lines of the address and the registered-mail number when it is set. Choose the **Label size** (the same A4 sheets and rolls as for the registration labels), the **First free label** on a sheet, and 1 to 10 **Copies** of each party's label. At most 240 labels are printed at once. These labels carry personal data, unlike the registration labels, which carry none. Each print is recorded.
+
+### The postal docket
+
+**Postal docket** on the list of registrations prints the day's docket (borderou de predare la poștă), a PDF for the post office. Choose the **Day**, and if you wish part of a **Registered-mail number** or of a **Recipient**'s name (accents and capitals ignored). The PDF carries the institution's name and the day, a numbered row for each item sent that day with the columns **Nr.**, **Număr recomandată**, **Destinatar**, **Adresa** and **Înregistrare**, and lines for the signatures of the person who hands the mail over and of the one who receives it. It lists only registrations you may read, never a cancelled one, up to 2,000 rows. If nothing was sent that day with these filters, the DMS says **No postal item on the chosen day with these filters.** A day in the future is refused.
 
 ## When something is refused
 

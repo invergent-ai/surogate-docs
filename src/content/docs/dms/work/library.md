@@ -24,6 +24,8 @@ Each row has a button to download the document, plus **Move into a user folder**
 
 The **Folder actions** menu at the top right lists what you can do with the folder: **New folder** and **Export the dosar**. People who manage dosare also see **Hold the dosar**, **Close the dosar** and **Choose the nomenclator entry**.
 
+**Generate from a template** is there too, for a folder where you may create documents: it makes a new document from a published template and files it here ([Generating documents from templates](/dms/work/templates/)). An administrator who may create and edit documents in the folder also sees **Install the shipped templates**, which files the ready-made templates in the folder and publishes them ([Document templates](/dms/admin/templates/#the-shipped-set)).
+
 ![The Folder actions menu with New folder and Export the dosar](../../../../assets/screenshots/dms-library-folder-menu.png)
 
 ## User folders

@@ -10,9 +10,11 @@ For everyone: the page of a single document, with its header, the Life of the do
 
 ## The header
 
-The header shows the title, the kind of file, the **state**, a **Personal data** pill when it applies, the star for adding the document to your favorites, and a line with the type, folder, version, size and date. On the right are the buttons you are allowed to use: **Validate**, **Approve**, **Publish**, **Archive** or **Reopen**; **Check out**; **Start an ad-hoc circuit**, when your administrator has set one up and you may start it ([Workflows and cases with Keel](/dms/work/workflows/#starting-an-ad-hoc-circuit)); **Move**; and, last and in red, **Delete**, only for a draft you may delete.
+The header shows the title, the kind of file, the **state**, a **Personal data** pill when it applies, the star for adding the document to your favorites, and a line with the type, folder, version, size and date. On the right are the buttons you are allowed to use: **Validate**, **Approve**, **Publish**, **Archive** or **Reopen**; **Check out**; **Start an ad-hoc circuit**, when your administrator has set one up and you may start it ([Workflows and cases with Keel](/dms/work/workflows/#starting-an-ad-hoc-circuit)); **Move**; **Generate from a template**, when you can read at least one published template ([Generating documents from templates](/dms/work/templates/)); and, last and in red, **Delete**, only for a draft you may delete.
 
 A document that a Keel reviewer rejected, or a signer refused to sign, shows the red **Rejected** pill beside its title. Point at it to read who rejected it and when. See [The Rejected mark](/dms/work/workflows/#the-rejected-mark).
+
+On a document of the type «Șablon», whose file is a Word or Excel template, the actions also offer **Template settings**: the places found in the file, the fields they are bound to and the published versions ([Document templates](/dms/admin/templates/)). A line says **The file changed after publication** when the template should be published again.
 
 A few extra lines appear when they apply. A document held by a registration shows **Registered as** and its numbers under the header; see [Registering documents](/dms/work/registry/). A document filed from a capture says "Captured through {channel} on {date}", with the channel and date filled in. One whose data failed a check at capture shows **Not conforming at capture**; see [Checking the data read from forms](/dms/work/capture-validate/#the-document-afterwards).
 

@@ -101,6 +101,10 @@ Choose **Import XLSX**, pick the file and choose **Check**. The dialog says how 
 
 The national statistics institute publishes the list of localities. Before your first import, check that the file has the columns above.
 
+### Roles of the parties
+
+The same page has a section **Roles of the parties**: the roles a party may have on an outgoing registration or a reply ([Parties and postal documents](/dms/work/registry/#parties-and-postal-documents)). The DMS starts with four, «Autoritate», «Parte», «Intervenient» and «Instanță». **Add the role** adds one by its name. Each row has a name you can change and a switch **Role offered**. A role is never deleted: the parties that have it keep it, and a role that is switched off is only no longer offered. You need the right to manage the registry for the whole institution.
+
 ## What is recorded
 
 Every one of these actions writes an entry in the audit log: **Registration made**, **Registration consulted**, **Registration corrected**, **Document added to a registration**, **Document removed from a registration**, **Comment on a registration**, **Registration cancelled**, **Registration receipt downloaded**, **Registry search**, **Registry export**, **Register created**, **Register changed**, **Register reset**, **Register printed**, **Labels printed**, **Correspondent created**, **Correspondent changed**, **Correspondent consulted**, **Address changed** and **Address lists imported**. The entries hold ids, codes and counts, never a description, note, name, CNP, CUI or address. **Registry search** is written only when a list looks a person up by CNP, CUI or name.

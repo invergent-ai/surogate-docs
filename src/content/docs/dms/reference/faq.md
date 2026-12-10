@@ -39,6 +39,9 @@ It holds a category of personal data that requires a reason for access. Whatever
 ### Why do I not see a document in a search or a collection?
 Search and collections show only the documents you may read. To see documents with personal data, you also need the permission **Access to documents with personal data**.
 
+### Can the DMS write a letter for me?
+Yes, from a template. Choose **Generate from a template** on a document, on a registration or in a folder, fill in the fields and the DMS files the Word, Excel or PDF document as a draft. See [Generating documents from templates](/dms/work/templates/). Without a template for your letter, ask your administrator ([Document templates](/dms/admin/templates/)).
+
 ## The registry
 
 ### I do not see the Registry section

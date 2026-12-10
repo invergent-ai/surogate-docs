@@ -36,6 +36,10 @@ Each field has a **Field label**, a **Field key** (the name its values are store
 
 A document filed with a type that has a default folder goes to that folder. If you change a document's type to one with a default folder, the document moves there too.
 
+## The type «Șablon»
+
+The DMS comes with a type named «Șablon». Its documents are [document templates](/dms/admin/templates/): Word or Excel files that the DMS fills when someone generates a document. You cannot delete this type, and a template whose document changes to another type is no longer offered for generating.
+
 ## Changing a type that has documents
 
 You can always rename a type, change labels, turn **Required** on or off, add fields, reorder them and add options. The DMS refuses changes that would lose data: removing a field that documents have a value for, changing the kind of such a field, or removing an option a document holds. To retire a field, leave it in place.

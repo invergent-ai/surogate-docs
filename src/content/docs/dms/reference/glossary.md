@@ -13,6 +13,7 @@ Every term this guide uses, including the Romanian words the DMS keeps on purpos
 | **Approved** | The state after **Validated**: someone with the right to approve has approved the document, and its content is fixed |
 | **Archival copy** | A copy of a version in a format meant to last, made when the file arrives |
 | **Archived** | The last state of a document: closed and read only, though comments are still allowed |
+| **Area** (of a document template) | A place in a template's Word or Excel file that the DMS fills: a content control, a `{{key}}` marker, or a named cell |
 | **Arhivele Naționale** | The National Archives, which approve the nomenclator, answer a selection and receive the permanent dosare |
 | **Attachment** | A document attached to another one, such as a contract's annex |
 | **Capture** | A batch of pages on its way to becoming documents: scanned pages, photographs, a PDF, the attachments of a message or a printout |
@@ -26,6 +27,7 @@ Every term this guide uses, including the Romanian words the DMS keeps on purpos
 | **Compartment** | The unit an entry of the nomenclator belongs to |
 | **Correspondence thread** | The registrations that belong together, such as an incoming registration, its reply and a later letter |
 | **Correspondent** | The person, company or institution a registration comes from or goes to, kept in the directory of correspondents |
+| **Document template** | A Word or Excel file, kept as a document of the type «Șablon», with areas the DMS fills to make a new document; not the same as a capture template, which describes a form to read |
 | **Document type** | A list of fields, a default folder and personal-data defaults for documents of one kind |
 | **Dosar** (plural **dosare**) | A library folder with a nomenclator entry, a year and a closing rule; its documents are kept for the entry's term |
 | **Draft** | The first state of a document; its content can change |
@@ -47,8 +49,10 @@ Every term this guide uses, including the Romanian words the DMS keeps on purpos
 | **Not conforming at capture** | The mark on a document whose data, read from a form, failed a check |
 | **Numbered copy** | A copy of a registered PDF with the registration's number stamped on its first page; made on request and never stored |
 | **Part** (of a capture) | The pages of a capture that become one document |
+| **Party** | A correspondent of the directory in a role on an outgoing registration or a reply, with a registered-mail number and a day sent; a letter and a label are made for each |
 | **Permanent** | A term meaning the dosar is kept for good and is handed over to the National Archives |
 | **Position** | A post in a unit, held by at most one person |
+| **Postal docket** | The day's list of items handed to the post, with registered-mail numbers, recipients and addresses and lines for the signatures of who hands over and who receives |
 | **Process** | A workflow of steps in Keel that people, agents and systems complete; it can hold DMS documents |
 | **Proces-verbal** (plural **procese-verbale**) | The record of a meeting or an act; the DMS issues one for a selection and for a handover |
 | **Published** | The state after **Approved**: released for use |
@@ -74,4 +78,5 @@ Every term this guide uses, including the Romanian words the DMS keeps on purpos
 | **Version** | One saved file of a document |
 | **Virtual folder** | A saved search shown in the sidebar |
 | **Virtual printer** | A printer address that sends what is printed to the DMS as a capture |
+| **Visual identity** | The Word document whose header and footer, with the letterhead and logo, every Word document generated from a template takes over |
 | **Watched folder** | A folder the DMS watches for a scanner; each file saved there becomes a capture |
