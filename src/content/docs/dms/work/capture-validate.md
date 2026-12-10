@@ -21,7 +21,7 @@ A part read with a template shows the template, such as **Template: Building per
 ![The data read from an application form: the personal numeric code fails its control digit and the handwritten date was read by machine](../../../../assets/screenshots/dms-capture-validate-part.png)
 
 - **Show the zone** opens the page below the card and outlines the spot the value was read from. The sentence under the page names the zone.
-- To correct a value, type the right one in the box, then leave the box or press Enter. The checks run again straight away.
+- To correct a value, type the right one in the box, then leave the box or press Enter. The checks run again straight away. A field that fills a text field of the metadata lists the values already used, most used first, when you click in it, and a screen reader announces the list as "Values already used". Choosing one puts it in the box and sends it, so "Alfa SRL" is not filed a third way as "ALFA S.R.L.".
 - You can also take the value from the page: choose **Select text** on the page, drag over the words, and drop them on the field. The field reads them according to its kind, so a date becomes a date and a number a number.
 - Below the title, type and folder, the card shows the fields of the document type. Values the template found are already filled in; fill in the rest.
 - When several templates fit the part, choose **Choose the template**, then **Try again**.

@@ -62,7 +62,7 @@ A draft in a dosar that is on hold or closed is refused with the dosar's own mes
 
 ### Edit the metadata
 
-Press **Edit**, change the title, type or values, and press **Save**. You can do this while the document is a draft or validated. Switching to a type that has a default folder can move the document into that folder.
+Press **Edit**, change the title, type or values, and press **Save**. A text field lists the values already used in documents you may read, the most used first, when you click in it: choose one, or keep typing. A screen reader announces the list as "Values already used". You can do this while the document is a draft or validated. Switching to a type that has a default folder can move the document into that folder.
 
 ![The Metadata tab in edit mode](../../../../assets/screenshots/dms-doc-metadata-edit.png)
 
