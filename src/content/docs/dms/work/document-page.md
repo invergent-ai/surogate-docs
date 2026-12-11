@@ -10,7 +10,7 @@ For everyone: the page of a single document, with its header, the Life of the do
 
 ## The header
 
-The header shows the title, the kind of file, the **state**, a **Personal data** pill when it applies, the star for adding the document to your favorites, and a line with the type, folder, version, size and date. On the right are the buttons you are allowed to use: **Validate**, **Approve**, **Publish**, **Archive** or **Reopen**; **Check out**; **Start an ad-hoc circuit**, when your administrator has set one up and you may start it ([Workflows and cases with Keel](/dms/work/workflows/#starting-an-ad-hoc-circuit)); **Move**; **Register**, when you may register in some register and the document is not archived ([Register from a document](/dms/work/registry/#register-from-a-document)); **Download with the number**, when the document is a PDF held by a registration you may read; **Generate from a template**, when you can read at least one published template ([Generating documents from templates](/dms/work/templates/)); and, last and in red, **Delete**, only for a draft you may delete.
+The header shows the title, the kind of file, the **state**, a **Personal data** pill when it applies, the star for adding the document to your favorites, and a line with the type, folder, version, size and date. On the right are the buttons you are allowed to use: **Validate**, **Approve**, **Publish**, **Archive** or **Reopen**; **Check out**; **Anonymize**, for a draft, validated or approved document that nobody has checked out, when you hold **Anonymizes documents** ([Anonymizing documents](/dms/work/anonymization/)); **Start an ad-hoc circuit**, when your administrator has set one up and you may start it ([Workflows and cases with Keel](/dms/work/workflows/#starting-an-ad-hoc-circuit)); **Move**; **Register**, when you may register in some register and the document is not archived ([Register from a document](/dms/work/registry/#register-from-a-document)); **Download with the number**, when the document is a PDF held by a registration you may read; **Generate from a template**, when you can read at least one published template ([Generating documents from templates](/dms/work/templates/)); and, last and in red, **Delete**, only for a draft you may delete.
 
 A document whose current version is the scan of a signed paper shows a pill of the scan check beside **Rejected**: **Being compared** while the text is read, **Differs from the approved copy** when the two texts differ, with **See the differences** to open them, or **Not compared** with the reason ([Add the signed scan](/dms/work/versions/#add-the-signed-scan)). On an approved document, the actions also offer **Add the signed scan** to a person who may edit it. The Versions tab marks the scan **Signed by hand**.
 
@@ -80,7 +80,7 @@ Press **Edit**, change the title, type or values, and press **Save**. A text fie
 
 ### History
 
-Each line shows what changed, who changed it and when, with the value before and after.
+Each line shows what changed, who changed it and when, with the value before and after. A classification the automatic detection made reads "Classified by the automatic detection" ([Personal data](/dms/work/personal-data/#detected-automatically)).
 
 ![The History tab: state and metadata changes with Before and After](../../../../assets/screenshots/dms-doc-history.png)
 

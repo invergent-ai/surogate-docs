@@ -456,6 +456,7 @@ export default defineConfig({
                 'dms/work/signing',
                 'dms/work/favorites-and-collections',
                 'dms/work/personal-data',
+                'dms/work/anonymization',
                 'dms/work/workflows',
                 'dms/work/registry',
                 'dms/work/registry-lists',

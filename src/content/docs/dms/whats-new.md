@@ -9,6 +9,19 @@ Everything new in Surogate DMS, newest first. Each change links to the page that
 
 <!-- releases -->
 
+## December 11, 2026: personal data found and anonymized
+
+### Personal data found by the DMS
+- **Automatic detection.** After a file's text is read, the DMS looks for a CNP with a valid control digit, an identity card, an IBAN, an e-mail address, a phone number and an address, and can ask the language model for names. It marks a document only when an administrator has switched automatic marking on. See [Detected automatically](/dms/work/personal-data/#detected-automatically).
+- **Review and learning.** Confirm or reject what the scan found on a document. A rejection holds on that document, and repeated rejections make a pattern ask for more matches on that type of document. See [Detected automatically](/dms/work/personal-data/#detected-automatically).
+- **The Detection tab.** Administrators set the threshold, the patterns and their weights, the allowed values and what a name is replaced with, and can scan every document. See [The Detection tab](/dms/work/personal-data/#the-detection-tab).
+- **A filter.** **Detected automatically** in the search finds what the detection marked, and `date_personale:neconfirmat` what nobody has confirmed. See [Filters](/dms/work/search/#filters).
+
+### Anonymization
+- **Anonymize.** Make a second version of a document in which names, identifiers and addresses are replaced, review it beside the original and confirm it. The original stays as it is. See [Anonymizing documents](/dms/work/anonymization/).
+- **Anonymize before publishing.** A document type can require a confirmed anonymization before a document is published. See [Document types](/dms/admin/document-types/#make-or-change-a-type).
+- **Keel and the publish check.** A flow's verification is a person's task on the review page, and publishing is refused until it is done. See [Publishing an anonymized decision](/dms/admin/keel-integration/#publishing-an-anonymized-decision).
+
 ## December 10, 2026: documents from templates, finer access, groups and a smarter registry
 
 ### Documents from templates

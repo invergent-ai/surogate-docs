@@ -39,6 +39,7 @@ The last column lists the built-in roles. Your administrator may have changed th
 - You must be able to read the document, and it must not be checked out.
 - **Validate** needs a type and all of that type's required fields. The page tells you what is missing.
 - **Archive** first asks "Archive the document?" and warns that an archived document becomes read-only. The document's file must also have passed its reception, which you can see on the document's **Archive** tab.
+- A document whose type is set to **Anonymize before publishing** cannot be published until its current version is an anonymized one that a person verified, and not while the title or the text still holds personal data. The page then says "The document is published only as an anonymized, confirmed version: anonymize it and confirm the result." or "The anonymized version or the document's title still holds data that the records give or that a pattern finds: anonymize the document again, or change the title." ([Anonymizing documents](/dms/work/anonymization/)).
 - If a colleague moved the document on before you, your step is refused and the page reloads with the buttons that now apply.
 
 ![The confirmation before a document is archived](../../../../assets/screenshots/dms-lifecycle-archive.png)
@@ -60,6 +61,7 @@ Every change of state is recorded in the **History** tab and in the audit log.
 | Ask for signatures, sign or refuse | yes | yes | yes | yes | no |
 | Delete (a draft nothing holds, by a person who may delete drafts) | yes | no | no | no | no |
 | Start an ad-hoc circuit | yes | yes | yes | yes | yes |
+| Anonymize | yes | yes | yes | no | no |
 
 ## Deleting a draft
 

@@ -51,6 +51,8 @@ Tick two to ten **Word** templates and choose **Combine the n templates**. The d
 
 An administrator may install ready-made templates: letters and addresses to authorities and courts, decisions, a correction, a document for sending a dosar, a periodic bulletin of decisions, and three postal templates (a letter to a party, a covering letter and a confirmation of receipt). You use them like any other template. The administrator adjusts their texts.
 
+The **bulletin of decisions** takes the decisions of a period as one text, a decision on each line. Paste the text of the decisions that were anonymized and published in that period, or let a Keel step fetch it from the DMS. How a decision is anonymized is in [Anonymizing documents](/dms/work/anonymization/).
+
 ## Letters to the parties of a registration
 
 An outgoing registration may name several parties and make a letter for each one. See [The registry](/dms/work/registry/#parties-and-postal-documents).

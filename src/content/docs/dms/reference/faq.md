@@ -36,6 +36,12 @@ You need the permission to archive, and the document's file must have passed its
 ### Why does a document ask me for a reason?
 It holds a category of personal data that requires a reason for access. Whatever you write goes into the audit log. See [Personal data](/dms/work/personal-data/).
 
+### Why is **Anonymization verified** greyed out?
+It is on only when nothing is left to replace and every change you made was sent. The page says how many places of the anonymized file still hold a text that is not kept. Add the text and press **Run again**, or press **Keep** on a line that should stay as it is. See [Anonymizing documents](/dms/work/anonymization/#confirm).
+
+### Why can I not publish this decision?
+Its type is set to **Anonymize before publishing**. Anonymize the document, look at both files and press **Anonymization verified**, then publish. If the page says the anonymized version or the title still holds data, anonymize again or change the title. A new version saved after the confirmation needs a new anonymization. See [The life of a document](/dms/work/lifecycle/#rules-for-every-step).
+
 ### Why do I not see a document in a search or a collection?
 Search and collections show only the documents you may read. To see documents with personal data, you also need the permission **Access to documents with personal data**.
 

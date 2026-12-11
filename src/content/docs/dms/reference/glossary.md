@@ -10,6 +10,8 @@ Every term this guide uses, including the Romanian words the DMS keeps on purpos
 |---|---|
 | **Access rule** | A rule that reads one metadata field of documents and, from its value, gives a role to some people, or leaves a document to them only, or both |
 | **Ad-hoc circuit** | A Keel process a person starts for one document from its page, with no folder rule behind it, when the administrator has set one up; in Keel the starter chooses its levels and recipients |
+| **Anonymization** | A second version of a document in which names, identifiers and addresses are replaced; the original stays as it is |
+| **Anonymization verified** | The button that confirms an anonymization after a person looked at both files; it saves the anonymized file as a new version |
 | **Approval mark** | A picture of an approver's scanned signature, or of their unit's stamp, put on a document by a Keel flow as a new version |
 | **Approved** | The state after **Validated**: someone with the right to approve has approved the document, and its content is fixed |
 | **Archival copy** | A copy of a version in a format meant to last, made when the file arrives |
@@ -32,6 +34,7 @@ Every term this guide uses, including the Romanian words the DMS keeps on purpos
 | **Connection** (capture) | A link to an outside source that Capture asks: a database, a web address that answers a lookup, or a service that a flow step calls |
 | **Correspondence thread** | The registrations that belong together, such as an incoming registration, its reply and a later letter |
 | **Correspondent** | The person, company or institution a registration comes from or goes to, kept in the directory of correspondents |
+| **Detected automatically** | A mark the automatic detection put on a document that holds personal data; it waits for a person to confirm it |
 | **Document template** | A Word or Excel file, kept as a document of the type «Șablon», with areas the DMS fills to make a new document; not the same as a capture template, which describes a form to read |
 | **Document type** | A list of fields, a default folder and personal-data defaults for documents of one kind |
 | **Dosar** (plural **dosare**) | A library folder with a nomenclator entry, a year and a closing rule; its documents are kept for the entry's term |
@@ -58,6 +61,7 @@ Every term this guide uses, including the Romanian words the DMS keeps on purpos
 | **Page text** | The text read from a part's pages, which a flow rule and a service call may use |
 | **Part** (of a capture) | The pages of a capture that become one document |
 | **Party** | A correspondent of the directory in a role on an outgoing registration or a reply, with a registered-mail number and a day sent; a letter and a label are made for each |
+| **Pattern** | A rule that finds one kind of personal data in a text, such as a CNP or an IBAN, with a weight, the matches it needs and the category it names |
 | **Permanent** | A term meaning the dosar is kept for good and is handed over to the National Archives |
 | **Position** | A post in a unit, held by at most one person |
 | **Postal docket** | The day's list of items handed to the post, with registered-mail numbers, recipients and addresses and lines for the signatures of who hands over and who receives |
