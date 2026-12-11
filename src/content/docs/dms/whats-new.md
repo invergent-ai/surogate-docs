@@ -9,6 +9,14 @@ Everything new in Surogate DMS, newest first. Each change links to the page that
 
 <!-- releases -->
 
+## December 11, 2026: signing from your computer with your token
+
+### Signing with your token, without a download
+- **The signing app.** A small program on your computer signs with the certificate on your token. Press **Sign with the signing app**, compare the document's fingerprint in the app's window with the one on the page, type the PIN there, and the DMS checks the signature against the EU trusted lists. See [Sign with the signing app](/dms/work/signing-app/).
+- **The signing folder.** Sign in with your token, see what waits for your signature, and sign one document or many with one PIN, each with its own resolution. See [The signing folder](/dms/work/signing-folder/).
+- **Connected computers.** Connect each computer once under **My certificates** › **Signing apps**, and press **Disconnect** to end it. Administrators see every connection under **Administration** › **Signatures**. See [The signing app](/dms/admin/signing-app/).
+- **Checking a signed file.** A connected system can have the DMS check a signed file that came from somewhere else, and gets the result for each signature. Nothing is filed and nothing is kept.
+
 ## December 11, 2026: personal data found and anonymized
 
 ### Personal data found by the DMS

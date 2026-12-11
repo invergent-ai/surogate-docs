@@ -21,7 +21,7 @@ Each request names the version it applies to. The document shows a status such a
 
 ## See what waits for your signature
 
-The **To sign** page lists the requests waiting for you. Its tabs are **To sign**, **Signed or refused by me**, **Sent requests** and **My certificates**. Each request shows the document, who asked, the version and the message, along with **Sign with a token**, **Sign internally** and **Refuse**.
+The **To sign** page lists the requests waiting for you. Its tabs are **To sign**, **Signed or refused by me**, **Sent requests** and **My certificates**. Each request shows the document, who asked, the version and the message, along with **Sign with the signing app**, **Sign with a token**, **Sign internally** and **Refuse**. **Sign with the signing app** comes first: it is the main way to sign with a qualified certificate, and [Sign with the signing app](/dms/work/signing-app/) explains it. **Sign with a token** stays for a computer that has no signing app, and **Sign internally** shows only when the request allows an internal signature.
 
 ![The To sign page with a request waiting for Mihai Stan](../../../../assets/screenshots/dms-to-sign.png)
 
@@ -36,7 +36,11 @@ The **To sign** page lists the requests waiting for you. Its tabs are **To sign*
 
 ## Sign with a token
 
-When a request or a document calls for a qualified signature, you sign with a certificate on a token. On the **Signatures** tab press **Sign** and choose **With a token**, or press **Sign with a token** on the To sign page. Then follow the dialog: download the version, sign the file in your certificate provider's app, and upload the signed file. The DMS checks the signature once the upload finishes.
+When a request or a document calls for a qualified signature, you sign with a certificate on a token. The first choice is the signing app, a small program on your computer that signs without any download ([Sign with the signing app](/dms/work/signing-app/)); on the **Signatures** tab it is **Sign** › **With the signing app**. The way below is for a computer that has no signing app. On the **Signatures** tab press **Sign** and choose **With a token**, or press **Sign with a token** on the To sign page. Then follow the dialog: download the version, sign the file in your certificate provider's app, and upload the signed file. The DMS checks the signature once the upload finishes.
+
+## Sign many documents at once
+
+If you sign a pile of documents in one sitting, or you are not working in the DMS, use [the signing folder](/dms/work/signing-folder/): a page of the signing app where you sign in with your token, tick the documents that wait for you, write a resolution for each and sign them all with one PIN.
 
 ## Refuse to sign
 
