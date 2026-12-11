@@ -48,6 +48,12 @@ Search and collections show only the documents you may read. To see documents wi
 ### Why does the signed scan say it differs?
 The DMS reads the scan's text and compares it, word by word, with the approved copy. It ignores line breaks, capitals, accents, a misread letter in a long word and a stamp or a footer, and counts the words that only one of the two has. When the two numbers together reach 8 words (or the limit your administrator set), the pill says **Differs from the approved copy**. Choose **See the differences** to read both texts. A page may have been swapped, or the scan may be a poor one: add a better scan, or ask the people who signed. One changed figure stays below the limit, so the pill helps but proves nothing. See [Add the signed scan](/dms/work/versions/#add-the-signed-scan).
 
+### The signing app is not found
+The app is not started or not installed on this computer. Start it from the Start menu, or ask your IT department to install it. If the page says the app is too old, ask for an update; if it says the connection key is missing, press **Connect this computer** again. See [Sign with the signing app](/dms/work/signing-app/#when-something-does-not-work).
+
+### My certificate is not accepted
+The first time you sign with a certificate, tick **This certificate is mine** after you check that it is yours. An expired, revoked or untrusted certificate is refused by the check, and the dialog says why. See [Sign with the signing app](/dms/work/signing-app/#choose-the-certificate-and-sign).
+
 ### Can the DMS write a letter for me?
 Yes, from a template. Choose **Generate from a template** on a document, on a registration or in a folder, fill in the fields and the DMS files the Word, Excel or PDF document as a draft. See [Generating documents from templates](/dms/work/templates/). Without a template for your letter, ask your administrator ([Document templates](/dms/admin/templates/)).
 

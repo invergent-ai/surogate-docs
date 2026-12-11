@@ -42,6 +42,7 @@ Every term this guide uses, including the Romanian words the DMS keeps on purpos
 | **Edition** | One approved version of the nomenclator: draft, in force or superseded |
 | **Entry** | One line of the nomenclator: an indicativ, a compartment, a short description of the content and a term |
 | **Favorite** | A document you marked with a star |
+| **Fingerprint** | The sixteen characters, taken from the document being signed, that the web page and the signing app both show, so that you can see they mean the same document |
 | **Grant** | The act of giving a role to a person, a position or a unit, for the whole institution or one unit |
 | **Group** | A named set of people that a role or a collection can be given to in one step: made by hand, or following a group of your identity directory |
 | **Handover** | The process by which permanent dosare are given to the National Archives |
@@ -87,6 +88,8 @@ Every term this guide uses, including the Romanian words the DMS keeps on purpos
 | **Service register** | A register kept by one unit, with its own prefix, suffix and numbers, below the main register |
 | **Signature place** | The words `[[semnatura]]` or `[[stampila]]` written in a Word document: an approval mark goes there |
 | **Signed scan** | The scan of the paper copy of an approved document, signed by hand, added to it as a new version marked **Signed by hand** |
+| **Signing app** | The small program on your computer that signs with the certificate on your token; the PIN is typed in its window |
+| **Signing folder** | The page of the signing app where you sign what waits for you, signed in with your token |
 | **Stamp** | A picture of a unit's stamp, uploaded by an administrator who manages signatures |
 | **Start rule** | A rule that makes the DMS start a Keel process when a document is filed in a folder or when a dosar's term ends |
 | **Unit** | A part of the institution in the org chart, such as a department or an office |

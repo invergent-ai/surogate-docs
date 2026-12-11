@@ -16,7 +16,7 @@ What each built-in role may do, as the **Roles and permissions** page shows it o
 - **Auditor**: reads documents and the audit log, the archive, the integrity checks and the alerts.
 - **Data protection officer (DPO)**: sees the personal-data register, the reasons for access, the alerts and the audit log, and manages the personal-data categories. Does not read documents.
 - **Access to special data**: opens documents that hold special categories of personal data. It is always given on top of another role.
-- **Integration**: the role for connected systems that act on behalf of a person. People never hold it.
+- **Integration**: the role for connected systems that act on behalf of a person. People never hold it. It also lets a connected system ask the DMS to check a signed file that came from somewhere else.
 
 ## Permissions by role
 
@@ -51,6 +51,7 @@ What each built-in role may do, as the **Roles and permissions** page shows it o
 | Manages collections |  |  |  |  | yes |  |  |  |  |
 | Consults the audit log |  |  |  |  | yes | yes | yes |  |  |
 | Manages electronic signatures |  |  |  |  | yes |  |  |  |  |
+| Validates signed files from other systems |  |  |  |  | yes |  |  |  | yes |
 | Manages the nomenclator |  |  |  |  | yes |  |  |  |  |
 | Sees registrations | yes | yes |  |  | yes | yes |  |  |  |
 | Registers documents |  | yes |  |  | yes |  |  |  |  |
