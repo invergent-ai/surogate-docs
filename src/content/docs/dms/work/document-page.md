@@ -22,7 +22,11 @@ A few extra lines appear when they apply. A document held by a registration show
 
 ## The viewer
 
-The viewer shows the file page by page. Its toolbar zooms and moves between pages. **Full screen** fills the window, and Escape takes you back. **Download** saves the file. When you may see only the document's card, there is no viewer and no **Download** ([below](#when-you-see-only-the-card)). See [Viewing, editing and versions](/dms/work/versions/).
+The viewer shows the file page by page. Its toolbar zooms and moves between pages. **Full screen** fills the window, and Escape takes you back. **Download** saves the file. **Print** opens your browser's print dialog on the document's PDF: the file itself when it is a PDF, otherwise its archival copy or its PDF preview. A file with none of these says it has no PDF form to print; download it and print it from its own application. Every print is recorded in the audit log, once, when the copy is asked for.
+
+Some types hold **Print** and **Download** until the document is approved. While such a document is a draft or validated, the page says "Printing and downloading open after approval.", and the buttons are not offered, except to the people who prepared the document (the person who made it and anyone who saved a version of it) and to a person who was asked to sign it while that request is open, because signing with a token starts with the download. Reading the document on the screen is never held. Approval, publication or archiving opens printing and downloading for everyone who may read the document.
+
+When you may see only the document's card, there is no viewer and no **Download** ([below](#when-you-see-only-the-card)). See [Viewing, editing and versions](/dms/work/versions/).
 
 ## The tabs
 

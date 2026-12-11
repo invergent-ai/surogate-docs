@@ -33,3 +33,16 @@ Tick the dosare and press **Start a handover**. A handover has three steps: **Pr
 ## The evidence package and the export of a dosar
 
 To download a copy of a dosar, use **Export the dosar** on the folder's **Folder actions** menu. For a single document, its **Versions** tab has an **Evidence package** for each version.
+
+### Numbering the pages of a dosar
+
+When a dosar goes to another authority, ask for the export numbered. In the dialog of **Export the dosar**, tick **Number the pages**. Then:
+
+- **Folios per volume** sets how many folios one volume holds; it starts at 250.
+- **Document of transmittal** opens the document picker, to send a covering letter with the dosar. The chosen document is named, with **Remove** beside it. You can pick only a document you may read and whose printing is not held from you until approval.
+
+Every page of the dosar's documents gets "Fila n" in its corner, one folio after the other through the whole dosar, and the pages are cut into volumes. The download holds the opis, the list of the documents with their folios and the volume each is in, the volumes, and the document of transmittal beside them, which takes no folio. The documents in the package itself stay exactly as they are stored: numbering is a copy made for the export.
+
+A document that has no PDF form, or whose PDF is encrypted or damaged, takes no folio, and the opis says so. A document that is not a PDF is numbered from its archival copy or its PDF preview. When the export is ready, its card says "{count} volumes." and "{count} folios numbered.", and, for such documents, "{count} documents with no PDF form took no folio."
+
+A dosar of more pages than the limit your IT team sets cannot be numbered. The card then says "The package could not be made: the dosar has too many pages to number. Ask for it again." Ask again without ticking **Number the pages**.

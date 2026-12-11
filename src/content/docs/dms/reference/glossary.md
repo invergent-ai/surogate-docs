@@ -19,6 +19,8 @@ Every term this guide uses, including the Romanian words the DMS keeps on purpos
 | **Area** (of a document template) | A place in a template's Word or Excel file that the DMS fills: a content control, a `{{key}}` marker, or a named cell |
 | **Arhivele Naționale** | The National Archives, which approve the nomenclator, answer a selection and receive the permanent dosare |
 | **Attachment** | A document attached to another one, such as a contract's annex |
+| **Attribute library** | The fields defined once for the whole institution, which document types include instead of defining the same field again; a change reaches every type at once |
+| **Automatic archiving** | A type's setting that moves its documents to Archived by themselves a number of days after approval, publication or the closing of the dosar |
 | **Capture** | A batch of pages on its way to becoming documents: scanned pages, photographs, a PDF, the attachments of a message or a printout |
 | **Capture channel** | A way captures come in: a web upload, a watched folder, a mailbox or a virtual printer |
 | **Capture flow** | The steps a channel's captures go through, with rules that send each part to a folder, a type and a title |
@@ -43,6 +45,7 @@ Every term this guide uses, including the Romanian words the DMS keeps on purpos
 | **Entry** | One line of the nomenclator: an indicativ, a compartment, a short description of the content and a term |
 | **Favorite** | A document you marked with a star |
 | **Fingerprint** | The sixteen characters, taken from the document being signed, that the web page and the signing app both show, so that you can see they mean the same document |
+| **Folio** | A numbered page of a dosar: in a numbered export every page carries "Fila n", one number after the other through the whole dosar |
 | **Grant** | The act of giving a role to a person, a position or a unit, for the whole institution or one unit |
 | **Group** | A named set of people that a role or a collection can be given to in one step: made by hand, or following a group of your identity directory |
 | **Handover** | The process by which permanent dosare are given to the National Archives |
@@ -59,6 +62,7 @@ Every term this guide uses, including the Romanian words the DMS keeps on purpos
 | **Nomenclator** | The list, approved by the National Archives, of the dosare an institution keeps and for how long |
 | **Not conforming at capture** | The mark on a document whose data, read from a form, failed a check |
 | **Numbered copy** | A copy of a registered PDF with the number of the registration you chose stamped on its first page; made on request and never stored |
+| **Opis** | The list that comes with a numbered export of a dosar: its documents, the folios of each and the volume it is in |
 | **Page text** | The text read from a part's pages, which a flow rule and a service call may use |
 | **Part** (of a capture) | The pages of a capture that become one document |
 | **Party** | A correspondent of the directory in a role on an outgoing registration or a reply, with a registered-mail number and a day sent; a letter and a label are made for each |

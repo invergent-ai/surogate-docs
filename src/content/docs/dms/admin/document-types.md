@@ -23,7 +23,9 @@ Press **New type**, or open a type to change it.
 | **Suggested nomenclator entry** | Optional. The entry, from the edition in force, that dosare holding documents of this type probably have. |
 | **Personal data** | The default classification: **Unclassified**, **No personal data** or **Holds personal data**, with categories and a purpose. |
 | **Anonymize before publishing** | A document of this type is published only as an anonymization that a person confirmed and that holds none of the names the records give ([Anonymizing documents](/dms/work/anonymization/#publishing-afterwards)). |
-| **Fields** | **Add a field** adds a row. |
+| **Print and download only after approval** | While a document of this type is a draft or validated, **Print** and **Download** are offered only to the people who prepared it and to a person asked to sign it ([The document page](/dms/work/document-page/#the-viewer)). Approval opens them for everyone who may read the document. |
+| **Archive automatically** | **Days** and **Event**: the type's documents move to Archived by themselves that many days (1 to 3,650) after approval, after publication or after the dosar is closed. **No automatic archiving** clears both. See [Automatic archiving](#automatic-archiving). |
+| **Fields** | **Add a field** adds a row, and **Add from the library** takes one from [the attribute library](/dms/admin/attribute-library/). |
 
 ![The type Contract with its six fields](../../../../assets/screenshots/dms-types-contract.png)
 
@@ -40,6 +42,16 @@ Two more controls are on each field's row, **Shown to** and **Changed by**. Each
 
 A required field cannot be limited to roles, because a person who files a document fills in every required field. A role that a field names cannot be deleted until the field stops naming it. Give a field that is filled when a document is filed no restriction on who changes it.
 
+### Fields from the library
+
+**Add from the library** puts an attribute in the type. The field reads "From the library, version {version}", and its key, label, kind and options are locked, because they belong to the attribute. **Required**, **Shown to** and **Changed by** stay the type's own. When the attribute changes, the field changes with it ([The attribute library](/dms/admin/attribute-library/)).
+
+## Automatic archiving
+
+With **Archive automatically**, the DMS archives the type's documents once a day, in the early hours, at the hour your IT team sets. It goes through the same checks as **Archive**: the document must be in a state that leads to Archived, nobody may have it checked out, and its file must have passed the check at reception or been accepted. A draft in a closed dosar is not archived and is listed as an exception.
+
+The step is made in the name of the person who last saved the rule, with the access that person holds that day. The editor says "The archives are made in the name of {name}." If that person is deactivated, or may not read and archive the documents, the documents are left and listed in the report **Automatic archiving exceptions** ([Archive reports](/dms/archive/reports/)). Any administrator who opens the type, presses **Make the archives in my name** and saves becomes the person the archives are made in the name of.
+
 ## Default folder
 
 A document filed with a type that has a default folder goes to that folder. If you change a document's type to one with a default folder, the document moves there too.
@@ -53,5 +65,7 @@ The DMS comes with a type named «Șablon». Its documents are [document templat
 You can always rename a type, change labels, turn **Required** on or off, add fields, reorder them and add options. The DMS refuses changes that would lose data: removing a field that documents have a value for, changing the kind of such a field, or removing an option a document holds. To retire a field, leave it in place.
 
 Documents already filed are not checked again when you change a type. If you make a field required, they stay readable and keep their state, and the DMS asks for the value the next time someone saves their metadata or validates them.
+
+A field taken from the library changes when its attribute does, for every type at once. A change that would leave a document's value without a match is refused, and the message names the types ([The attribute library](/dms/admin/attribute-library/#change-an-attribute)).
 
 A type cannot be deleted.

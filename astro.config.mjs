@@ -471,7 +471,7 @@ export default defineConfig({
             {
               label: 'Archive',
               collapsed: true,
-              items: ['dms/archive/overview', 'dms/archive/selection', 'dms/archive/handover'],
+              items: ['dms/archive/overview', 'dms/archive/selection', 'dms/archive/handover', 'dms/archive/reports'],
             },
             {
               label: 'Administration',
@@ -481,6 +481,7 @@ export default defineConfig({
                 'dms/admin/people',
                 'dms/admin/roles',
                 'dms/admin/document-types',
+                'dms/admin/attribute-library',
                 'dms/admin/folders',
                 'dms/admin/nomenclator',
                 'dms/admin/registers',

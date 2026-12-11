@@ -48,6 +48,12 @@ Search and collections show only the documents you may read. To see documents wi
 ### Why does the signed scan say it differs?
 The DMS reads the scan's text and compares it, word by word, with the approved copy. It ignores line breaks, capitals, accents, a misread letter in a long word and a stamp or a footer, and counts the words that only one of the two has. When the two numbers together reach 8 words (or the limit your administrator set), the pill says **Differs from the approved copy**. Choose **See the differences** to read both texts. A page may have been swapped, or the scan may be a poor one: add a better scan, or ask the people who signed. One changed figure stays below the limit, so the pill helps but proves nothing. See [Add the signed scan](/dms/work/versions/#add-the-signed-scan).
 
+### Why is **Download** missing?
+The document's type holds printing and downloading until the document is approved, and you are not one of the people who prepared it. The page says "Printing and downloading open after approval." Ask someone who made the document or saved a version of it, or wait for the approval. A person who was asked to sign the document can download it while that request is open. See [The document page](/dms/work/document-page/#the-viewer).
+
+### Why was my document archived by itself?
+Its type archives documents automatically a number of days after approval, publication or the closing of the dosar. The **History** tab shows the step as automatic. See [The life of a document](/dms/work/lifecycle/#archived-by-the-system).
+
 ### The signing app is not found
 The app is not started or not installed on this computer. Start it from the Start menu, or ask your IT department to install it. If the page says the app is too old, ask for an update; if it says the connection key is missing, press **Connect this computer** again. See [Sign with the signing app](/dms/work/signing-app/#when-something-does-not-work).
 
