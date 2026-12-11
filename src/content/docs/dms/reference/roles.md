@@ -44,7 +44,7 @@ What each built-in role may do, as the **Roles and permissions** page shows it o
 | Access to documents with personal data | yes | yes | yes | yes | yes | yes | yes |  |  |
 | Access to documents with special data (GDPR art. 9 and 10) |  |  |  |  | yes |  | yes | yes |  |
 | Classifies a document's personal data |  |  |  | yes | yes |  |  |  |  |
-| Manages document types |  |  |  |  | yes |  |  |  |  |
+| Manages document types (and the attribute library) |  |  |  |  | yes |  |  |  |  |
 | Manages the org chart |  |  |  |  | yes |  |  |  |  |
 | Manages roles and permissions |  |  |  |  | yes |  |  |  |  |
 | Manages people |  |  |  |  | yes |  |  |  |  |

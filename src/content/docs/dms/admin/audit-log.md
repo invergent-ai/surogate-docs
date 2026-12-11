@@ -8,7 +8,7 @@ The audit log shows who did what, and when. This page is for auditors and admini
 
 ## What it records
 
-The log records what people do to documents (open, download, change, move, sign, delete), their searches, administration work and the DMS's own work, such as building a package. Each line has a date, the person and their roles, the action, the target and the result: **Succeeded**, **Refused** or **Failed**. When the DMS acts on its own, the system appears as the person. The text you type into a search is kept for 12 months and is dropped once that month is archived.
+The log records what people do to documents (open, download, change, move, sign, delete), their searches, administration work and the DMS's own work, such as building a package. Each line has a date, the person and their roles, the action, the target and the result: **Succeeded**, **Refused** or **Failed**. When the DMS acts on its own, the system appears as the person. Among the entries are **Printing a document** (every press of **Print**), **Automatic archiving run** (the daily run of the types that archive by themselves) and **Creating an attribute**, with its changes and deletion ([The attribute library](/dms/admin/attribute-library/)). The report **Prints** counts the prints by person, unit, type, document or date ([Archive reports](/dms/archive/reports/#prints)). The text you type into a search is kept for 12 months and is dropped once that month is archived.
 
 ## Entries
 

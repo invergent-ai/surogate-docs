@@ -46,6 +46,12 @@ The last column lists the built-in roles. Your administrator may have changed th
 
 Every change of state is recorded in the **History** tab and in the audit log.
 
+## Archived by the system
+
+A document can reach **Archived** without anyone pressing the button. An administrator of a document type may set that the type's documents are archived a number of days after they are approved, after they are published or after their dosar is closed ([Document types](/dms/admin/document-types/)). Once a day, in the early hours, the DMS archives the documents of such a type that are due, on the same conditions as **Archive**: nobody has the document checked out, and its file passed the check at reception or was accepted. The step is made in the name of the person who last saved the type's rule, with the access that person holds, and the **History** tab says that it was automatic.
+
+A document that does not meet the conditions stays as it is, and the archivist sees it in the report **Automatic archiving exceptions** with the reason ([Archive reports](/dms/archive/reports/)). The next day's run archives it once the reason is gone. If a person who set the rule is deactivated, or may not archive the document, the documents of the type wait until an administrator takes the rule over with **Make the archives in my name**.
+
 ## What each state allows
 
 | Action | Draft | Validated | Approved | Published | Archived |

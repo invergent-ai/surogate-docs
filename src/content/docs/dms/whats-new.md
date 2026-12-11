@@ -9,6 +9,21 @@ Everything new in Surogate DMS, newest first. Each change links to the page that
 
 <!-- releases -->
 
+## December 11, 2026: printing, automatic archiving and the numbered export
+
+### Controlled printing
+- **Print.** **Print** in the viewer opens the browser's print dialog on the document's PDF, and every print is recorded. See [The document page](/dms/work/document-page/#the-viewer).
+- **Held until approval.** A type can hold **Print** and **Download** until its documents are approved; the people who prepared a document, and a person asked to sign it, still can. See [Document types](/dms/admin/document-types/).
+- **The Prints report.** People who read the audit log count the prints by person, unit, type, document or date. See [Archive reports](/dms/archive/reports/#prints).
+
+### The archive
+- **Automatic archiving.** A type can archive its documents by themselves a number of days after approval, publication or the closing of the dosar, and the report **Automatic archiving exceptions** lists what waited and why. See [The life of a document](/dms/work/lifecycle/#archived-by-the-system) and [Archive reports](/dms/archive/reports/).
+- **The annual inventory.** The report **Annual inventory** lists the dosare of a year with their documents, and can be scheduled every month for the year that ended. See [Archive reports](/dms/archive/reports/#the-annual-inventory).
+- **The numbered export.** **Export the dosar** can number every page "Fila n", cut the dosar into volumes and add the opis and a document of transmittal. See [Handover to the National Archives](/dms/archive/handover/#numbering-the-pages-of-a-dosar).
+
+### Document types
+- **The attribute library.** A field defined once for the whole institution, which any number of types include; a change reaches every type at once. See [The attribute library](/dms/admin/attribute-library/).
+
 ## December 11, 2026: signing from your computer with your token
 
 ### Signing with your token, without a download

@@ -29,6 +29,8 @@ The **Archive** group appears in the sidebar if your roles let you consult the a
 - **Nomenclator in force**: the edition, its approval, the date it came into force and the number of entries.
 - **Dosare without an entry**: library dosare that hold documents but have no nomenclator entry. Until they get one, their documents have no term.
 
+The reports **Annual inventory** and **Automatic archiving exceptions** are on the **Reports** page ([Archive reports](/dms/archive/reports/)).
+
 ## Dosare without an entry
 
 **Fix them** opens the list of dosare with no entry. It shows how many documents each one holds and, when the DMS can tell, suggests an entry. Press **Choose the entry** to set it.
