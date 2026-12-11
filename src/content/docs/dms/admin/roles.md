@@ -120,4 +120,8 @@ Four permissions are held over a document, like the document permissions: within
 
 The Archive administrator, the Electronic archivist and the Standard user hold all four, and the Registrar holds **Sends documents by e-mail**, since the Registrar sends the replies. A custom role that edits drafts does not delete them until you tick **Deletes drafts** on it. An installation that already has a role with one of these permissions must take it off before it moves to this version: the upgrade stops before it changes anything. A custom role does not send documents by e-mail until you tick **Sends documents by e-mail** on it.
 
+### One permission for anonymization
+
+**Anonymizes documents** lets a person anonymize a document and confirm the anonymization ([Anonymizing documents](/dms/work/anonymization/)). It is held over a document like the permissions above, within a unit, for some types and some states, and it also needs the right to read the document. Only the Archive administrator holds it at first. Give it, on a custom role or a grant, to the people who check decisions before they are published. When the language model is on, a person who anonymizes a document sends its text to the model, even a document with special categories, because that person asked for that document.
+
 See [Built-in roles](/dms/reference/roles/) for what each built-in role may do.

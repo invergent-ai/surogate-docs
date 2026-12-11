@@ -20,7 +20,7 @@ Check a document out when you want to work on it without anyone else changing it
 
 ## Versions
 
-The **Versions** tab lists every file of the document, newest first, with who saved it and their comment. **New version** adds one. For each version you can **View** it, **Download** it, press **OCR** to read its text again, **Add a label** such as "final" and **Add a signature file**. **Go back to this version** makes an older version the current one.
+The **Versions** tab lists every file of the document, newest first, with who saved it and their comment. **New version** adds one. For each version you can **View** it, **Download** it, press **OCR** to read its text again, **Add a label** such as "final" and **Add a signature file**. **Go back to this version** makes an older version the current one. A version made by **Anonymize** is listed as **Anonymized**, and the version before it stays the original, unchanged ([Anonymizing documents](/dms/work/anonymization/)).
 
 Next to **Download**, in the viewer and on each version, **Download as** offers the file in other formats: a **PDF**; a **Searchable PDF/A** (created when you choose **Make the PDF/A copy**); a **Word (.docx)** file with the text in reading order; or **JSON** with the document, its text and the data read from it. If a format does not suit the version, the menu says why: a Word file needs text that has been read, and a signed PDF has no PDF/A copy. For a document that came from a capture, the Word and JSON files of its first version also include the data read at capture. See [Capturing documents](/dms/work/capture/).
 

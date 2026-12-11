@@ -59,6 +59,8 @@ The **Filters** card narrows the results by **State**, **Retention**, **Type**, 
 
 **Capture** has a single button, **Not conforming at capture**. It lists documents filed from a capture whose data failed a check and that nobody has marked as checked yet; see [Checking the data read from forms](/dms/work/capture-validate/#the-document-afterwards).
 
+**Personal data** has a button, **Detected automatically**. It adds `date_personale:detectat` to the search and lists the documents the automatic detection marked, whether or not a person has confirmed them. Type `date_personale:neconfirmat` to list only those still waiting for a person. A person who sees a document only as a card finds nothing with either filter. See [Detected automatically](/dms/work/personal-data/#detected-automatically).
+
 **Latest version only** and **All versions** switch between searching each document's current version and searching every version.
 
 ## Advanced search

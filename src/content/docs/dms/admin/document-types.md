@@ -22,13 +22,14 @@ Press **New type**, or open a type to change it.
 | **Default folder** | Optional. A document filed with this type goes to this folder. |
 | **Suggested nomenclator entry** | Optional. The entry, from the edition in force, that dosare holding documents of this type probably have. |
 | **Personal data** | The default classification: **Unclassified**, **No personal data** or **Holds personal data**, with categories and a purpose. |
+| **Anonymize before publishing** | A document of this type is published only as an anonymization that a person confirmed and that holds none of the names the records give ([Anonymizing documents](/dms/work/anonymization/#publishing-afterwards)). |
 | **Fields** | **Add a field** adds a row. |
 
 ![The type Contract with its six fields](../../../../assets/screenshots/dms-types-contract.png)
 
 ### Fields
 
-Each field has a **Field label**, a **Field key** (the name its values are stored under, suggested from the label), a **Kind of value** and **Required**. The kinds are **Text**, **Long text**, **Number**, **Date**, **List of options** (write one option per line), **Person**, **Unit** and **Yes or no**. Use the arrows to move a field up or down, and the bin to remove it.
+Each field has a **Field label**, a **Field key** (the name its values are stored under, suggested from the label), a **Kind of value** and **Required**. The kinds are **Text**, **Long text**, **Number**, **Date**, **List of options** (write one option per line), **Person**, **Unit** and **Yes or no**. Use the arrows to move a field up or down, and the bin to remove it. A **Text** or **Long text** field also has **Anonymize**: **No**, **A label** (write what the value is replaced with in **Replace with**) or **Initials**, so that "Ion Popescu" becomes "I.P.". When someone anonymizes a document of this type, the value of every field marked this way is replaced wherever it stands in the file ([Anonymizing documents](/dms/work/anonymization/#what-is-replaced)).
 
 ![A type with a list of options and personal-data defaults](../../../../assets/screenshots/dms-types-permit.png)
 
