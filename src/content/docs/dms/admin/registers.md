@@ -96,6 +96,10 @@ A registration can be made from a document ([Registering a document you already 
 - A field that its document type shows only to some roles is left out of a registrar's snapshot when the registrar is not shown it. When the registrar is shown it, every reader of the register then sees the value: do not give a register a column for such a field.
 - The person needs the right to register in the register and to read the document. Someone who may not read the document is told it does not exist.
 
+### Tell a person of each registration
+
+A registration always tells the head of the unit it is addressed to ([Notification settings](/dms/admin/notifications/)). Under **Person to tell of each registration** you can also choose a person field of the register's metadata: the person in that field, on the document the registration was made from, is told as well. **Nobody** is the choice when you want none. The field must be one of the register's metadata columns and a person field of a document type, so the page offers only those.
+
 ### The receipt
 
 The receipt is a PDF with both numbers, the register, the date and time, the cancellation when there is one, and a QR code. Under **Receipt** in the register's dialog you choose the rest:

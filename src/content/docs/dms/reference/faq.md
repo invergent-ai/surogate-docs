@@ -54,6 +54,12 @@ The document's type holds printing and downloading until the document is approve
 ### Why was my document archived by itself?
 Its type archives documents automatically a number of days after approval, publication or the closing of the dosar. The **History** tab shows the step as automatic. See [The life of a document](/dms/work/lifecycle/#archived-by-the-system).
 
+### Why did I get an e-mail from the DMS?
+It is a notification that also reaches your mailbox: a mention, a signature asked of you, a registration for your unit and so on. It says only what the line in the DMS says, with a link. To stop a kind, open **Notifications** and switch it off under **By e-mail**; it stays in your list.
+
+### Why do I keep getting a reminder?
+A signature request with a due date waits for you. The reminder comes every day from a few days before the due date until you sign or refuse. Open the document on its **Signatures** tab and answer.
+
 ### The signing app is not found
 The app is not started or not installed on this computer. Start it from the Start menu, or ask your IT department to install it. If the page says the app is too old, ask for an update; if it says the connection key is missing, press **Connect this computer** again. See [Sign with the signing app](/dms/work/signing-app/#when-something-does-not-work).
 

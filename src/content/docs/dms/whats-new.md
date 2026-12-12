@@ -9,6 +9,19 @@ Everything new in Surogate DMS, newest first. Each change links to the page that
 
 <!-- releases -->
 
+## December 12, 2026: notifications by e-mail, reminders and My desk per complet
+
+### Notifications by e-mail
+- **In your mailbox.** Notifications can also reach your mailbox, in your language, with a link. You choose the kinds under **By e-mail**; an administrator with **Manages notifications** switches kinds off, adds recipients and edits the texts. See [Notification settings](/dms/admin/notifications/) and [Comments and notifications](/dms/work/comments/#notifications-in-your-mailbox).
+- **Signature reminders.** A signature request may carry a **Due date (optional)**; the people who have not answered are reminded until they sign or refuse. See [Signing documents](/dms/work/signing/#ask-colleagues-to-sign).
+- **Registrations tell their people.** A registration tells the head of the unit it is for and the person its register names. See [The registry](/dms/work/registry/#register-a-document) and [Registers](/dms/admin/registers/#tell-a-person-of-each-registration).
+
+### The audit log
+- **By case and by dosar.** Filter the entries by **Keel case** or by **Dosar**. The card **Sent to the SIEM** shows the feed to your security monitoring system. See [The audit log](/dms/admin/audit-log/#entries).
+
+### My desk
+- **A window and a complet.** Choose **24 hours**, **7 days** or **14 days**, and a unit or a folder; the address keeps the choice. See [My desk](/dms/work/my-desk/#the-window-and-the-complet).
+
 ## December 11, 2026: printing, automatic archiving and the numbered export
 
 ### Controlled printing

@@ -124,4 +124,8 @@ The Archive administrator, the Electronic archivist and the Standard user hold a
 
 **Anonymizes documents** lets a person anonymize a document and confirm the anonymization ([Anonymizing documents](/dms/work/anonymization/)). It is held over a document like the permissions above, within a unit, for some types and some states, and it also needs the right to read the document. Only the Archive administrator holds it at first. Give it, on a custom role or a grant, to the people who check decisions before they are published. When the language model is on, a person who anonymizes a document sends its text to the model, even a document with special categories, because that person asked for that document.
 
+### One permission for notifications
+
+**Manages notifications** lets a person open **Notification settings**: which kinds of notification are written and mailed, who is told besides the usual people, the e-mail texts and the timing of reminders ([Notification settings](/dms/admin/notifications/)). It is not held over a document: it applies to the whole institution. Only the Archive administrator holds it at first; give it, on a custom role or a grant, to the people who should run that page.
+
 See [Built-in roles](/dms/reference/roles/) for what each built-in role may do.
