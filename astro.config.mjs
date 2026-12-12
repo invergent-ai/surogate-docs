@@ -464,6 +464,7 @@ export default defineConfig({
                 'dms/work/workflows',
                 'dms/work/registry',
                 'dms/work/registry-lists',
+                'dms/work/emergency-register',
                 'dms/work/physical-handovers',
                 'dms/work/correspondents',
                 'dms/work/capture',
