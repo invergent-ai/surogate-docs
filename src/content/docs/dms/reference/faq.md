@@ -122,4 +122,4 @@ A few things the DMS does not do:
 
 ## Pages for IT teams
 
-The **API integration** page under **Administration** is for the IT team that connects other systems to the DMS, and this guide does not cover it. The **Keel integration** page is covered: see [Keel integration](/dms/admin/keel-integration/).
+The **API integration** page under **Administration** is for the IT team that connects other systems to the DMS, and this guide does not cover it. The guides for installing, updating and running the DMS are described on [Guides and API description for your IT team](/dms/admin/it-guides/). The **Keel integration** page is covered: see [Keel integration](/dms/admin/keel-integration/).

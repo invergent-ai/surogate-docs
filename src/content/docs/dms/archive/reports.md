@@ -8,7 +8,7 @@ Three kinds of report help the archive: the inventory of a year, the documents t
 
 ## Where to find them
 
-The **Reports** page lists the models that come with the DMS and the reports your colleagues saved. Press **New report**, choose the kind, and the editor opens. The editor, the schedule and the files you take away (CSV, XLSX, PDF and JSON) work as for every report; the kinds below differ only in what they list and who may read them.
+The **Reports** page lists the models that come with the DMS and the reports your colleagues saved. Press **New report**, choose the kind, and the editor opens. The editor, the schedule and the files you take away (CSV, XLSX, PDF and JSON) work as for every report ([Reports and statistics](/dms/archive/statistics/)); the kinds below differ only in what they list and who may read them.
 
 | Kind | What it lists | Who may read it |
 |---|---|---|

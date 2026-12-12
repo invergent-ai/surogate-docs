@@ -24,6 +24,8 @@ Each row has a button to download the document, plus **Move into a user folder**
 
 ![The More actions menu of a row: Open, Download, Move into a user folder, Add to favorites and Copy link](../../../../assets/screenshots/dms-library-row-menu.png)
 
+**Copy link** copies the address of the document's page and says "Link copied.". The address is permanent: it keeps working as the document moves between folders and gains versions. Whoever you send it to must sign in, and sees the document only if their rights allow it; anyone else is told the document does not exist.
+
 The **Folder actions** menu at the top right lists what you can do with the folder: **New folder** and **Export the dosar**. People who manage dosare also see **Hold the dosar**, **Close the dosar** and **Choose the nomenclator entry**.
 
 **Generate from a template** is there too, for a folder where you may create documents: it makes a new document from a published template and files it here ([Generating documents from templates](/dms/work/templates/)). An administrator who may create and edit documents in the folder also sees **Install the shipped templates**, which files the ready-made templates in the folder and publishes them ([Document templates](/dms/admin/templates/#the-shipped-set)).

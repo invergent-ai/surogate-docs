@@ -18,6 +18,7 @@ The screenshots come from Example City Hall, a demo institution with made-up peo
 | An administrator | **Org chart**, **People**, **Roles and permissions**, **Document types**, **Folders**, **Nomenclator** | [Quickstart for administrators](/dms/quickstart-admin/) |
 | An electronic archivist | The **Archive** section: **Selection**, **Handover**, **Overview** | [The Archive overview](/dms/archive/overview/) |
 | An auditor or the data protection officer | **Audit log**, **Personal data** | [The audit log](/dms/admin/audit-log/) |
+| An IT team that installs and runs the DMS | The administrator guides and the description of the API | [Guides and API description for your IT team](/dms/admin/it-guides/) |
 
 What you see depends on your roles. The sidebar lists only the pages you may open, so a colleague's sidebar may be longer or shorter than yours.
 

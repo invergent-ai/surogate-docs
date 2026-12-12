@@ -50,6 +50,10 @@ A first administrator sees every group.
 
 Below the groups, the sidebar lists your **Favorite documents** and **Virtual folders**, if you have any. At the bottom are your name, the language button (**EN** or **RO**), the theme button and **Sign out**.
 
+## When you are idle
+
+You are signed out after 30 minutes without using the DMS: no click or tap, no key press, no scrolling and no switch to or from the tab. The count covers every tab of the same browser, so working in one tab keeps the others signed in. A computer that slept past the limit signs you out at your first touch after it wakes. After you sign in again you return to the page you were on, and anything you were typing and had not saved is lost. Your IT team fixes the limit when the DMS is built for your institution; 30 minutes is the usual value, and they can tell you if yours is another.
+
 ## Sign out
 
 Press **Sign out** at the bottom of the sidebar. The DMS also signs you out after 30 minutes of inactivity and shows the message listed above.
