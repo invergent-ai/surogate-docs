@@ -36,6 +36,9 @@ The **Search tips** card on the page lists what the box understands. Use the fie
 | `a OR b` | either word |
 | `-plata` | without the word |
 | `"plata se face"` | the exact phrase |
+| `"contract plata"~5` | the two words at most 5 words apart, in either order |
+| `cyb*` | every word that starts with `cyb`; it works with a field too (`titlu:rap*`) |
+| `(a OR b) c` | parentheses group |
 | `titlu:raport` | the word in the title |
 | `tip=Contract` | documents of a type |
 | `creat>=01.10.2026` | documents by date |
@@ -72,6 +75,8 @@ The **Filters** card narrows the results by **State**, **Retention**, **Type**, 
 ## The results
 
 The results table shows each document's title, type, state, folder and date. **Columns** picks the columns and their order, and **Group** groups the rows. **Export** saves the results. **Download the files** bundles the files into a download that you collect from **My downloads**; documents you see only as a card are left out.
+
+Under each title, the passages that matched are shown with the matched words marked. They come from the title, the metadata, the comments and the content of the file. Inflections and diacritics do not matter, so `situatie` marks "situație". A document you see only as a card shows no passages from its content.
 
 The best match comes first. Among equal matches, the documents that were opened or downloaded recently, and the newer ones, come first. An empty box lists everything by last change.
 

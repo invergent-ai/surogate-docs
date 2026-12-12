@@ -448,7 +448,9 @@ export default defineConfig({
                 'dms/work/library',
                 'dms/work/templates',
                 'dms/work/upload',
+                'dms/work/review-proposals',
                 'dms/work/document-page',
+                'dms/work/viewer',
                 'dms/work/versions',
                 'dms/work/lifecycle',
                 'dms/work/search',
@@ -472,7 +474,7 @@ export default defineConfig({
             {
               label: 'Archive',
               collapsed: true,
-              items: ['dms/archive/overview', 'dms/archive/selection', 'dms/archive/handover', 'dms/archive/physical-archive', 'dms/archive/reports'],
+              items: ['dms/archive/overview', 'dms/archive/selection', 'dms/archive/handover', 'dms/archive/physical-archive', 'dms/archive/reports', 'dms/archive/statistics'],
             },
             {
               label: 'Administration',
@@ -498,6 +500,8 @@ export default defineConfig({
                 'dms/admin/signatures',
                 'dms/admin/signing-app',
                 'dms/admin/keel-integration',
+                'dms/admin/search-index',
+                'dms/admin/it-guides',
               ],
             },
             {

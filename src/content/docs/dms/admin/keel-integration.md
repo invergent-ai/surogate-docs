@@ -74,6 +74,14 @@ Keel makes the process, and the DMS links it to the document as the person's: th
 
 When Keel refuses to start a process, for example because the flow does not take documents of that type, the DMS keeps Keel's own words beside its code. The **Workflows** tab of the document lists the starts that are waiting or ended without a process, each with Keel's message, whether a rule, a capture flow or a person started it. The **Events** tab shows the same message under the code.
 
+## Moving a document from a process
+
+A flow in Keel can file a document in another folder: a system step asks the DMS to move it, for example from the folder where a draft was written to the dosar of the case when the decision is approved. The move changes only the folder. The state of the document never changes, and the DMS tells any flow that holds the document that it moved (the **Events** tab).
+
+The step acts under the account that Keel signs in with, so that account needs the rights of the move and nothing more. Within the library folder where the document already is, it needs **Edits documents** over the document. To another library folder, it needs **Moves documents** where the document leaves and **Uploads documents** where it enters, as a person would. Without them the step is refused and the process sees the refusal. When the step acts for a person, the DMS applies that person's rights instead of the account's, as for every call a step makes.
+
+The move is recorded in the audit log like a move by hand, with the name of the account, and shows in the **History** tab of the document.
+
 ## The organisation chart
 
 Keel reads the DMS's organisation chart every few minutes, so a queue can follow a unit and a step can name a person's manager. The chart holds each unit with its parent and its head, and each person with their unit and manager. People are named by their Surogate user id; the DMS's own ids and the people's names never go to Keel.
