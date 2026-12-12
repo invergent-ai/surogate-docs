@@ -24,7 +24,7 @@ Incoming, outgoing and reply registrations also ask for the **Source**: **E-mail
 
 An outgoing registration or a reply has one addressee, and may also have **parties**: the bodies and people it is addressed to, each in a role and with its own address. See [Parties and postal documents](#parties-and-postal-documents).
 
-The **Registry** section of the sidebar holds **Registrations**, **For my unit** and **Correspondents**. A registration can be read by the people who hold the right in a unit it names, and by the person who registered it. See [Finding registrations](/dms/work/registry-lists/).
+The **Registry** section of the sidebar holds **Registrations**, **For my unit** and **Correspondents**, and, for people who register, **Emergency register** ([Emergency register](/dms/work/emergency-register/)). A registration can be read by the people who hold the right in a unit it names, and by the person who registered it. See [Finding registrations](/dms/work/registry-lists/).
 
 ## Register a document
 
@@ -36,6 +36,8 @@ The **Registry** section of the sidebar holds **Registrations**, **For my unit**
 6. In **Documents**, drop the files or pick them with **Choose files**. **Add existing documents** links documents already in the DMS that you can read. For each file, the form asks for the type's fields, such as **Received on** for a petition.
 7. In **Destination**, choose the units the kind requires and, if other units should get a copy, the **Secondary units**.
 8. Choose **Register**. If something is missing or refused, the form shows a list headed "To fix before registering:", and nothing gets a number until it is fixed.
+
+While a register is being taken over after an outage, the form says so above the fields ("The register … is being taken over from the emergency register: it takes no registration until the takeover is closed.") and **Register** cannot be pressed with that register chosen. Choose another register, or wait until the takeover is finished. See [Emergency register](/dms/work/emergency-register/).
 
 ![The form of a new incoming registration with the register, the type and the source chosen, the description written and the search offering one correspondent](../../../../assets/screenshots/dms-registry-form.png)
 
@@ -60,7 +62,7 @@ The form opens with the document already in the **Documents** card. When you cho
 
 ## The page of a registration
 
-The header shows the registration's number or numbers, its kind and status, and the buttons you are allowed to use: **Reply** (on an incoming registration), **Add to the thread**, **Correct**, **Cancel the registration**, **Print the receipt** and **Print the label**. Below come the cards **Registration**, the correspondent (**Origin** or **Addressee**, as saved), **Destination**, **Parties** (for an outgoing registration, a reply, or any registration that has parties), **Documents**, **Metadata** and **Notes**, with **Correspondence thread**, **Comments** and **Changes** on the right. If the correspondent's directory entry has changed since, the card says "The directory's data changed since." When the register has columns of document metadata, the **Metadata** card lists what the registration kept of them, each under its column's heading, as it was when the registration was made. A later change of the document does not change it. When the paper of the registration was handed over, the card **Physical handovers** lists every handover it was in (not the cancelled ones), newest first, each with its number, its receiver and its state, and a link when you may open it ([Physical handovers](/dms/work/physical-handovers/)).
+The header shows the registration's number or numbers, its kind and status, and the buttons you are allowed to use: **Reply** (on an incoming registration), **Add to the thread**, **Correct**, **Cancel the registration**, **Print the receipt** and **Print the label**. Below come the cards **Registration**, the correspondent (**Origin** or **Addressee**, as saved), **Destination**, **Parties** (for an outgoing registration, a reply, or any registration that has parties), **Documents**, **Metadata** and **Notes**, with **Correspondence thread**, **Comments** and **Changes** on the right. If the correspondent's directory entry has changed since, the card says "The directory's data changed since." When the register has columns of document metadata, the **Metadata** card lists what the registration kept of them, each under its column's heading, as it was when the registration was made. A later change of the document does not change it. A registration entered from paper after an outage shows **Offline** beside its number and the line "Taken over from the emergency register on {date} by {name}". Its number, date and hour are those written on paper ([Emergency register](/dms/work/emergency-register/)). When the paper of the registration was handed over, the card **Physical handovers** lists every handover it was in (not the cancelled ones), newest first, each with its number, its receiver and its state, and a link when you may open it ([Physical handovers](/dms/work/physical-handovers/)).
 
 ![The page of an incoming registration with its correspondence thread: the registration, its reply and a later incoming one](../../../../assets/screenshots/dms-registry-thread.png)
 
@@ -73,6 +75,8 @@ The header shows the registration's number or numbers, its kind and status, and 
 - **Remove from the registration** asks for a reason. The line stays on the page, showing who removed the document, when and why.
 - **Upload files** and **Add documents** add more. A registration holds at most 100 documents. A document can belong to one registration in each register, when the registers allow it ([Documents in several registers](/dms/admin/registers/#documents-in-several-registers)).
 - A document deleted through a selection shows as "Document eliminated" with the date.
+
+A registration entered from paper after an outage has no file yet: add its scan here with **Upload files** or **Add documents**.
 
 Uploaded files go to the register's folder. If the register has no folder, the DMS tells you, and an administrator sets one in **Registers**. See [Registers and address lists](/dms/admin/registers/).
 
@@ -153,6 +157,7 @@ A scanner, a watched folder, a mailbox or the upload page may register what arri
 | The registration was changed meanwhile by …; reload the page and make the correction again. | Someone corrected it while you had it open. | Reload the page and correct again. |
 | Write the decision (at least 10 characters) and the order or instruction that gives effect to the cancellation. | The cancellation needs both. | Fill in both fields. |
 | The registration does not exist or you may not read it. | The link is wrong, or no unit you hold a right in is named by it. | Ask the person who registered it. |
+| The register "…" is being taken over: it takes no new registrations until the emergency numbers are taken over. | After an outage the registry is entering the registrations it wrote on paper, and they come first. | Wait until the takeover is finished, or register in another register. See [Emergency register](/dms/work/emergency-register/). |
 
 ## Mailing a reply
 

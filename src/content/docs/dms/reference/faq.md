@@ -89,6 +89,12 @@ In **Registry** › **For my unit**. It lists the registrations addressed to eve
 ### Why can I not confirm this handover?
 It was handed to someone else, or you handed it over yourself: the person who hands paper over never confirms it to another. For a unit, only its head confirms, or anyone holding a post in it when it has no head. A read-only account confirms nothing. See [Physical handovers](/dms/work/physical-handovers/#confirm-the-receipt).
 
+### Why can I not register in this register?
+If the form says "The register … is being taken over from the emergency register", the registry is entering the registrations it wrote on paper during an outage. The register takes nothing of its own until the takeover is finished: wait for it, or choose another register. If there is no such message, see [When something is refused](/dms/work/registry/#when-something-is-refused). See [Emergency register](/dms/work/emergency-register/).
+
+### Why does an offline registration have an older date than the ones after it?
+Its number was reserved before the outage, and its date and hour are the ones written on paper, not the day it was entered in the DMS. The registration's page says when it was taken over from the emergency register. See [What an offline registration looks like](/dms/work/emergency-register/#what-an-offline-registration-looks-like).
+
 ## Capture
 
 ### I do not see the Capture section

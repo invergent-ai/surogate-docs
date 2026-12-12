@@ -28,7 +28,9 @@ Choose **Filters** to narrow the list. The filters combine, so a registration ha
 - **Unit**, with **and subunits**, and **Issuing unit**.
 - **Correspondence thread**, **Description** and **Status**.
 - **Petitioner or addressee name**, **CNP**, **Company name** and **CUI**.
-- **Source** (**E-mail**, **Post**, **Courier**, **Delivered in person**, **Portal**, **Fax**, **Military post** or **Picked up in person**), and **Kind**: **Incoming**, **Outgoing**, **Internal**, **Reply**, **For information**. **No reply** keeps only the incoming registrations nobody has answered yet, and **Registered by me** keeps the registrations you made yourself. For all that you did and were asked, see [My register](/dms/work/my-register/).
+- **Source** (**E-mail**, **Post**, **Courier**, **Delivered in person**, **Portal**, **Fax**, **Military post** or **Picked up in person** or **Offline**), and **Kind**: **Incoming**, **Outgoing**, **Internal**, **Reply**, **For information**. **No reply** keeps only the incoming registrations nobody has answered yet, and **Registered by me** keeps the registrations you made yourself. For all that you did and were asked, see [My register](/dms/work/my-register/).
+
+The source **Offline** keeps the registrations entered from paper after an outage, whatever their source on the paper was; each shows **Offline** beside its number ([Emergency register](/dms/work/emergency-register/)).
 
 Choose **Filter** to apply them and **Clear the filters** to start over. The filters are saved in the page address, so you can send the link to a colleague.
 

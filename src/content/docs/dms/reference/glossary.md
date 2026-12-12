@@ -34,6 +34,7 @@ Every term this guide uses, including the Romanian words the DMS keeps on purpos
 | **Column** (of a register) | One of the columns that the list, the export and the print of a register show; it may show a document's metadata |
 | **Compartment** | The unit an entry of the nomenclator belongs to |
 | **Connection** (capture) | A link to an outside source that Capture asks: a database, a web address that answers a lookup, or a service that a flow step calls |
+| **Continuity kit** | The spreadsheet of one register and one document type that the registry fills in on paper or on a computer while the DMS is down; imported afterwards, it enters the registrations. See [Emergency register](/dms/work/emergency-register/) |
 | **Correspondence thread** | The registrations that belong together, such as an incoming registration, its reply and a later letter |
 | **Correspondent** | The person, company or institution a registration comes from or goes to, kept in the directory of correspondents |
 | **Detected automatically** | A mark the automatic detection put on a document that holds personal data; it waits for a person to confirm it |
@@ -42,6 +43,8 @@ Every term this guide uses, including the Romanian words the DMS keeps on purpos
 | **Dosar** (plural **dosare**) | A library folder with a nomenclator entry, a year and a closing rule; its documents are kept for the entry's term |
 | **Draft** | The first state of a document; its content can change |
 | **Edition** | One approved version of the nomenclator: draft, in force or superseded |
+| **Emergency numbers** | A block of 1 to 500 numbers taken from a register's own numbering before an outage, so that nothing else can use them while the registry writes on paper |
+| **Emergency register** | The page where emergency numbers are reserved, downloaded as a kit, taken over and finished; also the paper register kept while the DMS is down |
 | **Entry** | One line of the nomenclator: an indicativ, a compartment, a short description of the content and a term |
 | **Favorite** | A document you marked with a star |
 | **Fingerprint** | The sixteen characters, taken from the document being signed, that the web page and the signing app both show, so that you can see they mean the same document |
@@ -65,6 +68,7 @@ Every term this guide uses, including the Romanian words the DMS keeps on purpos
 | **Nomenclator** | The list, approved by the National Archives, of the dosare an institution keeps and for how long |
 | **Not conforming at capture** | The mark on a document whose data, read from a form, failed a check |
 | **Numbered copy** | A copy of a registered PDF with the number of the registration you chose stamped on its first page; made on request and never stored |
+| **Offline** (a registration) | A registration written on paper while the DMS was down and entered afterwards from the continuity kit; it shows **Offline** beside its number and has a source filter of the same name |
 | **Opis** | The list that comes with a numbered export of a dosar: its documents, the folios of each and the volume it is in |
 | **Page text** | The text read from a part's pages, which a flow rule and a service call may use |
 | **Part** (of a capture) | The pages of a capture that become one document |
@@ -102,6 +106,7 @@ Every term this guide uses, including the Romanian words the DMS keeps on purpos
 | **Signing folder** | The page of the signing app where you sign what waits for you, signed in with your token |
 | **Stamp** | A picture of a unit's stamp, uploaded by an administrator who manages signatures |
 | **Start rule** | A rule that makes the DMS start a Keel process when a document is filed in a folder or when a dosar's term ends |
+| **Takeover** | The step after an outage in which the paper registrations are entered: from its start until every number is used or given up, the register takes no registration of its own |
 | **Unit** | A part of the institution in the org chart, such as a department or an office |
 | **User folder** | A plain folder inside a library folder; anyone who may file there can make one |
 | **Validated** | The state after **Draft**: the type and the metadata are complete |

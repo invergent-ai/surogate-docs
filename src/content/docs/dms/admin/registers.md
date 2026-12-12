@@ -65,9 +65,29 @@ A register's numbers start again by itself, at the period you chose under **Numb
 
 Two refusals protect the numbering. "The new series would repeat numbers given in 2026 (the highest: 10). Change the prefix or the suffix, or start from a number higher than 10." means the new series would repeat numbers already given this year. "The register was reset meanwhile; reload the page." means another administrator reset it first.
 
+A register that has emergency numbers not yet taken over cannot be reset: "The register “…” has emergency numbers that were not taken over; the reset waits for the takeover to finish." See [Emergency numbers](#emergency-numbers).
+
 ### Switch a register off
 
 **Deactivate** stops a register from taking registrations. The numbers it already gave stay, and **Activate** opens it again.
+
+### Emergency numbers
+
+While the DMS is down the registry writes its register on paper. **Emergency numbers** are the numbers it writes on, set aside before the outage so that they are the register's own and nothing else can take them. What the registry does with them is on [Emergency register](/dms/work/emergency-register/).
+
+A person who holds **Manages the registers** opens **Registry** › **Emergency register** and chooses **Reserve numbers**: the **Register**, **How many numbers (1 to 500)** and a **Note**, then **Reserve**.
+
+- The numbers come out of the register's counters at once, under the same locks as a registration: the main numbers and, for a service register, its own numbers with the prefix and suffix of the day. No registration can take them, and the next registration takes the number after the block.
+- A register has one block that is not finished at a time. A second reservation is refused until the first is taken over and finished, or released if it was never used.
+- A register that numbers again every month, or whose prefix or suffix has `{luna}`, has no emergency numbers, because its labels depend on the month. Neither does a register that is switched off. The main register can have a block of its own (main numbers only).
+- A block belongs to the year it was reserved in, and the paper entered with it must be dated in that year. If an outage may last past the new year, reserve again in the first days of January.
+- A register with a block that is not finished cannot be reset by hand ([Reset a register](#reset-a-register)).
+
+The takeover is started, numbers are given up, the filled kit is checked and imported and the takeover is finished by a person who holds **Takes over the emergency register** and may register in that register ([Who may register and cancel](#who-may-register-and-cancel)). Only the Archive administrator holds it at first; give it to the head of the registry on a role you make, or on a grant. Without it a registrar sees the block and downloads the kit, and may not take it over.
+
+While a block is being taken over, its register accepts no registration of its own, from the form, from a capture or from the archive's inventory entry: "The register “…” is being taken over: it takes no new registrations until the emergency numbers are taken over." The card of the block shows **Being taken over** until someone chooses **Finish the takeover**. A reservation that was never taken over is released with **Release the reservation**, by whoever manages the registers or holds **Takes over the emergency register** in that register; its numbers are given up as unused, for good.
+
+Reserving, starting the takeover, giving numbers up, finishing it, entering each paper registration and downloading a kit are all recorded ([Audit log](/dms/admin/audit-log/)).
 
 ### Columns
 
@@ -134,16 +154,17 @@ A [capture flow](/dms/admin/capture-flows/#the-registration-step), or a mailbox 
 
 ## Who may register and cancel
 
-Four permissions govern the registry.
+Five permissions govern the registry.
 
 | Permission | What it allows |
 |---|---|
 | **Sees registrations** | Read the registrations of registers kept in the grant's units, and those that name those units. Open the unit's list, comment, export what the person can read, and print a register kept there. |
 | **Registers documents** | Register in registers kept in the grant's units, for the grant's types. Correct those registrations, add and remove their documents, create and correct correspondents, and read the directory. |
 | **Cancels registrations** | Cancel a registration in a register kept in the grant's units. |
-| **Manages the registers** | For the whole institution only: create and change registers, reset them, set the main register's unit, folder and start of the year, manage the address lists and deactivate correspondents. |
+| **Manages the registers** | For the whole institution only: create and change registers, reset them, set the main register's unit, folder and start of the year, manage the address lists, deactivate correspondents, and reserve emergency numbers. |
+| **Takes over the emergency register** | For the whole institution only, and only together with **Registers documents** in the register: start the takeover of a register's emergency numbers, give numbers up, import the filled continuity kit and finish the takeover. See [Emergency numbers](#emergency-numbers). |
 
-The built-in role **Registrar** holds **Sees registrations**, **Registers documents** and the permissions to read, upload and comment on documents and to open documents with personal data. The **Archive administrator** holds all four. The **Standard user** and the **Auditor** hold **Sees registrations**. To give **Cancels registrations** to the head of the registry, put it in a role you make. See [Roles and permissions](/dms/admin/roles/).
+The built-in role **Registrar** holds **Sees registrations**, **Registers documents** and the permissions to read, upload and comment on documents and to open documents with personal data. The **Archive administrator** holds all five. The **Standard user** and the **Auditor** hold **Sees registrations**. To give **Cancels registrations** and **Takes over the emergency register** to the head of the registry, put them in a role you make. See [Roles and permissions](/dms/admin/roles/).
 
 A person can register in a register when they hold **Registers documents** for the registration's type and for either the unit that keeps the register or the whole institution. Until the main register has a unit, only people who hold the permission for the whole institution may register in it. The states listed on a grant do not limit registry permissions, because a registration has no state.
 

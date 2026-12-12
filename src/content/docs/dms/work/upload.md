@@ -54,3 +54,5 @@ When you have a lot of files along with their metadata, use **Import** under **D
 The check marks each row as **Correct**, with warnings or with errors, without changing anything. When everything looks right, press **Import {count} documents** and the DMS files them.
 
 ![The check of the manifest: four rows correct and Import 4 documents](../../../../assets/screenshots/dms-import-report.png)
+
+The registry's continuity kit, filled in after an outage, is not imported from this page but from **Registry** › **Emergency register**. Its report opens on the same import page, with a row for each registration instead of each file ([Emergency register](/dms/work/emergency-register/)).

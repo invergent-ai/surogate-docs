@@ -133,3 +133,7 @@ See [Built-in roles](/dms/reference/roles/) for what each built-in role may do.
 ### One permission for the physical archive
 
 **Manages the physical archive** is held by the Archive administrator and the Electronic archivist. It lets a person set the location of a dosar, lend dosare and record their return, confirm the paper handed to the archive, see every physical handover, and choose the archive's inventory register ([Physical archive](/dms/archive/physical-archive/)). It applies to the whole institution. Give it, on a custom role or a grant, to anyone else who runs the archive.
+
+### One permission for the emergency register
+
+**Takes over the emergency register** lets a person start the takeover of a register's emergency numbers, give numbers up, import the filled continuity kit and finish the takeover ([Emergency numbers](/dms/admin/registers/#emergency-numbers)). It applies to the whole institution, and it works only in registers where the person may register: it does nothing alone, because the registrations it enters are made in their name. Only the Archive administrator holds it at first. Give it, on a custom role or a grant, to the head of the registry. A person who may register but does not hold it sees the block of emergency numbers and downloads the kit, and may not take it over. Reserving the numbers is **Manages the registers**, which holds no right to take over.
