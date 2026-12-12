@@ -54,6 +54,7 @@ What each built-in role may do, as the **Roles and permissions** page shows it o
 | Validates signed files from other systems |  |  |  |  | yes |  |  |  | yes |
 | Manages the nomenclator |  |  |  |  | yes |  |  |  |  |
 | Manages notifications |  |  |  |  | yes |  |  |  |  |
+| Manages the physical archive |  |  |  | yes | yes |  |  |  |  |
 | Sees registrations | yes | yes |  |  | yes | yes |  |  |  |
 | Registers documents |  | yes |  |  | yes |  |  |  |  |
 | Cancels registrations |  |  |  |  | yes |  |  |  |  |

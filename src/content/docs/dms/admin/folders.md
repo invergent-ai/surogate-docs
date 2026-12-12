@@ -8,7 +8,7 @@ Library folders belong to units, and the dosare inside them carry the retention 
 
 ## The Folders page
 
-**Administration** › **Folders** shows the tree of library folders on the left. Choose a folder and the panel **The chosen folder** shows the unit it belongs to, with the buttons **New folder here**, **Rename the folder**, **Move the folder** and **Delete the folder**.
+**Administration** › **Folders** shows the tree of library folders on the left. Choose a folder and the panel **The chosen folder** shows the unit it belongs to, with the buttons **New folder here**, **Rename the folder**, **Move the folder** and **Delete the folder**. A dosar that has a location, movements or handovers on paper cannot be deleted ([Physical archive](/dms/archive/physical-archive/)).
 
 ![The Folders page: the root folders and the chosen folder's panel](../../../../assets/screenshots/dms-folders-admin.png)
 

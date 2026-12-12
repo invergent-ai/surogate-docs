@@ -18,6 +18,8 @@ The folder tree is on the left. Press the arrow beside a folder to open it, or t
 
 A dosar's page starts with its key facts: the **Nomenclator** entry, the **Year**, the **Retention** and whether it is open or closed. Below them is the table of documents, with the columns **Title**, **Type**, **State**, **Version**, **Size** and **Modified**. **Columns** picks which columns to show, and the box on the left sorts the table. Any user folders inside the dosar are listed above the table.
 
+Archivists, auditors who read the archive and the people who manage the folders of the dosar's unit also see the card **Physical dosar**: the dosar's **Location**, whether it is **In the archive**, a loan with its return date (marked **Overdue** when it is past) and its **Movements**. See [Physical archive](/dms/archive/physical-archive/).
+
 Each row has a button to download the document, plus **Move into a user folder** and **More actions**. A document you may see only as a card is marked **Card only** and has no download: you read its title, type, state and fields, not its content ([The document page](/dms/work/document-page/#when-you-see-only-the-card)). A document marked as rejected shows the red **Rejected** pill beside its title ([The Rejected mark](/dms/work/workflows/#the-rejected-mark)).
 
 ![The More actions menu of a row: Open, Download, Move into a user folder, Add to favorites and Copy link](../../../../assets/screenshots/dms-library-row-menu.png)

@@ -10,9 +10,9 @@ Open **Notification settings** in the Administration section. A change holds fro
 
 ## The kinds
 
-The page lists every kind of notification, in three groups: **Work of the person** (a mention, signatures asked, signed, refused, completed, cancelled or due soon, a registration assigned, a signed scan that differs), **Signatures** and **System** (integrity incidents and checks, the audit log, alerts of unusual activity, and a report that ended). **Details** opens a kind's row and **Hide details** closes it.
+The page lists every kind of notification, in three groups: **Work of the person** (a mention, signatures asked, signed, refused, completed, cancelled or due soon, a registration assigned, paper handed over to a person, a loan that is overdue, a signed scan that differs), **Signatures** and **System** (integrity incidents and checks, the audit log, alerts of unusual activity, and a report that ended). **Details** opens a kind's row and **Hide details** closes it.
 
-The kinds about a person's own work go to the people the event names, and nobody can be added. The system kinds go to the people who hold the permission for the whole institution.
+The kinds about a person's own work go to the people the event names, and nobody can be added. **Paper is handed over to a person** goes to the receiving person, to the head of a receiving unit (or everyone holding a post in it when it has no head) and, for the archive, to the people who manage the physical archive; never to the person who handed the paper over. **A loan is overdue** goes to the person who lent the dosar and the person who holds it, once, the morning after the return date, and waits while the kind is switched off. The system kinds go to the people who hold the permission for the whole institution.
 
 ## The two switches of a kind
 

@@ -55,6 +55,10 @@ Your browser saves a PDF. Print it at full size, never "fit to page": if the pri
 
 A label carries the registration's QR code, its numbers, the register's name and your institution's name. When the size leaves room, it also carries the number as a Code 128 bar code, which a hand scanner can type into **Number or QR code**. **A4, 4 by 10 (48.5 x 25.4 mm)** and **Roll, 50 x 25 mm** have no Code 128, and on other sizes a long number may leave it out. A label never shows a correspondent's name, a CNP, a description or a document title.
 
+## Hand over the paper
+
+The same ticks also start a **physical handover**: choose **Hand over ({count})** to pass the paper of the ticked registrations to a person, a unit, the archive or someone outside. You need the right to register in their registers. While a handover waits, the number of a registration shows **Handed to {name}, {time}**, and **Received by {name}, {time}** once the receiver confirmed. See [Physical handovers](/dms/work/physical-handovers/).
+
 ## For my unit
 
 **Registry** › **For my unit** lists the registrations addressed to the units where you hold a position in the org chart. It shows the last 30 days by default; change **From** to look further back. **and subunits** adds the units below yours.

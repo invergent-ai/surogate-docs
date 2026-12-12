@@ -49,6 +49,7 @@ Every term this guide uses, including the Romanian words the DMS keeps on purpos
 | **Grant** | The act of giving a role to a person, a position or a unit, for the whole institution or one unit |
 | **Group** | A named set of people that a role or a collection can be given to in one step: made by hand, or following a group of your identity directory |
 | **Handover** | The process by which permanent dosare are given to the National Archives |
+| **Handover slip** | The PDF with the numbered rows and the names that travels with paper in a physical handover; printed again after the receipt it says who confirmed it and when |
 | **Head** (of a unit) | The post an administrator marked as the head of its unit; whoever holds it is the unit's head in the organisation chart Keel reads |
 | **Hold** | A mark on a dosar that keeps it out of every selection |
 | **Holder** | The person who holds a position |
@@ -56,8 +57,10 @@ Every term this guide uses, including the Romanian words the DMS keeps on purpos
 | **Keel** | The product that runs your institution's business processes and cases; it can hold DMS documents |
 | **Label** (of a registration) | A sticker with a registration's QR code; stick it on a letter and the scanned letter links to the registration |
 | **Library folder** | A library folder that belongs to a unit; an administrator makes it |
+| **Loan** | A dosar lent from the physical archive for a time: it has a person who holds it and a return date, and is **Overdue** when that day has passed |
 | **Main register** | The register of the institution that gives every registration its first number, such as 12/03.11.2026 |
 | **Metadata** | The values a person fills in for the fields of a document's type |
+| **Movements** | The history of a dosar kept on paper: when it was placed, handed over, received, cancelled or returned, oldest first |
 | **My register** | One list of what you registered, made, were asked to sign and hold in a workflow |
 | **Nomenclator** | The list, approved by the National Archives, of the dosare an institution keeps and for how long |
 | **Not conforming at capture** | The mark on a document whose data, read from a form, failed a check |
@@ -68,6 +71,7 @@ Every term this guide uses, including the Romanian words the DMS keeps on purpos
 | **Party** | A correspondent of the directory in a role on an outgoing registration or a reply, with a registered-mail number and a day sent; a letter and a label are made for each |
 | **Pattern** | A rule that finds one kind of personal data in a text, such as a CNP or an IBAN, with a weight, the matches it needs and the category it names |
 | **Permanent** | A term meaning the dosar is kept for good and is handed over to the National Archives |
+| **Physical handover** | The record that paper (of registrations, documents or dosare) changed hands: it has a number, a receiver who confirms it, and a slip. It is not the handover of dosare to the National Archives |
 | **Position** | A post in a unit, held by at most one person |
 | **Postal docket** | The day's list of items handed to the post, with registered-mail numbers, recipients and addresses and lines for the signatures of who hands over and who receives |
 | **Process** | A workflow of steps in Keel that people, agents and systems complete; it can hold DMS documents |

@@ -6,6 +6,8 @@ sidebar:
 
 Dosare kept permanently eventually go to the National Archives. This page shows archivists which ones are due and walks through the proposal, the package and the confirmation.
 
+Paper passed between people, units and the archive is on [Physical handovers](/dms/work/physical-handovers/), and lent dosare on [Physical archive](/dms/archive/physical-archive/).
+
 ## Which dosare are listed
 
 **Archive** › **Handover** has three tabs: **Permanent dosare**, **Handovers** and **Handed over**. The first tab lists the permanent dosare you can hand over, with their years, documents, size and the year each handover is due. Tick **Only those that are due** to narrow the list.
