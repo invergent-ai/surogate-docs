@@ -13,11 +13,12 @@ For staff who request or give signatures: asking for one, the To sign page, sign
 3. In **Signers**, choose a person. Repeat for each signer, up to 20.
 4. Under **Signature asked for**, choose **Internal allowed** to accept either an internal or a qualified signature, or **Qualified (token)** to accept only a signature made with a qualified certificate on a token.
 5. Add a message for the signers if you like.
-6. Press **Send the request**.
+6. Give a **Due date (optional)** if the signatures are needed by a day: today or later. It cannot be changed afterwards.
+7. Press **Send the request**.
 
 ![The Request a signature dialog: signer, Internal allowed and a message](../../../../assets/screenshots/dms-sign-request.png)
 
-Each request names the version it applies to. The document shows a status such as "Waiting for one signature" until the signers answer. To follow or cancel requests you sent, go to the **To sign** page, under **Sent requests**.
+Each request names the version it applies to. With a due date, the signers see **Due {date}** beside the request and are reminded as the day comes near, then every day until they sign or refuse; a request with no due date is never reminded. Your administrator sets how many days before the due date the first reminder goes. The document shows a status such as "Waiting for one signature" until the signers answer. To follow or cancel requests you sent, go to the **To sign** page, under **Sent requests**.
 
 ## See what waits for your signature
 

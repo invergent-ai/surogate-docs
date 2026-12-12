@@ -43,6 +43,8 @@ When you save, the registration's page opens with both numbers: "Registered as 1
 
 ![The page of a new registration with the note of its two numbers and the buttons Print the receipt and Another of the same kind](../../../../assets/screenshots/dms-registry-registered.png)
 
+The DMS also tells the people the registration is for, in their Notifications: the head of the unit it is addressed to (everyone who holds a post in the unit when it has none) and, when the register names a person field, the person in that field. You are not told of your own registration.
+
 **Print the receipt** makes a PDF with both numbers, the register, the date and time and a QR code, and the rows that the register's administrator chose: the kind, the type, the correspondent's name, the units and so on. A receipt never shows a CNP, an identity document or an address. A phone that reads the QR code shows the number, the date and time, the sender, a short description and, when your installation has a public address, a link to the registration. **Another of the same kind** opens a fresh form with the same register, type and source.
 
 **Print the label** opens **Print labels** and saves a PDF of labels carrying the registration's QR code. Stick one on the paper letter before it is scanned. See [Print labels](/dms/work/registry-lists/#print-labels).
@@ -95,6 +97,8 @@ Write a remark under **Comments** and choose **Add the comment**. A comment can 
 Choose **Correct** to change the description, the correspondent, the units, the sender's numbers or the registered-mail number. Write the **Reason for the correction** (3 to 500 characters). The **Changes** card keeps every correction: who made it, when, which fields it touched and why.
 
 ![The dialog Correct registration with the description changed and the reason written](../../../../assets/screenshots/dms-registry-correct.png)
+
+A correction that changes the unit tells the new unit, as a registration does.
 
 You cannot correct the kind, the register, the type, the numbers or the registration a reply answers. If one of these is wrong, cancel the registration and register the document again. If someone changed the registration while you had it open, the DMS tells you who ("The registration was changed meanwhile by …"), and you redo your correction on the updated version.
 

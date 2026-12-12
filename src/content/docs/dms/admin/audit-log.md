@@ -12,9 +12,11 @@ The log records what people do to documents (open, download, change, move, sign,
 
 ## Entries
 
-**Administration** › **Audit log** opens on the **Entries** tab. You can filter by **Person**, by the start of the **Action**, by **Result**, by **From** and **Until** dates, by **Role**, by **Unit (with its sub-units)**, by **Kind of target** and **Target id**, by actions **Through a service account**, or by **Text in the details**. A text search covers at most 31 days. **Filter** applies your choices and **Reset the filters** clears them.
+**Administration** › **Audit log** opens on the **Entries** tab. You can filter by **Person**, by the start of the **Action**, by **Result**, by **From** and **Until** dates, by **Role**, by **Unit (with its sub-units)**, by **Kind of target** and **Target id**, by actions **Through a service account**, by **Keel case** or by **Dosar**, or by **Text in the details**. **Keel case** takes the number of a case or process, such as C-000123, and shows every entry about the documents it holds or held; **Dosar** takes a folder from the tree and shows every entry about its documents and about the folders in it. The address keeps both. They apply to the entries you see, not to **PDF (report)** or the investigation bundle: with one of them chosen, those two are off. A text search covers at most 31 days. **Filter** applies your choices and **Reset the filters** clears them.
 
 ![The audit log filtered by one person](../../../../assets/screenshots/dms-audit-entries.png)
+
+Above the filters, the card **Sent to the SIEM** shows whether your institution's security monitoring system receives the log: **Not configured.**, **Up to date.**, how many entries wait to be sent, when the last one went, or since when the system has refused them. Every entry is also sent to that system when your IT team connects one, in the order it was written, and the entries made while it was unreachable follow when it is back.
 
 Open **Details** on any line to see the values that changed. **Export CSV**, **Export JSON** and **PDF (report)** save whatever the filters show.
 
@@ -38,6 +40,8 @@ Work with [document templates](/dms/admin/templates/) and with the parties of a 
 Capture connections have three: **Capture connection created**, **Capture connection changed** and **Capture connection tried** (the outcome and the number of rows, never the value or a row, and never the secret). A hand-signed scan has two: **Hand-signed scan added** and **Scan compared with the approved copy**. Registers have two more entries: **Register configuration exported** and **Register imported from a configuration**. They hold ids and counts only. The entry of a grant of a role names its kinds of registration, when it has any.
 
 The target of these entries is **Template** (the template document), **Party role**, a registration, a folder or a register. Each document a generation makes has its own entry for its creation, and a document linked to a Keel case has one for the link.
+
+Notification settings have three: **Notification settings changed** (the kind and each setting that changed, before and after), **Notification text changed** (the kind and the language, never the text) and **Notification preferences changed** (a person's choices of the kinds that also reach their mailbox).
 
 ## Other tabs
 

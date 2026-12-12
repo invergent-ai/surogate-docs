@@ -80,6 +80,7 @@ Every term this guide uses, including the Romanian words the DMS keeps on purpos
 | **Registrar** | The built-in role of the staff who register documents and work the captures of their units |
 | **Registration** | A document that comes in, goes out or stays inside the institution, numbered in the main register and, if made in a service register, given a second number there |
 | **Rejected** (mark) | The red pill on a document that a reviewer rejected at a step of a Keel flow, or that a signer refused to sign; it changes nothing else and clears when a new version is saved or the document is approved |
+| **Reminder** | A notification that comes again, every day, to a person whose signature is due soon or past, until they sign or refuse |
 | **Reset period** | When a register's numbers start again: every year, every month or never |
 | **Restricted** | A mark on a document that takes it out of the rights its unit gives, so that only those given access reach it |
 | **Retention term** | How long a dosar's documents are kept, in years, or permanently |
@@ -90,6 +91,7 @@ Every term this guide uses, including the Romanian words the DMS keeps on purpos
 | **Separator sheet** | A printed page put between two documents of a scanned stack to cut it |
 | **Service call** | The flow step that sends each part's fields to a service your institution runs and takes back values and a route |
 | **Service register** | A register kept by one unit, with its own prefix, suffix and numbers, below the main register |
+| **SIEM** | Your institution's security monitoring system, to which the audit log can be sent as it is written |
 | **Signature place** | The words `[[semnatura]]` or `[[stampila]]` written in a Word document: an approval mark goes there |
 | **Signed scan** | The scan of the paper copy of an approved document, signed by hand, added to it as a new version marked **Signed by hand** |
 | **Signing app** | The small program on your computer that signs with the certificate on your token; the PIN is typed in its window |

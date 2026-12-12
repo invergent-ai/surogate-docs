@@ -493,6 +493,7 @@ export default defineConfig({
                 'dms/admin/capture-flows',
                 'dms/admin/audit-log',
                 'dms/admin/email',
+                'dms/admin/notifications',
                 'dms/admin/signatures',
                 'dms/admin/signing-app',
                 'dms/admin/keel-integration',
