@@ -32,6 +32,17 @@ The paper records are logged under these actions:
 | **Dosar location changed** | A dosar's depot, shelf or box was set or cleared. |
 | **Archive inventory register changed** | The register the archive enters its handovers in was chosen or cleared. |
 
+The emergency register is logged under these actions:
+
+| Action as the page shows it | What it records |
+| --- | --- |
+| **Emergency numbers reserved** | A block was reserved: the register, how many numbers, and the first and last number. |
+| **Emergency numbers takeover started** | A person started the takeover of a block. |
+| **Emergency numbers given up** | Numbers of a block were given up, with the reason. |
+| **Emergency numbers takeover closed** | The takeover was finished, or an unused reservation was released: how many numbers were used and given up, and whether it was a release. |
+| **Registration from paper entered** | A row of a continuity kit became a registration: its numbers, the date and hour on the paper, who registered it on paper, the block and the import. |
+| **Continuity kit downloaded** | Someone downloaded a kit: the document type and the block. |
+
 ## Templates and postal documents
 
 Work with [document templates](/dms/admin/templates/) and with the parties of a registration is recorded under these actions:

@@ -9,6 +9,15 @@ Everything new in Surogate DMS, newest first. Each change links to the page that
 
 <!-- releases -->
 
+## December 12, 2026: registering on paper when the DMS is down
+
+### Emergency register
+- **Emergency numbers.** Before an outage an administrator reserves a block of numbers for a register on **Registry** › **Emergency register**. No other registration can take them, and the next one follows the block. See [Emergency numbers](/dms/admin/registers/#emergency-numbers).
+- **The continuity kit.** Download a spreadsheet for a register and a document type, with lists and checks, and fill in one row for each paper registration. See [Emergency register](/dms/work/emergency-register/).
+- **The takeover and its check.** After the repair, a person who holds **Takes over the emergency register** starts the takeover: the register takes no registration of its own until it is finished. The filled kit is checked row by row before anything is entered, then entered in the order of the dates on the paper.
+- **Offline registrations in the list.** Each shows **Offline** beside its number, with the number, date and hour of the paper, and the list filters them with the source **Offline**.
+- **Keel processes for registrations.** A start rule on a register starts a process for each registration, with the date of the paper for the ones entered afterwards. See [The Start rules tab](/dms/admin/keel-integration/#the-start-rules-tab).
+
 ## December 12, 2026: paper handovers, dosar locations and loans
 
 ### Physical handovers

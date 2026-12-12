@@ -37,10 +37,15 @@ If the page says that sending events to Keel is not configured, the DMS sends Ke
 
 ## The Start rules tab
 
-A **start rule** lets the DMS start a Keel process on its own. There are two kinds:
+A **start rule** lets the DMS start a Keel process on its own. There are three kinds:
 
 - **For each new document in a folder**. When a document is filed in that library folder, or in a personal folder inside it, the process starts and holds the document from the start. A bulk import never starts processes.
+- **For each registration in a register**. When a registration is made in that register, the process starts. A registration entered from paper after an outage ([Emergency register](/dms/work/emergency-register/)) starts it too.
 - **When a dosar's retention term ends**. Once a day the DMS finds the dosare that the [Selection](/dms/archive/selection/) page lists as candidates and starts the process for each. It starts it only once per rule, dosar and year in which the term ended.
+
+A start for a registration carries the registration, its number as written, the register, the name of its document type, the date and hour of the registration with their offset from UTC, and whether it was made in the DMS or entered from paper. For a registration entered from paper the date and hour are those written on the paper. A flow that counts a deadline from the day a document was registered should count from this date, not from the day the process starts, because paper entered after an outage starts its process days after it was registered. The Keel process must declare these values. No link to a document is made, since a registration is not a document. The starts are written whether Keel is switched on or not, and while it is off they wait.
+
+The starts of one import of paper registrations go to Keel one after the other, in the order of the dates on the paper: a start waits while an older start of the same import has no answer. While Keel cannot be reached, the first waits and the others wait behind it, and they arrive in order and once each. The starts of other imports, of documents and of retention terms are not held back, so the order is kept inside one import, not between imports. A registration that is cancelled before its start has reached Keel still starts its process: cancel or stop it in Keel.
 
 Every start sends the name of the document's type to Keel, so a flow that takes only some types of documents can refuse the others. A document with no type is refused only by a flow that limits its types.
 
@@ -50,11 +55,11 @@ A process can also start from the **Keel** step of a [capture flow](/dms/admin/c
 
 ### Add a rule
 
-Press **Add a rule** and choose **When it starts**. For the first kind, also choose the **Folder**. Pick the **Keel process** from the list Keel offers, and press **Create**. If Keel cannot be reached, the dialog lets you type the process name exactly as Keel writes it.
+Press **Add a rule** and choose **When it starts**. For the first kind, also choose the **Folder**. For **For each registration in a register**, choose the **Register**. Pick the **Keel process** from the list Keel offers, and press **Create**. If Keel cannot be reached, the dialog lets you type the process name exactly as Keel writes it.
 
 ![The Add a rule dialog: when it starts, and the Keel process to start](../../../../assets/screenshots/dms-keel-rule-dialog.png)
 
-A rule on a folder needs the permission to manage folders over that folder's unit. A retention rule needs the permission to prepare the selection for the whole institution.
+A rule on a folder needs the permission to manage folders over that folder's unit. A retention rule needs the permission to prepare the selection for the whole institution. A rule on a register needs **Manages the registers**, for the whole institution.
 
 ### Work with a rule
 
@@ -72,7 +77,7 @@ Keel makes the process, and the DMS links it to the document as the person's: th
 
 ### When Keel refuses a start
 
-When Keel refuses to start a process, for example because the flow does not take documents of that type, the DMS keeps Keel's own words beside its code. The **Workflows** tab of the document lists the starts that are waiting or ended without a process, each with Keel's message, whether a rule, a capture flow or a person started it. The **Events** tab shows the same message under the code.
+When Keel refuses to start a process, for example because the flow does not take documents of that type, the DMS keeps Keel's own words beside its code. The **Workflows** tab of the document lists the starts that are waiting or ended without a process, each with Keel's message, whether a rule, a capture flow or a person started it. The **Events** tab shows the same message under the code. For a registration entered from a continuity kit, the report of the import shows the refusal on the registration's row: **Keel start: refused** or **Keel start: not started**, with Keel's code ([Emergency register](/dms/work/emergency-register/#keel-processes)).
 
 ## Moving a document from a process
 
