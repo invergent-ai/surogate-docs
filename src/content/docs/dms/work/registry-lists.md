@@ -16,7 +16,7 @@ The columns are those of the register you filter on, and those of the main regis
 
 ## Find by number or by QR code
 
-Type a number in **Number or QR code** and choose **Find**. Any form of the number works: `12/03.11.2026` from the main register, or `UP-10/2026` from a service register. Receipts carry a QR code, and a scanner types its content into the same field. The code holds several lines of text, and the field reads the first line, which is the number. When exactly one registration matches, its page opens.
+Type a number in **Number or QR code** and choose **Find**. Any form of the number works: `12/03.11.2026` from the main register, or `UP-10/2026` from a service register. An old number taken over from an earlier system is found the same way, by its number and its year. Receipts carry a QR code, and a scanner types its content into the same field. The code holds several lines of text, and the field reads the first line, which is the number. When exactly one registration matches, its page opens.
 
 ## Filters
 
@@ -28,9 +28,11 @@ Choose **Filters** to narrow the list. The filters combine, so a registration ha
 - **Unit**, with **and subunits**, and **Issuing unit**.
 - **Correspondence thread**, **Description** and **Status**.
 - **Petitioner or addressee name**, **CNP**, **Company name** and **CUI**.
-- **Source** (**E-mail**, **Post**, **Courier**, **Delivered in person**, **Portal**, **Fax**, **Military post** or **Picked up in person** or **Offline**), and **Kind**: **Incoming**, **Outgoing**, **Internal**, **Reply**, **For information**. **No reply** keeps only the incoming registrations nobody has answered yet, and **Registered by me** keeps the registrations you made yourself. For all that you did and were asked, see [My register](/dms/work/my-register/).
+- **Source** (**E-mail**, **Post**, **Courier**, **Delivered in person**, **Portal**, **Fax**, **Military post** or **Picked up in person**, **Offline** or **Migrated**), and **Kind**: **Incoming**, **Outgoing**, **Internal**, **Reply**, **For information**. **No reply** keeps only the incoming registrations nobody has answered yet, and **Registered by me** keeps the registrations you made yourself. For all that you did and were asked, see [My register](/dms/work/my-register/).
 
 The source **Offline** keeps the registrations entered from paper after an outage, whatever their source on the paper was; each shows **Offline** beside its number ([Emergency register](/dms/work/emergency-register/)).
+
+The source **Migrated** keeps the registrations taken over from an earlier registry system, with the numbers and dates they had there; each shows **Migrated** beside its number ([Migration from an earlier system](/dms/admin/registers/#migration-from-an-earlier-system)).
 
 Choose **Filter** to apply them and **Clear the filters** to start over. The filters are saved in the page address, so you can send the link to a colleague.
 

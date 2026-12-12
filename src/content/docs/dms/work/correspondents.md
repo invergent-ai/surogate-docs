@@ -8,7 +8,7 @@ For staff who register documents: finding and adding the people, companies and i
 
 ## The directory
 
-A **correspondent** is the person, company or institution a registration comes from or goes to. The directory keeps one row for each, so the next time you register something from them you can find them with a search. A registration keeps a copy of the correspondent's details as they were when you saved it. If the directory row has changed since, the registration's page says "The directory's data changed since."
+A **correspondent** is the person, company or institution a registration comes from or goes to. The directory keeps one row for each, so the next time you register something from them you can find them with a search. A registration keeps a copy of the correspondent's details as they were when you saved it. If the directory row has changed since, the registration's page says "The directory's data changed since." The correspondents that a migration from an earlier registry system made or found, by their CNP or CUI or by the earlier system's own code, are in the directory like the others, and a migration never changes a row that was already there.
 
 ## Find a correspondent
 

@@ -95,6 +95,12 @@ If the form says "The register … is being taken over from the emergency regist
 ### Why does an offline registration have an older date than the ones after it?
 Its number was reserved before the outage, and its date and hour are the ones written on paper, not the day it was entered in the DMS. The registration's page says when it was taken over from the emergency register. See [What an offline registration looks like](/dms/work/emergency-register/#what-an-offline-registration-looks-like).
 
+### Why does a migrated registration have no Keel process?
+It is history. A registration taken over from an earlier registry system starts nothing in Keel and tells nobody, even where a rule starts a process for each new registration. The cases of dosare that are still open are made in Keel, and the migration links the documents of their dosare to them. See [Migration from an earlier system](/dms/admin/registers/#migration-from-an-earlier-system).
+
+### Why are some numbers of an old year missing?
+The earlier system did not give them, or the file did not carry them. A migration takes the numbers it is given and only warns of a gap. Its page shows, for each register and year, the first and last number taken over and how many.
+
 ## Capture
 
 ### I do not see the Capture section

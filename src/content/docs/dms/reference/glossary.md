@@ -41,6 +41,7 @@ Every term this guide uses, including the Romanian words the DMS keeps on purpos
 | **Document template** | A Word or Excel file, kept as a document of the type «Șablon», with areas the DMS fills to make a new document; not the same as a capture template, which describes a form to read |
 | **Document type** | A list of fields, a default folder and personal-data defaults for documents of one kind |
 | **Dosar** (plural **dosare**) | A library folder with a nomenclator entry, a year and a closing rule; its documents are kept for the entry's term |
+| **Dosar taken over** | A dosar of an earlier registry system that a migration took over: its documents are filed with their registrations, and linked to the case Keel made for it |
 | **Draft** | The first state of a document; its content can change |
 | **Edition** | One approved version of the nomenclator: draft, in force or superseded |
 | **Emergency numbers** | A block of 1 to 500 numbers taken from a register's own numbering before an outage, so that nothing else can use them while the registry writes on paper |
@@ -63,6 +64,8 @@ Every term this guide uses, including the Romanian words the DMS keeps on purpos
 | **Loan** | A dosar lent from the physical archive for a time: it has a person who holds it and a return date, and is **Overdue** when that day has passed |
 | **Main register** | The register of the institution that gives every registration its first number, such as 12/03.11.2026 |
 | **Metadata** | The values a person fills in for the fields of a document's type |
+| **Migrated** (a registration) | A registration taken over from an earlier registry system, with the number and date it had there; the list and its page show **Migrated** |
+| **Migration** | The takeover of an earlier registry system, started and finished on **Registry** › **Migration** and made in parts |
 | **Movements** | The history of a dosar kept on paper: when it was placed, handed over, received, cancelled or returned, oldest first |
 | **My register** | One list of what you registered, made, were asked to sign and hold in a workflow |
 | **Nomenclator** | The list, approved by the National Archives, of the dosare an institution keeps and for how long |
@@ -72,6 +75,7 @@ Every term this guide uses, including the Romanian words the DMS keeps on purpos
 | **Opis** | The list that comes with a numbered export of a dosar: its documents, the folios of each and the volume it is in |
 | **Page text** | The text read from a part's pages, which a flow rule and a service call may use |
 | **Part** (of a capture) | The pages of a capture that become one document |
+| **Part** (of a migration) | One file of a migration, either registrations or documents: it is checked first and then run in the background |
 | **Party** | A correspondent of the directory in a role on an outgoing registration or a reply, with a registered-mail number and a day sent; a letter and a label are made for each |
 | **Pattern** | A rule that finds one kind of personal data in a text, such as a CNP or an IBAN, with a weight, the matches it needs and the category it names |
 | **Permanent** | A term meaning the dosar is kept for good and is handed over to the National Archives |

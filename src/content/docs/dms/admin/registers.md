@@ -52,7 +52,7 @@ If a register has no folder, its registrations cannot take uploaded files, thoug
 
 ### The automatic reset
 
-A register's numbers start again by itself, at the period you chose under **Numbers start again**: **Every year**, **Every month** or **Never**. Nothing happens at midnight. The first registration of a new period closes the old series and opens the next one from the **Start number**. A register that never starts again keeps one series until you reset it by hand. **History** lists a register's series with the period (a year, or a month such as `03.2026`), the numbers, who opened and closed each one and when, and why: the first registration, the start of a year, the start of a month or a manual reset.
+A register's numbers start again by itself, at the period you chose under **Numbers start again**: **Every year**, **Every month** or **Never**. Nothing happens at midnight. The first registration of a new period closes the old series and opens the next one from the **Start number**. A register that never starts again keeps one series until you reset it by hand. **History** lists a register's series with the period (a year, or a month such as `03.2026`), the numbers, who opened and closed each one and when, and why: the first registration, the start of a year, the start of a month, a manual reset or, for a year a migration took over, **taken over from an earlier system**.
 
 - **Every year** is the only period of the main register, because its number in the year and the day it was given is the one a paper register had. A service register may have any of the three.
 - **Every month** is for a service register. Put `{luna}` in the prefix or the suffix, so that two months never give the same number: with the prefix `RU-{luna}-`, the twelfth registration of March reads `RU-03-12`. The dialog says so under the choice, and the DMS refuses a monthly register without `{luna}`.
@@ -88,6 +88,27 @@ The takeover is started, numbers are given up, the filled kit is checked and imp
 While a block is being taken over, its register accepts no registration of its own, from the form, from a capture or from the archive's inventory entry: "The register “…” is being taken over: it takes no new registrations until the emergency numbers are taken over." The card of the block shows **Being taken over** until someone chooses **Finish the takeover**. A reservation that was never taken over is released with **Release the reservation**, by whoever manages the registers or holds **Takes over the emergency register** in that register; its numbers are given up as unused, for good.
 
 Reserving, starting the takeover, giving numbers up, finishing it, entering each paper registration and downloading a kit are all recorded ([Audit log](/dms/admin/audit-log/)).
+
+### Migration from an earlier system
+
+An institution that kept its registry in another system takes that system over with a **migration**: its registrations come into the DMS with the numbers and dates they have, so that every old number is found unchanged and the numbering goes on after the last one. The person who runs it holds **Takes over an earlier registry system** and may register in each register the migration writes to ([Who may register and cancel](#who-may-register-and-cancel)). They open **Registry** › **Migration** and choose **Start a migration**, with the **Name of the earlier system** and a **Note**. A migration takes its registrations and documents in **parts**, one file each, and is finished after the last one.
+
+Before the first part, check that every register the earlier system used exists here under the name the file will write, accepts the types it used, and has a **Folder for documents**, because a register without one takes no document.
+
+1. **Registrations first.** Choose **Registrations template**, fill it (a row for each registration: the register, the type, the number and date of the earlier system, the service number, the correspondent with the earlier system's own code, a cancellation if there was one) and choose **Check a registrations part**. A part holds at most 20,000 rows and 10 MiB, so cut a large register by year. The report says on each row what is wrong, in words, and nothing is taken over while a row has an error. Start the part from its report: the DMS runs it in the background, in the order of the dates, and the report shows each row as it is taken over.
+2. **Documents after them.** Put the scanned files in your staging area ([Uploads and import](/dms/work/upload/)), choose **Documents template**, name in each row the registration (its number and date as the DMS wrote them) and the file, and choose **Check a documents part**. Each file is filed in the folder of its registration's register and linked to the registration. A row that names a registration no part took over is refused.
+3. **Dosare and Keel cases.** A row may also name the dosar of the earlier system and the Keel case made for it; see below.
+4. **Finish the migration** after the last part. A finished migration takes no more parts and links no more cases.
+
+**The periods.** A migration takes the numbers of each year into that year's series of the register. A year the DMS already numbers itself, because a registration was made in it, takes no number of an earlier system: the report says "The DMS already numbers 2026 itself: its numbers can no longer be taken over." So take over the **current year first**, before the first registration of that year in the register and in the main register (every registration takes a main number); past years can be taken over at any time. The migration closes the series of the past years, leaves the current year's series open at the last number it took, and the next registration made in the DMS takes the number after it. A reservation of emergency numbers counts as the DMS's own numbering of its year. A register that never starts again takes its history before its first registration here. A register that is switched off takes its history too. Gaps are allowed: the earlier system may have none of a number, and the report only warns.
+
+**Correspondents.** A person or company of the file is matched by the code the migration already gave it, then by its CNP or CUI, then, for a company without a code, by the one active entry of that name in the directory; otherwise the migration makes a new entry. An existing entry is never changed.
+
+**What a migration does not do.** A registration it takes over starts no Keel process and tells nobody, even where a rule starts one for each new registration: it is history. The list shows it with **Migrated**, and the history of a register shows the years a migration took over, with the reason **taken over from an earlier system**.
+
+**Dosare.** When the earlier system grouped documents in dosare that now have a case in Keel, write the dosar and the case on the documents rows. The DMS links each document of the dosar to the case, and Keel shows them as its own. If Keel has not made the case yet, the documents are filed and wait: on the migration's page, **Dosare of the earlier system** lists each dosar with its documents and **Link to a Keel case** takes the case's identifier, number and type, and links them. A dosar takes one case only.
+
+The migration's page lists its parts with who checked each and how many rows were taken over, and under **Numbers taken over** each register's series with the first and last number taken. Starting and finishing a migration, taking over each registration and linking a dosar to a case are recorded ([Audit log](/dms/admin/audit-log/)).
 
 ### Columns
 
@@ -154,7 +175,7 @@ A [capture flow](/dms/admin/capture-flows/#the-registration-step), or a mailbox 
 
 ## Who may register and cancel
 
-Five permissions govern the registry.
+Six permissions govern the registry.
 
 | Permission | What it allows |
 |---|---|
@@ -163,8 +184,9 @@ Five permissions govern the registry.
 | **Cancels registrations** | Cancel a registration in a register kept in the grant's units. |
 | **Manages the registers** | For the whole institution only: create and change registers, reset them, set the main register's unit, folder and start of the year, manage the address lists, deactivate correspondents, and reserve emergency numbers. |
 | **Takes over the emergency register** | For the whole institution only, and only together with **Registers documents** in the register: start the takeover of a register's emergency numbers, give numbers up, import the filled continuity kit and finish the takeover. See [Emergency numbers](#emergency-numbers). |
+| **Takes over an earlier registry system** | For the whole institution only, and only together with **Registers documents** in the register (and **Cancels registrations** for a cancelled registration, and the right to add documents in the register's folder): start and finish a migration, check and run its parts, and link its dosare to Keel cases. See [Migration from an earlier system](#migration-from-an-earlier-system). |
 
-The built-in role **Registrar** holds **Sees registrations**, **Registers documents** and the permissions to read, upload and comment on documents and to open documents with personal data. The **Archive administrator** holds all five. The **Standard user** and the **Auditor** hold **Sees registrations**. To give **Cancels registrations** and **Takes over the emergency register** to the head of the registry, put them in a role you make. See [Roles and permissions](/dms/admin/roles/).
+The built-in role **Registrar** holds **Sees registrations**, **Registers documents** and the permissions to read, upload and comment on documents and to open documents with personal data. The **Archive administrator** holds all six. The **Standard user** and the **Auditor** hold **Sees registrations**. To give **Cancels registrations**, **Takes over the emergency register** and **Takes over an earlier registry system** to the head of the registry, put them in a role you make. See [Roles and permissions](/dms/admin/roles/).
 
 A person can register in a register when they hold **Registers documents** for the registration's type and for either the unit that keeps the register or the whole institution. Until the main register has a unit, only people who hold the permission for the whole institution may register in it. The states listed on a grant do not limit registry permissions, because a registration has no state.
 

@@ -40,7 +40,7 @@ If the page says that sending events to Keel is not configured, the DMS sends Ke
 A **start rule** lets the DMS start a Keel process on its own. There are three kinds:
 
 - **For each new document in a folder**. When a document is filed in that library folder, or in a personal folder inside it, the process starts and holds the document from the start. A bulk import never starts processes.
-- **For each registration in a register**. When a registration is made in that register, the process starts. A registration entered from paper after an outage ([Emergency register](/dms/work/emergency-register/)) starts it too.
+- **For each registration in a register**. When a registration is made in that register, the process starts. A registration entered from paper after an outage ([Emergency register](/dms/work/emergency-register/)) starts it too. A registration taken over from an earlier registry system starts nothing: it is history.
 - **When a dosar's retention term ends**. Once a day the DMS finds the dosare that the [Selection](/dms/archive/selection/) page lists as candidates and starts the process for each. It starts it only once per rule, dosar and year in which the term ended.
 
 A start for a registration carries the registration, its number as written, the register, the name of its document type, the date and hour of the registration with their offset from UTC, and whether it was made in the DMS or entered from paper. For a registration entered from paper the date and hour are those written on the paper. A flow that counts a deadline from the day a document was registered should count from this date, not from the day the process starts, because paper entered after an outage starts its process days after it was registered. The Keel process must declare these values. No link to a document is made, since a registration is not a document. The starts are written whether Keel is switched on or not, and while it is off they wait.
@@ -140,6 +140,8 @@ A process that must stop when a signed scan does not match what was approved has
 ## Links over time
 
 Keel does not tell the DMS when a case closes, so the DMS asks Keel about open links from time to time, one case or process at a time. When a case has closed or a process no longer runs, its links close too. They stay on the document page as **Closed** and get no more events. If Keel does not answer, the links stay as they were.
+
+The documents of a dosar taken over from an earlier registry system are linked to the case Keel made for that dosar, either by the case written in the migration's file or later from the migration's page: **Dosare of the earlier system** lists each dosar, and **Link to a Keel case** takes the case's identifier, number and type and links every document of the dosar to it ([Migration from an earlier system](/dms/admin/registers/#migration-from-an-earlier-system)). Keel may also link them itself.
 
 ## The audit log
 
