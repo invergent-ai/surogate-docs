@@ -9,6 +9,17 @@ Everything new in Surogate DMS, newest first. Each change links to the page that
 
 <!-- releases -->
 
+## December 12, 2026: paper handovers, dosar locations and loans
+
+### Physical handovers
+- **Hand over from the registry list.** Tick registrations and choose **Hand over ({count})**, or hand a document or a dosar over from its own page. The handover is numbered and has a slip to print with the paper. See [Physical handovers](/dms/work/physical-handovers/).
+- **The receiver confirms.** The person, the head of the unit, the archive's managers or, for someone outside, the person who handed the paper over confirms the receipt. Registrations show **Handed to** and **Received by** under their number.
+
+### The physical archive
+- **A place and a history for each dosar.** The card **Physical dosar** shows the depot, shelf and box and the **Movements** of the dosar. See [Physical archive](/dms/archive/physical-archive/).
+- **Loans.** Lend a dosar with a return date, and see the loans that are **Overdue**; the person who lent it and the person who holds it are told once.
+- **The inventory register.** Choose a register on **Physical archive** and each handover the archive confirms is entered in it. See [The archive's inventory register](/dms/admin/registers/#the-archives-inventory-register).
+
 ## December 12, 2026: notifications by e-mail, reminders and My desk per complet
 
 ### Notifications by e-mail

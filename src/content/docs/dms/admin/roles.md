@@ -129,3 +129,7 @@ The Archive administrator, the Electronic archivist and the Standard user hold a
 **Manages notifications** lets a person open **Notification settings**: which kinds of notification are written and mailed, who is told besides the usual people, the e-mail texts and the timing of reminders ([Notification settings](/dms/admin/notifications/)). It is not held over a document: it applies to the whole institution. Only the Archive administrator holds it at first; give it, on a custom role or a grant, to the people who should run that page.
 
 See [Built-in roles](/dms/reference/roles/) for what each built-in role may do.
+
+### One permission for the physical archive
+
+**Manages the physical archive** is held by the Archive administrator and the Electronic archivist. It lets a person set the location of a dosar, lend dosare and record their return, confirm the paper handed to the archive, see every physical handover, and choose the archive's inventory register ([Physical archive](/dms/archive/physical-archive/)). It applies to the whole institution. Give it, on a custom role or a grant, to anyone else who runs the archive.

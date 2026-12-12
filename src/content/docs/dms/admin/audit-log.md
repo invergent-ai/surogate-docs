@@ -20,6 +20,18 @@ Above the filters, the card **Sent to the SIEM** shows whether your institution'
 
 Open **Details** on any line to see the values that changed. **Export CSV**, **Export JSON** and **PDF (report)** save whatever the filters show.
 
+The paper records are logged under these actions:
+
+| Action as the page shows it | What it records |
+| --- | --- |
+| **Physical handover recorded** | A handover was made: its number, the receiver and how many items. |
+| **Receipt confirmed** | The receiver confirmed it, or the person who handed it over confirmed it for someone outside. |
+| **Physical handover cancelled** | The person who handed it over cancelled it, with the reason. |
+| **Dosare returned to the archive** | A loan was returned. |
+| **Handover slip printed** | Someone printed the slip of a handover. |
+| **Dosar location changed** | A dosar's depot, shelf or box was set or cleared. |
+| **Archive inventory register changed** | The register the archive enters its handovers in was chosen or cleared. |
+
 ## Templates and postal documents
 
 Work with [document templates](/dms/admin/templates/) and with the parties of a registration is recorded under these actions:

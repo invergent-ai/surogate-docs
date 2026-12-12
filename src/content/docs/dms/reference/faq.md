@@ -54,6 +54,9 @@ The document's type holds printing and downloading until the document is approve
 ### Why was my document archived by itself?
 Its type archives documents automatically a number of days after approval, publication or the closing of the dosar. The **History** tab shows the step as automatic. See [The life of a document](/dms/work/lifecycle/#archived-by-the-system).
 
+### Why can I not delete this dosar?
+It has a physical record: a location, movements or a handover of its paper. The record is kept for good, so the dosar stays. See [Physical archive](/dms/archive/physical-archive/#where-a-dosar-is-kept).
+
 ### Why did I get an e-mail from the DMS?
 It is a notification that also reaches your mailbox: a mention, a signature asked of you, a registration for your unit and so on. It says only what the line in the DMS says, with a link. To stop a kind, open **Notifications** and switch it off under **By e-mail**; it stays in your list.
 
@@ -82,6 +85,9 @@ The DMS makes a numbered copy only of a PDF that is unencrypted and unsigned, be
 
 ### Where do I see what is addressed to my unit?
 In **Registry** › **For my unit**. It lists the registrations addressed to every unit where you hold a position in the org chart. See [Finding registrations](/dms/work/registry-lists/).
+
+### Why can I not confirm this handover?
+It was handed to someone else, or you handed it over yourself: the person who hands paper over never confirms it to another. For a unit, only its head confirms, or anyone holding a post in it when it has no head. A read-only account confirms nothing. See [Physical handovers](/dms/work/physical-handovers/#confirm-the-receipt).
 
 ## Capture
 

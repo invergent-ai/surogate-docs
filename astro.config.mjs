@@ -462,6 +462,7 @@ export default defineConfig({
                 'dms/work/workflows',
                 'dms/work/registry',
                 'dms/work/registry-lists',
+                'dms/work/physical-handovers',
                 'dms/work/correspondents',
                 'dms/work/capture',
                 'dms/work/capture-inbox',
@@ -471,7 +472,7 @@ export default defineConfig({
             {
               label: 'Archive',
               collapsed: true,
-              items: ['dms/archive/overview', 'dms/archive/selection', 'dms/archive/handover', 'dms/archive/reports'],
+              items: ['dms/archive/overview', 'dms/archive/selection', 'dms/archive/handover', 'dms/archive/physical-archive', 'dms/archive/reports'],
             },
             {
               label: 'Administration',

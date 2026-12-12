@@ -31,6 +31,8 @@ A notification tells you that something needs your attention. **Notifications** 
 | A signing request you sent has ended | The last signer of your request answered |
 | A signing request that concerned you was cancelled | A request you sent, or were asked to sign, was cancelled |
 | Your signature is due on 20 Dec 2026. | A signature asked of you has a due date that is near or past. It comes again every day until you sign or refuse, and opens the document on its **Signatures** tab |
+| Ion handed you 3 items (handover 3/2026). Confirm the receipt. | Paper was handed over to you, or to the unit you head (or to your unit when it has no head). The archivists are told of paper handed to the archive. You are never told of your own handover. See [Physical handovers](/dms/work/physical-handovers/#confirm-the-receipt) |
+| Loan 2/2026 was due back on 27 Dec 2026. | A dosar lent from the archive is past its return date. The person who lent it and the person who holds it are told once |
 | Registration 12/2026 was assigned to you. (or to your unit) | A registration was made for the unit you head, or for your unit when it has no head, or its register names you. You are never told of your own registration |
 
 ![The Notifications page: a signature request and a mention](../../../../assets/screenshots/dms-notifications.png)

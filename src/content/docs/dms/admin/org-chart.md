@@ -16,7 +16,7 @@ To add a unit, press **New unit at the top level**, give the **Unit name**, an o
 
 ![The New unit at the top level dialog for the Urban Planning Department](../../../../assets/screenshots/dms-org-new-unit.png)
 
-Each unit has a menu (**Actions for the unit**) where you can **Edit the unit**, **Move the unit…**, add a **New subunit** or a **New position**, and **Delete the unit**. You can also drag a unit onto another to move it, or onto the top of the tree to make it a top-level unit.
+Each unit has a menu (**Actions for the unit**) where you can **Edit the unit**, **Move the unit…**, add a **New subunit** or a **New position**, and **Delete the unit**. A unit that a physical handover names as its receiver cannot be deleted. You can also drag a unit onto another to move it, or onto the top of the tree to make it a top-level unit.
 
 ## Positions and holders
 
@@ -27,6 +27,8 @@ A position has a title and at most one holder. Its menu (**Actions for the posit
 ### The head of a unit
 
 The menu of a position also has **Make head of unit** and, on the head, **No longer head of unit**. A unit has at most one **head post**, shown as a mark on the position: marking another post of the unit takes the mark off the first. You need the right to manage the org chart for the whole institution.
+
+The head also confirms the paper that is handed over to the unit ([Physical handovers](/dms/work/physical-handovers/#choose-the-receiver)). When the unit has no head, everyone who holds a post in it can.
 
 The person who holds the head post is the head of the unit in the chart that Keel reads ([The Keel integration](/dms/admin/keel-integration/#the-organisation-chart)): Keel's queues follow the unit, and the head is the manager of the people of the unit and the one the people of the units below report to. A head post that nobody holds, or whose holder has never signed in to the DMS or is deactivated, gives the unit no head. **Moving a head post to another unit takes the mark off**: it is the head of the unit it leaves, not of the one it goes to. The audit log records making and taking off a head post.
 

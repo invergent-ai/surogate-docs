@@ -109,6 +109,10 @@ The receipt is a PDF with both numbers, the register, the date and time, the can
 - **Header under the institution's name.** Up to 5 lines and 500 characters of plain text. Empty prints nothing.
 - **The QR code.** It holds several lines of text: the registration's identifier, the number (and the service number), the date and time, the sender's name for an incoming registration or for information (else the issuing unit), the description cut to 80 characters and, when the DMS has a public address, the link to the registration. A phone shows the text. The DMS and Capture read only its first line, so the **Number or QR code** field of the list takes what a scanner types from the code, and a scan with a receipt on it is linked to the registration. The labels keep a short code, because a label is small.
 
+### The archive's inventory register
+
+The paper that reaches the archive can be entered in a register of its own, as the archive's inventory. Make a service register for the archive's unit that takes informative registrations and accepts one document type, give the archivists who confirm the receipt of paper the right to register in it, and choose it on **Physical archive** under **Archive inventory register** ([Physical archive](/dms/archive/physical-archive/#the-archives-inventory-register)). From then on, each handover the archive confirms is entered there, in the name of the person who confirms, with the numbers of the register. An archivist who may not register there cannot confirm, and nothing is received. A loan and its return make no entry.
+
 ### Documents in several registers
 
 A document belongs to one registration in each register. When it is already in a registration of one register, it may also be registered in another and then holds a number from each. You decide which registers take documents from which, with **Accepts documents from** on the register that receives them:
