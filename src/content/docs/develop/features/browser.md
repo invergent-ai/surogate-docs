@@ -41,7 +41,7 @@ Browser tools belong to the `browser` toolset. Every call passes through governa
 
 A Markdown snapshot is capped at **500 nodes**. Past that, the result ends with a truncation line saying how many nodes were shown out of how many (the `format: "json"` tree has no cap). You can't change the cap, but you can narrow the snapshot. `selector`, a CSS selector that limits the snapshot to one subtree, works best. You can also use `interactive_only: true` (drops page text and keeps only clickable and typeable elements) or `max_depth`, or read the rest with `browser_evaluate`.
 
-`browser_evaluate` reads anything the outline leaves out, such as a full results table, a hidden input's value, or every option of a `<select>`. The code runs in the page (`document` and `window` exist, Playwright's `page` doesn't) and must `return` a JSON-serializable value (`await` is allowed). The result is truncated at 20,000 characters, so return just the fields you need rather than whole `innerHTML`. DOM nodes can't be serialized, so return their properties instead. Cached `@eN` refs are dropped after every evaluate, because JavaScript can move the nodes they pointed at. The agent reads `browser_get_state` again before using a ref.
+`browser_evaluate` reads anything the outline leaves out, such as a full results table, a hidden input's value, or every option of a `<select>`. The code runs in the page (`document` and `window` exist, Playwright's `page` doesn't) and must `return` a JSON-serializable value (`await` is allowed). The result is truncated at 20,000 characters, so return only the fields you need rather than whole `innerHTML`. DOM nodes can't be serialized, so return their properties instead. Cached `@eN` refs are dropped after every evaluate, because JavaScript can move the nodes they pointed at. The agent reads `browser_get_state` again before using a ref.
 
 `browser_screenshot` saves each PNG under `browser-screenshots/` in the [session](/develop/features/sessions) workspace and returns a `path` and a workspace-relative `relative_path`. It never returns inline image data. When the agent needs to look at the image, it reads it back with a file or vision tool.
 
@@ -52,7 +52,7 @@ Each session gets at most one browser. It's created the first time it's needed, 
 1. The agent calls its first `browser_*` tool (for example `browser_navigate`).
 2. The runtime provisions a browser through the configured backend (a dedicated Kubernetes pod in production). On a metered agent, a chunk of the sender's browsing minutes (default 10) is held **before** the pod is provisioned. This happens once per provision, so reusing the pod doesn't trigger another hold.
 3. Every later browser call in the session reuses that browser.
-4. The session keeps the same browser until it calls `browser_close` or the session ends. Then the browser is torn down. A metered agent has one more way to end: when the buyer's balance can't cover the next chunk, the platform closes the browser within about half a minute and bills only the time that actually ran.
+4. The session keeps the same browser until it calls `browser_close`, the browser idles out or the session ends. Then the browser is torn down. A metered agent has one more way to end: when the buyer's balance can't cover the next chunk, the platform closes the browser within about half a minute and bills only the time that ran.
 
 A browser pod also has a hard deadline. Kubernetes stops it about **an hour after the pod was created**, whether or not the session is still running. The clock starts when the pod is created, not when the session leases it, so a session served from the warm pool gets less. An hour is the most you get, not a promise. The next `browser_*` call provisions a fresh browser. A saved browser profile is applied again, but any login done interactively, by the agent or by an operator who took control, is gone. For long browsing work, use a saved profile.
 
@@ -65,7 +65,7 @@ Two separate meters can apply to browser time:
 - **The project's own web-browsing wallet** (always): every agent browser draws on the operator's prepaid browsing minutes. See [Usage](/work/settings/usage) and [Billing](/work/settings/billing).
 - **The buyer's purchased browsing time** (monetized agents that sell minutes): each buyer's balance for that agent, held before provisioning and settled after teardown. See [Monetize](/work/monetize#browsing-time-and-media-credits).
 
-Time is counted **on the wall clock while the browser is open**, not per tool call, rounded up to the minute with a 1-minute minimum per browser. An open browser costs minutes even when idle, so it pays to close it with `browser_close` when you're done.
+Time is counted **on the wall clock while the browser is open**, not per tool call, rounded up to the minute with a 1-minute minimum per browser. An open browser costs minutes even when idle, so it pays to close it with `browser_close` when you're done. Counting stops as soon as the browser is closed or idles out, whichever worker serves the session. A browser that fails to start costs no minutes.
 
 Some sessions skip the buyer meter and draw only on the project wallet: sessions run by the operator (Studio chat, API service accounts, scheduled runs) and [browser-profile](/develop/features/browser-profiles) capture sessions.
 
