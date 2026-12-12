@@ -56,3 +56,5 @@ The check marks each row as **Correct**, with warnings or with errors, without c
 ![The check of the manifest: four rows correct and Import 4 documents](../../../../assets/screenshots/dms-import-report.png)
 
 The registry's continuity kit, filled in after an outage, is not imported from this page but from **Registry** › **Emergency register**. Its report opens on the same import page, with a row for each registration instead of each file ([Emergency register](/dms/work/emergency-register/)).
+
+The documents of a migration from an earlier registry system are put in this staging area too, but they are checked and run from **Registry** › **Migration**, and their report opens on the same import page ([Migration from an earlier system](/dms/admin/registers/#migration-from-an-earlier-system)).

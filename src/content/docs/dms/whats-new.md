@@ -9,6 +9,16 @@ Everything new in Surogate DMS, newest first. Each change links to the page that
 
 <!-- releases -->
 
+## December 12, 2026: taking over an earlier registry system
+
+### Migration
+- **A migration and its parts.** A person who holds **Takes over an earlier registry system** starts a migration on **Registry** › **Migration** and takes the earlier system over in parts, each a file made from a template: registrations first, then their documents. Every row is checked before anything is taken over. See [Migration from an earlier system](/dms/admin/registers/#migration-from-an-earlier-system).
+- **Registrations with their old numbers and dates.** Each is marked **Migrated**, and the list filters them with the source **Migrated**. They start no Keel process and tell nobody.
+- **Numbering that continues.** The years of the earlier system are closed in the register's history, and the next registration made in the DMS takes the number after the last one taken over.
+- **Correspondents.** A person or company of the file is matched by the earlier system's code, its CNP or its CUI, or its name, and made only when the directory has none. A row already there is never changed.
+- **Documents with their registrations.** The scanned files are filed in the register's folder and linked to their registrations.
+- **Dosare and Keel cases.** The documents of a dosar taken over are linked to the case Keel made for it, from the file or later from the migration's page.
+
 ## December 12, 2026: registering on paper when the DMS is down
 
 ### Emergency register

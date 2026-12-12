@@ -60,6 +60,7 @@ What each built-in role may do, as the **Roles and permissions** page shows it o
 | Cancels registrations |  |  |  |  | yes |  |  |  |  |
 | Manages the registers |  |  |  |  | yes |  |  |  |  |
 | Takes over the emergency register |  |  |  |  | yes |  |  |  |  |
+| Takes over an earlier registry system |  |  |  |  | yes |  |  |  |  |
 | Process captures |  | yes | yes |  | yes |  |  |  |  |
 | Manage capture |  |  |  |  | yes |  |  |  |  |
 | Reads the archive |  |  |  | yes | yes | yes | yes |  |  |

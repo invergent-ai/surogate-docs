@@ -43,6 +43,15 @@ The emergency register is logged under these actions:
 | **Registration from paper entered** | A row of a continuity kit became a registration: its numbers, the date and hour on the paper, who registered it on paper, the block and the import. |
 | **Continuity kit downloaded** | Someone downloaded a kit: the document type and the block. |
 
+The migration from an earlier registry system is logged under these actions:
+
+| Action as the page shows it | What it records |
+| --- | --- |
+| **Migration started** | A migration was started: the name of the earlier system. |
+| **Migration finished** | A migration was finished. |
+| **Registration taken over from an earlier system** | A row of a registrations part became a registration: its numbers, the date and hour of the earlier system, who took it over, the migration and the part. |
+| **Migration dosar linked to a Keel case** | The case of a dosar taken over was set, and its documents were linked to it. |
+
 ## Templates and postal documents
 
 Work with [document templates](/dms/admin/templates/) and with the parties of a registration is recorded under these actions:
