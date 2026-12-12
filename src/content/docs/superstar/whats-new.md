@@ -9,6 +9,31 @@ What changed in Superstar, newest first, with a link to the page that explains e
 
 <!-- releases -->
 
+## December 12, 2026: Steadier publishing
+
+### Posting on X
+
+- **The account check reads the same on every run**, in any language X is set to. A delegate login already switched to the brand account goes on posting, and the switch stays between posts.
+- **A last check before Post.** The Publisher posts only when the composer holds exactly the validated text and every picture and video has finished loading.
+- **The wrong handle pauses the profile.** Superstar checks the link of every X post, thread part and first reply. A post that went out under another handle stays recorded, the profile is paused, and the person who scheduled it is told to check it on X.
+- **A page that can't be read stops the post only.** The profile stays active. A logged-out or locked account pauses it.
+
+See [When a post doesn't go out](/superstar/how-it-works/#when-a-post-doesnt-go-out).
+
+### LinkedIn and the browser
+
+- **LinkedIn posts start in the composer.** The Publisher opens the post composer directly.
+- **The Publisher closes its browser** at the end of every job.
+
+### Results and the inbox
+
+- **Couldn't read, never zero.** When a post's page can't be read for its 24-hour or 7-day numbers, the result says **couldn't read** with the reason, and so does the calendar. See [Post results](/superstar/how-it-works/#post-results).
+- **Notices close once a post goes out.** After **Retry** posts it, the earlier notices that it didn't publish, missed its time or couldn't get ready close.
+- **One notice for a paused profile.** Posts on a paused profile are still marked missed at their time. Each person gets one notice about them until they read it.
+- **No more "finished without a comment"** notices from Publisher jobs.
+
+See [Inbox](/superstar/how-it-works/#inbox).
+
 ## December 2, 2026: Posts from the calendar
 
 ### Finish a post without leaving the calendar

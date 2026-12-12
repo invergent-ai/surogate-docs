@@ -4,6 +4,14 @@ title: What's new
 
 <!-- releases -->
 
+## December 12, 2026: Surogate 1.36.2 (runtime 2.47.4)
+
+### Agent browsers
+
+- **Agents read images again** in browser sessions, so an agent can look at its screenshots and at pictures on a page. See [Agent browser](/develop/features/browser/).
+- **Browser time stops when the browser does.** An agent's browser is released as soon as it is closed or idles out, and browsing minutes stop counting then. A browser that fails to start costs no minutes. See [Minutes and metering](/develop/features/browser/#minutes-and-metering).
+- **The Work and Develop switch** at the top of the sidebar shows its labels centred.
+
 ## November 11, 2026: Surogate 1.31.0 (runtime 2.42.0)
 
 ### Simulate, redone
@@ -31,7 +39,7 @@ title: What's new
 ### Office documents: a user guide
 
 - **Work with documents.** A new guide walks through the common tasks: opening a document, asking the agent for a new report, spreadsheet or deck, editing alongside it, mentioning it in a comment, reviewing its changes in Word, filling in a PDF form, and what to do when a save is pending. See [Work with documents](/work/workflow/work-with-documents/).
-- **Comment mentions in Studio.** You can now mention the agent in a comment from Studio's Work chat, just as in the agent's own web app. See [Comment mentions](/work/tools/office-documents/#comment-mentions).
+- **Comment mentions in Studio.** You can now mention the agent in a comment from Studio's Work chat, as in the agent's own web app. See [Comment mentions](/work/tools/office-documents/#comment-mentions).
 - **Scripts where there is no editor.** On Slack, WhatsApp and other channels without a document pane, the agent builds and changes office files with its built-in `docx`, `xlsx`, `pptx` and `pdf-forms` skills and sends you the file. See [Files the agent builds with scripts](/work/tools/office-documents/#files-the-agent-builds-with-scripts).
 
 ## October 22, 2026: Surogate 1.16.0 (runtime 2.19.5)
