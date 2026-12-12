@@ -4,7 +4,9 @@ title: What's new
 
 <!-- releases -->
 
-## December 12, 2026: Agent browsers
+## December 12, 2026: Surogate 1.36.2 (runtime 2.47.4)
+
+### Agent browsers
 
 - **Agents read images again** in browser sessions, so an agent can look at its screenshots and at pictures on a page. See [Agent browser](/develop/features/browser/).
 - **Browser time stops when the browser does.** An agent's browser is released as soon as it is closed or idles out, and browsing minutes stop counting then. A browser that fails to start costs no minutes. See [Minutes and metering](/develop/features/browser/#minutes-and-metering).
