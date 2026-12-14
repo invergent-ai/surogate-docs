@@ -46,3 +46,5 @@ If the profile can't be loaded (nothing saved yet, a principal mismatch, or a de
 - **Principal-scoped.** Every profile operation filters on the exact owning principal, so no other user or service account can read a profile, even if they guess its id. A database constraint makes sure each profile has exactly one owner.
 - **Capture is bounded.** Login state can only be captured through that profile's setup session, by whoever holds control. It can't be pulled from other sessions.
 - **Fail-safe.** A profile that can't be decrypted (after a key rotation, say) falls back to a browser with no login instead of failing the session.
+
+An outside app can list an agent's profiles with an [app token](/develop/reference/app-tokens/) that holds the `browser-profiles:read` scope. It sees the list only, never the stored login state.

@@ -329,6 +329,7 @@ export default defineConfig({
                 'develop/reference/tool-catalog',
                 'develop/reference/event-types',
                 'develop/reference/background-jobs',
+                'develop/reference/app-tokens',
                 'develop/reference/coordination',
                 'develop/reference/glossary',
               ],
