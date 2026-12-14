@@ -65,7 +65,7 @@ Which inbound leads from this week still have no reply? List them by owner.
 
 **Never:** adds what the notes don't say.
 
-**Starts:** an @mention or an assignment after a call, a meeting ending on a connected calendar, mail from a contact, and its daily check.
+**Starts:** an @mention or an assignment after a call, mail from a contact, and its daily check.
 
 ```text title="In a deal room, under your notes"
 @Follow-up keeper Turn the notes above into the follow-up email to Anna and update the deal.
@@ -122,3 +122,17 @@ Which inbound leads from this week still have no reply? List them by owner.
 **Never:** changes a word, posts anything that wasn't validated, likes, follows or messages.
 
 **Starts:** a validated post coming due. You don't ask it for anything.
+
+## Connect the crew
+
+The crew runs in your team's Surogate project. Superstar puts the agents there through a Surogate [app token](/develop/reference/app-tokens/). An admin connects it once:
+
+1. In Studio, make an app token for the project your agents belong to. Give it these scopes: `agents:write`, `agent-keys:write`, `skills:write`, `credentials:write` and `mcp:write`.
+2. In Superstar, open **Setup** → **Surogate** and click **Connect**. Paste the token and click **Connect**. Superstar checks it with Studio and names any scope it is missing. The token is sealed on the server and never shown again.
+3. Click **Set up the crew**. Pick **Follow the latest** to use each skill as it is in Studio, including later edits, or **Keep this version** to keep the agents on this version until the next update. Each agent joins **People** when it is ready.
+
+When a new version of Superstar ships new souls or skills, the card says so. Click **Update the crew**. Agents already in the project are updated, never made twice.
+
+**Replace token** swaps in a new token. **Disconnect** makes Superstar forget the token. The agents stay in Studio and on the team, and keep working. Revoke the token in Studio as well.
+
+Add `scheduled-work:read` to the token and **Setup** → **Chat** also lists the scheduled work of each chat agent.

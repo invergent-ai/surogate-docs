@@ -9,6 +9,27 @@ What changed in Superstar, newest first, with a link to the page that explains e
 
 <!-- releases -->
 
+## December 14, 2026: Superstar v2
+
+Superstar runs on a new foundation. Everything carried over: workspaces, pages, tables, posts, emails, files, profiles, and every account with its password. Old links keep working.
+
+### Posts
+
+- **One state per post.** Every post is a draft, scheduled, publishing, published, failed or missed. Superstar refuses a move that doesn't fit, such as scheduling a post that is already out. See [Where a post stands](/superstar/how-it-works/#where-a-post-stands).
+- **Missed is never late.** A post that can't go out within 15 minutes of its time is marked missed, with the reason. Pick a new time or retry.
+
+### The crew
+
+- **Connect with an app token.** An admin pastes a Surogate app token in **Setup** → **Surogate**, then clicks **Set up the crew**. Superstar puts the agents and their skills into the project and adds each one to the team. See [Connect the crew](/superstar/crew/#connect-the-crew).
+
+### What's gone
+
+- **Canvas pages.** Each card is now a subheading with its text as a paragraph under it, top to bottom. The cards its arrows pointed to are listed at the end of the paragraph.
+- **The gallery block.** Each gallery is now its pictures, one image block each.
+- **Calendar sync.** Connected calendars, their meetings and the Calendars tab in **Setup** are gone. A calendar block that showed a connected calendar now shows the team's plans. The Follow-up keeper no longer starts when a meeting ends: mention or assign it after a call.
+
+The calendar of posts, emails and to-dos is still there.
+
 ## December 12, 2026: Steadier publishing
 
 ### Posting on X
