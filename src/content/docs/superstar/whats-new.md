@@ -9,7 +9,7 @@ What changed in Superstar, newest first, with a link to the page that explains e
 
 <!-- releases -->
 
-## Superstar v2 <!-- date: set at cutover -->
+## December 14, 2026: Superstar v2
 
 Superstar runs on a new foundation. Everything carried over: workspaces, pages, tables, posts, emails, files, profiles, and every account with its password. Old links keep working.
 
