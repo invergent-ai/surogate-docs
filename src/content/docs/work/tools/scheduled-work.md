@@ -100,3 +100,5 @@ A note at the bottom of the table repeats this: "Fixed-interval schedules expire
 3. Click **Cancel** at the right of the row. It shows "Cancelling…" while it works, and then the schedule moves to **HISTORY**.
 
 You can also manage loops from the chat with `/loop list` and `/loop cancel <id>`.
+
+An outside app can list an agent's scheduled work with an [app token](/develop/reference/app-tokens/) that holds the `scheduled-work:read` scope.
