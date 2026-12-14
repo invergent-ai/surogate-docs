@@ -71,7 +71,7 @@ Whatever you pick, sending stays with people.
 
 ## Validation: posts
 
-A post on a company profile moves through **Draft** → **Needs validation** → **Validated** → **Scheduled** → **Ready** → **Going out** → **Posted** (or **Failed**). The badge on the post says where it is.
+A post on a company profile moves through **Draft** → **Needs validation** → **Validated** → **Scheduled** → **Ready** → **Going out** → **Posted**, or ends at **Failed** or **Missed**. The badge on the post says where it is. Click it for every move the post can make from there.
 
 - Only a person validates, by pressing **Validate**. An agent never validates, and scheduling or copying a post doesn't validate it either.
 - Validation covers the post exactly as it reads. Any change to its text, files or first reply needs a new **Validate**.
@@ -82,6 +82,21 @@ A post on a company profile moves through **Draft** → **Needs validation** →
 <Aside type="caution" title="Autopilot profiles">
 Each profile in **Setup** → **Profiles** is **Ask first** or **Autopilot**. On Autopilot, a post an agent writes or schedules there is validated as Autopilot and goes out at its time. Keep sales profiles on **Ask first**.
 </Aside>
+
+### Where a post stands
+
+Underneath the badge, every post is in one of six states. Superstar refuses a move that doesn't fit the state, such as scheduling a post that is already out, and the post stays as it was.
+
+| State | Badge | What it means | What you can do |
+|---|---|---|---|
+| Draft | **Draft**, **Needs validation**, **Validated** | Not set to go out. | **Validate**, **Schedule**, **Post now** once validated, or **Mark posted by hand**. |
+| Scheduled | **Scheduled**, **Ready**, **Needs validation** | Has a time and a profile. It goes out only if validated. | **Change time**, **Post now**, **Unschedule**, **Unvalidate**. |
+| Publishing | **Going out** | The Publisher is posting it now. | Nothing until it finishes. |
+| Published | **Posted** | It is out, with its link when Superstar has one. | **Mark as not posted** sends it back to a draft. Only do this if it isn't on the account. |
+| Failed | **Failed** | It didn't go out. The post says why. | **Retry now**, **New time**, **Unschedule**, or **Mark posted by hand** if you posted it yourself. |
+| Missed | **Missed** | It couldn't go out within 15 minutes of its time, for example because nobody validated it or its profile was paused. The post says why. It never goes out late on its own. | The same as Failed. |
+
+**Mark posted by hand** asks for an optional link to the post, so the calendar links to it.
 
 Posts on your personal account are yours: **Open LinkedIn** fills in the text, you post it, then click **Mark posted**.
 
