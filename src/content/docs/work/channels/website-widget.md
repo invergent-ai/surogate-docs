@@ -89,6 +89,10 @@ If you'd rather not hardcode the agent's URL, use the key-only form. That way, r
 
 Everything else works the same, including the allowed-origins check. If you pass `apiUrl` as well, the lookup is skipped and it behaves exactly like `mount`. The snippet Studio generates uses `mount` with an explicit `apiUrl`, and both forms work.
 
+## AI notice, reply label and privacy link
+
+The widget shows the agent's AI disclosure notice when the chat opens, labels every reply (for example "AI-generated"), and keeps a **Privacy** link in its footer. At the Enhanced and Full disclosure levels the visitor must click **Accept** before writing. You set all of this per agent under **Configure → Governance**; see [Governance & AI disclosure](/work/workflow/governance/#reply-label-document-marking-and-privacy-link). The widget's own buttons and messages follow the disclosure language.
+
 ## Visitors are anonymous
 
 The widget doesn't require your visitors to have Surogate accounts. A visitor is identified only by the HttpOnly session cookie the server issues when the widget starts up. The widget stores nothing in `localStorage`, so someone who clears their cookies or opens a private window counts as a new visitor.
