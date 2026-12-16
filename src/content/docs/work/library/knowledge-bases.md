@@ -154,7 +154,19 @@ These knowledge bases are your authoritative source for the topics they cover. .
   ...
 ```
 
-The agent also gets the `kb_search_pages`, `kb_list_pages` and `kb_read_page` tools. The LLM uses them on its own, so you don't need a skill to call them.
+The agent also gets the `kb_search_pages`, `kb_list_pages`, `kb_read_page` and `verify_citations` tools. The LLM uses them on its own, so you don't need a skill to call them.
+
+## Checking a draft's citations
+
+In the default **Grounding** mode the agent backs each statement with the page it came from and the exact words it quotes, like `[summaries/01-intro.md] "quoted words from the page"`. Before it hands over a written draft (a report, a proposal, a decision), the agent runs `verify_citations` on it. The check is mechanical, not the model's own opinion:
+
+- It splits the draft into statements and finds the citations in it. Headings, header lines such as a file number or a date, and lines the agent marks as not being statements (an article that only decides something, a signature) are left out.
+- It reads each cited page again from the knowledge bases the agent may use, and checks that the quoted words really are on that page. Differences in formatting, line breaks, diacritics written with a cedilla or a comma, and `...` cuts don't count; a quote has to be at least three words.
+- A model then reads each statement with its quote and says whether the quote supports it, only partly supports it, does not support it, or contradicts it. A statement whose quote does not support it, or contradicts it, is not counted as checked.
+
+The agent gets back the share of statements that are checked, the statements without a citation, the citations that failed and why, and for each checked statement the page and, where one matches, the exact passage and page number. It fixes what failed and runs the check again. A Word draft in the workspace is checked by its path.
+
+Each check is recorded on the session as a `citations.verified` event, so you can see in the session's events how well a draft was supported when it was delivered.
 
 ## Updating a KB
 
