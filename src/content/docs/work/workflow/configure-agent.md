@@ -21,6 +21,7 @@ Each tab saves on its own. Most tabs have a **SAVE** button, which flashes a gre
 | **Coding** | GitHub repos and coding-agent plans (only when `/code` is enabled) |
 | **Model** | The serving model, plus the summary / vision / image / video role models |
 | **Governance** | Policy enforcement, tool allow/deny, web & browser egress, SSH, EU AI Act AI disclosure |
+| **Intents** | The intents and entities detected on every message people send. See [Intents and entities](/work/workflow/intents/) |
 
 System agents (like the platform copilot) hide the **Identity**, **Capabilities**, and **Governance** tabs, and non-admins see a "managed by platform administrators" notice in place of the tabs. The **Coding** tab appears only when the agent's coding capability (`/code`) is turned on in **Capabilities**.
 
