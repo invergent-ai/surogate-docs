@@ -46,6 +46,34 @@ Copy the snippet from the Manage screen and paste it before `</body>` on your si
 
 If you don't manage the site yourself, send the snippet to whoever does.
 
+### Look and suggested questions
+
+The snippet can also set how the widget looks. Studio fills these in from the agent's **Channels** tab (**Website widget** → **Appearance**), and you can edit them in the snippet itself:
+
+| Option | What it does |
+|---|---|
+| `title`, `subtitle` | The header text. The title defaults to the agent's name. |
+| `logoUrl` | The logo in the header and on the bubble: a public image URL or a `data:` URI. |
+| `accentColor` | The colour of the bubble, the header, the visitor's messages and the send button. |
+| `welcomeMessage` | A greeting shown before the visitor writes anything. |
+| `position` | `"bottom-right"` (default) or `"bottom-left"`. |
+| `suggestedQuestions` | Up to 6 questions shown as buttons when the chat opens. |
+
+Suggested questions appear under the welcome message while the chat is empty. A click sends that question as the visitor's first message, and the buttons disappear once the conversation has started. In Studio you add, reorder and remove them under **Appearance**, and the preview shows them.
+
+```html
+<script>
+  SurogatesWidget.mount({
+    apiUrl: "https://acme-support-bot.cloud.surogate.ai",
+    publishableKey: "surg_wk_...",
+    welcomeMessage: "Hi! How can I help?",
+    suggestedQuestions: ["How do I file a request?", "What is the status of my case?"],
+  });
+</script>
+```
+
+**A different look on each page.** Studio keeps one appearance per agent, and each page carries its own copy of the snippet. To make the widget differ between pages of the same site, copy the snippet and change `position`, `accentColor`, `welcomeMessage` or `suggestedQuestions` on each page: for example, questions about fees on the payments page and questions about deadlines on the procedures page.
+
 ### Embedding with the key alone
 
 If you'd rather not hardcode the agent's URL, use the key-only form. That way, renaming or moving the agent never breaks a live page. The widget finds the agent from the publishable key when the page loads:

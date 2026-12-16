@@ -124,6 +124,7 @@ Toggle it ON to reveal:
 - **Allowed Origins**: the exact URLs where the widget will be embedded. No wildcards.
 - **Session Message Cap**: `0` means no cap. Handy for keeping costs in check.
 - **Embed code**: a JavaScript snippet to paste into your site's HTML.
+- **Appearance**: title, subtitle, logo, accent colour, welcome message, position and up to 6 **suggested questions**, with a live preview. They are written into the embed code. See [Look and suggested questions](/work/channels/website-widget/#look-and-suggested-questions).
 
 ## USERS tab
 
