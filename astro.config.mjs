@@ -243,6 +243,7 @@ export default defineConfig({
                 'work/settings/usage',
                 'work/settings/billing',
                 'work/settings/members',
+                'work/settings/audit',
                 'work/settings/vault',
               ],
             },
