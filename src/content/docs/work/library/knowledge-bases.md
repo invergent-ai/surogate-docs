@@ -184,6 +184,32 @@ The agent gets back the share of statements that are checked, the statements wit
 
 Each check is recorded on the session as a `citations.verified` event, so you can see in the session's events how well a draft was supported when it was delivered.
 
+
+## Explanation of a proposal
+
+After checking a proposal's citations, the agent records why it proposes what it does with `record_rationale`. The record holds:
+
+- the **decision factors**, each for or against the proposal, with its weight and the sources it rests on;
+- a **confidence score** with its components (see below);
+- the **missing information** and the **uncertainties**;
+- the **documents considered but not used** and the **alternatives rejected**, each with a reason.
+
+The explanation appears as an **Explanation** card in the chat, in the session's **Explanation** tab in Studio, and as an annex at the end of the draft ("Explanation of the proposal" / "Explicația propunerii"). Ask the agent "why didn't you use document Y?" or "why didn't you propose Z?" and it answers from the reasons it recorded.
+
+### How the confidence score is built
+
+The score is not just the model's opinion. It combines measured signals, each from 0 to 1:
+
+| Component | Weight | What it measures |
+|---|---|---|
+| Citations | 0.35 | How well each claim of the checked draft is supported by its quote (supported 1, partly 0.5, not supported or contradicted 0). |
+| Precedents | 0.20 | How similar the cited documents were to the agent's searches (the three best). |
+| Conflicts | 0.15 | Whether the knowledge base lists unresolved disagreements between statements in the cited documents (three or more bring it to 0). |
+| Completeness | 0.15 | Fewer missing items is better (five or more bring it to 0). |
+| Self-assessment | 0.15 | The confidence the agent gives itself. |
+
+The score is the weighted average of the components that could be measured. It is capped at 50% when fewer than half the claims are supported, at 60% when the citations were not checked, and at 80% when the support of some quotes was not checked. When neither citations, precedents nor conflicts could be measured, no score is shown. The weights are a first version and will be calibrated on real cases.
+
 ## Updating a KB
 
 <!-- cards -->

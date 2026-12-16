@@ -39,7 +39,7 @@ The **Intent** filter narrows the list to conversations where a given intent was
 
 ![A session header: title, agent, channel, message and tool-call counts, tokens, duration and quality flag](../../../../assets/screenshots/work-session-header.png)
 
-Click a session to open the detail view, with its tabs across the top. **Work mode shows four**, plus a fifth when a procedure skill ran:
+Click a session to open the detail view, with its tabs across the top. **Work mode shows five**, plus a sixth when a procedure skill ran:
 
 | Tab | What it shows |
 |---|---|
@@ -48,6 +48,7 @@ Click a session to open the detail view, with its tabs across the top. **Work mo
 | **SKILLS** | Which skills loaded into the session, and which the agent actually used. |
 | **Skill path** | The path the agent took through a procedure skill's steps. The tab appears only when a procedure skill ran in the session. |
 | **NLU** | The intent, confidence and entities detected on each message a person sent. See [Intents and entities](/work/workflow/intents/#see-what-was-detected). |
+| **Explanation** | The explanation of a proposal the agent recorded: factors and weights, the confidence score and its components, missing information, uncertainties, documents not used and alternatives rejected. See [Explanation of a proposal](/work/library/knowledge-bases/#explanation-of-a-proposal). |
 
 The three audit tabs, **EVENTS**, **POLICIES** and **METADATA**, are only in Develop mode, on purpose. Open the same session from **Dev → Sessions** to get them, along with multi-select and **Add to dataset**. They're described below and documented in full in [Sessions (Develop mode)](/develop/features/sessions/).
 
