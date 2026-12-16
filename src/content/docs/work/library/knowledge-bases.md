@@ -9,7 +9,13 @@ A **knowledge base** (KB) is your agent's searchable library. A skill teaches th
 <!-- summary -->
 - You add files, a curator LLM reads them and writes a structured wiki, and the agent searches that wiki at runtime.
 - File upload takes `.pdf`, `.md`, `.markdown`, `.txt`, `.docx` and `.csv`.
-- A compile takes 30 seconds to a few minutes per source. One bad file doesn't stop the rest.
+- A compile takes 30 seconds to a few minutes per source.
+
+### Watching a build
+
+While a build runs, each file in **SOURCES** shows its stage (**Fetching**, **Waiting**, **Reading text**, **Summarising**, **Analysing**, **Publishing**) and how long it has been at it. A document is searchable as soon as its own **Publishing** finishes; you don't have to wait for the whole build. When a file is done it shows its total time, pages and characters, and **OCR: N pages** when text recognition had to read pages. Open its details for the time each stage took.
+
+The build banner counts the whole build, including the time it waited to start. When it finishes it reads, for example, "Last build finished in 2m 36s (2m 31s processing) · 10 files · OCR read 18 pages", and the build history shows the same time for each build. One bad file doesn't stop the rest.
 - Attach the KB on the agent's **Configure → Knowledge Bases** tab. The agent gets three search tools.
 
 ## When to use a KB
@@ -72,7 +78,9 @@ Open the KB, go to the **SOURCES** tab and click **ADD SOURCE**.
 
 The picker shows three cards: **File upload**, **S3 / Object storage** and **URL list**. Only **File upload** is enabled. The other two are marked *Coming soon*.
 
-**File upload** takes many files at once. It accepts `.pdf`, `.md`, `.markdown`, `.txt`, `.docx` and `.csv`.
+**File upload** takes many files at once. It accepts `.pdf`, `.md`, `.markdown`, `.txt`, `.docx`, `.csv`, `.zip` archives (each file inside becomes a document) and images (`.png`, `.jpg`, `.jpeg`, `.tif`, `.tiff`, `.bmp`, `.webp`).
+
+Scanned PDFs and images are read with OCR (text recognition), so their text is searchable like any other document. Text that appears inside pictures on an ordinary page is read too. The OCR language follows the knowledge base's language (English or Romanian).
 
 | **Each file is a source** | Result |
 |---|---|
@@ -86,6 +94,14 @@ A huge *non-PDF* file (one big Markdown file, say) is summarised from its beginn
 :::
 
 ## Compiling
+
+### Automatic build
+
+New knowledge bases build by themselves when you add files: a few seconds after the last file of an upload arrives, the build starts on its own. Files added together (a ZIP, or several files picked at once) go into one build. While it waits, the page shows **Build queued…** and a **Build now** button. Turn it off or on under **Configure → Automatic build** (knowledge bases created earlier start with it off). If an automatic build can't start, the page says why.
+
+An automatic build only takes the new files. A file that failed stays failed until you retry it, so a broken file never starts builds over and over.
+
+### Building by hand
 
 Click **Build** at the top of the knowledge base's page. The same button is also on the Sources tab. Here's what happens:
 
