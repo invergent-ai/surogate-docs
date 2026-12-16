@@ -83,7 +83,18 @@ The server writes the disclosure text for each agent, so every channel shows the
 | Channel | Delivery |
 |---|---|
 | **Web** (the hosted agent app) | A disclosure banner appears before the user can interact. **Accept** records a `disclosure.confirmed` event on the session; **Decline** blocks interaction. |
+| **Website widget** | The notice appears at the top of the chat when it opens. At **Basic** it is shown once and can be dismissed. At **Enhanced** and **Full** the visitor can't write until they click **Accept**, which records `disclosure.presented` and `disclosure.confirmed` on the session. The server enforces it too: a message sent before accepting is refused. A visitor who already accepted the same notice in the last 180 days isn't asked again. Pages still loading an older copy of the widget ask the visitor to reload the page. |
 | **Slack / Telegram / WhatsApp / Discord / Teams** | The disclosure is posted as the **first message of every new conversation**, before any agent output, and recorded as a `disclosure.presented` event. It doesn't repeat in conversations already under way, control commands like `/stop` don't trigger it, and a failed delivery never drops the user's message. |
+
+### Reply label, document marking and privacy link
+
+Below the disclosure level, three more fields make every AI output recognisable. They apply even when the disclosure notice itself is off.
+
+| Field | What it does |
+|---|---|
+| **Reply label** | A short label on every assistant reply in the website widget and the web chat. Empty means the default for the disclosure language: "AI-generated" in English, "Generat automat" in Romanian. |
+| **Document marking** | Added to documents the agent edits: a footer line in Word documents (on every kind of footer the reader sees), a note at the top of page 1 in PDFs, and the document properties (subject) in spreadsheets and presentations. Empty means "AI-generated – draft" / "Generat automat – proiect". It is added once per document. |
+| **Privacy policy URL** | A permanent **Privacy** link in the website widget footer and at the top of the web chat, visible throughout the conversation. It must start with `https://`. |
 
 The per-agent setting always beats the deployment-wide default, in both directions: an explicit "off" on the agent wins too. An unknown level falls back *up* to Basic, so a misconfiguration never means silence.
 
@@ -92,7 +103,8 @@ The per-agent setting always beats the deployment-wide default, in both directio
 Compliance evidence lives on the session log:
 
 - `disclosure.presented`: `{level, channel, delivery}` when a messaging channel posts the notice.
-- `disclosure.confirmed`: `{level, source}` when a web user accepts the banner.
+- `disclosure.presented`: also `{level, channel: "website", delivery: "widget_banner"}` when the widget shows the notice.
+- `disclosure.confirmed`: `{level, source}` when a web user or a widget visitor accepts the notice (`source` is `web_banner`, `widget_banner`, or `visitor_prior` when an earlier acceptance carried over).
 - `policy.denied`: every blocked tool call, visible in **Sessions → POLICIES**.
 - `policy.allowed`: always recorded for a call a human approved. Every *other* allowed call is recorded only when the deployment enables `governance.log_allowed` (this doubles event volume, and it's off by default).
 
