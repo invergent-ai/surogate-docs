@@ -177,6 +177,7 @@ export default defineConfig({
                 'work/workflow/publish-agent',
                 'work/workflow/landing-page',
                 'work/workflow/governance',
+                'work/workflow/intents',
                 'work/tools/chat',
                 'work/tools/office-documents',
                 'work/tools/whiteboard',

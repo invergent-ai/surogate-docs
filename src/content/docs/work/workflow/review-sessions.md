@@ -33,11 +33,13 @@ The filter chips are the quickest way to find **specific kinds** of sessions:
 - **Crashed**: sessions where the agent's runtime crashed
 - **Overridden**: sessions where a rater gave an expert's answer a thumbs-down
 
+The **Intent** filter narrows the list to conversations where a given intent was detected. It appears once the agent has [intents](/work/workflow/intents/) and at least one was detected.
+
 ## The session detail page
 
 ![A session header: title, agent, channel, message and tool-call counts, tokens, duration and quality flag](../../../../assets/screenshots/work-session-header.png)
 
-Click a session to open the detail view, with its tabs across the top. **Work mode shows three**, plus a fourth when a procedure skill ran:
+Click a session to open the detail view, with its tabs across the top. **Work mode shows four**, plus a fifth when a procedure skill ran:
 
 | Tab | What it shows |
 |---|---|
@@ -45,6 +47,7 @@ Click a session to open the detail view, with its tabs across the top. **Work mo
 | **TOOLS** | Only the tool calls and their results. |
 | **SKILLS** | Which skills loaded into the session, and which the agent actually used. |
 | **Skill path** | The path the agent took through a procedure skill's steps. The tab appears only when a procedure skill ran in the session. |
+| **NLU** | The intent, confidence and entities detected on each message a person sent. See [Intents and entities](/work/workflow/intents/#see-what-was-detected). |
 
 The three audit tabs, **EVENTS**, **POLICIES** and **METADATA**, are only in Develop mode, on purpose. Open the same session from **Dev → Sessions** to get them, along with multi-select and **Add to dataset**. They're described below and documented in full in [Sessions (Develop mode)](/develop/features/sessions/).
 
