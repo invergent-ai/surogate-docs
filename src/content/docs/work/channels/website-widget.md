@@ -49,16 +49,25 @@ If you don't manage the site yourself, send the snippet to whoever does.
 
 ### Look and suggested questions
 
-The snippet can also set how the widget looks. Studio fills these in from the agent's **Channels** tab (**Website widget** → **Appearance**), and you can edit them in the snippet itself:
+You choose how the widget looks once, in Studio, and every page that embeds the agent's key gets it: the page you copied the snippet to, a page that embeds the widget with just the key, and a [Surogate Portal](/portal/sites/assistants/#a-chat-for-visitors) page. There is no snippet to update when you change it. Open the agent's **Channels** tab (**Website widget** → **Appearance**):
 
-| Option | What it does |
-|---|---|
-| `title`, `subtitle` | The header text. The title defaults to the agent's name. |
-| `logoUrl` | The logo in the header and on the bubble: a public image URL or a `data:` URI. |
-| `accentColor` | The colour of the bubble, the header, the visitor's messages and the send button. |
-| `welcomeMessage` | A greeting shown before the visitor writes anything. |
-| `position` | `"bottom-right"` (default) or `"bottom-left"`. |
-| `suggestedQuestions` | Up to 6 questions shown as buttons when the chat opens. |
+| Studio field | Snippet option | What it does |
+|---|---|---|
+| **Widget Title** | `title` | The header text, up to 100 characters. It defaults to the agent's name. |
+| **Subtitle** | `subtitle` | A small line under the title, up to 200 characters. |
+| **Logo** | `logoUrl` | The logo in the header and on the bubble. See [The logo](#the-logo). |
+| **Accent** and **Accent hex** | `accentColor` | The colour of the bubble, the header, the visitor's messages and the send button, as `#rgb` or `#rrggbb`. |
+| **Welcome Message** | `welcomeMessage` | A greeting shown before the visitor writes anything, up to 1,000 characters. It can use bold, lists and links. |
+| **Position** | `position` | **Bottom right** (default) or **Bottom left**. |
+| **Suggested Questions** | `suggestedQuestions` | Up to 6 questions shown as buttons when the chat opens, each up to 200 characters. |
+
+Studio stops you at these lengths. The widget draws the title, subtitle and questions as plain text, so markup in them shows as typed and is never run.
+
+**The page's own options win.** Anything a page sets in its own `mount()` call, such as `accentColor` or `position`, replaces Studio's value for that page, part by part. A page can also turn a part off: `suggestedQuestions: []` shows no questions. On a Surogate Portal page, the chat block's own title wins: see [Assistants](/portal/sites/assistants/#a-chat-for-visitors).
+
+**When it shows up.** The look arrives when the visitor first opens the chat. A browser that has been here before remembers the look it last saw, so from the second visit the chat button already has the right colour, logo and corner, and the header, welcome message and questions are there before the server answers. On the very first visit, the button follows the page's own options, or the widget's defaults, until the chat opens.
+
+A buyer's [embed of a monetized agent](#buyer-minted-embed-keys) gets none of this. The buyer's page dresses it.
 
 Suggested questions appear under the welcome message while the chat is empty. A click sends that question as the visitor's first message, and the buttons disappear once the conversation has started. In Studio you add, reorder and remove them under **Appearance** (in Dev mode: **Agents**, the agent, **Channels**, **Website**), and the preview shows them.
 
@@ -77,7 +86,14 @@ Suggested questions appear under the welcome message while the chat is empty. A 
 </script>
 ```
 
-**A different look on each page.** Studio keeps one appearance per agent, and each page carries its own copy of the snippet. To make the widget differ between pages of the same site, copy the snippet and change `position`, `accentColor`, `welcomeMessage` or `suggestedQuestions` on each page: for example, questions about fees on the payments page and questions about deadlines on the procedures page.
+**A different look on each page.** Studio keeps one look per agent, and every page gets it. To make the widget differ between pages of the same site, copy the snippet and set `position`, `accentColor`, `welcomeMessage` or `suggestedQuestions` on each page, since the page's own options win: for example, questions about fees on the payments page and questions about deadlines on the procedures page.
+
+#### The logo
+
+Paste a link in **Logo**, or upload a small image (up to 32 KB).
+
+- **An `https` link** reaches every page that embeds the widget, including pages that embed it with just the key. It can be up to 2,048 characters, with no user name or password.
+- **An uploaded image** stays in the snippet you copy. Pages that embed with just the key don't show it. If you want your logo everywhere, host it and paste its `https` address.
 
 ### Embedding with the key alone
 
