@@ -81,7 +81,11 @@ At the top of the **Audit** tab, a card says in what state forwarding is, for th
 | **Security event forwarding: on.** | Entries are being sent. The card says in which format and by which route, and when the last entry was sent. Hover over the time to see it exactly. If sending is failing, it also shows the last problem, such as the receiver not answering. |
 | **Security event forwarding: stopped.** | Nothing has been heard from the sender for a while. The card shows when it was last seen and, if there is one, the last problem. Entries are kept and are sent when it resumes. |
 
-<!-- Screenshot owed: work-settings-audit-forwarding.png, the card in the "on" state, taken from the DEV Studio once the sender runs there. -->
+This is the card when forwarding is off:
+
+![The top of the Audit tab with the forwarding card in the off state: "Security event forwarding: off.", then that the administrator can send this log and the conversations' security events to the organisation's SIEM, set in the installation's configuration.](../../../../assets/screenshots/work-settings-audit-forwarding.png)
+
+<!-- Screenshot owed: the card in the "on" state. It needs a running sender, which this installation does not have yet. -->
 
 The card is for reading only. If it says **stopped** and you did not expect that, tell your administrator.
 
