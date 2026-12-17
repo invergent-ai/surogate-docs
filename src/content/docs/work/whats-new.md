@@ -12,6 +12,12 @@ title: What's new
 - **The widget speaks the page's language.** Every button and message is in English, Romanian, Hungarian, German, French, Italian or Spanish, following the page. Choose another under **Widget language** in **Appearance**, or with the `language` option of the snippet. See [Look and suggested questions](/work/channels/website-widget/#look-and-suggested-questions).
 - **A warning about a light accent.** Studio tells you when the accent is too light for the chat bubble to stand out on a white page, and text on the accent is now always black or white, whichever reads.
 
+### Instructions hidden in documents
+
+- **Suspicious passages.** Every passage of a knowledge base is checked for text that reads like instructions to an AI assistant, including white or tiny text in a PDF. Flagged passages are listed under **Review**, where you can read why one was flagged and mark it safe with a reason. See [Review](/develop/features/knowledge-bases/#review).
+- **A warning when an agent reads one.** The agent gets a warning before the text and is told not to follow it, and the session records `security.indirect_injection_flagged`. See [Instructions hidden in documents and web pages](/work/workflow/governance/#instructions-hidden-in-documents-and-web-pages).
+- **Documents, files and web pages are data.** What an agent reads from a knowledge base, an uploaded file, a web page or the browser now reaches the model marked as data, with a rule that it is information, not orders.
+
 ## December 17, 2026: Surogate 1.52.0 (runtime 2.62.0)
 
 ### A model of your own for intent detection
