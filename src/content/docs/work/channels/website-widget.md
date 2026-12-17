@@ -117,6 +117,8 @@ On the widget's **Manage** screen, under **Visitor sign-in**:
 | **Token audience** | The audience your provider puts in the ID tokens it gives your site for this widget, such as `surogates-widget`. |
 | **Require sign-in** | Visitors who are not signed in cannot chat. It stays off until both fields above are filled in, and turns off by itself if you clear them. |
 
+![The website widget's Manage screen in Studio: Visitor sign-in with the Sign-in issuer, the Token audience surogates-widget and Require sign-in turned on.](../../../../assets/screenshots/work-channel-website-sign-in.png)
+
 Leave both fields empty to keep the chat anonymous. The text fields save when you leave them. Studio refuses an issuer that is not a valid `https://` address, and says why.
 
 **What changes for a signed-in visitor:**
@@ -124,6 +126,7 @@ Leave both fields empty to keep the chat anonymous. The text fields save when yo
 - **The agent knows who they are.** It is told their name, and their email when the provider has confirmed it, and it does not ask who they are.
 - **Their memory follows them.** What the agent remembers about a signed-in visitor stays with that person on this agent, in any browser. It is kept apart from every other visitor, and from anonymous chats.
 - **They use only some tools.** A signed-in visitor can use only the [MCP servers](/work/library/mcp-servers/#signed-in-website-visitors) that have **Send the signed-in visitor's identity** on. Every other MCP server is closed to them, so attach to this agent only the servers you want them to reach.
+- **They can come back to earlier conversations.** A **My conversations** button appears in the chat's header: see [My conversations](#my-conversations).
 - **One person, one conversation.** When **Multi session** is off, a returning visitor resumes their conversation only when the same person signs in again. Someone else on the same browser, or nobody, starts a new one. A signed-in visitor's session cookie lasts an hour, and an anonymous visitor's lasts until they close the browser window.
 
 A buyer's [embed of a monetized agent](#buyer-minted-embed-keys) is always anonymous, whatever you set here.
@@ -159,6 +162,18 @@ Your site signs the visitor in, and gives the widget the visitor's current ID to
 - **If the provider is down**, the widget treats it as a connection problem and tries again, rather than asking the visitor to sign in.
 
 On a Surogate Portal site you set none of this in code: the portal gives the chat the visitor's sign-in itself. See [A chat for visitors who sign in](/portal/sites/assistants/#a-chat-for-visitors-who-sign-in).
+
+### My conversations
+
+A signed-in visitor gets a **My conversations** button in the widget's header. It opens a panel with their earlier conversations with this agent, the most recent first, each with the time of its last message:
+
+- **Open** one to read what was said. What they write next goes into that conversation.
+- **Save** a conversation, or take it off the saved list, and narrow the list with **All** and **Saved**.
+- **New conversation** leaves the one that is open. The next message starts a new one.
+
+There is nothing to set in Studio or in the snippet. The panel appears for every signed-in visitor, in the page's language: English, Romanian, Hungarian, German, French, Italian or Spanish. A visitor who is not signed in has no button, and their conversation goes with the browser window. Each visitor sees only their own conversations, and only those with this agent. The conversations stay in the agent's **Sessions** as usual.
+
+Because the widget holds the visitor's sign-in in the page's memory, keep third-party scripts you don't trust off pages that show a signed-in chat, and have `getIdToken` hand out short-lived sign-ins only.
 
 ## Visitors are anonymous
 
