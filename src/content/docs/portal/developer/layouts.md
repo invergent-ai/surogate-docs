@@ -81,7 +81,7 @@ The stylesheet styles the frame using the site's [design tokens](/portal/develop
 - It styles the frame's own elements and classes, not `html` or `body`, and not the content. On `html`, `body` and inside a region, the token names belong to the apps' widgets.
 - It leaves the portal's own controls alone: the placement menus and the skip link.
 - It can be up to 256 KB.
-- **Browsers keep it for a year.** The portal serves the stylesheet at an address that holds a short code made from its text. When you change the stylesheet, the address changes, so visitors get the new one on their next visit and nobody has to clear a cache. The portal's own scripts and styles are kept the same way, at addresses that change with each release, so don't link to them from your own markup.
+- **Browsers keep it for a year.** The portal serves the stylesheet at an address that holds a short code made from its text. When you change the stylesheet, the address changes, so visitors get the new one on their next visit and nobody has to clear a cache. Most of the portal's own scripts and styles are kept the same way, at addresses that change with each release, so don't link to them from your own markup. The few with a fixed address, such as the search script, are kept for 5 minutes.
 
 ## A page that uses the layout
 
