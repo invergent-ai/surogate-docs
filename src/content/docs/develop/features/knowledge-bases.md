@@ -177,13 +177,15 @@ The appeal outcome of a decision is often not in its own text. A first-instance 
 
 ### Check and correct the details
 
-**Review → Decisions** lists the documents with what they were read as. Choose **All documents** or **Needs review**, which shows documents that were not read, decisions with no known solution, appeal outcome or date, and reviews that are out of date. Each row shows where its values come from:
+**Review → Decisions** lists the documents with what they were read as. Choose **All documents** or **Needs review**, which shows documents that were not read, decisions with no known solution, appeal outcome or date, reviews that are out of date, and decisions whose solution is no longer in the list. Each row shows where its values come from:
 
 - **Extracted**: read from the document.
 - **Reviewed by** a person: someone corrected them.
 - **Review out of date**: someone corrected them, but the document has changed since, so the extracted values count until it is reviewed again.
 
 Select a document to correct it beside the sentences it was read from. **Read source** opens the document. Set **This document is a decision**, **Solution**, **After appeal** and **Date** (as `YYYY-MM-DD`), add a reason if you like, tick **I checked the source** and click **Save decision details**. Agents use your values from then on. **Use extracted values** takes the correction back. A correction belongs to the document as it was when you reviewed it, so a new upload is read again and reviewed again.
+
+If you rename or remove a solution, a document that was read or reviewed with it is no longer counted under that name: agents treat it as `other`, and it shows under **Needs review** with the old solution marked "no longer in the list" until you choose one of the current solutions. Rebuild reads the documents again under the new list, but it does not change a correction you made.
 
 If someone else saved a correction while you were editing, you see **Someone changed this. Reload.** Click **Reload** and look again.
 
