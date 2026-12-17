@@ -4,6 +4,13 @@ title: What's new
 
 <!-- releases -->
 
+## December 17, 2026: Surogate 1.52.0 (runtime 2.62.0)
+
+### A model of your own for intent detection
+
+- **Label, train, compare and switch.** Confirm or correct what was detected in each message on a session's **NLU** tab, build training data from your labels, train a small model on it, and compare it with the model you use now on messages it never saw, before you put it to use. See [Train a model for detection](/work/workflow/intents/#train-a-model-for-detection).
+- **Detect emotion.** A switch on the **Intents** tab adds one of six emotions to each message's analysis. See [Define the intents and entities](/work/workflow/intents/#define-the-intents-and-entities).
+
 ## December 17, 2026: Surogate 1.51.0 (runtime 2.61.0)
 
 ### Prompt injection screening on the widget and messaging apps

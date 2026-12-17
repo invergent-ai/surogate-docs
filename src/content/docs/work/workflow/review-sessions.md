@@ -52,7 +52,7 @@ Click a session to open the detail view, with its tabs across the top. **Work mo
 | **TOOLS** | Only the tool calls and their results. |
 | **SKILLS** | Which skills loaded into the session, and which the agent actually used. |
 | **Skill path** | The path the agent took through a procedure skill's steps. The tab appears only when a procedure skill ran in the session. |
-| **NLU** | The intent, confidence and entities detected on each message a person sent. See [Intents and entities](/work/workflow/intents/#see-what-was-detected). |
+| **NLU** | The intent, confidence, entities and emotion detected on each message a person sent. You can confirm or correct them there. See [Intents and entities](/work/workflow/intents/#see-what-was-detected). |
 | **Explanation** | The explanation of a proposal the agent recorded: factors and weights, the confidence score and its components, missing information, uncertainties, documents not used and alternatives rejected. See [Explanation of a proposal](/work/library/knowledge-bases/#explanation-of-a-proposal). |
 
 The four audit tabs, **EVENTS**, **INFERENCE**, **POLICIES** and **METADATA**, are only in Develop mode, on purpose. **INFERENCE** lists every call the session made to a model, with hashes of what was sent and returned; see [The inference log](/develop/features/sessions/#the-inference-log). Open the same session from **Dev → Sessions** to get them, along with multi-select and **Add to dataset**. They're described below and documented in full in [Sessions (Develop mode)](/develop/features/sessions/).
@@ -104,6 +104,10 @@ These two are easy to mix up, and the difference is useful:
 - **Invoked**: the LLM actually triggered it
 
 If a skill loaded but never fired, the LLM didn't think it was relevant. The `description` may be too vague, or the `trigger` keywords may not match how users phrase their requests. You can fix both in the Skills library (see [Skills](/work/library/skills/)).
+
+### NLU — check what was detected
+
+The **NLU** tab lists what detection read in each message a person sent. Use **Confirm** when it was right and **Edit** to say what the message really means. Your answers are the labels a model for detection is trained and tested on, and they go away with the conversation when it is deleted. See [Label messages](/work/workflow/intents/#label-messages).
 
 ### POLICIES — governance decisions
 
