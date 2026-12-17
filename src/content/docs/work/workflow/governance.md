@@ -84,7 +84,7 @@ Under the level, two more fields shape the notice:
 
 | Field | What it does |
 |---|---|
-| **Disclosure language** | The language of the built-in notice: English, Romanian, Hungarian, German, French, Italian or Spanish. Unset, the notice is in English. |
+| **Disclosure language** | The language of the built-in notice: English, Romanian, Hungarian, German, French, Italian or Spanish (shown in the list by their own names, for example Română). Unset, the notice is in English. |
 | **Custom disclosure text (optional)** | Your own notice, up to 500 characters, instead of the built-in text, for every level except **None**. |
 
 The **Preview** under the text box shows exactly what people will read: your own text when you wrote one, otherwise the built-in text for the level and language you chose. Your text is shown as you wrote it and isn't translated, so write it in the language your visitors read. Clear the box to go back to the built-in text.

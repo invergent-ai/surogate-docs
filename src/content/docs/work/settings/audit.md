@@ -30,7 +30,7 @@ Reading your own conversations is not recorded. Each entry shows who did it, whe
 
 ## Searches across conversations
 
-The Copilot can search the conversations of the agents you can see, for example "where did people get stuck" or "who asked about prices". Reading many people's conversations this way is access to what they wrote, so each search is recorded as **Searched conversations**, whoever runs it and whether or not it finds anything. Open the entry to see what was asked for and the counts.
+The Copilot can search the conversations of the agents you can see, for example "where did people get stuck" or "who asked about prices". Reading many people's conversations this way is access to what they wrote, so every search that reads conversations is recorded as **Searched conversations**, whoever runs it and whether or not it finds anything. Open the entry to see what was asked for and the counts.
 
 - **The record comes first.** If the entry can't be written, the Copilot returns no results and says the search couldn't be recorded, in the same way a conversation doesn't open without its record.
 - **The Copilot gets a paraphrase, not a quotation.** By default it learns why a conversation matched in a sentence of its own and doesn't quote what the person wrote. Your administrator can allow quotations, or turn the search off for the whole deployment.

@@ -11,7 +11,7 @@ A password is never stored as typed, and nobody can read one back. A forgotten p
 
 | Account | How the password is stored |
 |---|---|
-| **People who sign in to your agents with a password** (the accounts under **Users**) | A bcrypt hash with cost factor 12 and a random salt for every password. |
+| **People who sign in to your agents with a password** (the accounts on an agent's [Users](/work/channels/users/) page) | A bcrypt hash with cost factor 12 and a random salt for every password. |
 | **People who sign in to Studio** | A PBKDF2-HMAC-SHA256 hash with 100,000 iterations and a random salt for every password. |
 
 When people sign in with Google, GitHub or your own Firebase project, Surogate doesn't hold a password for them at all. See [Authentication](/work/settings/authentication/).
@@ -45,4 +45,4 @@ Because the cookies ride along on requests from other sites, the agent's server 
 
 ## Removing a conversation
 
-**Delete** in Studio removes a conversation for good, with its files. **Archive** only hides it. See [Sessions retention](/work/workflow/review-sessions/#sessions-retention).
+**Delete** in Studio removes a conversation for good, with its files. **Archive** hides it, keeps its record and can't be undone from Studio. See [Sessions retention](/work/workflow/review-sessions/#sessions-retention) for what each one removes.

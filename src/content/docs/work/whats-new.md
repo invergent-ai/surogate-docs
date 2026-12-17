@@ -16,7 +16,7 @@ title: What's new
 - **Questions as buttons in the widget.** When the agent asks you to choose, visitors get a card with a button per choice. See [When the agent asks a question](/work/channels/website-widget/#when-the-agent-asks-a-question).
 - **The AI notice's language and wording.** Pick the language of the notice, including Romanian, or write your own text. See [Language and your own wording](/work/workflow/governance/#language-and-your-own-wording).
 - **Searches across conversations are recorded.** Each one shows in the audit log as **Searched conversations**. See [Searches across conversations](/work/settings/audit/#searches-across-conversations).
-- **Delete is permanent.** The guides no longer call it a soft delete: Delete removes a conversation and its files for good, and Archive is a different action. See [Sessions retention](/work/workflow/review-sessions/#sessions-retention).
+- **Delete is permanent.** Delete removes a conversation and its files for good. Archive is a different action that hides the conversation and can't be undone from Studio. See [Sessions retention](/work/workflow/review-sessions/#sessions-retention).
 - **Security and privacy.** How passwords are stored, and the cookies the website widget sets, for your cookie notice. See [Security and privacy](/work/reference/security-and-privacy/).
 - **Microsoft Teams.** What reaches the agent and what it can send, and how long it can message someone first. See [Microsoft Teams](/work/channels/teams/).
 

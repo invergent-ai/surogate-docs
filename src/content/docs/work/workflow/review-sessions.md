@@ -162,9 +162,9 @@ If you need to delete a session (a GDPR right-to-be-forgotten request, or your c
 - the files in its workspace;
 - the Inbox items, missions and scheduled work that came from it.
 
-The only trace is the [Audit log](/work/settings/audit/), which records that someone asked to delete it. For bulk deletes by date, ask your admin.
+The [Audit log](/work/settings/audit/) keeps a record that someone asked to delete it. What the agent saved to its memory about the person, and datasets already built from the conversation, are not removed by Delete. For bulk deletes by date, ask your admin.
 
-**Archive is a different action, and it isn't a softer delete.** In the Copilot's history menu, **Archive** takes a conversation off your list and keeps its record in the database. It also clears the conversation's workspace files, and Studio has no button to bring an archived conversation back.
+**Archive** is a different action, in the Copilot's history menu. It takes a conversation off your list and keeps its row and events in the database, but Studio has no way to show or restore it. It also archives the conversation's sub-agent conversations, cancels its scheduled work (the history of the schedule stays), deletes its missions and clears its workspace files.
 
 ## What's next
 
