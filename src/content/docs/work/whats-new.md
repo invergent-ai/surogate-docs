@@ -6,6 +6,12 @@ title: What's new
 
 ## December 17, 2026: Surogate 1.53.0 (runtime 2.63.0)
 
+### The website widget is accessible
+
+- **Keyboard and screen readers.** The chat works from the keyboard alone: the chat that floats over your page keeps the focus inside and closes with Escape, and a screen reader reads each reply sentence by sentence as it arrives. Automated checks of every state of the chat now run in a real browser. See [Website widget accessibility](/work/channels/website-widget-accessibility/).
+- **The widget speaks the page's language.** Every button and message is in English, Romanian, Hungarian, German, French, Italian or Spanish, following the page. Choose another under **Widget language** in **Appearance**, or with the `language` option of the snippet. See [Look and suggested questions](/work/channels/website-widget/#look-and-suggested-questions).
+- **A warning about a light accent.** Studio tells you when the accent is too light for the chat bubble to stand out on a white page, and text on the accent is now always black or white, whichever reads.
+
 ### Instructions hidden in documents
 
 - **Suspicious passages.** Every passage of a knowledge base is checked for text that reads like instructions to an AI assistant, including white or tiny text in a PDF. Flagged passages are listed under **Review**, where you can read why one was flagged and mark it safe with a reason. See [Review](/develop/features/knowledge-bases/#review).
