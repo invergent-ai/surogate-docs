@@ -94,7 +94,7 @@ In **Training data**, click **Create dataset**:
 - **Name**: leave it empty to name the dataset after the agent and the date.
 - **Also use detections the model was sure of**: adds the messages nobody checked, with the answer the model gave, when its confidence is at least **Minimum confidence**. They are used for training only, never for testing.
 - **Test share**: how much of your conversations is set aside to test the model on, 10 to 40%. The choice is made by conversation, so one conversation is never both in training and in the test. Only messages you labelled are tested.
-- **Scrub PII**: on by default. It replaces personal information in what people wrote, such as e-mail addresses and phone numbers, and does the same in the values of entities. A model trained on it doesn't learn those entities, and the replaced values no longer match their pattern. Turn it off only when you need the model to learn them and the data may be used that way.
+- **Scrub PII**: on by default. It replaces personal information in what people wrote, such as e-mail addresses and phone numbers. An entity value is scrubbed together with the message it was taken from: a number that was found in the message is replaced in the entity too, even when the word that gave it away, such as "tel", is not part of the value. A model trained on it doesn't learn those entities, and the replaced values no longer match their pattern. Turn it off only when you need the model to learn them and the data may be used that way.
 
 The dataset needs at least 10 messages to train on and 5 to test on. If you have fewer, the dialog says how many you have, and you label more. The new dataset appears in the list with its training and test counts. You can open it from there.
 
