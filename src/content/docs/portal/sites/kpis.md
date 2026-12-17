@@ -11,6 +11,8 @@ A page of figures shows each of the model's KPIs as a tile when it is a single n
 
 ![A page titled Request figures: the tiles Requests filed, 4, and Fees assessed, 6,239.00, then bars for the requests by status and by month.](../../../../assets/screenshots/portal-kpis-dashboard.png)
 
+Screen readers get every figure as text: the bars are only decoration. See [Figures read as text](/portal/sites/accessibility/#figures-read-as-text).
+
 ## Declare them
 
 You declare KPIs on the model. A KPI either counts the records or works out a sum, an average, a least or a most. It can also keep only some of the records, split them by a field, or follow them over time. A model has at most 12 KPIs, and each has an id of its own.

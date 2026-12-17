@@ -2,7 +2,7 @@
 title: Sign-in policy
 ---
 
-**Sign-in policy** is where administrators decide how the portal's people sign in: second steps, passwords, sessions, wrong tries, the anti-robot check and certificates.
+**Sign-in policy** is where administrators decide how the portal's people sign in: second steps, passwords, sessions, wrong tries, the anti-robot check and certificates. For how the portal keeps sessions and passwords safe, see [Security](/portal/console/security/).
 
 ![The Sign-in policy page: two-step sign-in, passwords and sessions, and certificate sign-in.](../../../../assets/screenshots/portal-sign-in-policy.png)
 

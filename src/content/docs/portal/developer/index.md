@@ -55,3 +55,4 @@ A few things to know about pushing:
 - **Before anyone sees it**, make a [preview](/portal/developer/previews/): a portal built from a folder or a version, with fake people only.
 - **For an administrator to approve**, propose the change. It waits under [Proposed changes](/portal/console/proposals/) until someone approves it. This is how [coding agents](/portal/developer/agents/) work.
 - **From one portal to another**, such as from Test to Production, send a version to [another environment](/portal/sites/environments/).
+- **From your own programs**, call the portal's [platform API](/portal/developer/platform-api/), which has an OpenAPI document.

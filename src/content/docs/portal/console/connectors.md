@@ -33,7 +33,7 @@ You never type credentials into the editor. Set them here, once the connector is
 
 ## Set credentials
 
-**Set credentials** asks for whatever the connector's sign-in needs: a token, a user name and password, a key, or a secret. They are sealed away and never shown again. To change them, just set them again. **Remove** forgets them, after asking you. Any action that uses the connector then fails until it is connected again.
+**Set credentials** asks for whatever the connector's sign-in needs: a token, a user name and password, a key, or a secret. They are sealed away and never shown again: see [how the portal keeps secrets](/portal/console/security/#the-secrets-you-enter-in-the-console). To change them, just set them again. **Remove** forgets them, after asking you. Any action that uses the connector then fails until it is connected again.
 
 Credentials are tied to the connector as it was when you set them. If its address or sign-in changes in the portal's configuration, it shows **Not connected** until you set them again.
 

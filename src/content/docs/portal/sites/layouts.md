@@ -44,7 +44,7 @@ The portal checks a layout's markup and refuses anything it doesn't accept, nami
 
 - A frame holds text and structure: headings, lists, links, images, figures, tables and sections. It has no main section and no top heading, because the page supplies both.
 - Scripts, styles, frames, forms, buttons and drawings made in markup are refused. So are comments, styles written on single elements, and event handlers.
-- Images need a description for people who can't see them. Leave it empty for decorative images.
+- Images need a description for people who can't see them. Leave it empty for decorative images. See [Accessibility](/portal/sites/accessibility/#what-you-do).
 - Links can go to the site's pages (but not the portal's own addresses), other websites, email addresses and phone numbers. Images must come from secure addresses or be embedded in the frame.
 - An address relative to the page, such as `logo.png`, is refused, because it would point somewhere different on each page.
 

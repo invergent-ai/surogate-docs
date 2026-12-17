@@ -17,7 +17,7 @@ UI_FIRST_PAGES = ('actions.md', 'activity.md', 'announcements.md', 'apps.md', 'a
 CONSOLE_PAGES = ('data-console.md', 'files.md', 'invitations.md', 'sites.md')
 
 # Developer pages that are not the config of one user page.
-DEVELOPER_ONLY = ('index.md', 'command-line.md', 'develop-locally.md', 'check-a-site.md', 'previews.md', 'agents.md',
+DEVELOPER_ONLY = ('index.md', 'command-line.md', 'develop-locally.md', 'check-a-site.md', 'previews.md', 'agents.md', 'platform-api.md',
                   'build-an-app.md', 'design.md', 'executor.md')
 
 # Code a person types into a console screen, not config: search synonyms and pinned results, a data console query,
@@ -1135,6 +1135,36 @@ class Content(unittest.TestCase):
                       '/portal/console/sign-in-policy/', '/portal/console/users/'):
             for word in ('kubectl', 'helm', 'PORTAL_'):
                 self.assertNotIn(word, page(route))
+
+    def test_portal_security_accessibility_and_api(self):
+        security = page('/portal/console/security/')
+        for anchor in ('sign-in-sessions', 'passwords', 'the-secrets-you-enter-in-the-console', 'what-the-portal-does-for-your-visitors'):
+            self.assertIn(f'id="{anchor}"', security)
+        self.assertIn('AES-256-GCM', security)
+        self.assertIn('Argon2id', security)
+        self.assertIn('portal-connectors-credentials', (PORTAL / 'console/security.md').read_text())
+        self.assertIn('href="/portal/console/security/#the-secrets-you-enter-in-the-console"', page('/portal/console/connectors/'))
+        self.assertIn('href="/portal/console/security/"', page('/portal/console/sign-in-policy/'))
+        access = page('/portal/sites/accessibility/')
+        for anchor in ('what-people-get', 'figures-read-as-text', 'what-you-do'):
+            self.assertIn(f'id="{anchor}"', access)
+        self.assertIn('portal-kpis-dashboard', (PORTAL / 'sites/accessibility.md').read_text())
+        for route in ('/portal/sites/menus/', '/portal/sites/kpis/', '/portal/sites/layouts/'):
+            self.assertIn('href="/portal/sites/accessibility/', page(route))
+        api = page('/portal/developer/platform-api/')
+        for anchor in ('the-openapi-document', 'three-ways-to-sign-in', 'the-csrf-header', 'errors'):
+            self.assertIn(f'id="{anchor}"', api)
+        self.assertIn('/_portal/api/openapi.json', api)
+        self.assertIn('x-portal-csrf', api)
+        self.assertIn('href="/portal/developer/platform-api/"', page('/portal/developer/'))
+        search = page('/portal/sites/search/')
+        self.assertIn('id="narrow-the-results"', search)
+        self.assertIn('id="the-search-api"', page('/portal/developer/search/'))
+        for route in ('/portal/console/security/', '/portal/sites/accessibility/', '/portal/developer/platform-api/',
+                      '/portal/sites/search/', '/portal/developer/search/'):
+            text = page(route)
+            for word in ('kubectl', 'helm', 'Helm', 'PORTAL_', 'SUROGATES_', 'Kubernetes'):
+                self.assertNotIn(word, text, (route, word))
 
 if __name__ == '__main__':
     unittest.main()

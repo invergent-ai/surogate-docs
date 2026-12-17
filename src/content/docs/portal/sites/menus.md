@@ -13,7 +13,7 @@ The portal's own layouts show the site's **main menu** above the page. If your s
 
 ![A site's page with its main menu above it: Reports, with its submenu open and holding "Form 1: waste" and "Reporting history", then Report validation, Completion guide, DSP dashboard and National portal.](../../../../assets/screenshots/portal-menus-site.png)
 
-- Each menu is a navigation landmark labelled with the menu's name. A submenu is a list inside a list.
+- Each menu is a navigation landmark labelled with the menu's name. A submenu is a list inside a list. See [Accessibility](/portal/sites/accessibility/) for what else every page gives screen reader users.
 - The page you're on is marked as the current page, and so are the items that hold it.
 - A submenu opens with the mouse, a tap or the keyboard: press **Enter** or **Space** on its name to open it, and **Escape** to close it.
 - On a narrow screen the whole menu sits under one **Menu** button.

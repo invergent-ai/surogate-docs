@@ -21,7 +21,7 @@ Each source shows its name, its id, its kind and what it reads: the connector an
 
 ## The kinds of source
 
-- **SQL query:** a single SELECT on a [SQL database connector](/portal/sites/connectors/#sql-databases). The result is read only.
+- **SQL query:** a single SELECT on a [SQL database connector](/portal/sites/connectors/#sql-databases), which can reach PostgreSQL, Microsoft SQL Server, MySQL or MariaDB, and Oracle. The result is read only.
 - **Query over the portal's data:** a single SELECT over the tables of the portal's own [data models](/portal/sites/data-models/). Each person reads only the records the model's permissions let them see.
 - **JSON web service:** a GET call to a [web connector](/portal/sites/connectors/#call-a-service) that returns a JSON list. The source says where the list sits in the answer, and where each column sits in an item.
 - **Form submissions:** what was sent through a form. The form's reviewers read all of it. With **Each person sees what they sent themselves**, everyone else reads only their own.
