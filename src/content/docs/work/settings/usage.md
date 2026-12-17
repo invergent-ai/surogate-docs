@@ -17,7 +17,7 @@ Every resource you use up has its own prepaid **wallet**. Your plan fills it eac
 | **Compute credits** | GPU time for training runs, adapter merges, dataset generation, and served models. Evaluation runs don't use credits, but an Adapter target's temporary deployment does |
 | **Media** | Image and video generation, in dollars of provider spend: a flat few cents per image, and each video at what the provider really charges |
 
-The grants come from the live plan catalog, so the cards always match what's enforced. Unlimited allowances (internal or enterprise) show as **"Unlimited"**, with no bar. On **BYO LLM**, the tokens card still shows the balance but leaves out the grant and the progress bar. The monthly token grant is zero on purpose, because you pay your own provider.
+The grants come from the live plan catalog, so the cards always match what's enforced. On an enterprise installation, and for a project on the Staff or Enterprise plan, every allowance is unlimited, so the tab shows no wallet cards and no usage-by-agent section: with no limit, there is nothing to measure. On **BYO LLM**, the tokens card still shows the balance but leaves out the grant and the progress bar. The monthly token grant is zero on purpose, because you pay your own provider.
 
 If you monetize an agent, keep in mind that your buyers' browsing and media usage drains **both** their purchased balances and these project wallets. See [Monetize](/work/monetize/#browsing-time-and-media-credits).
 

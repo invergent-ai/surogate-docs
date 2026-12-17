@@ -334,6 +334,7 @@ export default defineConfig({
                 'develop/reference/background-jobs',
                 'develop/reference/app-tokens',
                 'develop/reference/coordination',
+                'develop/reference/licenses',
                 'develop/reference/glossary',
               ],
             },
@@ -355,6 +356,7 @@ export default defineConfig({
               items: [
                 'keel/examples/mortgage-pre-approval',
                 'keel/examples/ad-hoc-circuit',
+                'keel/examples/link-a-dms-document',
                 'keel/examples/external-sync',
               ],
             },
@@ -415,6 +417,8 @@ export default defineConfig({
                 'keel/reference/roles',
                 'keel/reference/accessibility',
                 'keel/reference/language',
+                'keel/reference/api',
+                'keel/reference/license',
                 'keel/reference/faq',
               ],
             },
@@ -649,6 +653,7 @@ export default defineConfig({
                 ['guides/performance', 'Speed'],
                 ['guides/multi-gpu', 'Multiple GPUs'],
                 ['guides/multi-node', 'Multiple machines'],
+                ['guides/storage', 'Shared storage'],
                 ['guides/dispatch-pp', 'Pipeline parallelism'],
               ] },
               { label: 'Monitor and debug', collapsed: true, items: [

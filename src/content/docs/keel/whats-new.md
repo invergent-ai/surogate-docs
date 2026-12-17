@@ -9,6 +9,13 @@ Here is what changed in Surogate Keel, newest first. Each change links to the pa
 
 <!-- releases -->
 
+## December 17, 2026: New guides
+
+- **Link a DMS document from a flow.** The system step that links a document to the case or process that runs, with the connection, the headers and the shipped sample. See [Link a DMS document](/keel/examples/link-a-dms-document/).
+- **Links in emails.** What each link in an email opens, and what Work shows when you follow it. See [Open an item from an email](/keel/business/work/#open-an-item-from-an-email) and [The words of each email](/keel/builder/settings/#the-words-of-each-email).
+- **The Keel API.** Where the OpenAPI description is, who may call, and how versions and errors work. See [The Keel API](/keel/reference/api/).
+- **The Keel licence.** What the AGPL-3.0 lets you do, and what it asks when you change Keel. See [The Keel licence](/keel/reference/license/).
+
 ## December 9, 2026: Surogate Keel 0.17.0
 
 - **Romanian and English.** Both apps speak Romanian and English, Romanian by default, and you switch with a button, with no reload. See [Language of the apps](/keel/reference/language/).

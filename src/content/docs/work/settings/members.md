@@ -121,10 +121,11 @@ In every mode, platform administrators also see the **Users** and **Phone number
 
 ## In enterprise mode
 
-Enterprise installations differ in three ways:
+Enterprise installations differ in four ways:
 
 - Only platform administrators can create projects. Nobody else sees **New project**.
 - The **Billing** tab is hidden.
 - The **Authentication** tab is hidden.
+- Every project is on the Enterprise plan: every allowance is unlimited, and no wallet is debited. See [Licences and enterprise mode](/develop/reference/licenses/#every-project-is-on-the-enterprise-plan).
 
 Members and roles work as described above.
