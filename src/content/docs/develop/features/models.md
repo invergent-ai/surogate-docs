@@ -64,6 +64,32 @@ Point at a model hosted by OpenRouter and use it as the backing endpoint.
 
 Registered with source `openrouter`, engine `openrouter`, and a reference to the Vault key you picked in the serving config. This is a proxy model: no GPU, no serving config.
 
+This source always uses OpenRouter's global address, `openrouter.ai`. To keep requests in the EU, use the **URL** source as described next.
+
+#### OpenRouter with EU routing
+
+OpenRouter has a separate address, `eu.openrouter.ai`, that processes prompts and answers only in Europe (for OpenRouter, that means the EU/EEA, the UK and Switzerland). To use it, add the model with the [URL](#url) source instead of the OpenRouter one:
+
+| Field | Value |
+|---|---|
+| **Endpoint URL** | `https://eu.openrouter.ai/api/v1` (copy it in full, including `/api/v1`) |
+| **Model name** | The OpenRouter model id, e.g. `anthropic/claude-sonnet-5.5` |
+| **API key** | Your OpenRouter key, from the Vault |
+| **Context window** | The model's context length on OpenRouter. Blank means 128K. |
+
+Then pick the model in the agent's **Model** tab and send a test message in a new chat. A URL model is listed as available even if its address or key is wrong, so only a real message confirms the setup.
+
+Before you start:
+
+- **Your OpenRouter plan.** OpenRouter offers EU routing on its Business and Enterprise plans.
+- **The model.** Not every model is available in the EU. See [OpenRouter's EU list](https://openrouter.ai/models?region=eu). A model that isn't on it returns an error and is never sent outside the region.
+
+See [OpenRouter's in-region routing guide](https://openrouter.ai/docs/guides/features/in-region-routing) for what it covers and which features it excludes.
+
+:::caution[This covers one model, not the whole agent]
+The agent's other models (Summary, Vision, Image and Video) and its knowledge bases have their own model settings, so change those too. For features with no model setting, such as search inside knowledge bases, ask your administrator which provider they use.
+:::
+
 ### URL
 
 Point at any OpenAI-compatible endpoint you already run.

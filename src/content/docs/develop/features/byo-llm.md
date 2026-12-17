@@ -12,7 +12,7 @@ With BYO LLM on, your agents can run on your own LLM provider. Your provider bil
 
 - **Existing contract with an LLM provider**: you've already negotiated rates with OpenAI, Anthropic, Together or another vendor and want to keep using them.
 - **Self-hosted models**: you serve models with vLLM in your own cluster.
-- **Compliance**: your LLM calls must stay inside your VPC or on-prem.
+- **Compliance**: your LLM calls must stay inside your VPC or on-prem, or [in the EU through OpenRouter](/develop/features/models/#openrouter-with-eu-routing).
 
 ## Turn it on
 
