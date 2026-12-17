@@ -136,7 +136,7 @@ Phone calls are not screened. A button a person taps, such as one of the choices
 | Where | What happens |
 |---|---|
 | **Web chat and API** | The message is rejected with an error that starts "Message blocked" and names the pattern that matched. It is in English. |
-| **Website widget** | The refusal appears under the text box, the message leaves the conversation and its text goes back into the box, so the visitor can reword it. A question the agent asked stays open with what the visitor had picked. |
+| **Website widget** | The refusal appears just above the text box, the message leaves the conversation and its text goes back into the box, so the visitor can reword it. A question the agent asked stays open with what the visitor had picked. |
 | **Slack, Teams, Telegram, WhatsApp, Discord** | The agent's channel replies in the conversation with the refusal. |
 | **Slack question form** | The form stays open and the refusal appears under the field that was typed in. |
 

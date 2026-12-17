@@ -183,7 +183,9 @@ You set all of this per agent under **Configure → Governance**; see [Governanc
 
 ## When a message is refused
 
-A message that matches a known prompt-injection pattern is refused before the agent reads it. The visitor sees the refusal under the text box, in the agent's disclosure language, and their text goes back into the box so they can reword it; the message does not stay in the conversation. The same applies to free text typed into a question the agent asked: the question stays open. The session is marked **Blocked** in **Sessions**. For the patterns, what the other channels do, and how to find these sessions, see [Prompt injection screening](/work/workflow/governance/#prompt-injection-screening).
+A message that matches a known prompt-injection pattern is refused before the agent reads it. The visitor sees the refusal just above the text box, in the agent's disclosure language, and their text goes back into the box so they can reword it; the message does not stay in the conversation. The same applies to free text typed into a question the agent asked: the question stays open. The session is marked **Blocked** in **Sessions**. For the patterns, what the other channels do, and how to find these sessions, see [Prompt injection screening](/work/workflow/governance/#prompt-injection-screening).
+
+![The chat after a refused message: the conversation holds only the earlier question and its answer, a red line just above the text box says in Romanian that the message cannot be processed because it looks like an attempt to change the assistant's instructions and asks the visitor to rephrase, and the refused text is back in the box.](../../../../assets/screenshots/work-website-widget-message-refused.png)
 
 Pages that still load an older copy of the widget show a generic "Send message failed" instead of the refusal, and keep the refused message in the conversation. The message is refused either way.
 
