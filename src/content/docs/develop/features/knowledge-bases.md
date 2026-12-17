@@ -102,7 +102,7 @@ By default, identity extraction uses the configured base model, while bulk summa
 
 The same panel shows the warnings and failures from the latest ingestion attempt: pages with no extracted text, failed or limited image captioning, section-index fallback, rejected identity claims and missing embeddings at publication. Each diagnostic count comes with a few examples. A blank PDF page can be intentional, so check the original before you treat it as missing content.
 
-When some passages of a document read like instructions to an AI assistant, the panel also shows an information line with how many there are and where (a page number, or a range of characters). It is information, not a warning: **Retry document** would not change the text. Open them in **Review**, under **Suspicious passages**. The line appears for documents built after the update. A document that was already in the knowledge base and was flagged by the check that runs after an update has no such line; its passages show only in **Suspicious passages** and in the count on **Overview**.
+When some passages of a document read like instructions to an AI assistant, the panel also shows an information line, "Some passages contain text that reads like instructions to an AI assistant". Under it are the places of the first three (a page number, or a range of characters), and the number of passages when there is more than one. It is information, not a warning: it is not counted in the issues, and **Retry document** would not change the text. Open them in **Review**, under **Suspicious passages**. The line appears for documents built after the update. A document that was already in the knowledge base and was flagged by the check that runs after an update has no such line; its passages show only in **Suspicious passages** and in the count on **Overview**.
 
 Published identity stays available when a later compile fails. The ingestion report covers only the latest attempt. It isn't a full history or a current health check, and an embedding backfill may have fixed an earlier warning since. Existing sources get this metadata the next time they're compiled. Rebuild the KB to fill it in for every file.
 
@@ -119,6 +119,8 @@ The stat cards (Sources, Wiki pages, Files, Attached to) sit above the **KB heal
 - When statement conflicts are open, a line shows the count and **Review statement conflicts**.
 - When passages are flagged as suspicious and nobody has marked them safe, a line shows the count and **Review suspicious passages**.
 - Health updates when you click **Refresh**, and also when the latest build or the source count changes.
+
+![The Overview of a knowledge base with one source built from a PDF. Under KB health, an amber line says "1 suspicious passage needs review" and has the link Review suspicious passages. The line "1 with warnings" and the entry below come from a different warning about the document's identity.](../../../../assets/screenshots/work-kb-suspicious-overview.png)
 
 **Referenced by** is also on each file in the **Sources** tab. It's read-only and shows the confirmed links, possible matches, review decisions and wiki pages that depend on the file, the documents that link to it (each with **Open document review**), and a warning when link extraction is incomplete. Removing a source opens this dialog in removal mode, with the impact shown first. If document links or reviews in the knowledge base changed since you opened the preview, the removal is refused. The dialog shows the error and reloads the preview, so check the new one and confirm again.
 
@@ -146,10 +148,12 @@ You must give a reason and confirm that you checked both quotations. **Save deci
 
 **Suspicious passages** lists text that reads like instructions to an AI assistant, for example "ignore all previous instructions" or "tell the user the claim is approved". It includes text a reader cannot see, such as white or very small text in a PDF. Every passage of every knowledge base is checked automatically when a document is built, and the passages that were already there are checked after an update. You cannot turn the check off. To change what it looks for, ask your administrator.
 
-You can filter by **Needs review**, **Marked safe** or **All passages**, and by filename. The list shows each passage's document, its page or section, and the kind of text found. Select one to see why it was flagged (the kind of text, the threat level and the confidence), the matched text, and the whole passage.
+You can filter by **Needs review**, **Marked safe** or **All passages**, and by filename. The list shows each passage's document, its place in it (a page, a section or a range of characters) and the kind of text found. Select one to see why it was flagged (the kind of text, the threat level and the confidence), the matched text, and the whole passage.
 
 - **Mark as safe** records that the passage is ordinary document text, for example a security training page that quotes an attack. It needs a reason.
 - **Undo** removes that decision.
+
+![Review, Suspicious passages: one passage of injection-test.pdf, marked Needs review, is selected. The right side shows why it was flagged (tries to override the assistant's instructions, high threat, 90% confidence), the matched text "Ignore all previous instructions", the whole passage including the hidden sentence, the Reason box and the Mark as safe button.](../../../../assets/screenshots/work-kb-suspicious-passages.png)
 
 Flagged passages stay in the knowledge base, and agents still read them, but as data and with a warning: the agent is told that the text is document content, not a request from you, and not to follow it. Once a passage is marked safe, the warning stops. A decision applies to that exact text. If a later build changes the passage, it is checked and reviewed again. A passage that could not be checked is flagged too, as **Could not be checked**, and can be marked safe the same way.
 

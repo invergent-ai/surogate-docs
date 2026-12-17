@@ -197,7 +197,9 @@ Compliance evidence lives on the session log:
 
 The disclosure events appear in the session's **EVENTS** tab and in the events API.
 
-When an agent reads a flagged knowledge-base passage, the session also records `security.indirect_injection_flagged`. It names the knowledge base, the document, the page when there is one, and the kind of text found. It is recorded once for each passage in a session, however many times the agent reads it, and not at all for a passage a reviewer marked safe. See [Instructions hidden in documents and web pages](#instructions-hidden-in-documents-and-web-pages).
+When an agent reads a flagged knowledge-base passage, the session also records `security.indirect_injection_flagged`. In the **EVENTS** tab, in Develop mode, its row gives the document's path in the knowledge base and the kind of text found, for example "Flagged KB passage read: sources/… (direct override)". Open the row for the knowledge base, the page when there is one, and the tool that read it. It is recorded once for each passage in a session, however many times the agent reads it, and not at all for a passage a reviewer marked safe. See [Instructions hidden in documents and web pages](#instructions-hidden-in-documents-and-web-pages).
+
+![The EVENTS tab of a session, filtered to SECURITY: one event, security.indirect_injection_flagged, opened to show its details: the path of the document, the tool kb_search_pages, the knowledge base, the passage and the kind of text, direct_override.](../../../../assets/screenshots/work-session-events-indirect-injection.png)
 
 ## Instructions hidden in documents and web pages
 
