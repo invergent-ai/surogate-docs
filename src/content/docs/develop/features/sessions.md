@@ -18,13 +18,137 @@ For a lighter walk-through aimed at operators, see [Work mode → Review what yo
 | **EVENTS** | The full, ordered log of every event: user messages, LLM responses, tool calls, governance decisions. This is where you'll do most of your debugging. |
 | **TOOLS** | Only `tool.call` and `tool.result`. The fastest way to answer "what did the agent actually do?" |
 | **SKILLS** | Which skills loaded into context and which ones the LLM invoked. A gap between the two tells you something: if a skill loaded but didn't fire, the `trigger` keywords don't match or the `description` is wrong. |
+| **INFERENCE** | Every call the session made to a model, with when, for whom, how long and a hash of what was sent and returned. **Verify hashes** checks them against the kept text. See [The inference log](#the-inference-log). |
 | **POLICIES** | Governance denials (`policy.denied`), plus allowed calls when the deployment enables `governance.log_allowed`. AI-disclosure events (`disclosure.presented` / `disclosure.confirmed`) appear in EVENTS. |
 | **METADATA** | Counters (turns, tokens, cost, duration), the 8 quality flags, the agent's frozen config snapshot at session start. |
 | **Skill path** | The path the agent took through a procedure skill's steps. The tab appears only when a procedure skill ran in the session. |
 
-Develop mode shows all of these tabs. Work mode's Sessions page shows only **THREAD**, **TOOLS**, **SKILLS** and **Skill path**, so open a session from **Dev → Sessions** when you need **EVENTS**, **POLICIES** or **METADATA** for auditing.
+Develop mode shows all of these tabs. Work mode's Sessions page shows only **THREAD**, **TOOLS**, **SKILLS** and **Skill path**, so open a session from **Dev → Sessions** when you need **EVENTS**, **INFERENCE**, **POLICIES** or **METADATA** for auditing.
 
 The Sessions list lets you filter by agent and by status (Active / Processing / Paused / Completed / Failed / Archived), and has a chip for each quality flag (Denied, Overridden, Crashed, Blocked, 👍, 👎). Filters become URL params, so you can bookmark a filtered view.
+
+## The inference log
+
+The **INFERENCE** tab lists every call the session made to a model: the turn itself, each retry, each fallback to another model, and the smaller calls the agent makes on the side (a title for the session, summarising a long conversation, detecting intents, checking citations, reading an image). Each is one row.
+
+| Column | What it shows |
+|---|---|
+| **Time** | When the call started. |
+| **Purpose** | What the call was for (`turn`, `title`, `compaction`, `nlu`, `vision`, ...). When the agent did not say, the model slot it used (`main`, `summary`, ...). |
+| **Caller** | Who the call was made for: a user, a service account, a visitor of your website, a signed-in visitor (by the subject your sign-in gives), or the system. Only ids are shown, never names or emails. A call made by a sub-agent says **via parent session**. |
+| **Model** | The model that answered. |
+| **Duration** | From sending the request to the end of the reply. |
+| **Tokens in / out** | As the provider reported them, when it did. |
+| **Input hash**, **Output hash** | The first 12 characters of a SHA-256 of what was sent and of what came back. Hover for the full value, or copy it. |
+| **Status** | **OK**; **Error**, with the error type, the HTTP status and the provider's message; or **Interrupted**, when the reply was cut off before the model finished (someone pressed Stop, for example). |
+
+A failed call has no output hash. The tab shows the calls of the whole session, including the ones that wrote no reply into the conversation, which is why it can hold more rows than the THREAD has messages.
+
+### Verify hashes
+
+**Verify hashes** recomputes each hash from the text that was kept and says whether it holds. Each row then gets two badges.
+
+| Badge | Meaning |
+|---|---|
+| **Match** | The hash was recomputed from the kept text and is equal. |
+| **Differs** | The kept text is not what the model returned: the platform masked a secret or repaired the reply before keeping it, or the record was changed later. The output hash tells you the reply was altered; it cannot tell which of these happened. |
+| **Not kept** | The text to compare with is not there: for an input, the request was not stored (it did not pass through the platform's model gateway, or the agent keeps only metadata); for an output, the session holds no reply for that call (a retry, or a call that writes no reply into the conversation). |
+| **No output** | The call failed or was interrupted, so it returned nothing to hash. |
+
+![The INFERENCE tab of a session after Verify hashes: three calls, a title and two turns, each with its time, caller, model, duration, tokens, input and output hash and status, and the Input check and Output check columns. Both turns read Match twice; the title call reads Match for its input and Not kept for its output.](../../../../assets/screenshots/develop-session-inference.png)
+
+In this example the two turns match on both sides. The title call wrote no reply into the conversation, so its output reads **Not kept**.
+
+Verifying is reading the conversation, so it is recorded in the [audit log](/work/settings/audit/) when you are not the person who started the session, and it is refused while the audit log is unavailable.
+
+To stop the platform keeping the text of model events, see [Inference log: metadata and hashes only](/work/workflow/governance/#inference-log-metadata-and-hashes-only).
+
+### Recompute a hash yourself
+
+You do not have to trust Studio's verdict. The rule is short and public.
+
+- **Canonical JSON.** Write the value as JSON with object keys sorted, no spaces between tokens, and non-ASCII characters as themselves (UTF-8, not `\u` escapes). A hash is the SHA-256 of that text, as 64 lowercase hex digits.
+- **Input hash.** The hash of the `messages` list of the request, exactly as it was sent.
+- **Output hash.** The hash of an object with two keys. `content` is the reply's text with the reasoning blocks removed and the ends trimmed. A reasoning block is `<name>…</name>` for the names `think`, `thinking`, `reasoning`, `thought` and `REASONING_SCRATCHPAD`, in any letter case. A block that opens at the start of a line and never closes is removed to the end of the text, and a closing tag with no opening tag is removed. `tool_calls` is the list of calls in order, each with `id`, `name` and `arguments` (the arguments as the text the model wrote).
+
+Use **Export events** in the session header to download the session's events, then:
+
+```python
+import hashlib, json, re
+
+def sha256_hex(value):
+    text = json.dumps(value, sort_keys=True, separators=(",", ":"),
+                      ensure_ascii=False, allow_nan=False)
+    return hashlib.sha256(text.encode("utf-8", "surrogatepass")).hexdigest()
+
+NAMES = r"think|thinking|reasoning|thought|reasoning_scratchpad"
+FLAGS = re.IGNORECASE | re.ASCII
+OPEN = re.compile(rf"<(?:{NAMES})>", FLAGS)
+CLOSE = re.compile(rf"</(?:{NAMES})>", FLAGS)
+STRAY_CLOSE = re.compile(rf"</(?:{NAMES})>[ \t\r\n]*", FLAGS)
+BLOCK = re.compile(rf"<({NAMES})>.*?</\1>", FLAGS | re.DOTALL)
+
+def without_reasoning(text):
+    kept, at_line_start = [], True
+
+    def keep(piece):
+        nonlocal at_line_start
+        piece = STRAY_CLOSE.sub("", piece)
+        if piece:
+            kept.append(piece)
+            at_line_start = piece.endswith("\n")
+
+    def opens_a_line(tag):
+        before = text[:tag.start()]
+        newline = before.rfind("\n")
+        if newline == -1:
+            return at_line_start and before.strip() == ""
+        return before[newline + 1:].strip() == ""
+
+    while text:
+        pair = BLOCK.search(text)
+        opening = next((t for t in OPEN.finditer(text) if opens_a_line(t)), None)
+        if pair and (opening is None or pair.start() <= opening.start()):
+            keep(text[:pair.start()])
+            text = text[pair.end():]
+        elif opening:
+            keep(text[:opening.start()])
+            closing = CLOSE.search(text, opening.end())
+            if closing is None:
+                break
+            text = text[closing.end():]
+        else:
+            keep(text)
+            break
+    return "".join(kept)
+
+def reply_hash(message):
+    content = message.get("content") or ""
+    if isinstance(content, list):  # a list of parts: join the text parts
+        content = "".join(p.get("text", "") for p in content if p.get("type") == "text")
+    calls = []
+    for call in message.get("tool_calls") or []:
+        function = call.get("function") or {}
+        arguments = function.get("arguments") or ""
+        if not isinstance(arguments, str):
+            arguments = json.dumps(arguments, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+        calls.append({"id": call.get("id") or "", "name": function.get("name") or "", "arguments": arguments})
+    return sha256_hex({"content": without_reasoning(content).strip(), "tool_calls": calls})
+
+events = json.load(open("session-events.json"))["events"]
+calls = {e["data"]["call_id"]: e["data"] for e in events if e["type"] == "llm.call"}
+
+# The output: each kept reply names the call it came from.
+for e in events:
+    if e["type"] == "llm.response" and e["data"].get("call_id") in calls:
+        call = calls[e["data"]["call_id"]]
+        print(call["call_id"], reply_hash(e["data"]["message"]) == call["output_sha256"])
+
+# The input: hash the messages of a request you hold.
+# sha256_hex(request["messages"]) == call["input_sha256"]
+```
+
+A reply the platform changed before keeping it (it masked a secret, or fixed Romanian letters written with a cedilla) reads `False`. For the cedilla fix, the event keeps the model's own wording as `raw_content` when the agent keeps full model events: put it in place of `content` and compare again.
 
 ## The 8 quality flags
 
@@ -58,7 +182,7 @@ Where to look when something goes wrong:
 
 ## Export
 
-The session detail has one export action, **Add to dataset**. It captures the session into a versioned dataset, for building training corpora. See [Datasets](/develop/features/datasets/).
+The session detail has two export actions. **Export events** downloads the session's events as a JSON file, without the streamed token pieces; the download is recorded in the [Audit log](/work/settings/audit/). **Add to dataset** captures the session into a versioned dataset, for building training corpora. See [Datasets](/develop/features/datasets/).
 
 To share a session, copy the browser's address bar. The open session is kept in the URL, so anyone in your tenant can open the same view.
 

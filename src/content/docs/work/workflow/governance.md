@@ -152,6 +152,37 @@ In **Sessions**, a session where a message was refused has the **Blocked** chip,
 
 The screening rules are shared by the whole installation, and the screening can't be turned off for one agent. To change the rules, ask your administrator.
 
+## Inference log: metadata and hashes only
+
+Every call an agent makes to a model is logged with its time, caller, model, duration, any error, and a SHA-256 hash of what was sent and of what came back (see [The inference log](/develop/features/sessions/#the-inference-log)). By default the session also keeps the streamed text of each reply, the model's reasoning text and, where the agent fixed Romanian letters, the model's own wording.
+
+Turn on **Keep only metadata and hashes in model events** to keep none of those three. It is on **Configure → Governance**, on the **Inference log** card. It is not a tool rule, so it works whether **Policy enforcement** is on or off, and like the rest of the form it reaches live sessions on their next wake.
+
+![The Inference log card on Configure → Governance: the switch Keep only metadata and hashes in model events, turned off, and the line saying what a model call still logs.](../../../../assets/screenshots/work-governance-inference-log.png)
+
+What stays, and what goes:
+
+| | Kept | Not kept |
+|---|---|---|
+| **The conversation** | Every message and reply, as before. It is governed by your retention rules, not by this switch. | |
+| **Each model call** | Time, caller, model, duration, tokens, errors and the two hashes. | |
+| **Streamed text** | | The pieces of a reply as it streams in. The full reply is in the conversation. |
+| **Reasoning text** | The count of reasoning tokens. | The text of the reasoning. |
+| **Model's own wording** | | The wording before a Romanian letter was fixed. |
+| **The platform's model gateway** | The input hash. | The request and the reply text for that call. |
+
+Some models need their reasoning sent back with the next request. Where that applies, the reasoning stays inside the stored reply so the conversation keeps working, and this switch does not remove it.
+
+What people see change:
+
+- **API callers** get no reasoning text in the replies they read.
+- **The web chat** shows no thinking text for earlier turns after you reload it.
+- **Someone who reloads or reconnects in the middle of a reply** sees the reply when it ends, not as it was streaming.
+- Live viewers still see a reply as it streams, as long as your deployment supports it. Ask your administrator if the text only appears at the end for everyone.
+- **Training data** exported from the sessions has the corrected text, not the model's own wording.
+
+Because the hashes are still recorded, **Verify hashes** on the session's [INFERENCE tab](/develop/features/sessions/#verify-hashes) still works for the output. An input reads **Not kept**, because the request text was not stored. A reply where Romanian letters were fixed reads **Differs**, because the model's own wording, which the hash was made from, is not kept.
+
 ## The evidence trail
 
 Compliance evidence lives on the session log:
@@ -161,6 +192,7 @@ Compliance evidence lives on the session log:
 - `disclosure.confirmed`: `{level, source}` when a web user or a widget visitor accepts the notice (`source` is `web_banner`, `widget_banner`, or `visitor_prior` when an earlier acceptance carried over).
 - `security.injection_blocked`: a message was refused as a likely prompt injection. It records where the message came from (web chat, API, website widget or a messaging app), what the screen found, and the first part of the refused text; on a messaging app it also records who sent it. A refused message is not written to the conversation as a message of its own, so this event is the only trace of it.
 - `policy.denied`: every blocked tool call, visible in **Sessions → POLICIES**.
+- `llm.call`: every call to a model, with hashes of what was sent and returned, visible in **Sessions → INFERENCE** in Develop mode. See [Inference log: metadata and hashes only](#inference-log-metadata-and-hashes-only).
 - `policy.allowed`: always recorded for a call a human approved. Every *other* allowed call is recorded only when the deployment enables `governance.log_allowed` (this doubles event volume, and it's off by default).
 
 The disclosure events appear in the session's **EVENTS** tab and in the events API.

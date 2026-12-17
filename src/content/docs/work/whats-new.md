@@ -16,6 +16,11 @@ title: What's new
 
 - **Send the audit log to your security system.** Your administrator can forward the audit log, and the security events of conversations such as blocked prompt injections, to your organisation's SIEM. The **Audit** tab now has a card that says whether forwarding is on, and when the last entry was sent. See [Forwarding to your security system](/work/settings/audit/#forwarding-to-your-security-system).
 
+### The inference log
+
+- **Every model call, with hashes.** A session now records every call it makes to a model: when, for whom, which model, how long, any error, and a SHA-256 hash of what was sent and of what came back. The new **INFERENCE** tab in Develop mode lists them, and **Verify hashes** checks them against the text that was kept. Anyone can recompute a hash from the message content. See [The inference log](/develop/features/sessions/#the-inference-log).
+- **Metadata and hashes only.** A new switch on **Configure → Governance**, **Keep only metadata and hashes in model events**, stops the session keeping the streamed text, the reasoning text and the model's uncorrected wording. The conversation stays. See [Inference log: metadata and hashes only](/work/workflow/governance/#inference-log-metadata-and-hashes-only).
+
 ## December 17, 2026: Surogate 1.49.0
 
 - **Most frequent topics.** The Metrics tab shows the intents detected most often in a period, with conversations, resolution and thumbs per intent, and exports them to CSV. See [See the most frequent topics](/work/workflow/intents/#see-the-most-frequent-topics).
