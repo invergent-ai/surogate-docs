@@ -27,6 +27,8 @@ The widget aims to meet the Web Content Accessibility Guidelines (WCAG) 2.1, lev
 - **When a control goes away,** such as a notice that was dismissed or the buttons of a question that was answered, the focus stays in the chat. It is never left on nothing.
 - **Every control shows a focus mark.**
 
+![The chat opened with the keyboard: the message box has a double ring around it that shows where the focus is, and the words of the chat are in Romanian.](../../../../assets/screenshots/work-website-widget-focus-ring.png)
+
 ## Screen readers
 
 - **Replies are read as they arrive,** one sentence at a time, and what is left when the reply ends. They are never read word by word. A list is read one item at a time. A table and a code block are each read once, whole, when they are complete; a table is read as its rows, with the cells separated by commas.
@@ -47,6 +49,8 @@ Every word the widget draws is in one language, with the same wording in English
 4. English.
 
 Only the first one that is set counts. A `language` option, or a Studio choice, that is not one of the seven counts as not set, and the next one decides. A page whose own language the widget does not have, such as Polish, gets English and not the browser's language, because Romanian words on a Polish page would be wrong. The widget also follows a page that switches language without reloading.
+
+![A page in Romanian with the chat open. The page's text, the message box and the footer of the chat are in Romanian, and the chat shows the visitor's question and the agent's answer. The label under the answer, AI-generated, is in English because it comes from the agent's disclosure language.](../../../../assets/screenshots/work-website-widget-romanian-page.png)
 
 The AI notice and the reply label come from the agent, in the **Disclosure language** you set under governance. The widget marks them with that language, so a screen reader reads them in the right voice even when it differs from the widget's. See [AI notice, reply label and privacy link](/work/channels/website-widget/#ai-notice-reply-label-and-privacy-link).
 
