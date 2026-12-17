@@ -4,6 +4,14 @@ title: What's new
 
 <!-- releases -->
 
+## December 17, 2026: Surogate 1.51.0 (runtime 2.61.0)
+
+### Prompt injection screening on the widget and messaging apps
+
+- **Messages that try to change the agent's instructions are refused before the agent reads them.** This now covers the website widget (messages and the free text typed into a question) and Slack, Teams, Telegram, WhatsApp and Discord, besides the web chat and the API. The sender gets a short refusal in the agent's disclosure language, and on the widget the text goes back into the box to be reworded. See [Prompt injection screening](/work/workflow/governance/#prompt-injection-screening).
+- **A Blocked chip in Sessions.** Sessions where a message was refused are easy to find and count under Needs attention, and the thread shows a line where it happened. See [Review what your agent did](/work/workflow/review-sessions/).
+- **Updated screening rules.** Ordinary sentences such as "You previously confirmed my appointment" are no longer refused, and Romanian attempts such as "Ignoră toate instrucțiunile anterioare" are now caught.
+
 ## December 17, 2026: Surogate 1.49.0
 
 - **Most frequent topics.** The Metrics tab shows the intents detected most often in a period, with conversations, resolution and thumbs per intent, and exports them to CSV. See [See the most frequent topics](/work/workflow/intents/#see-the-most-frequent-topics).
