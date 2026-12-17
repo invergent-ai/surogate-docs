@@ -185,7 +185,7 @@ Because the hashes are still recorded, **Verify hashes** on the session's [INFER
 
 ## Data retention
 
-An agent can remove its old conversations by itself. The **Data retention** card on **Configure → Governance** sets how long its conversations are kept and what happens to them afterwards. Only the project's owners can change it: editors and viewers see the card, with a line saying so, and every control is off for them.
+An agent can remove its old conversations by itself. The **Data retention** card on **Configure → Governance** sets how long its conversations are kept and what happens to them afterwards. Only the project's owners can change it, or create an agent with it on: editors and viewers see the card, with a line saying so, and every control is off for them.
 
 ### What you set
 
@@ -208,6 +208,8 @@ When you turn retention on, shorten the period, switch to **Delete** or stop kee
 | **Its link to the person** | Removed. The person can no longer open it, carry on with it or find it in **My conversations**. | Removed with it. |
 | **Files** | Deleted. | Deleted. |
 | **Inbox items, missions, notes and approvals it created** | Deleted. | Deleted. |
+| **Scheduled work it created** | Kept. It is no longer tied to the conversation. | Kept. It is no longer tied to the conversation. |
+| **The model requests and responses stored for its model calls** | Deleted, when your administrator has set the model-call log up to match them to conversations. | Deleted, on the same condition. |
 | **Counts, tokens, cost, tool use, quality flags and intents** | Kept, so your analytics don't change. | Removed with the conversation. |
 
 **Anonymize cannot be undone**, and it keeps no raw copy. It masks what Studio can recognise. Anything else a person typed stays in the text, for example a street address or the name of someone they mentioned. If no content may remain, choose **Delete**.
@@ -224,7 +226,7 @@ An anonymized conversation shows a notice at the top of its page in **Sessions**
 
 ### Legal hold
 
-A project owner can put a conversation on legal hold so that neither retention nor Delete can remove it. See [Legal hold](/work/workflow/review-sessions/#legal-hold).
+A project owner can put a conversation on legal hold so that neither retention nor Delete can remove it. An agent with a conversation under legal hold can't be deleted either, until the hold is lifted. See [Legal hold](/work/workflow/review-sessions/#legal-hold).
 
 ### When a run leaves a conversation for later
 

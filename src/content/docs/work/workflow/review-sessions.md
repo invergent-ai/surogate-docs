@@ -177,10 +177,9 @@ If you need to delete a session yourself (a GDPR right-to-be-forgotten request, 
 
 - the conversation's messages and events, and every sub-agent conversation under it;
 - the files in its workspace;
-- the Inbox items, missions and notes it created, and the approvals it was given;
-- the model requests and responses stored for it, when your administrator has set the model-call log up to match them to conversations.
+- the Inbox items, missions and scheduled work that came from it, and the notes it wrote and the approvals it was given.
 
-The [Audit log](/work/settings/audit/) keeps a record that someone asked to delete it. What the agent saved to its memory about the person, and datasets already built from the conversation, are not removed by Delete. For bulk deletes by date, set a retention policy, or ask your admin.
+The [Audit log](/work/settings/audit/) keeps a record that someone asked to delete it. What the agent saved to its memory about the person, the model requests and responses stored for its model calls, and datasets already built from the conversation, are not removed by Delete. A [retention policy](/work/workflow/governance/#data-retention) removes the stored model requests with the conversation. For bulk deletes by date, set a retention policy, or ask your admin.
 
 **Archive** is a different action, in the Copilot's history menu: the **…** button beside a conversation offers **Rename** and **Archive**. It takes a conversation off your list and keeps its row and events in the database, but Studio has no way to show or restore it. It also archives the conversation's sub-agent conversations, cancels its scheduled work (the history of the schedule stays), deletes its missions and clears its workspace files.
 
@@ -198,7 +197,7 @@ A **project owner** can put a conversation on **legal hold**, for example while 
 - **Delete and Archive refuse it** in Studio, with the message "This conversation is under legal hold. A project owner must lift the hold first."
 - **If the person deletes it,** the conversation is archived as usual but its files are kept.
 
-The hold covers the whole conversation: everything it started, such as its sub-agents' conversations, is held with it.
+The hold covers the whole conversation: everything it started, such as its sub-agents' conversations, is held with it, including a sub-agent that starts after the hold was set. The agent itself can't be deleted while one of its conversations is under hold.
 
 To set one, open the conversation and click **Legal hold** in its header. Studio asks for a **Reason**, between 1 and 500 characters, and **Put on hold** applies it. Everyone who can open the conversation sees a **Legal hold** badge. To lift it, an owner clicks **Lift legal hold** and confirms: "Retention and Delete apply to this conversation again." Editors and viewers see the badge and have no button.
 
