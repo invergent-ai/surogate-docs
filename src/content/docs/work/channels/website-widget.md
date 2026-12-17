@@ -223,13 +223,13 @@ Open the widget's **Manage** screen (the same place as [Voice input](#voice-inpu
 | **Document upload** | Lets visitors attach files. |
 | **Allowed types** | **PDF**, **Word (.docx)** and **Images (JPG, PNG, WEBP)**. At least one stays on. Nothing else is accepted: not older `.doc` files, spreadsheets, text files, GIFs or phone-camera HEIC photos. |
 | **Largest file (MB)** | From 1 to 20 MB. A file over it is refused. |
-| **Files per visitor per day** | From 1 to 100. Counted for each visitor, and refused files count too. When a visitor reaches it, the widget tells them to try again tomorrow. |
+| **Files per visitor per day** | From 1 to 100. Counted for each visitor, and refused files count too. The visitors who share one network address, such as everyone in an office or a home, also share five times this number between them, so on a busy network some visitors reach the limit sooner. When a visitor reaches it, the widget tells them to try again tomorrow. |
 
 Changes save automatically, like the rest of the Manage screen. If you resell the agent through buyers' own embeds, turning uploads off here turns them off for those embeds too.
 
 ### What the agent gets
 
-- **PDF and Word files:** the agent reads their text as part of the message.
+- **PDF and Word files:** the agent reads their text as part of the message. If that text is not at hand when the message is sent, for example because reading the file took too long, the agent is told so and opens the file from the conversation's files instead.
 - **Images:** the agent can look at them, if its model can see pictures. Check the agent's model on **Configure** when you count on this.
 - **Every file** is also kept with the conversation's files, so the agent can open it again.
 - **A file it cannot read**, such as a damaged file or a scan with no readable text, is reported to the agent, so it can tell the visitor.
