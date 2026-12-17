@@ -254,7 +254,7 @@ export default defineConfig({
             {
               label: 'Reference',
               collapsed: true,
-              items: ['work/reference/glossary', 'work/reference/faq'],
+              items: ['work/reference/glossary', 'work/reference/security-and-privacy', 'work/reference/faq'],
             },
           ],
         },

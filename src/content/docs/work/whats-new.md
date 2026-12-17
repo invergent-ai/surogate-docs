@@ -10,6 +10,16 @@ title: What's new
 
 - **Set the look once in Studio, and every page gets it.** The title, subtitle, logo, accent colour, welcome message, corner and suggested questions you set under **Appearance** now reach every page that embeds the website widget, pages that embed it with just the key and Surogate Portal pages included, not only the copied snippet. A page's own options still win. A logo reaches those pages only as an `https` link. See [Look and suggested questions](/work/channels/website-widget/#look-and-suggested-questions).
 
+### Guides for features you already have
+
+- **Where the widget's chat appears.** Put the chat inside a page, open it on load or control it from your own buttons. See [Where the chat appears, and when it opens](/work/channels/website-widget/#where-the-chat-appears-and-when-it-opens).
+- **Questions as buttons in the widget.** When the agent asks you to choose, visitors get a card with a button per choice. See [When the agent asks a question](/work/channels/website-widget/#when-the-agent-asks-a-question).
+- **The AI notice's language and wording.** Pick the language of the notice, including Romanian, or write your own text. See [Language and your own wording](/work/workflow/governance/#language-and-your-own-wording).
+- **Searches across conversations are recorded.** Each one shows in the audit log as **Searched conversations**. See [Searches across conversations](/work/settings/audit/#searches-across-conversations).
+- **Delete is permanent.** The guides no longer call it a soft delete: Delete removes a conversation and its files for good, and Archive is a different action. See [Sessions retention](/work/workflow/review-sessions/#sessions-retention).
+- **Security and privacy.** How passwords are stored, and the cookies the website widget sets, for your cookie notice. See [Security and privacy](/work/reference/security-and-privacy/).
+- **Microsoft Teams.** What reaches the agent and what it can send, and how long it can message someone first. See [Microsoft Teams](/work/channels/teams/).
+
 ## December 17, 2026: Surogate 1.46.0 (runtime 2.56.0)
 
 ### Signed-in website visitors

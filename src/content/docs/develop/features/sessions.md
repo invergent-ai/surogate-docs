@@ -180,4 +180,8 @@ A session can have children (sub-agents it starts with `agent`, or a project's t
 
 ## Retention
 
-By default, sessions are kept forever, because they're the record you rely on for compliance and for extracting training data. To delete one, go to the METADATA tab → Delete. It's a soft delete: the row stays for auditing but disappears from the default views.
+By default, sessions are kept forever, because they're the record you rely on for compliance and for extracting training data. To delete one, use the trash icon (**Delete session**) beside it in the agent's session list in Work mode. The session detail tabs have no delete button.
+
+**Delete is permanent.** It removes the session, its events and every session under it (sub-agent sessions), the files in its workspace, and the Inbox items, missions and schedules that came from it. Studio doesn't ask you to confirm, and there is no undo. The [Audit log](/work/settings/audit/) keeps a line that a delete was asked for.
+
+**Archive is not a soft delete.** The Copilot's history menu has **Archive**: it hides the conversation from the default lists and keeps its row and events (the **Archived** status filter finds it), and it also clears the conversation's workspace files. Studio has no button to restore an archived session.

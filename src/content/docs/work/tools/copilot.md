@@ -337,7 +337,7 @@ If you ask it to change something, it tells you straight away that a viewer can 
 
 ## Conversation history
 
-The Copilot drawer keeps a history menu in its header (the clock/history icon). Open it to switch between past Copilot conversations, rename them, or start a new chat. Each conversation is its own session and picks up where you left off.
+The Copilot drawer keeps a history menu in its header (the clock/history icon). Open it to switch between past Copilot conversations, rename them, or start a new chat. Each conversation is its own session and picks up where you left off. A row's **⋯** menu has **Rename** and **Archive**. Archive takes the conversation off the list and keeps its record, but Studio can't bring it back. This menu has no Delete; [Sessions retention](/work/workflow/review-sessions/#sessions-retention) says what Delete and Archive remove.
 
 ## What the Copilot can't do
 

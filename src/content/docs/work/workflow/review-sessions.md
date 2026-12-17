@@ -154,7 +154,17 @@ Click a person's name in a session to open their person panel (the same one User
 
 By default, sessions are kept **forever**, for compliance and training-data extraction. That is mostly free: the storage is dominated by event log rows.
 
-If you need to delete a session (a GDPR right-to-be-forgotten request, or your customer data lifecycle), use the trash icon beside it in the agent's session list. This soft-deletes the row. For bulk deletes by date, ask your admin.
+If you need to delete a session (a GDPR right-to-be-forgotten request, or your customer data lifecycle), use the trash icon beside it in the agent's session list. Its tooltip reads **Delete session**.
+
+**Delete is permanent.** Studio doesn't ask you to confirm, and nothing can bring the conversation back. It removes:
+
+- the conversation's messages and events, and every sub-agent conversation under it;
+- the files in its workspace;
+- the Inbox items, missions and scheduled work that came from it.
+
+The only trace is the [Audit log](/work/settings/audit/), which records that someone asked to delete it. For bulk deletes by date, ask your admin.
+
+**Archive is a different action, and it isn't a softer delete.** In the Copilot's history menu, **Archive** takes a conversation off your list and keeps its record in the database. It also clears the conversation's workspace files, and Studio has no button to bring an archived conversation back.
 
 ## What's next
 
