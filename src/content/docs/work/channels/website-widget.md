@@ -23,6 +23,7 @@ Once enabled, the **Manage** screen shows:
 - **Embed code**: the script snippet, with a **Copy** button.
 - **Allowed origins**: the same editor. Adding or removing an origin saves right away.
 - **Messages per chat**: the most messages a visitor can send in one chat. `0` means no limit. Handy for keeping costs in check on a public widget.
+- **Voice input** and **Visitor sign-in**: see [Voice input](#voice-input) and [Visitor sign-in](#visitor-sign-in).
 - **Advanced → Publishable key**: the generated key (read-only).
 - **Turn off**: removes the bubble from your site. Your key and settings stay in place.
 
@@ -104,9 +105,64 @@ Visitors can ask by voice, in Romanian. Turn on **Voice input (Romanian)** on th
 - Nothing the visitor says is recorded: only the text they send becomes part of the conversation.
 - Pages with a strict Content Security Policy must allow the widget's server in `connect-src` (`wss://…`); voice still works without `blob:` in `script-src`, just less efficiently.
 
+## Visitor sign-in
+
+By default a visitor is anonymous. With **Visitor sign-in**, your site signs visitors in with an OpenID Connect provider, such as Keycloak or Microsoft Entra ID, and the agent knows who it is talking to. You then use the chat for things that are personal, such as telling someone where their own request stands. [Let visitors sign in to your website chat](/work/channels/signed-in-visitors/) sets up the whole thing, from the provider to the tool that reads a person's records.
+
+On the widget's **Manage** screen, under **Visitor sign-in**:
+
+| Field | What it does |
+|---|---|
+| **Sign-in issuer** | The address of your provider, exactly as `issuer` appears in its `/.well-known/openid-configuration`. It must be an `https://` address with no user name, password, query or `#`. |
+| **Token audience** | The audience your provider puts in the ID tokens it gives your site for this widget, such as `surogates-widget`. |
+| **Require sign-in** | Visitors who are not signed in cannot chat. It stays off until both fields above are filled in, and turns off by itself if you clear them. |
+
+Leave both fields empty to keep the chat anonymous. The text fields save when you leave them. Studio refuses an issuer that is not a valid `https://` address, and says why.
+
+**What changes for a signed-in visitor:**
+
+- **The agent knows who they are.** It is told their name, and their email when the provider has confirmed it, and it does not ask who they are.
+- **Their memory follows them.** What the agent remembers about a signed-in visitor stays with that person on this agent, in any browser. It is kept apart from every other visitor, and from anonymous chats.
+- **They use only some tools.** A signed-in visitor can use only the [MCP servers](/work/library/mcp-servers/#signed-in-website-visitors) that have **Send the signed-in visitor's identity** on. Every other MCP server is closed to them, so attach to this agent only the servers you want them to reach.
+- **One person, one conversation.** When **Multi session** is off, a returning visitor resumes their conversation only when the same person signs in again. Someone else on the same browser, or nobody, starts a new one. A signed-in visitor's session cookie lasts an hour, and an anonymous visitor's lasts until they close the browser window.
+
+A buyer's [embed of a monetized agent](#buyer-minted-embed-keys) is always anonymous, whatever you set here.
+
+### Give the widget the visitor's sign-in
+
+Your site signs the visitor in, and gives the widget the visitor's current ID token through two options:
+
+| Option | What it does |
+|---|---|
+| `getIdToken` | A function that returns the visitor's ID token, or `null` when nobody is signed in. It may return a promise. The widget keeps the newest token in memory until a minute before it expires, and asks again then. |
+| `signInUrl` | Where a visitor signs in: a path on your site or an `http(s)` address. The widget links to it from the **Sign in to continue** line. |
+
+```html
+<script>
+  SurogatesWidget.mount({
+    apiUrl: "https://acme-support-bot.cloud.surogate.ai",
+    publishableKey: "surg_wk_...",
+    getIdToken: async () => {
+      const answer = await fetch("/api/id-token", { cache: "no-store" });
+      return answer.ok ? (await answer.json()).idToken : null;
+    },
+    signInUrl: "/login",
+  });
+</script>
+```
+
+`/api/id-token` is yours: an address on your site that answers only to a signed-in visitor, with their current ID token. The token goes to the agent's address and nowhere else, and the widget keeps it in the page's memory only.
+
+- **When sign-in is required** and the visitor is not signed in, the chat shows **Sign in to continue**, in the page's language, with a link to `signInUrl`. The same happens when their token is no good.
+- **If the visitor signs in or out without the page reloading**, call `destroy()` on what `mount` returned, then `mount` again. The widget then starts from the new state. A page that reloads on sign-in and sign-out needs nothing.
+- **If their sign-in lapses mid-chat**, the widget drops that conversation and opens a new one, as whoever is signed in then.
+- **If the provider is down**, the widget treats it as a connection problem and tries again, rather than asking the visitor to sign in.
+
+On a Surogate Portal site you set none of this in code: the portal gives the chat the visitor's sign-in itself. See [A chat for visitors who sign in](/portal/sites/assistants/#a-chat-for-visitors-who-sign-in).
+
 ## Visitors are anonymous
 
-The widget doesn't require your visitors to have Surogate accounts. A visitor is identified only by the HttpOnly session cookie the server issues when the widget starts up. The widget stores nothing in `localStorage`, so someone who clears their cookies or opens a private window counts as a new visitor.
+Unless you turn on [visitor sign-in](#visitor-sign-in), the widget doesn't require your visitors to have Surogate accounts. A visitor is identified only by the HttpOnly session cookie the server issues when the widget starts up, and the cookie lasts until they close the browser window. The widget stores nothing in `localStorage`, so someone who clears their cookies or opens a private window counts as a new visitor.
 
 Whether a returning visitor picks up their previous conversation depends on the agent's **Multi session** capability, under Configure → Capabilities:
 
@@ -117,7 +173,7 @@ Whether a returning visitor picks up their previous conversation depends on the 
 
 If people come back to your support bubble in the middle of a task, turn Multi session off for that agent.
 
-Because visitors are anonymous, the agent can't message them first, and [Programs](/work/tools/programs/) never reach anyone through the widget. To follow up with people from your own site, reach them on a messaging channel, or from your app through the [Programs API](/work/tools/programs-api/#people-in-your-own-app).
+Because anonymous visitors are not known, the agent can't message them first, and [Programs](/work/tools/programs/) never reach anyone through the widget. To follow up with people from your own site, reach them on a messaging channel, or from your app through the [Programs API](/work/tools/programs-api/#people-in-your-own-app).
 
 ## When the widget says "origin not allowed"
 
@@ -146,4 +202,5 @@ How it behaves:
 
 ## What's next
 
-If you need end-user accounts, see [Users](/work/channels/users/).
+- To let visitors sign in so the agent knows who they are, see [Let visitors sign in to your website chat](/work/channels/signed-in-visitors/).
+- If you need end-user accounts, see [Users](/work/channels/users/).

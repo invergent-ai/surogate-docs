@@ -20,7 +20,7 @@ Pick the pattern that fits your agent:
 - **Internal-only agent.** Your team only. Don't add users here. Only operators in your tenant can chat with the agent, through `ops.surogate.ai`, and the Web endpoint at `<slug>.cloud.surogate.ai` stays locked.
 - **Closed customer-facing bot.** You invite specific customers or partners and add them one at a time. The Web endpoint requires sign-in.
 - **Open sign-up.** Visitors create their own accounts through Firebase. You configure it once at the project level, then turn on **Let anyone sign up** for each agent. See [Self-registration](/work/channels/self-registration/).
-- **Public-facing bot.** Use the **Website widget** instead (see [Website widget](/work/channels/website-widget/)). Visitors stay anonymous, and your existing system manages who they are.
+- **Public-facing bot.** Use the **Website widget** instead (see [Website widget](/work/channels/website-widget/)). Visitors stay anonymous unless you let them [sign in with your own provider](/work/channels/signed-in-visitors/), and your existing system manages who they are.
 
 ## Adding a user
 

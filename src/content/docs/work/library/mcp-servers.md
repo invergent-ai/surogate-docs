@@ -13,7 +13,7 @@ You set a server up once in the Library. After that, any agent in your workspace
 Go to **Library → Skills & Tools → MCP Servers tab.**
 
 - **Left rail**: a **Vault** entry at the top (a lock icon, marked **In Settings**, which opens **Settings → Vault**), a search box, then the list of every server. Each row shows the server name and a `TRANSPORT · LAYER · N tools` line, with a green dot when the server is enabled.
-- **Right pane**: the selected server's details. You see its name with transport and layer chips, an Enabled/Disabled status with the number of connected agents, the **Disable/Enable · Edit · Delete** buttons, the connection details, the auth method, the security-scan result, and the list of tools it exposes.
+- **Right pane**: the selected server's details. You see its name with transport and layer chips, an Enabled/Disabled status with the number of connected agents, the **Disable/Enable · Edit · Delete** buttons, the connection details, the auth method, whether it gets a signed-in website visitor's identity, the security-scan result, and the list of tools it exposes.
 
 Click a server to open its details, or click **Add server** (top right) to create one.
 
@@ -34,6 +34,7 @@ Click **Add server** to open the form titled "Add a server", with the subtitle "
 | **Command** *(stdio)* | The full command that starts the server, e.g. `npx -y @modelcontextprotocol/server-filesystem /workspace`. |
 | **Environment** *(stdio)* | Optional. One `KEY=value` per line. |
 | **Timeout (seconds)** | Optional. Defaults to 120. |
+| **Send the signed-in visitor's identity** | A switch, off unless you turn it on. See [Signed-in website visitors](#signed-in-website-visitors). |
 
 The submit button reads **Add & connect** (HTTP + API key), **Connect** (OAuth) or **Add server** (stdio). A new server starts out **enabled**, at the **user** layer. It's also copied into the runtime's MCP registry, so the proxy picks it up on its next discovery cycle.
 
@@ -62,6 +63,21 @@ The platform trusts the agent's sandbox least of all its parts. Credentials live
 :::
 
 For the full detail (reference syntax, encryption at rest, config layers), see [MCP & Vault](/develop/features/mcp-and-vault).
+
+## Signed-in website visitors
+
+A [website chat](/work/channels/website-widget/) can [let visitors sign in](/work/channels/signed-in-visitors/), so the agent knows who is asking. The switch **Send the signed-in visitor's identity** decides which servers such a visitor can reach:
+
+- **Off** (the default): the server is closed to signed-in visitors. The agent doesn't offer them its tools, and a call to one is refused as if the tool did not exist.
+- **On:** a signed-in visitor can use the server, and with every call it receives a signed token that says who the visitor is. The token is good for that server alone and for two minutes at most. The server decides what to show: a tool that returns records, for example, returns only that person's.
+
+So a visitor who signed in can use **only** the servers that have the switch on, and none of the others. That includes a Composio toolkit attached to the same agent. Attach to the agent the visitors chat with only the servers you want them to reach.
+
+When you turn the switch on, Studio reminds you: "The server receives a signed token naming the visitor. Turn on only for servers you trust." Visitors who signed in are people your server now knows by name, so turn it on only for servers you run, or trust as much as your own.
+
+The server's details show the choice under **Visitor identity**: "Sent to this server for a signed-in website visitor", or "Not sent. A signed-in website visitor cannot use this server." Change it with **Edit**. It makes no difference to your own team's chats, or to anyone who is not a signed-in website visitor.
+
+**Record status** is a ready-made server for this: a visitor asks "what's the status of my request?" and gets the stage and decision of their own requests from your [Surogate Portal](/portal/), and nothing else. [Let visitors sign in to your website chat](/work/channels/signed-in-visitors/#add-the-record-status-tool-in-studio) shows how to add it.
 
 ## Enabling, disabling, and security scanning
 
