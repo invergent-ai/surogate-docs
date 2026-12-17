@@ -53,6 +53,16 @@ Sign-in always starts on the portal. A link on the IdP's own portal page that se
 
 Once someone has signed in through a provider, the portal recognises them by the provider's own ID for them, even if their email changes later.
 
+## Sign visitors in to a website chat
+
+An OpenID Connect provider can also sign visitors in to a [website chat](/portal/sites/assistants/#a-chat-for-visitors-who-sign-in), so the agent knows who it is talking to. SAML providers can't be used for this.
+
+- Make a provider for your visitors, not the one your staff sign in with. Tick **Create the account at first sign-in**, so a visitor gets an account when they first sign in, and have the provider confirm email addresses.
+- Name the provider in the chat's settings, under **Sign-in provider of those people**, on the page editor: see [Assistants](/portal/sites/assistants/#a-chat-for-visitors-who-sign-in).
+- While a chat names a provider, the portal keeps each person's sign-in with it for as long as their session in the portal lasts, to give to the chat. If you turn the provider off or delete it, the chat gives everyone its first agent again.
+
+[Let visitors sign in to your website chat](/work/channels/signed-in-visitors/) sets up the whole thing, from the provider to the tool that answers about a person's own records.
+
 ## Change or delete a provider
 
 Press a provider in the list to edit it.

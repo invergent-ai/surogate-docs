@@ -64,6 +64,8 @@ A page can also offer a chat to all its visitors, signed in or not. This is the 
 2. **Give the agent its website** under **Integrations → Agents**: tick **Visitors chat with it on the site** and paste the publishable key. You can leave the public address empty when the agent's own address is https. See [Integrations](/portal/console/integrations/#agents).
 3. **Place the website chat**, one per page. On [Pages](/portal/console/pages/#the-portals-widgets), add **Website chat** with **Add a widget…**, then fill in its settings in its row:
    - **Agent**: the agent whose website channel this is. It is required, and lists the agents that have a website.
+   - **Agent for people who signed in**: optional. A second agent, for the people who signed in through the provider below. It lists the agents that have a website, and must be another agent than **Agent**. Leave it empty to give everyone **Agent**. See [A chat for visitors who sign in](#a-chat-for-visitors-who-sign-in).
+   - **Sign-in provider of those people**: shows once you've chosen that agent, and is required then. It lists the providers under **Sign-in** that use OpenID Connect.
    - **Title**: the chat's heading, for each language. If you leave it empty, it is the agent's name, or "Assistant".
    - **Welcome message**: its greeting, up to 500 characters, for each language.
    - **Colour**: **The agent's own colour**, unless you set one.
@@ -83,7 +85,31 @@ A page can also offer a chat to all its visitors, signed in or not. This is the 
 - All the chat's visitors share the agent's limit on how fast it answers.
 - If the key is minted again, or the channel is turned off, the chat stops until the portal's configuration has the new key.
 
-The page is the same for every visitor, so it stays as fast as any other public page.
+The page is the same for every visitor who isn't signed in, so it stays as fast as any other public page.
+
+## A chat for visitors who sign in
+
+A website chat can give the people who signed in a second agent of their own. That agent knows who each person is, and can use tools that answer about them alone, such as where their own request stands. Everyone else keeps the first agent. [Let visitors sign in to your website chat](/work/channels/signed-in-visitors/) walks through the whole setup, from the sign-in provider to the tool.
+
+1. **Give the agent its sign-in in Studio.** Open the agent, then **Channels → Website**, and fill in **Visitor sign-in**. Turn on **Require sign-in** there, so the agent never chats with a visitor it can't identify.
+2. **Add both agents** under **Integrations → Agents**, each with **Visitors chat with it on the site** ticked and its publishable key.
+3. **Add the sign-in provider** under **Sign-in**, as [Sign in with your organisation account](/portal/console/sign-in-providers/) describes. Give it the name visitors will see on the button, and tick **Create the account at first sign-in**.
+4. **Set the website chat** on its page: choose **Agent**, then **Agent for people who signed in** and **Sign-in provider of those people**.
+
+**What people see:**
+- A visitor who isn't signed in chats with **Agent**. It can invite them to sign in when they ask about something personal.
+- Someone who signs in through the provider named in the chat comes back to the same page, and now chats with **Agent for people who signed in**.
+- If their sign-in with the provider has ended, the chat says **Sign in to continue**, with a link that brings them back to the page.
+- Someone who signed in with a password, or through another provider, keeps **Agent**. So does an administrator seeing the portal as someone else.
+
+**What the portal keeps:**
+- Only for the provider that a website chat names, the portal keeps the person's sign-in with it, for as long as their session in the portal lasts, and gives it to the chat. It keeps nothing for any other provider.
+- Every time the chat asks for it, the audit log records **Fetched the sign-in token for the website chat**.
+- If you turn the provider off or delete it, everyone gets **Agent** again.
+- Pick the provider your visitors use, not the one your staff sign in with.
+- A person who edits pages by their own rights can only choose a provider that some page already names. An administrator can choose any.
+
+Developers: see [Developer: Assistants](/portal/developer/assistants/#the-chat-for-visitors).
 
 ## Help in the console
 
