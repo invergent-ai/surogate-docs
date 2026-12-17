@@ -39,6 +39,8 @@ Pick a link to keep only those results. **All** at the start of its row removes 
 
 Each result shows a short passage of its text around the words that matched, and those words are highlighted. A result that matched only by its title or its name has no passage. The passage is shown as plain text, so markup in a page never runs in it.
 
+![A search for "online": the number of results, three rows of links to narrow them (the kinds with their counts, the news categories, the tags), and the results, each with a passage where the word is highlighted.](../../../../assets/screenshots/portal-search-results.png)
+
 ## Suggestions while typing
 
 Once someone has typed two letters, the search box suggests up to five titles below it. They can pick one with the arrow keys and press Enter to open it, or press Enter straight away to search for what they typed. Escape closes the list. With scripts turned off, the box simply searches as usual.

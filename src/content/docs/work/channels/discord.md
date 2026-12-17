@@ -16,6 +16,8 @@ Put your agent in your Discord server and in people's direct messages. It runs a
 
 Open the agent → **Publish** → the **Channels** tab → **Discord** under **Add a channel**. A short walkthrough ends in a single **Bot Token** field. Paste the token and click **Connect Discord**. Surogate checks the token with Discord and shows the bot's name. If Discord refuses the token, you see why.
 
+![The Connect Discord screen: the three steps, the Bot Token field, and the Connect Discord and Cancel buttons.](../../../../assets/screenshots/work-channel-discord-connect.png)
+
 Next, add the bot to your server. The Discord screen shows an **Install link** and an **Add to a server** button. Open either one, pick a server you manage and authorize the bot. It asks only for the permissions it uses: view channels, send messages and messages in threads, read message history, attach files, embed links and add reactions.
 
 That's all you paste. There is no webhook URL to set up, because Surogate keeps a live connection open to Discord for your bot.
