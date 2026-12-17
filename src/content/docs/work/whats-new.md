@@ -25,6 +25,12 @@ title: What's new
 
 - **Most frequent topics.** The Metrics tab shows the intents detected most often in a period, with conversations, resolution and thumbs per intent, and exports them to CSV. See [See the most frequent topics](/work/workflow/intents/#see-the-most-frequent-topics).
 
+## December 17, 2026: Precedents and coherence checks
+
+- **Decision details.** A knowledge base of court or administrative decisions can read each document's solution, what happened on appeal and its date. Turn on **Decision details** in **Configure**, set the **Solutions**, and correct what was read in **Review → Decisions**. See [Decision details](/develop/features/knowledge-bases/#decision-details).
+- **Find precedents.** An agent finds the decisions most similar to a case and says how consistent they are: the majority solution, its share and how often decisions were kept on appeal. You can order them by similarity or by consistency. See [Find precedents and check a draft](/develop/features/precedents/).
+- **Check a draft against precedent.** Where a draft decision goes against a clear majority, the agent adds a comment on its solution that names the decisions it diverges from. See [Check a draft](/develop/features/precedents/#check-a-draft).
+
 ## December 17, 2026: New guides
 
 - **Licences and enterprise mode.** Which licence each part of the platform is published under, and what an enterprise installation changes: every project on the Enterprise plan, every allowance unlimited and nothing debited. See [Licences and enterprise mode](/develop/reference/licenses/).
