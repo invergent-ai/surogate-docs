@@ -4,6 +4,12 @@ title: What's new
 
 <!-- releases -->
 
+## December 17, 2026: Surogate 1.47.0 (runtime 2.58.0)
+
+### The widget's look, on every page
+
+- **Set the look once in Studio, and every page gets it.** The title, subtitle, logo, accent colour, welcome message, corner and suggested questions you set under **Appearance** now reach every page that embeds the website widget, pages that embed it with just the key and Surogate Portal pages included, not only the copied snippet. A page's own options still win. A logo reaches those pages only as an `https` link. See [Look and suggested questions](/work/channels/website-widget/#look-and-suggested-questions).
+
 ## December 17, 2026: Surogate 1.46.0 (runtime 2.56.0)
 
 ### Signed-in website visitors

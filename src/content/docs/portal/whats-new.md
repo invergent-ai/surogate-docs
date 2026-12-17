@@ -9,6 +9,12 @@ Here's what changed in Surogate Portal, newest first. Each change links to the p
 
 <!-- releases -->
 
+## December 17, 2026: Surogate Portal 0.125.3
+
+### The agent's look in a website chat
+
+- **A website chat shows the agent's look.** The chat on a portal page now has the agent's subtitle, logo, accent colour, welcome message, corner and suggested questions, as set in Studio. The block's own title, welcome message, colour and position still win. See [A chat for visitors](/portal/sites/assistants/#a-chat-for-visitors).
+
 ## December 17, 2026: Surogate Portal 0.125.0
 
 ### A website chat that knows who is asking
