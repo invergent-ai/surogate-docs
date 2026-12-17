@@ -167,9 +167,9 @@ Click a person's name in a session to open their person panel (the same one User
 
 ## Sessions retention
 
-By default, sessions are kept **forever**, for compliance and training-data extraction. That is mostly free: the storage is dominated by event log rows.
+Conversations are kept until you remove them or the agent's **retention policy** does. By default nothing removes them on its own: that is mostly free, because the storage is dominated by event log rows. An agent's owners can set a number of days after which old conversations are anonymized or deleted automatically: see [Data retention](/work/workflow/governance/#data-retention).
 
-If you need to delete a session (a GDPR right-to-be-forgotten request, or your customer data lifecycle), use the trash icon beside it in the agent's session list. Its tooltip reads **Delete session**.
+If you need to delete a session yourself (a GDPR right-to-be-forgotten request, or your customer data lifecycle), use the trash icon beside it in the agent's session list. Its tooltip reads **Delete session**.
 
 ![The agent's session list in the left sidebar: a session with its trash icon, Delete session, on the right.](../../../../assets/screenshots/work-sessions-delete-icon.png)
 
@@ -177,13 +177,32 @@ If you need to delete a session (a GDPR right-to-be-forgotten request, or your c
 
 - the conversation's messages and events, and every sub-agent conversation under it;
 - the files in its workspace;
-- the Inbox items, missions and scheduled work that came from it.
+- the Inbox items, missions and notes it created, and the approvals it was given;
+- the model requests and responses stored for it, when your administrator has set the model-call log up to match them to conversations.
 
-The [Audit log](/work/settings/audit/) keeps a record that someone asked to delete it. What the agent saved to its memory about the person, and datasets already built from the conversation, are not removed by Delete. For bulk deletes by date, ask your admin.
+The [Audit log](/work/settings/audit/) keeps a record that someone asked to delete it. What the agent saved to its memory about the person, and datasets already built from the conversation, are not removed by Delete. For bulk deletes by date, set a retention policy, or ask your admin.
 
 **Archive** is a different action, in the Copilot's history menu: the **…** button beside a conversation offers **Rename** and **Archive**. It takes a conversation off your list and keeps its row and events in the database, but Studio has no way to show or restore it. It also archives the conversation's sub-agent conversations, cancels its scheduled work (the history of the schedule stays), deletes its missions and clears its workspace files.
 
 ![The Copilot's history menu with the menu of a conversation open: Rename and Archive.](../../../../assets/screenshots/work-copilot-history-archive.png)
+
+### Anonymized conversations
+
+When a retention policy anonymizes a conversation, it stays in the list, with its title masked, and a notice at the top of the page says it was anonymized and on what date. The conversation's text is masked, its files are gone, and it no longer belongs to the person: its counts and costs stay. See [Anonymize or Delete](/work/workflow/governance/#anonymize-or-delete).
+
+## Legal hold
+
+A **project owner** can put a conversation on **legal hold**, for example while a complaint or an inquiry is open. A held conversation is left alone:
+
+- **Retention skips it,** whatever its age and whether or not anyone saved it.
+- **Delete and Archive refuse it** in Studio, with the message "This conversation is under legal hold. A project owner must lift the hold first."
+- **If the person deletes it,** the conversation is archived as usual but its files are kept.
+
+The hold covers the whole conversation: everything it started, such as its sub-agents' conversations, is held with it.
+
+To set one, open the conversation and click **Legal hold** in its header. Studio asks for a **Reason**, between 1 and 500 characters, and **Put on hold** applies it. Everyone who can open the conversation sees a **Legal hold** badge. To lift it, an owner clicks **Lift legal hold** and confirms: "Retention and Delete apply to this conversation again." Editors and viewers see the badge and have no button.
+
+Each change is recorded in the [Audit log](/work/settings/audit/) as **Legal hold changed**, with the reason and who made it.
 
 ## What's next
 
