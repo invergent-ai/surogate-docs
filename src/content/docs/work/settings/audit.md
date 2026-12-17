@@ -9,6 +9,7 @@ The **Audit** tab shows who looked at conversations and who changed what in your
 - If the audit log can't be written, the conversation does not open.
 - Owners filter the log by user, action, agent and dates, and download it as CSV.
 - Opening or exporting the log is recorded too.
+- Your administrator can forward the log, and the security events of conversations, to your organisation's security system (a SIEM). The Audit tab shows whether that is running.
 
 You'll find the tab in **Settings**. It shows the active project.
 
@@ -53,3 +54,31 @@ Open **Settings**, then **Audit**.
 - **Load more** shows older entries.
 
 **Export CSV** downloads the entries that match the filters, up to 20,000 rows; if there are more, Studio tells you to narrow the dates. Times in the file are in UTC.
+
+## Forwarding to your security system
+
+Many organisations send their audit trail to a security information and event management (SIEM) system, so their security team can search it, correlate it with other systems and raise alerts. Surogate can send this log there as it is written. Your administrator sets it up for the whole installation; there is nothing to switch on in Studio. Ask your administrator if you want it on.
+
+What is sent:
+
+- **This log.** Every entry in it, including the actions Studio records: who opened, exported, archived or deleted a conversation, who changed an agent or a knowledge base, and who read the audit log.
+- **Security events of conversations.** A message blocked as a prompt injection, a tool call the agent's governance refused, and the AI notice shown to or confirmed by a visitor.
+
+Each entry carries when it happened, who did it, the project, the agent and the conversation, so the security team can follow one conversation from the blocked message to the people who later opened it. Entries leave Surogate without anyone's own words: the title of a conversation and the text of a blocked message are replaced by a fingerprint, which lets your security team confirm that a conversation matches an entry without reading it in the SIEM.
+
+At the top of the **Audit** tab, a card says in what state forwarding is, for the project's owners:
+
+| The card says | It means |
+|---|---|
+| **Security event forwarding: off.** | Your administrator has not turned it on. |
+| **Security event forwarding: on.** | Entries are being sent. The card says in which format and by which route, and when the last entry was sent. Hover over the time to see it exactly. If sending is failing, it also shows the last problem, such as the receiver not answering. |
+| **Security event forwarding: stopped.** | Nothing has been heard from the sender for a while. The card shows when it was last seen and, if there is one, the last problem. Entries are kept and are sent when it resumes. |
+
+<!-- Screenshot owed: work-settings-audit-forwarding.png, the card in the "on" state, taken from the DEV Studio once the sender runs there. -->
+
+The card is for reading only. If it says **stopped** and you did not expect that, tell your administrator.
+
+Two limits to know:
+
+- Sign-ins to Studio itself are not recorded in this log yet, so they are not forwarded either.
+- An entry is sent after it is written. A conversation that is deleted before its entries were sent will not have them at the security system.
