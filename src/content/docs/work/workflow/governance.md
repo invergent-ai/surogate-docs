@@ -78,6 +78,19 @@ From **2 Aug 2026**, Art. 50 of the EU AI Act requires you to tell end users the
 
 The server writes the disclosure text for each agent, so every channel shows the same content for the level you picked.
 
+### Language and your own wording
+
+Under the level, two more fields shape the notice:
+
+| Field | What it does |
+|---|---|
+| **Disclosure language** | The language of the built-in notice: English, Romanian, Hungarian, German, French, Italian or Spanish (shown in the list by their own names, for example Română). Unset, the notice is in English. |
+| **Custom disclosure text (optional)** | Your own notice, up to 500 characters, instead of the built-in text, for every level except **None**. |
+
+The **Preview** under the text box shows exactly what people will read: your own text when you wrote one, otherwise the built-in text for the level and language you chose. Your text is shown as you wrote it and isn't translated, so write it in the language your visitors read. Clear the box to go back to the built-in text.
+
+The language does more than pick the notice. It also sets the default **Reply label** and **Document marking** below (in Romanian, "Generat automat" and "Generat automat – proiect"), and the words of the website widget's own controls around the notice: the accept and dismiss buttons, the **Privacy** link, the microphone's labels and the line shown when an acceptance couldn't be recorded. The language stays editable while **AI disclosure** is off, because the label and the marking use it, but both fields are locked while **Policy enforcement** is off. The custom text is also locked until **AI disclosure** is on. The [screenshot below](#reply-label-document-marking-and-privacy-link) shows both fields above the reply label.
+
 ### How each channel delivers it
 
 | Channel | Delivery |

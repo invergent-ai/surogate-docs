@@ -64,12 +64,14 @@ Colleagues talk to the agent as a shared team member. Each person still gets the
 | Content | On Teams |
 |---|---|
 | Markdown (lists, tables, code) | Yes |
-| Images the agent produces | Shown inline |
-| Other files | Not yet |
+| Images the agent produces | Shown inline, up to 1 MB each. A larger image isn't sent |
+| Other files the agent produces | Not yet |
+| Files people attach in Teams | Not expected to reach the agent: the app package Surogate builds doesn't turn on file uploads for the bot |
+| Long answers | Split into several messages |
 
 ## Reaching people first
 
-For [Programs](/work/tools/programs/) steps and team alerts, the agent can message first anyone who has installed the app or written to the bot. A Teams channel can also serve as a team's shared place for alerts.
+For [Programs](/work/tools/programs/) steps and team alerts, the agent can message first anyone who has installed the app or written to the bot. Teams gives a bot no way to find a person on its own, so Surogate remembers where each conversation lives for 90 days after the last time anyone there wrote to or installed the bot. After that, the person has to write to the bot once more before it can reach them first. A Teams channel can also serve as a team's shared place for alerts.
 
 ## Reconnecting and disconnecting
 

@@ -71,6 +71,7 @@ Its browser tools are switched off.
 
 - With no agent named, it searches all the current project's agents. With an agent named, it searches only that agent.
 - Either way you need the editor or owner role on the project (or to be a platform admin). A viewer gets no results.
+- Every search is recorded in the project's [Audit log](/work/settings/audit/#searches-across-conversations) as **Searched conversations**, and a search that can't be recorded returns nothing.
 
 **Search.** `search` looks across resources in the current project, or in every project you're a member of.
 

@@ -49,7 +49,7 @@ If you don't manage the site yourself, send the snippet to whoever does.
 
 ### Look and suggested questions
 
-You choose how the widget looks once, in Studio, and every page that embeds the agent's key gets it: the page you copied the snippet to, a page that embeds the widget with just the key, and a [Surogate Portal](/portal/sites/assistants/#a-chat-for-visitors) page. There is no snippet to update when you change it. Open the agent's **Channels** tab (**Website widget** → **Appearance**):
+You choose how the widget looks once, in Studio, and every page that embeds the agent's key gets it: the page you copied the snippet to, a page that embeds the widget with just the key, and a [Surogate Portal](/portal/sites/assistants/#a-chat-for-visitors) page. A page that embeds with just the key needs no change when you change the look. Open the agent's **Channels** tab (**Website widget** → **Appearance**):
 
 | Studio field | Snippet option | What it does |
 |---|---|---|
@@ -64,6 +64,10 @@ You choose how the widget looks once, in Studio, and every page that embeds the 
 Studio stops you at these lengths. The widget draws the title, subtitle and questions as plain text, so markup in them shows as typed and is never run.
 
 **The page's own options win.** Anything a page sets in its own `mount()` call, such as `accentColor` or `position`, replaces Studio's value for that page, part by part. A page can also turn a part off: `suggestedQuestions: []` shows no questions. On a Surogate Portal page, the chat block's own title wins: see [Assistants](/portal/sites/assistants/#a-chat-for-visitors).
+
+**The snippet you copy lists the look as it is today.** The snippet from **Embed code** carries the title, subtitle, logo, accent colour, welcome message, corner and questions you have set, as options of `mount()`. On that page they are the page's own options, so they win over later changes in Studio. To make a page follow Studio, delete the lines you want Studio to decide.
+
+**Preview and snippet in Dev mode.** In Dev mode, open **Agents**, the agent, **Channels**, **Website**. Below the Appearance form, **Appearance preview** shows three sample chats that change as you type: a conversation, the agent working, and the suggested questions. It is a picture of the look and does not talk to your agent, so test the real chat on your site. **Embed code** holds the snippet, and **Copy snippet** copies it. If the key has not been saved yet, Studio asks you to save before it shows the snippet.
 
 **When it shows up.** The look arrives when the visitor first opens the chat. A browser that has been here before remembers the look it last saw, so from the second visit the chat button already has the right colour, logo and corner, and the header, welcome message and questions are there before the server answers. On the very first visit, the button follows the page's own options, or the widget's defaults, until the chat opens.
 
@@ -109,6 +113,57 @@ If you'd rather not hardcode the agent's URL, use the key-only form. That way, r
 ```
 
 Everything else works the same, including the allowed-origins check. If you pass `apiUrl` as well, the lookup is skipped and it behaves exactly like `mount`. The snippet Studio generates uses `mount` with an explicit `apiUrl`, and both forms work.
+
+### Where the chat appears, and when it opens
+
+By default the chat is a bubble in a corner of the page, and it opens when the visitor clicks it. Three more options of `mount()` change that. Studio doesn't set them, so you add them to the snippet yourself.
+
+| Option | What it does |
+|---|---|
+| `openByDefault` | `true` opens the chat as soon as the page loads. The bubble is only what shows after the visitor closes it. |
+| `inline` | `true` draws the chat inside the page, with no bubble and no close button. It is always open and fills the element named in `target`, so give that element a height. |
+| `target` | The page element to put the widget in. Without it the widget goes at the end of `<body>`. |
+
+```html
+<div id="help-chat" style="height: 600px"></div>
+<script>
+  SurogatesWidget.mount({
+    apiUrl: "https://acme-support-bot.cloud.surogate.ai",
+    publishableKey: "surg_wk_...",
+    target: document.getElementById("help-chat"),
+    inline: true,
+  });
+</script>
+```
+
+Put the script after the element, so the element exists when `mount` runs.
+
+`mount` returns a handle your page can use to control the chat: `open()`, `close()` and `toggle()` show and hide it, `update({ ... })` changes the title, subtitle, logo, accent colour, welcome message, corner or questions without losing the conversation, and `destroy()` removes it. `mountWithPairing` returns the same handle, as a promise.
+
+```html
+<button id="help">Need help?</button>
+<script>
+  const chat = SurogatesWidget.mount({
+    apiUrl: "https://acme-support-bot.cloud.surogate.ai",
+    publishableKey: "surg_wk_...",
+  });
+  document.getElementById("help").addEventListener("click", () => chat.open());
+</script>
+```
+
+## When the agent asks a question
+
+An agent can stop and ask the visitor to choose before it goes on: which product, which office, yes or no. In the widget the question is a card in the chat with a button for each choice, so the visitor clicks instead of typing. This is how you guide someone through a task one step at a time.
+
+- **One click answers.** With a single question, clicking a button sends its label as the visitor's answer. A choice can carry a short note under its label.
+- **A question can allow another answer.** The card then also has a box, **Something else…** (or **Your answer…** when there are no buttons). The visitor types and clicks **Send**.
+- **Up to five questions at once, four choices each.** With several questions on one card, **Send** stays off until every one has an answer.
+- **After the answer** the buttons stay on the card, switched off, with the visitor's pick marked.
+- **A question doesn't wait forever.** If nobody answers within 30 minutes, or the visitor answers a question that is no longer waiting, the card says *This question was already answered or has expired.*
+
+The card's own words, *Send*, *Something else…* and *Your answer…*, are in English whatever the page's language. The agent writes the question and the choices, so it asks in the visitor's language.
+
+There is nothing to set in Studio. The agent decides when to ask. To make it ask at a given point, say so in its instructions, for example: "Before you answer a question about prices, ask which plan the person has."
 
 ## AI notice, reply label and privacy link
 
@@ -213,7 +268,12 @@ Because the widget holds the visitor's sign-in in the page's memory, keep third-
 
 ## Visitors are anonymous
 
-Unless you turn on [visitor sign-in](#visitor-sign-in), the widget doesn't require your visitors to have Surogate accounts. A visitor is identified only by the HttpOnly session cookie the server issues when the widget starts up, and the cookie lasts until they close the browser window. The widget stores nothing in `localStorage`, so someone who clears their cookies or opens a private window counts as a new visitor.
+Unless you turn on [visitor sign-in](#visitor-sign-in), the widget doesn't require your visitors to have Surogate accounts. The agent's server gives each visitor two cookies when the widget starts up:
+
+- **A session cookie** that ties the browser to one conversation. It lasts until the visitor closes the browser window, or an hour for a signed-in visitor.
+- **A visitor cookie** that holds a random id and lasts one year. What the agent remembers about an anonymous visitor, and an AI notice they already accepted, are tied to this id.
+
+Both are HttpOnly, so only the agent's server reads them. The widget also keeps one thing in the browser's local storage: the look the agent last had, so the bubble is drawn right on the next page load. It holds nothing about the visitor. Someone who clears their cookies or opens a private window counts as a new visitor. [Security and privacy](/work/reference/security-and-privacy/#the-website-widgets-cookies) lists every cookie, for your cookie notice.
 
 Whether a returning visitor picks up their previous conversation depends on the agent's **Multi session** capability, under Configure → Capabilities:
 
