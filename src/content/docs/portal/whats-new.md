@@ -15,6 +15,13 @@ Here's what changed in Surogate Portal, newest first. Each change links to the p
 
 - **A website chat shows the agent's look.** The chat on a portal page now has the agent's subtitle, logo, accent colour, welcome message, corner and suggested questions, as set in Studio. The block's own title, welcome message, colour and position still win. See [A chat for visitors](/portal/sites/assistants/#a-chat-for-visitors).
 
+### Security, accessibility and the API, written down
+
+- **How the portal keeps things safe.** A new page says how sessions, passwords and the secrets you enter in the console are protected, and what the portal does for your visitors. See [Security](/portal/console/security/).
+- **What pages give screen reader users.** The skip link, landmarks, tables and figures every page has, and what is left to you. See [Accessibility](/portal/sites/accessibility/).
+- **The platform API.** Where to find its OpenAPI document, the three ways a program signs in, and the CSRF header a browser session sends. See [The platform API](/portal/developer/platform-api/).
+- **Narrow search results.** Search results can be narrowed by kind, content type, category and tag, each with its count, and show the words found, highlighted. See [Narrow the results](/portal/sites/search/#narrow-the-results). Developers: see [The search API](/portal/developer/search/#the-search-api).
+
 ## December 17, 2026: Surogate Portal 0.125.0
 
 ### A website chat that knows who is asking
