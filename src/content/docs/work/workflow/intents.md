@@ -17,6 +17,8 @@ Open the agent → **Configure** → **Intents**. In Studio the same editor is o
 
 Click **Save**. The next message in any session uses the new definitions, with no redeploy.
 
+![The Intents tab: detection turned on with the main model, three intents (check_request_status, opening_hours and file_request) each with a description and examples, and the entity request_number with a pattern.](../../../../assets/screenshots/work-agent-intents-editor.png)
+
 Limits: up to 100 intents with 20 examples each, and up to 50 entities. Descriptions and examples together can be at most 32,000 characters. A pattern can't contain a repeat inside a repeat, such as `(\d+)+`, because that can make checking a value very slow, and a value longer than 64 characters is never kept for an entity that has a pattern.
 
 ## What happens on each message
@@ -34,6 +36,10 @@ Only messages people write are labelled. Messages from other agents, scheduled r
 
 Open a session and pick the **NLU** tab. Each message a person sent is listed with its text, the intent, the confidence, and the entities, plus any rejected values with the reason. A message whose result reached the agent before it answered is marked **Added to the agent's context**.
 
+![A session's NLU tab: four messages from a visitor, each with its intent and confidence, and the request number found in the first one.](../../../../assets/screenshots/work-session-nlu-tab.png)
+
 ## Find sessions by intent
 
 On **Sessions**, the **Intent** filter lists the intents found in your conversations, with how many conversations each one appears in. Pick one to see only those conversations. The filter appears once at least one intent has been detected, and it works together with the other filters.
+
+![The Sessions filters with the Intent list open: each intent found in the conversations and the number of conversations it appears in.](../../../../assets/screenshots/work-sessions-intent-filter.png)

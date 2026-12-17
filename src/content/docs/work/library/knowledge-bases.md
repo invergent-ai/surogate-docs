@@ -10,12 +10,6 @@ A **knowledge base** (KB) is your agent's searchable library. A skill teaches th
 - You add files, a curator LLM reads them and writes a structured wiki, and the agent searches that wiki at runtime.
 - File upload takes `.pdf`, `.md`, `.markdown`, `.txt`, `.docx` and `.csv`.
 - A compile takes 30 seconds to a few minutes per source.
-
-### Watching a build
-
-While a build runs, each file in **SOURCES** shows its stage (**Fetching**, **Waiting**, **Reading text**, **Summarising**, **Analysing**, **Publishing**) and how long it has been at it. A document is searchable as soon as its own **Publishing** finishes; you don't have to wait for the whole build. When a file is done it shows its total time, pages and characters, and **OCR: N pages** when text recognition had to read pages. Open its details for the time each stage took.
-
-The build banner counts the whole build, including the time it waited to start. When it finishes it reads, for example, "Last build finished in 2m 36s (2m 31s processing) · 10 files · OCR read 18 pages", and the build history shows the same time for each build. One bad file doesn't stop the rest.
 - Attach the KB on the agent's **Configure → Knowledge Bases** tab. The agent gets three search tools.
 
 ## When to use a KB
@@ -99,6 +93,10 @@ A huge *non-PDF* file (one big Markdown file, say) is summarised from its beginn
 
 New knowledge bases build by themselves when you add files: a few seconds after the last file of an upload arrives, the build starts on its own. Files added together (a ZIP, or several files picked at once) go into one build. While it waits, the page shows **Build queued…** and a **Build now** button. Turn it off or on under **Configure → Automatic build** (knowledge bases created earlier start with it off). If an automatic build can't start, the page says why.
 
+![A knowledge base that has just received three files: Build queued… next to the Build now button, and the three files counted as queued.](../../../../assets/screenshots/work-kb-build-queued.png)
+
+![The Configure tab with the Automatic build switch turned on and its description.](../../../../assets/screenshots/work-kb-automatic-build.png)
+
 An automatic build only takes the new files. A file that failed stays failed until you retry it, so a broken file never starts builds over and over.
 
 ### Building by hand
@@ -113,6 +111,18 @@ Click **Build** at the top of the knowledge base's page. The same button is also
 6. KB status: `idle` → `queued` → `compiling` → `active` (or `error` if the compile fails).
 
 A compile takes 30 seconds to a few minutes per source.
+
+### Watching a build
+
+While a build runs, each file in **SOURCES** shows its stage (**Fetching**, **Waiting**, **Reading text**, **Summarising**, **Analysing**, **Publishing**) and how long it has been at it. A document is searchable as soon as its own **Publishing** finishes; you don't have to wait for the whole build. When a file is done it shows its total time, pages and characters, and **OCR: N pages** when text recognition had to read pages. Open its details for the time each stage took.
+
+![A build in progress: the Sources tab with the files of one source, two already done with their time, pages and characters and one still Summarising with the seconds it has taken, and the Building button at the top.](../../../../assets/screenshots/work-kb-build-progress.png)
+
+![A finished file's details: Done in 9s with its pages and characters, OCR: 1 page on the scanned image, and the time each stage took (Fetching, Reading text, Summarising, Analysing, Publishing).](../../../../assets/screenshots/work-kb-file-details.png)
+
+The build banner counts the whole build, including the time it waited to start. When it finishes it reads, for example, "Last build finished in 2m 36s (2m 31s processing) · 10 files · OCR read 18 pages", and the build history shows the same time for each build. One bad file doesn't stop the rest.
+
+![The knowledge base's Overview after three builds: the build history with the total time and the processing time of each, and under it the banner for the last build.](../../../../assets/screenshots/work-kb-build-history.png)
 
 ### When compile fails
 
@@ -184,12 +194,20 @@ The agent gets back the share of statements that are checked, the statements wit
 
 Each check is recorded on the session as a `citations.verified` event, so you can see in the session's events how well a draft was supported when it was delivered.
 
+![A draft proposal opened from the chat: every statement is followed by the knowledge base page it rests on and the exact words it quotes.](../../../../assets/screenshots/work-chat-cited-draft.png)
+
+![The citations.verified event in a session's events in Dev mode: nine claims, none uncited, coverage 1, and for each citation the page, the quoted words and the result of the check.](../../../../assets/screenshots/dev-session-citations-verified.png)
+
 
 ## Highlighted sources
 
 When a proposal cites the original documents of a case (the knowledge base's source pages, not its summaries), the agent highlights the cited passages in the copies of those documents in the conversation's workspace: yellow highlights in PDF and Word files, exactly the passages that support the proposal. When the proposal changes and is checked again, passages that are no longer cited lose their highlight. The author's own highlighting is never removed.
 
 Each citation in the agent's answer becomes a link such as **contract.pdf, p. 4**. Click it to open the document in the editor, scrolled to the highlighted passage. If the passage can't be found any more (for example the document was edited since), the document still opens and a short note says so.
+
+![An answer in the chat in which each citation is a link to the document it comes from.](../../../../assets/screenshots/work-chat-citation-links.png)
+
+![A cited PDF opened from its link in the editor beside the chat, scrolled to the passage the answer cites, highlighted in yellow.](../../../../assets/screenshots/work-chat-highlighted-source.png)
 
 For this to work:
 
@@ -209,6 +227,10 @@ After checking a proposal's citations, the agent records why it proposes what it
 - the **documents considered but not used** and the **alternatives rejected**, each with a reason.
 
 The explanation appears as an **Explanation** card in the chat, in the session's **Explanation** tab in Studio, and as an annex at the end of the draft ("Explanation of the proposal" / "Explicația propunerii"). Ask the agent "why didn't you use document Y?" or "why didn't you propose Z?" and it answers from the reasons it recorded.
+
+![The Explanation card in the chat: the confidence score of 86% and the components it is built from, the decision factors with their direction and weight, the missing information and the uncertainties, and two folded lists for the documents not used and the alternatives rejected.](../../../../assets/screenshots/work-chat-explanation-card.png)
+
+![The Explanation tab of the same session: the confidence score and its components, the decision factors with their sources, the missing information, the uncertainties, the documents considered but not used and the alternatives rejected, each with its reason.](../../../../assets/screenshots/work-session-explanation-tab.png)
 
 ### How the confidence score is built
 
