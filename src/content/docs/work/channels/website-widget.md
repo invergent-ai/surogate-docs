@@ -93,6 +93,17 @@ Everything else works the same, including the allowed-origins check. If you pass
 
 The widget shows the agent's AI disclosure notice when the chat opens, labels every reply (for example "AI-generated"), and keeps a **Privacy** link in its footer. At the Enhanced and Full disclosure levels the visitor must click **Accept** before writing. You set all of this per agent under **Configure → Governance**; see [Governance & AI disclosure](/work/workflow/governance/#reply-label-document-marking-and-privacy-link). The widget's own buttons and messages follow the disclosure language.
 
+## Voice input
+
+Visitors can ask by voice, in Romanian. Turn on **Voice input (Romanian)** on the widget's **Manage** screen. A microphone button then appears next to the text box. The visitor clicks it, speaks, and the words appear in the text box as they talk. With **Send the transcription automatically** on (the default), the question is sent when they finish speaking, exactly as if they had typed it, so the answer is the same. With it off, the text stays in the box for them to edit and send.
+
+- The browser asks the visitor for permission to use the microphone the first time. The page must be served over HTTPS.
+- Listening stops when the visitor clicks the button again, stops talking for a while, switches to another tab, or after two minutes.
+- Each visitor can dictate up to 10 minutes per conversation per day. Only a few visitors can dictate at the same time for one agent; when it is busy, the widget says so and they can type instead.
+- If the agent shows an AI notice that must be accepted, the microphone works only after the visitor accepts it.
+- Nothing the visitor says is recorded: only the text they send becomes part of the conversation.
+- Pages with a strict Content Security Policy must allow the widget's server in `connect-src` (`wss://…`); voice still works without `blob:` in `script-src`, just less efficiently.
+
 ## Visitors are anonymous
 
 The widget doesn't require your visitors to have Surogate accounts. A visitor is identified only by the HttpOnly session cookie the server issues when the widget starts up. The widget stores nothing in `localStorage`, so someone who clears their cookies or opens a private window counts as a new visitor.
