@@ -67,11 +67,20 @@ A page can also offer a chat to all its visitors, signed in or not. This is the 
    - **Agent for people who signed in**: optional. A second agent, for the people who signed in through the provider below. It lists the agents that have a website, and must be another agent than **Agent**. Leave it empty to give everyone **Agent**. See [A chat for visitors who sign in](#a-chat-for-visitors-who-sign-in).
    - **Sign-in provider of those people**: shows once you've chosen that agent, and is required then. It lists the providers under **Sign-in** that use OpenID Connect.
    - **Title**: the chat's heading, for each language. If you leave it empty, it is the agent's name, or "Assistant".
-   - **Welcome message**: its greeting, up to 500 characters, for each language.
+   - **Welcome message**: its greeting, up to 500 characters, for each language. Left empty, the chat shows the agent's own.
    - **Colour**: **The agent's own colour**, unless you set one.
-   - **Position**: which corner it sits in, bottom right or bottom left.
+   - **Position**: which corner it sits in, bottom right or bottom left. Left unset, it is the agent's own corner.
 
    Once a page has a website chat, the widget is listed as **one per page** and can't be added again. Developers: see [Developer: Assistants](/portal/developer/assistants/#the-chat-for-visitors).
+
+**What the chat looks like.** The chat wears the look its owner chose in Studio, under the website channel's **Appearance**: the subtitle, the logo, the accent colour, the welcome message, the corner and the suggested questions. The suggested questions appear as buttons under the welcome message, and a click sends one as the visitor's first message:
+
+![The website chat on a portal page: the title Asistent (test) and a subtitle in the agent's accent colour, a welcome message, and three suggested questions as buttons under it.](../../../../assets/screenshots/portal-website-chat-suggested-questions.png)
+
+- **The block's own settings win.** Set **Welcome message**, **Colour** or **Position** on the block, and the page uses yours instead of the agent's.
+- **The title is always the block's.** It is the **Title** you give, or the agent's name from [Integrations](/portal/console/integrations/#agents), or "Assistant". It is never the title set in Studio.
+- **Nothing to change in the portal.** When the owner changes the look in Studio, the portal's pages follow. A visitor's browser remembers the look it last saw, so from their second visit the chat button already has the agent's colour and corner.
+- **The logo needs an `https` link in Studio.** A logo uploaded as an image stays in the snippet Surogate gives for other sites, and doesn't reach the portal.
 
 **What visitors and the agent keep:**
 - The chat runs on the agent's runtime, which stores each conversation as it stores all the agent's work.

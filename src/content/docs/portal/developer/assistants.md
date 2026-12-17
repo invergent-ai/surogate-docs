@@ -88,6 +88,8 @@ Then add the portal's `website-chat` widget to a region of the page's file:
 - `accent`: the chat's colour, as `#rrggbb`.
 - `position`: `bottom-right` (the default) or `bottom-left`.
 
+Leave `welcome`, `accent` and `position` out and the chat follows the look the agent's owner chose in Studio. `title` is always given: without it, the heading is the agent's `name`, or "Assistant".
+
 To give the people who signed in an agent of their own, name it and the provider they sign in through:
 
 ```yaml
