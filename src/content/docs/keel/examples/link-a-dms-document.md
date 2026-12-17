@@ -19,6 +19,8 @@ The step is an ordinary [system step](/keel/builder/steps/#a-system) (or, in a p
 | **Body** | `{"number": {"$case": "number"}, "type": {"$case": "type"}}` |
 | **Accept statuses** | `403, 404, 409, 410, 422`, so that a refusal of the DMS reaches the flow as an answer. |
 
+![The Call tab of the service task Link the document in the DMS: the connection dms, the method PUT, the path, the accept statuses, the timeout, and the headers and the body as JSON.](../../../../assets/screenshots/keel-examples-dms-call.png)
+
 `{case.id}` is the id of the instance or case that runs the step, and `{dms_document}` is the variable (or field) that holds the document's id. `{"$case": "number"}` and `{"$case": "type"}` are the number of the instance or case and its type, which Keel fills in: a process's type reads as `process:` followed by its key.
 
 The DMS answers with `created`: **true** the first time, **false** when the link was already there. A link that was closed is opened again. So the call is safe to repeat, and Keel repeats it by itself when the DMS is busy or does not answer.
@@ -34,6 +36,8 @@ The step goes through a connection to the DMS. A process has its own connections
 | **Idempotency-key header** | `Idempotency-Key`, so that the DMS tells a repeated call from a new one. |
 | **Acting person header** | `X-Sdms-Act-As`. |
 | **Default timeout (seconds)** | `30`. |
+
+![The Connections tab of the process dms-link-check in a draft: the connection dms with its Base URL, Bearer token, the Idempotency-key header, the Acting person header and the timeout of 30 seconds.](../../../../assets/screenshots/keel-examples-dms-connection.png)
 
 Then set the credential on the published connection: the key of a [service account](/dms/admin/people/#service-accounts) of the DMS. Ask the people who run your DMS to make it. The account has to be allowed to act for people, or the DMS refuses every call that names a person.
 
