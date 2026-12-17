@@ -4,6 +4,11 @@ title: What's new
 
 <!-- releases -->
 
+## December 17, 2026: Security alerts
+
+- **An alert when one source behaves like an attacker.** Surogate watches for too many messages from one visitor, IP address or API key, repeated blocked prompt-injection attempts, a sweep through a knowledge base, and a flood of different prompts. An alert shows on the agent's **Metrics** tab and in **Settings, Security**, goes by e-mail and to a signed webhook, and is written to the audit log and so to your SIEM. See [Security alerts](/work/settings/security/).
+- **Rules you edit in Studio.** Owners change what is counted, the limits, the windows and the severity, and add their own rules. A change applies within seconds. Your administrator can also add prompt-injection patterns and turn bundled ones off for the whole installation.
+
 ## December 17, 2026: Surogate 1.52.0 (runtime 2.62.0)
 
 ### A model of your own for intent detection

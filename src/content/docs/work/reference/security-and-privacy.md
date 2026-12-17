@@ -3,7 +3,7 @@ title: Security and privacy
 description: How passwords are stored, which cookies the website widget sets, and how the widget refuses forged requests.
 ---
 
-This page answers two questions people ask before they put an agent in front of customers: how are passwords stored, and what does the website widget leave in a visitor's browser. For what an agent may do, see [Governance & AI disclosure](/work/workflow/governance/). For who looked at which conversation, see the [Audit log](/work/settings/audit/).
+This page answers two questions people ask before they put an agent in front of customers: how are passwords stored, and what does the website widget leave in a visitor's browser. For what an agent may do, see [Governance & AI disclosure](/work/workflow/governance/). For who looked at which conversation, see the [Audit log](/work/settings/audit/). For alerts on unusual use of your agents, see [Security alerts](/work/settings/security/).
 
 ## Passwords
 
