@@ -66,3 +66,51 @@ const found = await portal.search({ q: "taxe locale", site: "main", locale: "ro"
 ```
 
 Each result has a `title`, a `url` on the portal's address, a `kind` and, for content, its `type`. The `snippet` is escaped HTML, with the matched words wrapped in `<mark>`. Searches from apps don't count towards [what people search for](/portal/console/search/#what-people-search-for).
+
+## The search API
+
+The suggestions that a search box shows while someone types, an app's SDK and the portal's [MCP server](/portal/developer/agents/#connect-the-mcp-server) all call one HTTP route, and so can any program:
+
+```
+GET /_portal/api/search?site=main&q=taxe&locale=ro&kind=page&page=1&size=10
+```
+
+- `q`: the words, up to 200 characters. Longer text is cut, not refused.
+- `site`: the site's id. Leave it out on an address that serves only one site.
+- `locale`: the language to search in. An unknown one gives the site's main language.
+- `kind`: `page`, `entry` or `file`.
+- `type`, `category` and `tag`: narrow the results to a content type, a category (`<vocabulary>/<category>`) or a tag.
+- `page` and `size`: which page of results, and how many on it, from 1 to 50. The portal doesn't page further than 1,000 results deep.
+
+A call from a signed-in browser session of the address's tenant finds what that person may view. Anyone else, an [API token](/portal/developer/platform-api/#three-ways-to-sign-in) included, finds what a visitor may view. The answer is never kept (`Cache-Control: private, no-store`), and it is not counted in [what people search for](/portal/console/search/#what-people-search-for).
+
+```json
+{
+  "total": 14,
+  "page": 1,
+  "size": 10,
+  "exact": true,
+  "items": [
+    {
+      "kind": "entry",
+      "type": "news",
+      "title": "New local taxes",
+      "url": "https://example.ro/stire/taxe-locale",
+      "snippet": "…the <mark>taxe</mark> for 2027 are…",
+      "publishedAt": "2026-11-20T08:00:00.000Z"
+    }
+  ],
+  "facets": {
+    "kind": [{ "value": "entry", "count": 9 }, { "value": "page", "count": 5 }],
+    "type": [{ "value": "news", "count": 9 }],
+    "category": [{ "value": "finance/local", "count": 4 }],
+    "tag": [{ "value": "taxe", "count": 6 }]
+  }
+}
+```
+
+- `facets` counts the results by kind, content type, category and tag, as the person may see them: the 3 kinds, and the 20 types, 30 categories and 30 tags with the most results. Choosing one of them narrows `items` but never changes the counts, so you can show every choice beside the narrowed list.
+- `snippet` is a passage of the text around the words found, escaped, with the words wrapped in `<mark>`. It is empty when the match was only in the title. Show it as text, with only `<mark>` turned into markup.
+- `exact` is `false` when the search was last made from older files than the ones the portal now serves, which can happen for a moment after a change. Then `facets` is empty and `total` counts only the `items` of this page. Ask again a moment later.
+- If search is off, or doesn't answer, the route answers `503` with `search_unavailable`.
+- `?live=1` is for suggestions while someone types: at most 5 results, with titles only, and no counts.

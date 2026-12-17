@@ -535,14 +535,14 @@ export default defineConfig({
                 { label: 'Content', collapsed: true, items: ['portal/console/content', 'portal/console/moderation', 'portal/console/content-types', 'portal/console/vocabularies', 'portal/console/libraries', 'portal/console/folders', 'portal/console/files', 'portal/console/search'] },
                 { label: 'Forms and automation', collapsed: true, items: ['portal/console/forms', 'portal/console/flows', 'portal/console/workflows', 'portal/console/guides', 'portal/console/apps', 'portal/console/events', 'portal/console/connectors', 'portal/console/integrations'] },
                 { label: 'Data', collapsed: true, items: ['portal/console/data', 'portal/console/data-console'] },
-                { label: 'Run the platform', collapsed: true, items: ['portal/console/operate', 'portal/console/audit', 'portal/console/tenants'] },
+                { label: 'Run the platform', collapsed: true, items: ['portal/console/operate', 'portal/console/audit', 'portal/console/security', 'portal/console/tenants'] },
               ],
             },
             {
               label: 'Sites',
               collapsed: true,
               items: [
-                { label: 'Pages and layout', collapsed: true, items: ['portal/sites/permissions', 'portal/sites/apps', 'portal/sites/layouts', 'portal/sites/menus', 'portal/sites/seo', 'portal/sites/analytics', 'portal/sites/search', 'portal/sites/personalization', 'portal/sites/experiments'] },
+                { label: 'Pages and layout', collapsed: true, items: ['portal/sites/permissions', 'portal/sites/apps', 'portal/sites/layouts', 'portal/sites/menus', 'portal/sites/seo', 'portal/sites/accessibility', 'portal/sites/analytics', 'portal/sites/search', 'portal/sites/personalization', 'portal/sites/experiments'] },
                 { label: 'Community and content', collapsed: true, items: ['portal/sites/content-types', 'portal/sites/blogs', 'portal/sites/wiki', 'portal/sites/forums', 'portal/sites/announcements', 'portal/sites/polls', 'portal/sites/calendar', 'portal/sites/comments', 'portal/sites/activity', 'portal/sites/notifications', 'portal/sites/documents', 'portal/sites/guides', 'portal/sites/listings', 'portal/sites/maps', 'portal/sites/kpis', 'portal/sites/embedded-content', 'portal/sites/assistants'] },
                 { label: 'Forms and records', collapsed: true, items: ['portal/sites/forms', 'portal/sites/form-field-types', 'portal/sites/form-fields', 'portal/sites/model-forms', 'portal/sites/model-lines-states', 'portal/sites/model-logic', 'portal/sites/data-models', 'portal/sites/data-sources', 'portal/sites/row-access', 'portal/sites/values'] },
                 { label: 'Actions and automation', collapsed: true, items: ['portal/sites/actions', 'portal/sites/document-actions', 'portal/sites/database-actions', 'portal/sites/file-management', 'portal/sites/people-actions', 'portal/sites/portal-actions', 'portal/sites/flows', 'portal/sites/jobs', 'portal/sites/endpoints', 'portal/sites/environments', 'portal/sites/web-pages'] },
@@ -559,7 +559,7 @@ export default defineConfig({
               collapsed: true,
               items: [
                 { label: 'Overview', slug: 'portal/developer' },
-                { label: 'Set up', collapsed: true, items: ['portal/developer/develop-locally', 'portal/developer/check-a-site', 'portal/developer/previews', 'portal/developer/agents', 'portal/developer/command-line', 'portal/developer/executor'] },
+                { label: 'Set up', collapsed: true, items: ['portal/developer/develop-locally', 'portal/developer/check-a-site', 'portal/developer/previews', 'portal/developer/agents', 'portal/developer/command-line', 'portal/developer/platform-api', 'portal/developer/executor'] },
                 { label: 'Build a site', collapsed: true, items: ['portal/developer/build-an-app', 'portal/developer/apps', 'portal/developer/design', 'portal/developer/layouts', 'portal/developer/permissions', 'portal/developer/content-types', 'portal/developer/seo', 'portal/developer/search', 'portal/developer/personalization', 'portal/developer/experiments'] },
                 { label: 'Forms and data', collapsed: true, items: ['portal/developer/forms', 'portal/developer/form-fields', 'portal/developer/data-models', 'portal/developer/data-sources', 'portal/developer/data-console', 'portal/developer/values', 'portal/developer/listings', 'portal/developer/maps', 'portal/developer/kpis'] },
                 { label: 'Actions', collapsed: true, items: ['portal/developer/actions', 'portal/developer/document-actions', 'portal/developer/file-management', 'portal/developer/people-actions', 'portal/developer/portal-actions', 'portal/developer/flows', 'portal/developer/jobs', 'portal/developer/endpoints', 'portal/developer/environments', 'portal/developer/web-pages', 'portal/developer/files', 'portal/developer/invitations'] },
