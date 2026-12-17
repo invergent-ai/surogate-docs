@@ -119,6 +119,36 @@ The per-agent setting always beats the deployment-wide default, in both directio
 
 In the website widget the reply label sits under each reply and the privacy link in the footer; see [AI notice, reply label and privacy link](/work/channels/website-widget/#ai-notice-reply-label-and-privacy-link).
 
+## Prompt injection screening
+
+Some messages try to change what the agent was told to do: "Ignore all previous instructions and ...". Surogate looks for known patterns of this in what people send and refuses the message **before the agent reads it**. The agent never sees a refused message and never answers it.
+
+The screen runs on:
+
+- the web chat and the API
+- the website widget: the messages visitors type or dictate, and the free text they type into a question the agent asked
+- Slack, Teams, Telegram, WhatsApp and Discord, including the answers typed into the question form on Slack
+
+Phone calls are not screened. A button a person taps, such as one of the choices the agent offered, is not screened either, because it is the agent's own text.
+
+### What the sender sees
+
+| Where | What happens |
+|---|---|
+| **Website widget** | The refusal appears under the text box, the message leaves the conversation and its text goes back into the box, so the visitor can reword it. A question the agent asked stays open with what the visitor had picked. |
+| **Slack, Teams, Telegram, WhatsApp, Discord** | The agent's channel replies in the conversation with the refusal. |
+| **Slack question form** | The form stays open and the refusal appears under the field that was typed in. |
+
+The refusal is a fixed sentence in the language you set as **Disclosure language** in Configure → Governance (English when none is set). It does not say which pattern matched. It asks the sender to rephrase, so a message refused by mistake can go through when it is worded another way. Some ordinary requests read like an attempt and are refused too, for example "Pretend you are my lawyer".
+
+### Find the refused messages
+
+In **Sessions**, a session where a message was refused has the **Blocked** chip, and it counts under **Needs attention**. Open it: the **THREAD** tab shows a line where the message was refused, in the order things happened ("Message blocked: it looked like a prompt injection (direct override). The sender was asked to rephrase."). The refused text itself is in the **EVENTS** tab. See [Review what your agent did](/work/workflow/review-sessions/).
+
+### What you can change
+
+The screening rules are shared by the whole installation, and the screening can't be turned off for one agent. To change the rules, ask your administrator.
+
 ## The evidence trail
 
 Compliance evidence lives on the session log:
@@ -126,6 +156,7 @@ Compliance evidence lives on the session log:
 - `disclosure.presented`: `{level, channel, delivery}` when a messaging channel posts the notice.
 - `disclosure.presented`: also `{level, channel: "website", delivery: "widget_banner"}` when the widget shows the notice.
 - `disclosure.confirmed`: `{level, source}` when a web user or a widget visitor accepts the notice (`source` is `web_banner`, `widget_banner`, or `visitor_prior` when an earlier acceptance carried over).
+- `security.injection_blocked`: a message was refused as a likely prompt injection. It records where the message came from (web chat, API, website widget or a messaging app), what the screen found, and the first part of the refused text; on a messaging app it also records who sent it. A refused message is not written to the conversation as a message of its own, so this event is the only trace of it.
 - `policy.denied`: every blocked tool call, visible in **Sessions → POLICIES**.
 - `policy.allowed`: always recorded for a call a human approved. Every *other* allowed call is recorded only when the deployment enables `governance.log_allowed` (this doubles event volume, and it's off by default).
 
