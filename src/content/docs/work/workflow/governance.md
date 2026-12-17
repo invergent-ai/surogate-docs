@@ -158,6 +158,8 @@ Every call an agent makes to a model is logged with its time, caller, model, dur
 
 Turn on **Keep only metadata and hashes in model events** to keep none of those three. It is on **Configure → Governance**, on the **Inference log** card. It is not a tool rule, so it works whether **Policy enforcement** is on or off, and like the rest of the form it reaches live sessions on their next wake.
 
+![The Inference log card on Configure → Governance: the switch Keep only metadata and hashes in model events, turned off, and the line saying what a model call still logs.](../../../../assets/screenshots/work-governance-inference-log.png)
+
 What stays, and what goes:
 
 | | Kept | Not kept |

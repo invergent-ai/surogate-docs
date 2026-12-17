@@ -55,6 +55,10 @@ A failed call has no output hash. The tab shows the calls of the whole session, 
 | **Not kept** | The text to compare with is not there: for an input, the request was not stored (it did not pass through the platform's model gateway, or the agent keeps only metadata); for an output, the session holds no reply for that call (a retry, or a call that writes no reply into the conversation). |
 | **No output** | The call failed or was interrupted, so it returned nothing to hash. |
 
+![The INFERENCE tab of a session after Verify hashes: three calls, a title and two turns, each with its time, caller, model, duration, tokens, input and output hash and status, and the Input check and Output check columns. Both turns read Match twice; the title call reads Match for its input and Not kept for its output.](../../../../assets/screenshots/develop-session-inference.png)
+
+In this example the two turns match on both sides. The title call wrote no reply into the conversation, so its output reads **Not kept**.
+
 Verifying is reading the conversation, so it is recorded in the [audit log](/work/settings/audit/) when you are not the person who started the session, and it is refused while the audit log is unavailable.
 
 To stop the platform keeping the text of model events, see [Inference log: metadata and hashes only](/work/workflow/governance/#inference-log-metadata-and-hashes-only).
