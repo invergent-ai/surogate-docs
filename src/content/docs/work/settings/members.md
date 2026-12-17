@@ -9,6 +9,7 @@ The **Members** tab shows who is in your active project and what each of them ma
 - Viewers look, editors build and chat, owners also manage people, billing and project settings.
 - Only the person who started a session can continue it.
 - When a member is removed, leaves or becomes a viewer, their running work is paused.
+- If your organisation uses [sign-in with its directory](/work/settings/sign-in/), a project can give roles to directory groups.
 
 You'll find the tab in Settings. It shows the active project, so to manage another project, switch to it first (see [The project switcher](#the-project-switcher)).
 
@@ -87,6 +88,18 @@ The table shows each member's name, email and role, and when and by whom they we
 You can change your own role too, for example to hand ownership to someone else and step down. If you try to demote the last owner, you'll see **A project needs an owner. Make another member an owner first.**
 
 To leave the project yourself, use **Leave project** (below).
+
+## Organisation groups
+
+If your administrator has connected Studio to your organisation's directory (see [Sign in with your organisation account](/work/settings/sign-in/)), the Members tab has an **Organisation groups** card. It lists the directory groups that give people a role in this project. People get the highest role of the groups they belong to, when they sign in and when their sign-in is renewed.
+
+1. In **Organisation groups**, choose **Add group**, type the group's name exactly as the directory spells it, and pick **Viewer**, **Editor** or **Owner**.
+2. Choose **Save groups**.
+3. To drop a mapping, remove its row and choose **Save groups** again.
+
+People who get a role this way show **From groups** in the table. They follow the groups: when someone leaves the group, the role goes at their next sign-in. A role someone gave by hand, or changed by hand afterwards, stays as it is. Changing the role of someone who came from a group makes it a hand-given role. A project never loses its last owner this way: the change is skipped.
+
+Where anyone can create projects, only your administrator changes the groups, and owners see the card read-only with **Your administrator manages organisation groups.** On a single-organisation installation, owners change them. Every change is written to the project's [audit log](/work/settings/audit/) as **Changed organisation groups**.
 
 ## Leaving a project
 

@@ -242,6 +242,7 @@ export default defineConfig({
               items: [
                 'work/settings/profile',
                 'work/settings/authentication',
+                'work/settings/sign-in',
                 'work/settings/usage',
                 'work/settings/billing',
                 'work/settings/members',

@@ -4,6 +4,15 @@ title: What's new
 
 <!-- releases -->
 
+## December 18, 2026: Sign in with your organisation account
+
+### Studio and the agent web app
+
+- **One account for everything.** If your administrator connects Studio to your organisation's directory, you sign in with your organisation account and keep no separate password. Administrators and owners of shared projects are asked for a second step. Signing out also ends your session at your organisation's sign-in. See [Sign in with your organisation account](/work/settings/sign-in/).
+- **Roles from your groups.** Your administrator chooses the directory groups that make platform administrators, and each project maps groups to **Viewer**, **Editor** or **Owner** on the new **Organisation groups** card of the Members tab. See [Organisation groups](/work/settings/members/#organisation-groups).
+- **Per agent.** The agent's **Users** tab has an **Organisation sign-in** card: who may sign in to that agent's web app, by group, and whether they need a second step. See [Sign in with the organisation account](/work/channels/web/#sign-in-with-the-organisation-account).
+- **Emergency accounts and a record of every sign-in.** Administrators can limit password sign-in to a few emergency accounts, and **Settings → Sign-in** lists every sign-in, refused sign-in and sign-out.
+
 ## December 17, 2026: Surogate 1.53.0 (runtime 2.63.0)
 
 ### The website widget is accessible
