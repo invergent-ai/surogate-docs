@@ -48,7 +48,7 @@ Here you list the [Surogate agents](/portal/sites/assistants/) the portal's page
 - **Name**, in each language. Optional.
 - **Address** and **Agent id in Surogate Studio:** where the agent answers, and its id, both from Surogate Studio.
 - **API key:** the key the portal uses to chat with the agent. Choose **None** if the agent is only a website chat.
-- **Website chat:** lets visitors chat with the agent on the site. Paste the **Publishable key** from the agent's Website channel in Surogate Studio. You can leave **Public address** empty when the agent's own address is https.
+- **Website chat:** lets visitors chat with the agent on the site. Paste the **Publishable key** from the agent's Website channel in Surogate Studio. You can leave **Public address** empty when the agent's own address is https. An agent that a website chat gives to people who signed in is added the same way: see [Assistants](/portal/sites/assistants/#a-chat-for-visitors-who-sign-in).
 - **Role in the console:** **Console help**, **Content tagger** or **Builder**. Only one agent can hold each role, so giving it to one agent takes it from the agent that had it. A role needs the API key, and the help and builder agents have no website chat. See [Assistants](/portal/sites/assistants/#describe-a-change).
 
 ![The Agents page: the agent helper with its name, address, Surogate Studio id, its API key marked Not connected with Set the key and New key, its website chat and its role.](../../../../assets/screenshots/portal-agents-settings.png)

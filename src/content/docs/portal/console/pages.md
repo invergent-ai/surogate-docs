@@ -130,7 +130,7 @@ Here's how the rights work together:
 - A save is checked as a whole, against the rights of the person saving. If any change goes beyond those rights, the whole save is refused, naming the page and the missing right: "You may not move the page /dsp/b". Nothing is ever half done.
 - **Only administrators** can change who sees, edits, adds, moves and removes a page, and who sees a block or tab on it. Other people can see these choices but can't change them, so nobody can grant themselves a right. A save that would show something to more people is refused, such as moving a block out of a restricted tab or lifting a tab's restriction. A block added to a restricted tab is as restricted as the tab. **Versions** and undoing a version are also for administrators only.
 - The page editor offers each person only the forms they may send and the data models they may read. If they add a form or data model they can't use, the page refuses it by name. Ones the page already uses stay as they are.
-- A chat block (an assistant or a website chat) gives the agent to everyone who sees the page. So a person can only add an agent they can already reach through a page they see. Any other agent is refused by name.
+- A chat block (an assistant or a website chat) gives the agent to everyone who sees the page. So a person can only add an agent they can already reach through a page they see. Any other agent is refused by name. The same goes for a website chat's agent for people who signed in, and its sign-in provider: a person can only name a provider that some page already names.
 - Someone who can only move or remove a page sees its address and title in the page editor, and nothing else: no blocks, no rights and no preview. Moving it changes its address and nothing more.
 
 **Pages** shows in the menu for everyone who holds at least one of these rights over at least one page. They see the pages they hold a right on, plus the pages above them, greyed out and without actions. **Edit**, **New page** (under a page), **Remove page** and the address field appear only where the person holds that right.
@@ -205,7 +205,7 @@ Each widget has its own page in the guide, covering what people see and what eac
 - **Documents** shows the documents of a DMS folder. See [Show a folder](/portal/sites/documents/#show-a-folder).
 - **Document** shows one DMS document and its versions. See [Show one document](/portal/sites/documents/#show-one-document).
 - **Assistant** is a chat with one of your agents, for signed-in people. See [Assistants](/portal/sites/assistants/#connect-your-agents).
-- **Website chat** is a chat with an agent for any visitor. See [A chat for visitors](/portal/sites/assistants/#a-chat-for-visitors).
+- **Website chat** is a chat with an agent for any visitor, and can give the people who signed in an agent of their own. See [A chat for visitors](/portal/sites/assistants/#a-chat-for-visitors) and [A chat for visitors who sign in](/portal/sites/assistants/#a-chat-for-visitors-who-sign-in).
 
 ### Settings
 

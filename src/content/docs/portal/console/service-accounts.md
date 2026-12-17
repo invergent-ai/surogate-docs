@@ -35,6 +35,8 @@ An OAuth client gets short-lived tokens from the portal itself, which is what pr
 
 The program asks for tokens at `/_portal/oauth/token` on the tenant's address.
 
+**A program that shows a person their own records.** Tick **Act for a person** and **Read a person's own records**, and nothing else. On each call, the program names the person. The portal answers only with the records that person owns and may see, with only the fields they may see, and with nothing at all for a person it doesn't know or who can't sign in. Nothing of anyone else's is ever returned. Each read is in the [audit log](/portal/console/audit/) as **Read a person's own records, for a service**, with the person and the records returned. A program like this is how a [signed-in website chat](/work/channels/signed-in-visitors/) tells a visitor where their own request stands. Developers: see [Developer: Data models](/portal/developer/data-models/#records-for-a-service).
+
 ## Revoke, disable and delete
 
 - **Revoke** next to a token or a client stops it immediately. Revoked ones stay in the list, marked **Revoked**.

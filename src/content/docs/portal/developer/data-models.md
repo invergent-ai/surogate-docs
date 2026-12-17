@@ -440,6 +440,48 @@ A person sees a record's versions only if `permissions.history` names them and t
 
 A reporting tool that loads the versions itself reads them through the [data console](/portal/console/data-console/). `portal__versions` holds every version with `seq` and `tx` (the transaction that wrote it). `seq` is assigned when a version is written, not when its transaction completes, so a lower `seq` can appear after you've already read a higher one. That makes `seq` alone an unsafe watermark. Instead, read `portal__settled`, the versions that no open transaction on the server can still add to, with `where (tx, seq) > (<last tx>, <last seq>) order by tx, seq`. `portal__reference` gives each record's reference version.
 
+### Records for a service
+
+A program can read the records a person owns, for that person. This is how a website chat tells a signed-in visitor where their own request stands. It is one route, apart from the data API above:
+
+```
+GET /_portal/api/me/records?model=<model>[&id=<record>][&limit=1..50][&after=<cursor>]
+```
+
+The caller is one of two kinds:
+
+- **A service.** An OAuth client whose scopes hold both `act-as` and `records`, which the console offers as **Act for a person** and **Read a person's own records**. It names the person in the `X-Portal-Acting-Person` header, and it gets a token from `/_portal/oauth/token` as [Service accounts](/portal/console/service-accounts/#oauth-clients) describes. A token missing either scope answers `403` with `insufficient_scope`.
+- **A person.** Someone signed in with the `me` scope, who sends no header and reads their own records.
+
+A person who sends the header gets `400` with `acting_person_not_allowed`.
+
+The header names the person in one of three ways:
+
+- their email;
+- their portal user id;
+- `oidc:<issuer> <sub>`, with one space between the issuer and the subject: the person who signed in through the OpenID Connect provider whose issuer is exactly `<issuer>`, and whose id there is `<sub>`. A provider with another issuer never matches.
+
+The portal then reads as that person: the model must be one they may read, the records are the ones they own, and each carries only the fields they may see. A person who is unknown, ambiguous or not active, a model they may not read and a record that belongs to someone else all answer `200` with `{ "items": [] }`, so a service learns nothing about who exists.
+
+```json
+{
+  "items": [
+    {
+      "id": "5d5c1c7e-0c64-4a70-9b0a-6c1f3f2f8d11",
+      "model": "requests",
+      "fields": { "case_number": "2026/41", "case_stage": "Review" },
+      "createdAt": "2026-12-01T09:12:44Z",
+      "updatedAt": "2026-12-16T14:03:09Z"
+    }
+  ],
+  "next": "…"
+}
+```
+
+`items` are newest change first. `next` is there only when there are more, and goes into `after`. With `id`, `items` holds that one record, or nothing when it isn't the person's.
+
+Every read for a person is in the [audit log](/portal/console/audit/) as `records.read_on_behalf`, with the model, the ids returned and the client; the person is named on the entry. A person reading their own records adds no entry. A model that tells a person where their case stands carries `case_id`, `case_number`, `case_stage`, `case_resolution` and `case_changed_at`: see [A record that keeps its case's stage](/portal/developer/keel/#a-record-that-keeps-its-cases-stage).
+
 ## GraphQL
 
 The same records are available over GraphQL at `POST /_portal/api/graphql`, with the same rules as the API above. Each person sees only the models they can reach:

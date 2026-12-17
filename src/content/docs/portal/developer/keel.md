@@ -141,6 +141,93 @@ actions:
 - `keel.types` narrows them to some case types and processes.
 - `where: { case_id: trigger.id }` finds the record the form made for this case.
 
+## A record that keeps its case's stage
+
+The console builds this in a few screens: see [Keep a record in step with its case](/portal/sites/keel/#keep-a-record-in-step-with-its-case). As files, the model holds the case's id, number, stage and decision, under these ids (`models/requests.yaml`):
+
+```yaml
+name: { ro: Cereri, en: Requests }
+title: number
+fields:
+  number:
+    type: text
+    label: { ro: Număr, en: Number }
+  case_id:
+    type: text
+    label: { ro: Dosar, en: Case }
+    filterable: true
+  case_number:
+    type: text
+    label: { ro: Număr dosar, en: Case number }
+  case_stage:
+    type: text
+    label: { ro: Etapă, en: Stage }
+  case_resolution:
+    type: text
+    label: { ro: Rezoluție, en: Resolution }
+  case_changed_at:
+    type: datetime
+    label: { ro: Schimbat, en: Changed }
+permissions:
+  view: { own: [signed-in] }
+  add: [signed-in]
+```
+
+The form saves the case's id and number in its actions, as in the example above, with `case_number: vars.started.number` next to `case_id: vars.started.caseId`. Then one job takes the stage and another the close (`jobs/case-stage.yaml` and `jobs/case-closed.yaml`):
+
+```yaml
+trigger:
+  keel:
+    on: [case.stage_entered]
+site: main
+runAs: user:registratura@primaria.ro
+actions:
+  - type: findRecords
+    model: requests
+    where:
+      case_id: trigger.id
+    into: found
+  - type: each
+    list: vars.found
+    as: record
+    actions:
+      - type: updateRecord
+        model: requests
+        id: vars.record.id
+        values:
+          case_stage: trigger.stage
+          case_changed_at: trigger.at
+```
+
+```yaml
+trigger:
+  keel:
+    on: [case.closed]
+site: main
+runAs: user:registratura@primaria.ro
+actions:
+  - type: findRecords
+    model: requests
+    where:
+      case_id: trigger.id
+    into: found
+  - type: each
+    list: vars.found
+    as: record
+    actions:
+      - type: updateRecord
+        model: requests
+        id: vars.record.id
+        values:
+          case_stage: '"Closed"'
+          case_resolution: 'has(trigger.resolution) ? trigger.resolution : ""'
+          case_changed_at: trigger.at
+```
+
+Add `types: [permit]` under `keel` to take only some case types. A record is found by `case_id` alone, so a case with no record changes nothing.
+
+A service that shows a person their own record, such as a website chat, reads it through [the records API for a service](/portal/developer/data-models/#records-for-a-service), which reads these fields by name.
+
 ## Keel's events in a job
 
 A [job](/portal/sites/jobs/) takes Keel's events in its `trigger`:

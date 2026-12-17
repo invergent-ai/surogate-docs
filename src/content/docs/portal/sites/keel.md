@@ -101,3 +101,64 @@ The names the configuration gives these events are in [Developer: Keel](/portal/
 - **Once each:** each event runs each job that takes it exactly once, a few seconds after it happens, in the order Keel recorded the events. A job that starts cases of the same kind it runs on would trigger itself again, so the portal refuses a job whose case opened (or process started) event takes a type its own actions start. A loop the portal can't see, through an endpoint the job calls or between two jobs, stops on its own. Events of a case or process a job started trigger jobs one step further along a chain, and a chain ends after three steps, just like chains of record changes.
 - **When the portal cannot read Keel:** it tries again, waiting longer each time, and loses nothing. **Jobs** in the console shows when Keel's events were last read, or what went wrong. If Keel has already deleted old events the portal hadn't read yet, the portal carries on from that point, and **Jobs** shows when that happened: those events are lost. The same goes if you remove Keel's key and name it again later: the portal carries on from then. Keel keeps events for a month unless set otherwise.
 - **Also as events:** each Keel event is also sent to [apps and webhooks](/portal/sites/apps/) as a portal event. A webhook that takes every event gets these too.
+
+## Keep a record in step with its case
+
+A person's record often stands for a Keel case: a request, an application. When the record also holds the case's number, stage and decision, the person can read where the case stands without opening Keel. So can a program that asks for them, such as a [website chat](/work/channels/signed-in-visitors/) that answers "what is the status of my request?"
+
+You build all of it in the console: a model for the records, a form that opens the case and saves it in a record, and two jobs that keep the record's stage up to date. The portal has to be connected to Keel, with Keel's key, as the sections above describe.
+
+### The model
+
+Under **Data**, press **New model**, or **Edit** the model your requests already use. Give it these fields, each with a label in each language. Use these exact ids, because other programs read the fields by name:
+
+| Id | Type | What it holds |
+|---|---|---|
+| `case_id` | Text | The id of the case in Keel. Tick **Filtered on**, so the jobs below can find the record by it. |
+| `case_number` | Text | The case's number, for the person to quote. |
+| `case_stage` | Text | The stage the case is in. |
+| `case_resolution` | Text | How the case was decided. |
+| `case_changed_at` | Date and time | When the stage last changed. |
+
+Add your own fields too, such as the person's request. Then, on the model's **Access** tab, put **People signed in** under **Read their own records** and under **Add records**. A record is its sender's own, so people read the ones they sent. Don't hide these five fields from the people who should read them: a field hidden from a role is missing from everything that role reads. See [Data models](/portal/sites/data-models/#who-may-do-what).
+
+### The form
+
+Under **Forms**, press **Build forms**, then **New form**. Add the fields people fill in. Under **Who can use it**, leave **Anyone may send it, signed in or not** unticked, and under **Who may send it** press **Add…** and choose people signed in. The record belongs to whoever sends the form, so it has to be sent signed in. Otherwise nobody owns the record, and nobody can read it back.
+
+On the **Steps** tab, press **Add an action…** twice:
+
+1. **Start a Keel case:** set **Case type** to the key Keel gives it, fill in the data the case starts with, and set **Keep it as** to `started`.
+2. **Create a record:** set **Data model** to your model. Under **Values**, set `case_id` to `vars.started.caseId` and `case_number` to `vars.started.number`, and fill in your own fields from what the form collects, such as `form.address`.
+
+Press **Save**. Each submission now opens a case and keeps a record that holds its id and number.
+
+### The jobs
+
+Two jobs copy what Keel says into the record. Under **Jobs**, press **New job**.
+
+**The first job runs when a case enters a stage.**
+
+- **When** tab: set **It runs** to **When Keel tells of a case or process**, and tick **a case entered a stage**. Under **Only for these case types or processes**, write your case type's key, so the job ignores other cases.
+- **Settings** tab: give it an id such as `case-stage`, choose the **Site**, and set **Runs as** to the email of a person who may change this model's records, such as an administrator.
+- **Actions** tab: press **Add an action…** and add:
+  1. **Find records:** **Data model** is your model, **Where** `case_id` is `trigger.id`, and **Keep it as** is `found`.
+  2. **For each:** **List** is `vars.found`, and **Name for each item** is `record`. Inside it, add **Change a record:** **Data model** is your model, **Record id** is `vars.record.id`, and under **Values**, `case_stage` is `trigger.stage` and `case_changed_at` is `trigger.at`.
+
+**The second job runs when a case closes.** Make it the same way, with an id such as `case-closed`, and tick **a case closed** in place of the stage event. Under **Values**, set:
+
+- `case_stage` to `"Closed"`;
+- `case_resolution` to `has(trigger.resolution) ? trigger.resolution : ""`, which keeps the decision when Keel gives one;
+- `case_changed_at` to `trigger.at`.
+
+Press **Save** on both. The portal reads Keel's events every few seconds, so a record follows its case within moments. See [Automation jobs](/portal/sites/jobs/#write-a-job) and [Expressions](/portal/sites/actions/#expressions).
+
+### Check it
+
+1. Send the form, signed in. Open the record under **Data**: it has the case's id and number.
+2. In Keel, move the case to another stage. A few seconds later, the record's stage and the time it changed follow.
+3. Close the case. The record's stage reads Closed, and the decision appears.
+
+A case that didn't come from this form has no record, so nothing changes for it. If a record doesn't follow its case, look at the job under **Jobs**: it shows its last runs and whether Keel's events are being read.
+
+Developers: see [Developer: Keel](/portal/developer/keel/#a-record-that-keeps-its-cases-stage).

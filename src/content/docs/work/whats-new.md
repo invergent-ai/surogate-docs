@@ -4,6 +4,20 @@ title: What's new
 
 <!-- releases -->
 
+## December 17, 2026: Surogate 1.46.0 (runtime 2.56.0)
+
+### Signed-in website visitors
+
+- **Visitors can sign in to your website chat.** Fill in **Visitor sign-in** on the website widget, with a **Sign-in issuer**, a **Token audience** and, if you like, **Require sign-in**, and the agent knows who it is talking to. See [Let visitors sign in to your website chat](/work/channels/signed-in-visitors/) and [Visitor sign-in](/work/channels/website-widget/#visitor-sign-in).
+- **Which tools a signed-in visitor can use.** The new switch **Send the signed-in visitor's identity** on an MCP server decides it: they can use only the servers that have it on. See [Signed-in website visitors](/work/library/mcp-servers/#signed-in-website-visitors).
+- **A record status tool.** A ready-made MCP server tells a signed-in visitor where their own requests stand, from your Surogate Portal. See [Add the record status tool in Studio](/work/channels/signed-in-visitors/#add-the-record-status-tool-in-studio).
+- **My conversations.** A signed-in visitor can open their earlier conversations with the agent, save them and start a new one. See [My conversations](/work/channels/website-widget/#my-conversations).
+
+### MCP servers
+
+- **Server ID.** A server's details show its id, with a copy button.
+- **Secrets for local commands.** Pass keys from your Vault to a local command as environment variables, without typing them again or ever seeing them. See [What happens to a local command's secrets](/work/library/mcp-servers/#what-happens-to-a-local-commands-secrets).
+
 ## December 12, 2026: Surogate 1.36.2 (runtime 2.47.4)
 
 ### Agent browsers

@@ -88,6 +88,24 @@ Then add the portal's `website-chat` widget to a region of the page's file:
 - `accent`: the chat's colour, as `#rrggbb`.
 - `position`: `bottom-right` (the default) or `bottom-left`.
 
+To give the people who signed in an agent of their own, name it and the provider they sign in through:
+
+```yaml
+- id: help
+  app: portal
+  widget: website-chat
+  preferences:
+    agent: helper
+    signedInAgent: member
+    signedInProvider: keycloak
+```
+
+- `signedInAgent`: another agent of `agents.yaml` than `agent`, with its own `website`. The chat uses it for people who signed in through `signedInProvider`.
+- `signedInProvider`: the slug of an OpenID Connect provider, 2 to 63 lower-case letters, digits and hyphens. It is required beside `signedInAgent` and means nothing without it. The console's page editor offers only the providers the portal has, and refuses any other.
+- Anyone else, a person who signed in with a password or through another provider and an administrator seeing the portal as someone else included, gets `agent`.
+
+For those people the chat is given `idTokenUrl` and `signInUrl`, and never the token itself. The widget reads the person's current ID token from `/_portal/api/me/id-token?agent=<id>` with the session cookie. That route answers only for an agent that a page the person sees gives to people who signed in, with the token of the provider that page names, and each read is in the audit log as `auth.id_token_read`. With under a minute left the portal renews the token with the provider's refresh token. If the provider ends the session, the route answers `401` with `sign_in_again`, and the chat shows **Sign in to continue**.
+
 A page can have only one `website-chat` widget. Set up the channel in Studio first, as [A chat for visitors](/portal/sites/assistants/#a-chat-for-visitors) explains.
 
 ## The console's agents
