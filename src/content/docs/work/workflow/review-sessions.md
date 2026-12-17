@@ -55,7 +55,7 @@ Click a session to open the detail view, with its tabs across the top. **Work mo
 | **NLU** | The intent, confidence and entities detected on each message a person sent. See [Intents and entities](/work/workflow/intents/#see-what-was-detected). |
 | **Explanation** | The explanation of a proposal the agent recorded: factors and weights, the confidence score and its components, missing information, uncertainties, documents not used and alternatives rejected. See [Explanation of a proposal](/work/library/knowledge-bases/#explanation-of-a-proposal). |
 
-The three audit tabs, **EVENTS**, **POLICIES** and **METADATA**, are only in Develop mode, on purpose. Open the same session from **Dev → Sessions** to get them, along with multi-select and **Add to dataset**. They're described below and documented in full in [Sessions (Develop mode)](/develop/features/sessions/).
+The four audit tabs, **EVENTS**, **INFERENCE**, **POLICIES** and **METADATA**, are only in Develop mode, on purpose. **INFERENCE** lists every call the session made to a model, with hashes of what was sent and returned; see [The inference log](/develop/features/sessions/#the-inference-log). Open the same session from **Dev → Sessions** to get them, along with multi-select and **Add to dataset**. They're described below and documented in full in [Sessions (Develop mode)](/develop/features/sessions/).
 
 ### THREAD — what the user saw
 
