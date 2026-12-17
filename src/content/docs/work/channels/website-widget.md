@@ -69,6 +69,10 @@ Studio stops you at these lengths. The widget draws the title, subtitle and ques
 
 **Preview and snippet in Dev mode.** In Dev mode, open **Agents**, the agent, **Channels**, **Website**. Below the Appearance form, **Appearance preview** shows three sample chats that change as you type: a conversation, the agent working, and the suggested questions. It is a picture of the look and does not talk to your agent, so test the real chat on your site. **Embed code** holds the snippet, and **Copy snippet** copies it. If the key has not been saved yet, Studio asks you to save before it shows the snippet.
 
+![Appearance preview in Dev mode: three sample chats with the title, subtitle and accent colour set in Appearance, one showing a conversation, one the agent working and one the suggested questions.](../../../../assets/screenshots/work-studio-widget-appearance-preview.png)
+
+![Embed code in Dev mode: the snippet with the agent's address, the title, subtitle, accent colour, welcome message and suggested questions as options of mount(), and the Copy snippet button under it. The publishable key is hidden.](../../../../assets/screenshots/work-studio-widget-embed-code.png)
+
 **When it shows up.** The look arrives when the visitor first opens the chat. A browser that has been here before remembers the look it last saw, so from the second visit the chat button already has the right colour, logo and corner, and the header, welcome message and questions are there before the server answers. On the very first visit, the button follows the page's own options, or the widget's defaults, until the chat opens.
 
 A buyer's [embed of a monetized agent](#buyer-minted-embed-keys) gets none of this. The buyer's page dresses it.
@@ -160,6 +164,8 @@ An agent can stop and ask the visitor to choose before it goes on: which product
 - **Up to five questions at once, four choices each.** With several questions on one card, **Send** stays off until every one has an answer.
 - **After the answer** the buttons stay on the card, switched off, with the visitor's pick marked.
 - **A question doesn't wait forever.** If nobody answers within 30 minutes, or the visitor answers a question that is no longer waiting, the card says *This question was already answered or has expired.*
+
+![A question card in the chat: the question, three buttons with the choices, the box "Something else…" and the Send button.](../../../../assets/screenshots/work-website-widget-question-card.png)
 
 The card's own words, *Send*, *Something else…* and *Your answer…*, are in English whatever the page's language. The agent writes the question and the choices, so it asks in the visitor's language.
 

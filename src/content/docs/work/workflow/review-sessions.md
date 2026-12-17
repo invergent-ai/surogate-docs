@@ -156,6 +156,8 @@ By default, sessions are kept **forever**, for compliance and training-data extr
 
 If you need to delete a session (a GDPR right-to-be-forgotten request, or your customer data lifecycle), use the trash icon beside it in the agent's session list. Its tooltip reads **Delete session**.
 
+![The agent's session list in the left sidebar: a session with its trash icon, Delete session, on the right.](../../../../assets/screenshots/work-sessions-delete-icon.png)
+
 **Delete is permanent.** Studio doesn't ask you to confirm, and nothing can bring the conversation back. It removes:
 
 - the conversation's messages and events, and every sub-agent conversation under it;
@@ -164,7 +166,9 @@ If you need to delete a session (a GDPR right-to-be-forgotten request, or your c
 
 The [Audit log](/work/settings/audit/) keeps a record that someone asked to delete it. What the agent saved to its memory about the person, and datasets already built from the conversation, are not removed by Delete. For bulk deletes by date, ask your admin.
 
-**Archive** is a different action, in the Copilot's history menu. It takes a conversation off your list and keeps its row and events in the database, but Studio has no way to show or restore it. It also archives the conversation's sub-agent conversations, cancels its scheduled work (the history of the schedule stays), deletes its missions and clears its workspace files.
+**Archive** is a different action, in the Copilot's history menu: the **…** button beside a conversation offers **Rename** and **Archive**. It takes a conversation off your list and keeps its row and events in the database, but Studio has no way to show or restore it. It also archives the conversation's sub-agent conversations, cancels its scheduled work (the history of the schedule stays), deletes its missions and clears its workspace files.
+
+![The Copilot's history menu with the menu of a conversation open: Rename and Archive.](../../../../assets/screenshots/work-copilot-history-archive.png)
 
 ## What's next
 

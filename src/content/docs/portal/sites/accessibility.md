@@ -8,6 +8,8 @@ The portal builds every page of a site with the structure that screen readers an
 ## What people get
 
 - **A link to skip to the content.** The first thing the Tab key reaches on a page is **Skip to content** (**Salt la conținut** on a Romanian page). It stays out of sight until it has the focus, and then it jumps past the menus to the page's content.
+
+  ![The top of a site's page right after the first press of Tab: the Skip to content link at the top left, with a ring around it, above the site's top bar and menu.](../../../../assets/screenshots/portal-skip-link-focus.png)
 - **The page's language.** Each page says which language it is in, so a screen reader speaks it in the right voice. In a site's own layout, each link in the list of languages also says which language it leads to. Nothing in the page stops a person from zooming in.
 - **Landmarks to move between.** Every page has one main part and one top heading, which is the page's title. In a two-column [layout](/portal/sites/layouts/), the second column is its own region, named **More information** (**Informații suplimentare**). Every [menu](/portal/sites/menus/) is a navigation landmark named after the menu, so a screen reader can list them and tell them apart.
 - **A focus mark that can be seen.** Whatever has the keyboard focus gets a ring around it. The ring is the site's `--focus-ring` [design token](/portal/developer/design/#the-tokens). Links are underlined, so they don't depend on their colour.

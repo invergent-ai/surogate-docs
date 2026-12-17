@@ -15,6 +15,8 @@ Bring your agent into your organisation's Teams, for one-to-one chats, group cha
 
 Open the agent → **Publish** → the **Channels** tab → **Microsoft Teams** under **Add a channel**, and follow the four steps.
 
+![The Connect Microsoft Teams screen: the four steps, the Microsoft App ID, App Tenant ID and Client secret fields, and the Connect Microsoft Teams and Cancel buttons.](../../../../assets/screenshots/work-channel-teams-connect.png)
+
 <!-- steps -->
 
 ### Create an Azure Bot

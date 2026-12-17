@@ -91,6 +91,10 @@ The **Preview** under the text box shows exactly what people will read: your own
 
 The language does more than pick the notice. It also sets the default **Reply label** and **Document marking** below (in Romanian, "Generat automat" and "Generat automat – proiect"), and the words of the website widget's own controls around the notice: the accept and dismiss buttons, the **Privacy** link, the microphone's labels and the line shown when an acceptance couldn't be recorded. The language stays editable while **AI disclosure** is off, because the label and the marking use it, but both fields are locked while **Policy enforcement** is off. The custom text is also locked until **AI disclosure** is on. The [screenshot below](#reply-label-document-marking-and-privacy-link) shows both fields above the reply label.
 
+![The EU AI Act transparency card with AI disclosure on at the Enhanced level and Disclosure language set to Română: the Preview shows the built-in notice in Romanian, and the Reply label and Document marking show their Romanian defaults.](../../../../assets/screenshots/work-governance-disclosure-romanian.png)
+
+![The website widget with that setting: the AI notice in Romanian with its Accept button at the top of the chat, and the text box asking the visitor to accept it.](../../../../assets/screenshots/work-website-widget-notice-romanian.png)
+
 ### How each channel delivers it
 
 | Channel | Delivery |
