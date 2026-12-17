@@ -4,6 +4,11 @@ title: What's new
 
 <!-- releases -->
 
+## December 17, 2026: Documents in the website widget
+
+- **Visitors can attach documents.** With **Document upload** on, the widget gets a paperclip, and visitors can also drop PDF, Word and image files on the chat. The agent reads the text of PDF and Word files and can look at images, so it can say which documents are missing or unreadable. You choose the allowed types, the largest file and how many files a visitor can upload in a day. See [Documents from visitors](/work/channels/website-widget/#documents-from-visitors).
+- **Checked before the agent sees them.** Files are checked by their content, size, name and text. A file that looks like instructions to the assistant is refused, and the conversation gets the **Blocked** chip. Files are not scanned for viruses.
+
 ## December 17, 2026: Surogate 1.52.0 (runtime 2.62.0)
 
 ### A model of your own for intent detection
