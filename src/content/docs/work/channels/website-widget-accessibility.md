@@ -11,7 +11,7 @@ The widget aims to meet the Web Content Accessibility Guidelines (WCAG) 2.1, lev
 
 ## What was tested
 
-- **Every state of the chat, with an automated checker.** The tests open the chat in each state it can be in and run the axe checker for the WCAG 2.1 A and AA rules. The states are the chat bubble alone, the welcome and the suggested questions, a notice that must be accepted, a notice that only informs, a conversation with bold text, a list and a link, a question with choices and the same question answered, an error, the line that asks to sign in, the paywall, the refusal of a message, the microphone idle and listening, **My conversations** with items, empty and failed, the chat embedded in a page, a page in Romanian and a screen 320 pixels wide. A change to the widget is not accepted while any of these states fails.
+- **Every state of the chat, with an automated checker.** The tests open the chat in each state it can be in and run the axe checker for the WCAG 2.1 A and AA rules. The states are the chat bubble alone, the welcome and the suggested questions, a notice that must be accepted, a notice that only informs, a conversation with bold text, a list and a link, a question with choices and the same question answered, an error, the line that asks to sign in, the paywall, the refusal of a message, the microphone idle and listening, **My conversations** with items, empty and failed, the chat embedded in a page, a page in Romanian and a screen 320 pixels wide. These tests run on every pull request that changes the widget.
 - **In a real browser, with colours.** The tests run in Chromium, which also checks the colour contrast of text. Each state is checked with three accent colours: the default, a pale yellow and a near black.
 - **With the keyboard.** Tests press the real keys: opening the chat from the bubble with Enter and with Space, going round the chat with Tab and Shift+Tab, closing it with Escape, accepting the notice, sending a suggested question, answering a question with a button and opening **My conversations**. They also check that every control Tab reaches shows a focus mark.
 
@@ -20,7 +20,7 @@ The widget aims to meet the Web Content Accessibility Guidelines (WCAG) 2.1, lev
 - **Tab** and **Shift+Tab** move through the controls in reading order.
 - **Enter** or **Space** presses a button, including the chat bubble. **Enter** in the message box sends the message, and **Shift+Enter** starts a new line.
 - **Opening the chat** puts the focus on **Accept** when the notice must be accepted, and in the message box otherwise. A chat that opens by itself when the page loads never takes the focus from the page.
-- **The chat that floats over your page** keeps the focus inside while it is open: Tab goes round its controls and does not leave to the page behind. **Escape** closes it, and the focus goes back to the chat bubble. The same happens when the visitor presses **Close chat**.
+- **The chat that floats over your page** holds the focus once it is inside: Tab goes round its controls and does not leave to the page behind. **Escape** closes it, and the focus goes back to the chat bubble. The same happens when the visitor presses **Close chat**.
 - **A chat embedded in a page** (the `inline` option of the snippet) never holds the focus. Tab goes on to the rest of the page after its last control, and Escape is left to the page.
 - **My conversations** takes the focus when it opens and keeps it inside. **Escape** closes it, and the focus goes back to its button.
 - **While the agent answers,** the message box is switched off. The focus waits on the conversation, and it comes back to the message box when the reply is in.
@@ -29,13 +29,13 @@ The widget aims to meet the Web Content Accessibility Guidelines (WCAG) 2.1, lev
 
 ## Screen readers
 
-- **Replies are read as they arrive,** one sentence at a time, and what is left when the reply ends. They are never read word by word. A list is read one item at a time, a table one row at a time with the cells separated by commas, and a code block once, whole.
+- **Replies are read as they arrive,** one sentence at a time, and what is left when the reply ends. They are never read word by word. A list is read one item at a time. A table and a code block are each read once, whole, when they are complete; a table is read as its rows, with the cells separated by commas.
 - **A question from the agent is read once,** with the text around it and the question itself. Its choices are buttons that the visitor reaches with Tab.
 - **Errors, the sign-in line and the paywall are announced** when they appear.
 - **My conversations** says *Conversation opened* or *New conversation started*. It does not read out what was said in a conversation that is opened.
 - **Each message says who wrote it,** *You* or the agent's title, before its text. The title of the chat is a heading, each question is a group named by its prompt, and every icon is hidden from the reader.
 - **The microphone** has one name and says *Listening* when it starts and *Stopped* when it ends.
-- **The chat is a dialog.** When it floats over the page, a screen reader treats the page behind it as out of reach until the chat closes.
+- **The chat is a dialog while you are in it.** While the keyboard's focus is inside the chat that floats over the page, a screen reader treats it as a dialog and the page behind it as out of reach. When the focus is back on the page, because the page opened the chat on its own or the visitor clicked the page, the page is readable again.
 
 ## Language
 
@@ -46,7 +46,7 @@ Every word the widget draws is in one language, with the same wording in English
 3. The language of the page (its `lang` attribute), and then the language of the visitor's browser.
 4. English.
 
-Only the first one that is set counts. A page in Polish gets English, not the browser's language, because Romanian words on a Polish page would be wrong. The widget also follows a page that switches language without reloading.
+Only the first one that is set counts. A `language` option, or a Studio choice, that is not one of the seven counts as not set, and the next one decides. A page whose own language the widget does not have, such as Polish, gets English and not the browser's language, because Romanian words on a Polish page would be wrong. The widget also follows a page that switches language without reloading.
 
 The AI notice and the reply label come from the agent, in the **Disclosure language** you set under governance. The widget marks them with that language, so a screen reader reads them in the right voice even when it differs from the widget's. See [AI notice, reply label and privacy link](/work/channels/website-widget/#ai-notice-reply-label-and-privacy-link).
 
@@ -67,7 +67,7 @@ On a screen narrower or shorter than 480 pixels, the chat that floats over your 
 - **The agent's replies are not marked with their language.** The agent answers in the language of the visitor, which the widget cannot know, so a reply in a language other than the widget's may be read in the wrong voice.
 - **The chat bubble against your page.** How well the bubble stands out depends on your page's background. Studio warns about a light accent on a white page and does not know your page.
 - **The wording in Hungarian, German, French, Italian and Spanish** has not yet been read by native speakers.
-- **The page behind the chat.** While the chat floats over your page, a visitor with a mouse can still click the page behind it. The keyboard and a screen reader cannot reach it, as with any dialog.
+- **The page behind the chat.** While the chat floats over your page, a visitor with a mouse can still click the page behind it. Once the focus is in the chat, Tab goes round the chat and does not reach the page behind it. If the visitor clicks the page, the focus is on the page, and a screen reader reads the page again.
 - **Not assessed yet.** The chat zoomed by hand in each browser, and its use with magnifiers and voice control.
 
 ## Report a problem
