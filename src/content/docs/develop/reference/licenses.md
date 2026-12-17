@@ -41,7 +41,7 @@ You can tell that an installation is in enterprise mode by what is missing:
 
 In enterprise mode, every project runs on the **Enterprise** plan. It makes no difference which plan a project had when it was created, or whether the installation was in another mode before: the Enterprise plan applies to every project now.
 
-- **Every allowance is unlimited.** Agents running at the same time, workspace storage, Hub storage, web-browsing minutes, compute credits, tokens and media all have no limit. The wallet cards in **Settings** > **Usage** read **Unlimited** and have no bar. See [Usage](/work/settings/usage/).
+- **Every allowance is unlimited.** Agents running at the same time, workspace storage, Hub storage, web-browsing minutes, compute credits, tokens and media all have no limit. **Settings** > **Usage** shows no wallet cards and no usage-by-agent section: with no limit, there is nothing to measure.
 - **Nothing is debited.** Using tokens, browsing time, compute or media takes nothing from a wallet, and no operation stops because a wallet is empty.
 - **Training is on** for every project, as on any paid plan.
 

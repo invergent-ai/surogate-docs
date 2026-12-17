@@ -34,7 +34,7 @@ Every route takes the header `Authorization: Bearer <token>`. What the token is 
 | **A person** | The token they get by signing in to the business app, where your organisation signs people in. | The project's routes, as a member of its staff. |
 | **A builder** | The token they get by signing in to the builder. | The routes under `/api/build/`, with the role the project gives them. |
 
-A call with no token, an unknown key or a revoked key is refused with 401 `unauthenticated`.
+A call with no token, an unknown key or a revoked key is refused with 401 `unauthenticated`. The two routes `GET /api/projects` and `GET /api/projects/{project}/me` are for people: they answer 403 `forbidden` to any service key.
 
 ## The version in the address
 

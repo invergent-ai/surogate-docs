@@ -84,7 +84,7 @@ The sample sends every answer that is not in the 200s to **Fix the link**, with 
 | 403 `deactivated` | The person the call acts for is deactivated in the DMS. | Ask the DMS administrators. |
 | 404 `document-not-found` | The document is not there. | Check the id. |
 | 422 `keel-subject-invalid` | The number or the type the call sent is one the DMS cannot take. | Check the body of the step. |
-| 422 `act-as-unknown`, `act-as-invalid`, `act-as-required`, `keel-context-invalid`, 403 `act-as-forbidden` | The acting person is not one the DMS knows, a header is wrong, or the service account may not act for people. | Ask the DMS administrators. A person the DMS does not know has to sign in to the DMS once. |
+| 422 `act-as-unknown`, `act-as-invalid`, `keel-context-invalid`, 403 `act-as-forbidden` | The acting person is not one the DMS knows, a header is wrong, or the service account may not act for people. | Ask the DMS administrators. A person the DMS does not know has to sign in to the DMS once. |
 
 A 401 is not an answer the flow sees: the key was revoked or is wrong, and the instance holds an incident that a supervisor retries once the key is set again. A 408, a 429 or a server error is tried again by Keel, as for any [system step](/keel/builder/steps/#a-system).
 
