@@ -65,7 +65,7 @@ You do not have to trust Studio's verdict. The rule is short and public.
 
 - **Canonical JSON.** Write the value as JSON with object keys sorted, no spaces between tokens, and non-ASCII characters as themselves (UTF-8, not `\u` escapes). A hash is the SHA-256 of that text, as 64 lowercase hex digits.
 - **Input hash.** The hash of the `messages` list of the request, exactly as it was sent.
-- **Output hash.** The hash of an object with two keys. `content` is the reply's text with any `<think>…</think>` or `<thinking>…</thinking>` block removed and the ends trimmed. `tool_calls` is the list of calls in order, each with `id`, `name` and `arguments` (the arguments as the text the model wrote).
+- **Output hash.** The hash of an object with two keys. `content` is the reply's text with the reasoning blocks removed and the ends trimmed. A reasoning block is `<name>…</name>` for the names `think`, `thinking`, `reasoning`, `thought` and `REASONING_SCRATCHPAD`, in any letter case. A block that opens at the start of a line and never closes is removed to the end of the text, and a closing tag with no opening tag is removed. `tool_calls` is the list of calls in order, each with `id`, `name` and `arguments` (the arguments as the text the model wrote).
 
 Use **Export events** in the session header to download the session's events, then:
 
@@ -77,7 +77,46 @@ def sha256_hex(value):
                       ensure_ascii=False, allow_nan=False)
     return hashlib.sha256(text.encode("utf-8", "surrogatepass")).hexdigest()
 
-THINK = re.compile(r"<think(?:ing)?>(.*?)</think(?:ing)?>", re.DOTALL)
+NAMES = r"think|thinking|reasoning|thought|reasoning_scratchpad"
+FLAGS = re.IGNORECASE | re.ASCII
+OPEN = re.compile(rf"<(?:{NAMES})>", FLAGS)
+CLOSE = re.compile(rf"</(?:{NAMES})>", FLAGS)
+STRAY_CLOSE = re.compile(rf"</(?:{NAMES})>[ \t\r\n]*", FLAGS)
+BLOCK = re.compile(rf"<({NAMES})>.*?</\1>", FLAGS | re.DOTALL)
+
+def without_reasoning(text):
+    kept, at_line_start = [], True
+
+    def keep(piece):
+        nonlocal at_line_start
+        piece = STRAY_CLOSE.sub("", piece)
+        if piece:
+            kept.append(piece)
+            at_line_start = piece.endswith("\n")
+
+    def opens_a_line(tag):
+        before = text[:tag.start()]
+        newline = before.rfind("\n")
+        if newline == -1:
+            return at_line_start and before.strip() == ""
+        return before[newline + 1:].strip() == ""
+
+    while text:
+        pair = BLOCK.search(text)
+        opening = next((t for t in OPEN.finditer(text) if opens_a_line(t)), None)
+        if pair and (opening is None or pair.start() <= opening.start()):
+            keep(text[:pair.start()])
+            text = text[pair.end():]
+        elif opening:
+            keep(text[:opening.start()])
+            closing = CLOSE.search(text, opening.end())
+            if closing is None:
+                break
+            text = text[closing.end():]
+        else:
+            keep(text)
+            break
+    return "".join(kept)
 
 def reply_hash(message):
     content = message.get("content") or ""
@@ -90,7 +129,7 @@ def reply_hash(message):
         if not isinstance(arguments, str):
             arguments = json.dumps(arguments, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
         calls.append({"id": call.get("id") or "", "name": function.get("name") or "", "arguments": arguments})
-    return sha256_hex({"content": THINK.sub("", content).strip(), "tool_calls": calls})
+    return sha256_hex({"content": without_reasoning(content).strip(), "tool_calls": calls})
 
 events = json.load(open("session-events.json"))["events"]
 calls = {e["data"]["call_id"]: e["data"] for e in events if e["type"] == "llm.call"}
