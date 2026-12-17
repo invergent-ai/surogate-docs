@@ -48,6 +48,8 @@ On **Sessions**, the **Intent** filter lists the intents found in your conversat
 
 Open the agent → **Configure** → **Metrics** and scroll to the **Topics** card. In Studio it is at the bottom of the agent's **Overview** tab. It shows what people ask about, from the intents detected in their messages. It is not shown for the platform's own agents, such as the Copilot.
 
+![The Topics card on the Metrics tab: the period list set to Last 30 days, a table of three intents with their conversations, share and resolution, and below it the entity request_number with its value.](../../../../assets/screenshots/work-agent-metrics-topics.png)
+
 Pick the period at the top right of the card: **Last 7 days**, **Last 30 days** (the default), **Last 90 days** or **Custom**. For **Custom**, fill in **From** and **To** and click **Apply**. Both days are included, days run on UTC time, and a period can cover at most 366 days.
 
 The table has one row per intent, the most frequent first. **No intent** (messages where no intent fitted) is always the last row.
@@ -61,4 +63,4 @@ Under the table, **Entities** lists each entity the agent found, the number of c
 
 **Export CSV** at the top of the card saves the intents table as a file for a spreadsheet, for the period you picked. **Export CSV** under **Entities** saves the entities and their values the same way.
 
-The card says so when there is nothing to show: if intent detection is off for the agent, it offers **Open Intents**, which takes you to the **Intents** tab to turn it on. If detection is on but no message was labelled in the period, it says that.
+The card says so when there is nothing to show. If intent detection is off for the agent, it says that, and in Work (**Configure** → **Metrics**) it also offers **Open Intents**, which takes you to the **Intents** tab to turn it on. If detection is on but no message was labelled in the period, it says that.
