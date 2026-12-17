@@ -12,6 +12,8 @@ The **Audit** tab shows who looked at conversations and who changed what in your
 
 You'll find the tab in **Settings**. It shows the active project.
 
+![The Audit tab in Settings: the filters for user, action, agent and dates, and the latest entries with their time, action, who did it, the agent and what changed.](../../../../assets/screenshots/work-settings-audit-log.png)
+
 ## What is recorded
 
 | Action | When |
@@ -37,6 +39,8 @@ Open **Settings**, then **Audit**.
 - **Action** narrows to a kind of entry. By default the log shows the actions above; other platform entries (sign-ins, tool calls) only when you pick them.
 - **Agent** and the **From** / **To** dates (your local days) narrow it further. Click **Apply**.
 - Click a row to see its details. For a prompt change you see the lines removed and added.
+
+![A row of the log opened: the intents added to an agent and the entity that was added with them.](../../../../assets/screenshots/work-settings-audit-entry.png)
 - **Load more** shows older entries.
 
 **Export CSV** downloads the entries that match the filters, up to 20,000 rows; if there are more, Studio tells you to narrow the dates. Times in the file are in UTC.

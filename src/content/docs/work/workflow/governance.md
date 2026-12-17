@@ -96,7 +96,11 @@ Below the disclosure level, three more fields make every AI output recognisable.
 | **Document marking** | Added to documents the agent edits: a footer line in Word documents (on every kind of footer the reader sees), a note at the top of page 1 in PDFs, and the document properties (subject) in spreadsheets and presentations. Empty means "AI-generated – draft" / "Generat automat – proiect". It is added once per document. |
 | **Privacy policy URL** | A permanent **Privacy** link in the website widget footer and at the top of the web chat, visible throughout the conversation. It must start with `https://`. |
 
+![The EU AI Act transparency card on Configure → Governance with AI disclosure on at the Enhanced level, and below the notice preview the Reply label, Document marking and Privacy policy URL fields filled in.](../../../../assets/screenshots/work-governance-reply-label.png)
+
 The per-agent setting always beats the deployment-wide default, in both directions: an explicit "off" on the agent wins too. An unknown level falls back *up* to Basic, so a misconfiguration never means silence.
+
+In the website widget the reply label sits under each reply and the privacy link in the footer; see [AI notice, reply label and privacy link](/work/channels/website-widget/#ai-notice-reply-label-and-privacy-link).
 
 ## The evidence trail
 

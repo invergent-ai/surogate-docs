@@ -60,7 +60,11 @@ The snippet can also set how the widget looks. Studio fills these in from the ag
 | `position` | `"bottom-right"` (default) or `"bottom-left"`. |
 | `suggestedQuestions` | Up to 6 questions shown as buttons when the chat opens. |
 
-Suggested questions appear under the welcome message while the chat is empty. A click sends that question as the visitor's first message, and the buttons disappear once the conversation has started. In Studio you add, reorder and remove them under **Appearance**, and the preview shows them.
+Suggested questions appear under the welcome message while the chat is empty. A click sends that question as the visitor's first message, and the buttons disappear once the conversation has started. In Studio you add, reorder and remove them under **Appearance** (in Dev mode: **Agents**, the agent, **Channels**, **Website**), and the preview shows them.
+
+![The Appearance section of the Website channel in Studio: the widget title, subtitle, accent colour, welcome message and three suggested questions that can be reordered or removed.](../../../../assets/screenshots/work-channel-website-appearance.png)
+
+![The chat bubble opened on a site with the title, subtitle and accent colour set in Appearance, the welcome message and the three suggested questions as buttons under it.](../../../../assets/screenshots/work-website-widget-suggested-questions.png)
 
 ```html
 <script>
@@ -92,11 +96,27 @@ Everything else works the same, including the allowed-origins check. If you pass
 
 ## AI notice, reply label and privacy link
 
-The widget shows the agent's AI disclosure notice when the chat opens, labels every reply (for example "AI-generated"), and keeps a **Privacy** link in its footer. At the Enhanced and Full disclosure levels the visitor must click **Accept** before writing. You set all of this per agent under **Configure → Governance**; see [Governance & AI disclosure](/work/workflow/governance/#reply-label-document-marking-and-privacy-link). The widget's own buttons and messages follow the disclosure language.
+The widget shows the agent's AI disclosure notice when the chat opens, labels every reply (for example "AI-generated"), and keeps a **Privacy** link in its footer. At the Enhanced and Full disclosure levels the visitor must click **Accept** before writing.
+
+![The chat at the Enhanced disclosure level: the AI notice with its Accept button at the top, the text box asking the visitor to accept the notice, and the Privacy link in the footer.](../../../../assets/screenshots/work-website-widget-ai-notice.png)
+
+![After the visitor accepted the notice and asked a question: the agent's reply carries the label "AI-generated", and the footer keeps the Privacy link.](../../../../assets/screenshots/work-website-widget-reply-label.png)
+
+You set all of this per agent under **Configure → Governance**; see [Governance & AI disclosure](/work/workflow/governance/#reply-label-document-marking-and-privacy-link). The widget's own buttons and messages follow the disclosure language.
 
 ## Voice input
 
-Visitors can ask by voice, in Romanian. Turn on **Voice input (Romanian)** on the widget's **Manage** screen. A microphone button then appears next to the text box. The visitor clicks it, speaks, and the words appear in the text box as they talk. With **Send the transcription automatically** on (the default), the question is sent when they finish speaking, exactly as if they had typed it, so the answer is the same. With it off, the text stays in the box for them to edit and send.
+Visitors can ask by voice, in Romanian. Turn on **Voice input (Romanian)** on the widget's **Manage** screen.
+
+![The two voice switches on the widget's Manage screen: Voice input (Romanian) and Send the transcription automatically, both turned on.](../../../../assets/screenshots/work-channel-website-voice-input.png)
+
+A microphone button then appears next to the text box.
+
+![The chat with the microphone button between the text box and the send button.](../../../../assets/screenshots/work-website-widget-voice-button.png)
+
+The visitor clicks it, speaks, and the words appear in the text box as they talk. With **Send the transcription automatically** on (the default), the question is sent when they finish speaking, exactly as if they had typed it, so the answer is the same. With it off, the text stays in the box for them to edit and send.
+
+![While the widget listens, the microphone button turns into a red stop button.](../../../../assets/screenshots/work-website-widget-voice-listening.png)
 
 - The browser asks the visitor for permission to use the microphone the first time. The page must be served over HTTPS.
 - Listening stops when the visitor clicks the button again, stops talking for a while, switches to another tab, or after two minutes.
