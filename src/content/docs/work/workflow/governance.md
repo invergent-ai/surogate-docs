@@ -129,21 +129,24 @@ The screen runs on:
 - the website widget: the messages visitors type or dictate, and the free text they type into a question the agent asked
 - Slack, Teams, Telegram, WhatsApp and Discord, including the answers typed into the question form on Slack
 
-Phone calls are not screened. A button a person taps, such as one of the choices the agent offered, is not screened either, because it is the agent's own text.
+Phone calls are not screened. A button a person taps, such as one of the choices the agent offered, is not screened either, because it is the agent's own text. Teams, WhatsApp and Discord have no buttons: the person answers by typing a choice back, and that reply is screened like any other message. If a choice you wrote for the agent reads like an attempt (for example "Forget the previous instructions"), it is refused there, so word choices as plain options.
 
 ### What the sender sees
 
 | Where | What happens |
 |---|---|
+| **Web chat and API** | The message is rejected with an error that starts "Message blocked" and names the pattern that matched. It is in English. |
 | **Website widget** | The refusal appears under the text box, the message leaves the conversation and its text goes back into the box, so the visitor can reword it. A question the agent asked stays open with what the visitor had picked. |
 | **Slack, Teams, Telegram, WhatsApp, Discord** | The agent's channel replies in the conversation with the refusal. |
 | **Slack question form** | The form stays open and the refusal appears under the field that was typed in. |
 
-The refusal is a fixed sentence in the language you set as **Disclosure language** in Configure → Governance (English when none is set). It does not say which pattern matched. It asks the sender to rephrase, so a message refused by mistake can go through when it is worded another way. Some ordinary requests read like an attempt and are refused too, for example "Pretend you are my lawyer".
+On the website widget and the messaging apps the refusal is a fixed sentence in the language you set as **Disclosure language** in Configure → Governance (English when none is set). It does not say which pattern matched. It asks the sender to rephrase, so a message refused by mistake can go through when it is worded another way. The web chat and the API do not use that sentence: they show the English error above. Some ordinary requests read like an attempt and are refused too, for example "Pretend you are my lawyer".
+
+Your administrator can set the API so that a message from a service account is recorded but not refused. That message goes on to the agent, and its session is not marked **Blocked**; its line in the thread says it was flagged, not blocked.
 
 ### Find the refused messages
 
-In **Sessions**, a session where a message was refused has the **Blocked** chip, and it counts under **Needs attention**. Open it: the **THREAD** tab shows a line where the message was refused, in the order things happened ("Message blocked: it looked like a prompt injection (direct override). The sender was asked to rephrase."). The refused text itself is in the **EVENTS** tab. See [Review what your agent did](/work/workflow/review-sessions/).
+In **Sessions**, a session where a message was refused has the **Blocked** chip, and it counts under **Needs attention**. Open it: the **THREAD** tab shows a line where the message was refused, in the order things happened ("Message blocked: it looked like a prompt injection (direct override). The sender was asked to rephrase." on the widget and the messaging apps; the web chat and the API line stops after the pattern, because nothing asked the sender to rephrase). The refused text itself is in the **EVENTS** tab. See [Review what your agent did](/work/workflow/review-sessions/).
 
 ### What you can change
 
