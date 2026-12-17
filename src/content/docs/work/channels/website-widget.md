@@ -251,12 +251,12 @@ Visitors can take a file back with the **×** on its chip, until they send the m
 ### Security
 
 - Files are checked by their content and size, and their names and text go through the same [prompt injection screening](/work/workflow/governance/#prompt-injection-screening) as messages. A refused file never reaches the agent. In **Sessions**, a conversation with a refused file has the **Blocked** chip, and its thread names the file.
-- **Files are not scanned for viruses.** They are never sent back to visitors, and the agent never runs them. If your organisation requires a virus scanner on uploads, ask your administrator. Treat a file you open from a conversation's files in Studio as you would an email attachment from a stranger.
+- **Files are not scanned for viruses.** They are never sent back to visitors. If your organisation requires a virus scanner on uploads, ask your administrator. Treat a file you open from a conversation's files in Studio as you would an email attachment from a stranger.
 - A picture is not read for text before the agent sees it, so a photo of written instructions reaches the agent as a picture.
 
 ### Where the files are
 
-A visitor's files are in the conversation's files in Studio, with that conversation. They are deleted with it, and by the agent's [retention policy](/work/workflow/review-sessions/#sessions-retention).
+A visitor's files are in the conversation's files in Studio, with that conversation. They are deleted with it: when you delete the conversation, and when a [retention policy](/work/workflow/review-sessions/#sessions-retention) removes it.
 
 ### What the widget does not do
 
