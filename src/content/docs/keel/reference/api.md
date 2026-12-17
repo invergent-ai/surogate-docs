@@ -18,6 +18,8 @@ The running API serves its description without a sign-in:
 | `/docs` | A page that lists the routes and lets you read their parameters and answers. |
 | `/redoc` | The same description, laid out as a reference. |
 
+![The page at /docs: the API's notes on errors, service keys and versions, then the list of routes, each with its method, its path and its name.](../../../../assets/screenshots/keel-reference-api-docs.png)
+
 Both pages load their viewer from a public network address. On a network with no access to the Internet, they may stay empty: open `/openapi.json` in a viewer you have instead.
 
 Your administrator can also write the document to a file without a running Keel, with `python -m keel openapi`. The command needs no settings and connects to nothing. `python -m keel api-reference` writes the same description as a Markdown reference, one section for each area.
