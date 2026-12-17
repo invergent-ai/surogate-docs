@@ -64,7 +64,14 @@ What is sent:
 - **This log.** Every entry in it, including the actions Studio records: who opened, exported, archived or deleted a conversation, who changed an agent or a knowledge base, and who read the audit log.
 - **Security events of conversations.** A message blocked as a prompt injection, a tool call the agent's governance refused, and the AI notice shown to or confirmed by a visitor.
 
-Each entry carries when it happened, who did it, the project, the agent and the conversation, so the security team can follow one conversation from the blocked message to the people who later opened it. Entries leave Surogate without anyone's own words: the title of a conversation and the text of a blocked message are replaced by a fingerprint, which lets your security team confirm that a conversation matches an entry without reading it in the SIEM.
+Each entry carries when it happened, who did it, the project, the agent and the conversation, so the security team can follow one conversation from the blocked message to the people who later opened it.
+
+By default, entries leave Surogate without the words visitors and users wrote: the title of a conversation and the text of a blocked message are replaced by a fingerprint. The fingerprint lets your security team confirm that a conversation matches an entry without reading it in the SIEM. A fingerprint of a short or common text can still be guessed by someone who tries candidates, so it hides the text from a reader but is not anonymous. Some things are sent as written, and you should know them before you ask for forwarding:
+
+- **The text itself, if your administrator chooses it.** The administrator can set forwarding to include the conversation titles and the text of blocked messages instead of fingerprints. This is a setting for the whole installation, not for one project.
+- **Changes to agents.** When someone changes an agent, the entry holds what changed, including the lines of the agent's SOUL and other prompts that were added or removed. Secret values are never in it.
+- **The reason a message was blocked.** The explanation written when a message was refused as a prompt injection is sent as it is, and it can quote or paraphrase what the visitor wrote.
+- **Who did it.** User names, which can be email addresses, go with every entry.
 
 At the top of the **Audit** tab, a card says in what state forwarding is, for the project's owners:
 
