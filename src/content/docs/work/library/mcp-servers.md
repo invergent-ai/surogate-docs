@@ -13,7 +13,7 @@ You set a server up once in the Library. After that, any agent in your workspace
 Go to **Library → Skills & Tools → MCP Servers tab.**
 
 - **Left rail**: a **Vault** entry at the top (a lock icon, marked **In Settings**, which opens **Settings → Vault**), a search box, then the list of every server. Each row shows the server name and a `TRANSPORT · LAYER · N tools` line, with a green dot when the server is enabled.
-- **Right pane**: the selected server's details. You see its name with transport and layer chips, an Enabled/Disabled status with the number of connected agents, the **Disable/Enable · Edit · Delete** buttons, the connection details, the auth method, whether it gets a signed-in website visitor's identity, the security-scan result, and the list of tools it exposes.
+- **Right pane**: the selected server's details. You see its name with transport and layer chips, an Enabled/Disabled status with the number of connected agents, the **Disable/Enable · Edit · Delete** buttons, its **Server ID** (with a copy button), the connection details, the auth method, whether it gets a signed-in website visitor's identity, the security-scan result, and the list of tools it exposes.
 
 Click a server to open its details, or click **Add server** (top right) to create one.
 
@@ -32,7 +32,8 @@ Click **Add server** to open the form titled "Add a server", with the subtitle "
 | **How do you sign in?** *(HTTP)* | **API key** (stored in the Vault) or **OAuth** (sign in in a new window). |
 | **API key** *(HTTP + API key)* | The key itself. It's saved securely to the Vault, and your agent never sees it. |
 | **Command** *(stdio)* | The full command that starts the server, e.g. `npx -y @modelcontextprotocol/server-filesystem /workspace`. |
-| **Environment** *(stdio)* | Optional. One `KEY=value` per line. |
+| **Environment** *(stdio)* | Optional. One `KEY=value` per line. For anything secret, use **Secrets**. |
+| **Secrets** *(stdio)* | Optional. Keys from your Vault that the command receives as environment variables when it starts. Press **Add secret**, choose a Vault key (or **+ New key…** to save one), and type the variable it goes in. |
 | **Timeout (seconds)** | Optional. Defaults to 120. |
 | **Send the signed-in visitor's identity** | A switch, off unless you turn it on. See [Signed-in website visitors](#signed-in-website-visitors). |
 
@@ -41,6 +42,10 @@ The submit button reads **Add & connect** (HTTP + API key), **Connect** (OAuth) 
 ### What happens to your API key
 
 When you add an HTTP server with an API key, Studio stores the key in the **Vault** under the server's name. The server itself only keeps a *reference* to that Vault entry, never the key. At runtime the MCP proxy looks up the reference and adds the key to each call, so the agent's sandbox never sees the secret. See [MCP & Vault](/develop/features/mcp-and-vault) for the full trust model.
+
+### What happens to a local command's secrets
+
+For a local command, **Secrets** works like the API key above. The server keeps only a reference to the Vault key and the variable it goes in. When the command starts, the proxy reads the value from the Vault and hands it over as that variable. The value is never shown in Studio again, and the agent's sandbox never sees it. In the server's details, **Secrets** lists each one as the Vault key and its variable, such as `RECORD_STATUS_CLIENT_SECRET → PORTAL_CLIENT_SECRET`.
 
 ### Choosing a connection type
 
@@ -75,9 +80,15 @@ So a visitor who signed in can use **only** the servers that have the switch on,
 
 When you turn the switch on, Studio reminds you: "The server receives a signed token naming the visitor. Turn on only for servers you trust." Visitors who signed in are people your server now knows by name, so turn it on only for servers you run, or trust as much as your own.
 
+![The switch Send the signed-in visitor's identity turned on in the server form, with its note that the server receives a signed token naming the visitor.](../../../../assets/screenshots/work-mcp-identity-switch.png)
+
 The server's details show the choice under **Visitor identity**: "Sent to this server for a signed-in website visitor", or "Not sent. A signed-in website visitor cannot use this server." Change it with **Edit**. It makes no difference to your own team's chats, or to anyone who is not a signed-in website visitor.
 
-**Record status** is a ready-made server for this: a visitor asks "what's the status of my request?" and gets the stage and decision of their own requests from your [Surogate Portal](/portal/), and nothing else. [Let visitors sign in to your website chat](/work/channels/signed-in-visitors/#add-the-record-status-tool-in-studio) shows how to add it.
+![A server's details, Visitor identity row: Sent to this server for a signed-in website visitor. Only servers that get it are open to those visitors.](../../../../assets/screenshots/work-mcp-visitor-identity-row.png)
+
+A local command with the switch on is also told, when it starts, its own **Server ID**, your organisation and the agent that is calling, so it can check that a token was made for it.
+
+**Record status** is a ready-made server for this: a visitor asks "what's the status of my request?" and gets the stage and decision of their own requests from your [Surogate Portal](/portal/), and nothing else. You give it the portal's address, a Client ID and a model, and its client secret under **Secrets**. [Let visitors sign in to your website chat](/work/channels/signed-in-visitors/#add-the-record-status-tool-in-studio) shows how to add it.
 
 ## Enabling, disabling, and security scanning
 
@@ -103,7 +114,7 @@ To remove a server from an agent, detach it in the same place.
 
 ## Editing and deleting
 
-- **Edit**: opens the same form, already filled in. For an HTTP + API-key server, leave the API-key field blank to keep the current key.
+- **Edit**: opens the same form, already filled in. For an HTTP + API-key server, leave the API-key field blank to keep the current key. For a local command, **Secrets** shows each secret by its Vault key and variable. Remove a row to stop passing it.
 - **Delete**: a check runs first and lists any agents attached to the server. Stop those agents before you delete it. Servers used by system agents are protected and can't be deleted.
 
 ## Rug-pull detection

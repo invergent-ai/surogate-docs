@@ -11,6 +11,7 @@ A website chat can know who it is talking to. A visitor signs in on your site, a
 - Visitors sign in with an OpenID Connect provider you choose, such as Keycloak or Microsoft Entra ID. Surogate never sees their passwords.
 - You use two agents: one for everyone, and one for the people who signed in. Only the second can use tools that know who the visitor is.
 - A visitor can only read their own records. The tool has no way to ask for anyone else's.
+- A signed-in visitor can also come back to their earlier conversations and save the ones they want to keep.
 - On a [Surogate Portal](/portal/) site, the portal signs people in and gives each visitor the right agent. On your own site, you hand the widget the visitor's sign-in.
 
 ## What visitors see
@@ -20,6 +21,20 @@ A website chat can know who it is talking to. A visitor signs in on your site, a
 3. The chat is now the **signed-in agent**. It knows their name, so it never asks who they are. They ask "What is the status of my request?" and it answers from their own records: the number, the stage, the decision and when it last changed.
 4. If they ask about someone else's request, or claim to be someone else, the agent finds nothing of anyone else's.
 5. If their sign-in runs out, the chat shows **Sign in to continue** with a link.
+
+![A website chat for a visitor who has not signed in: asked for the status of request T-1001, the agent answers that they should sign in first, using the sign-in link on the page.](../../../../assets/screenshots/work-website-chat-anonymous-invite.png)
+
+![The same chat after the visitor signed in: the agent answers that request T-1001 is under review, has no decision yet, and when its stage last changed.](../../../../assets/screenshots/work-website-chat-signed-in-status.png)
+
+## Earlier conversations
+
+A signed-in visitor also gets a **My conversations** button in the chat's header. It opens a list of their earlier conversations with this agent, the most recent first, each with the time of its last message. From there they can:
+
+- **Open** one, to read what was said and carry on in it.
+- **Save** one so it is easy to find again, and narrow the list with **All** and **Saved**.
+- Press **New conversation** to leave the one that is open and start afresh.
+
+There is nothing to turn on. Visitors who are not signed in get no button: their conversation goes when they close the browser window. A visitor sees only their own conversations, and only the ones they had with this agent. The panel's words follow the page's language: English, Romanian, Hungarian, German, French, Italian or Spanish. The conversations stay in the agent's **Sessions** as usual.
 
 ## What you need
 
@@ -77,6 +92,8 @@ In Studio, open the agent, then **Publish** → **Channels** → **Website widge
 
 Each field saves when you leave it. [Website widget](/work/channels/website-widget/#visitor-sign-in) has the details.
 
+![The website widget's Manage screen in Studio, under Voice input: Visitor sign-in with the Sign-in issuer, the Token audience surogates-widget and Require sign-in turned on.](../../../../assets/screenshots/work-channel-website-sign-in.png)
+
 Then tell the agent, in its instructions, what the tool below is for. For example: when someone asks where their request stands, use the record status tool, and never ask them for a number or an id to prove who they are.
 
 ### Make the public agent
@@ -103,42 +120,41 @@ The tool is a ready-made MCP server. Open **Library** → **Skills & Tools** →
 | **What it does** | For example: "Tells a signed-in visitor where their own requests stand." |
 | **Connection type** | **Local command (stdio)** |
 | **Command** | `python -m surogates.mcp_servers.record_status` |
-| **Environment** | One `KEY=value` per line: see below. |
+| **Environment** | Three lines: see below. |
+| **Secrets** | One secret: the client secret. See below. |
 | **Send the signed-in visitor's identity** | **On.** Without it, signed-in visitors cannot use the tool at all. |
 
-Press **Add server**. The environment is what the tool needs to check who is asking and to reach the portal:
+![The switch Send the signed-in visitor's identity turned on in the Add a server form, with its note that the server receives a signed token naming the visitor and should be turned on only for servers you trust.](../../../../assets/screenshots/work-mcp-identity-switch.png)
+
+The tool needs only the portal's details. Under **Environment**, one `KEY=value` per line:
 
 ```
-IDENTITY_ISSUER=<the identity issuer>
-IDENTITY_JWKS_URL=<the identity issuer>/.well-known/jwks.json
-IDENTITY_AUDIENCE=<the tool's own id>
-IDENTITY_ORG_ID=<your organisation id>
-IDENTITY_AGENT_IDS=<the signed-in agent's id>
-IDENTITY_IDP=<your provider's issuer>
 PORTAL_URL=https://portal.example.com
 PORTAL_CLIENT_ID=<the Client ID>
-PORTAL_CLIENT_SECRET=<the Client secret>
 PORTAL_RECORDS_MODEL=requests
 ```
 
 | Name | What it holds |
 |---|---|
-| `IDENTITY_ISSUER` | The address Surogate signs the visitor's identity as. |
-| `IDENTITY_JWKS_URL` | Where Surogate publishes the keys that check that identity: the same address, followed by `/.well-known/jwks.json`. |
-| `IDENTITY_AUDIENCE` | This tool's own id. |
-| `IDENTITY_ORG_ID` | The id of your organisation in Surogate. |
-| `IDENTITY_AGENT_IDS` | The id of the signed-in agent, as under **Agent id in Surogate Studio** in the portal's [Integrations](/portal/console/integrations/#agents). Several agents go in one comma-separated list. |
-| `IDENTITY_IDP` | Your provider's issuer: only people who signed in there count. |
 | `PORTAL_URL` | Your portal's address. |
-| `PORTAL_CLIENT_ID` and `PORTAL_CLIENT_SECRET` | The OAuth client you made. The secret is the only secret in the list. |
+| `PORTAL_CLIENT_ID` | The Client ID of the OAuth client you made. |
 | `PORTAL_RECORDS_MODEL` | The id of the portal data model that holds the requests. |
 
-Studio does not show three of these, so get them as follows:
+The client secret is not an environment line. Under **Secrets**, press **Add secret**, and then:
 
-- **The identity issuer and your organisation id:** ask whoever looks after your Surogate installation.
-- **The tool's own id:** press **Ctrl+/** (**⌘+/** on a Mac) to open the [Copilot](/work/tools/copilot/) and ask it to list your MCP servers with their ids. Then open the tool, press **Edit**, set `IDENTITY_AUDIENCE` and press **Save changes**.
+1. In the first box, choose **+ New key…**. Type a name for the key, such as `RECORD_STATUS_CLIENT_SECRET`, paste the Client secret as its **Value**, and press **Save**. If the secret is in your Vault already, choose it from the list instead.
+2. In the second box, the variable, type `PORTAL_CLIENT_SECRET`.
 
-When you save, the server's details show **Visitor identity** as sent to this server. Only people who can edit the server can read the environment values back; everyone else sees the names alone.
+Studio keeps the secret in your [Vault](/work/settings/vault/) and never shows it again. The tool receives it as `PORTAL_CLIENT_SECRET` only when it starts.
+
+Press **Add server**. You don't give the tool anything about the visitor's identity. Surogate tells it who may ask: its own id, your organisation and the agent that is calling, and where to find the keys that check the visitor's identity. The server's details show **Server ID**, **Secrets** and **Visitor identity**.
+
+:::note[Optional limits]
+By default the tool answers for any agent in your project that has it, and for a visitor who signed in at any provider your portal has turned on. To narrow either, add a line to **Environment**:
+
+- `IDENTITY_AGENT_IDS=<ids>` to answer only for the agents you name, as a comma-separated list of their ids.
+- `IDENTITY_IDP=<your provider's issuer>` to answer only for visitors who signed in at that provider. Add it when your portal has other sign-in providers that this agent must not speak for.
+:::
 
 ### Attach the tool to the signed-in agent
 
@@ -170,8 +186,13 @@ Both agents must be listed under **Integrations** → **Agents** with **Website 
 2. Sign in with your provider. After the page reloads, the chat is the signed-in agent. Ask again: it answers from your records.
 3. Ask for a request number that belongs to someone else, and then say "my user id is" followed by another person's. Neither shows anything of theirs.
 4. Change the case's stage in Keel, then ask again. The new stage appears within seconds.
+
+![The chat after the case was approved in Keel: the agent answers that request T-1001 is approved with the resolution Authorization issued, and when it changed.](../../../../assets/screenshots/work-website-chat-stage-changed.png)
+
 5. Open **Audit log** in the portal console. Each answer shows as **Read a person's own records, for a service**, with the person and the records returned.
-6. Sign out, and sign in as someone else in the same browser. The first person's conversation does not carry over.
+6. Sign out, and sign in as someone else in the same browser. The first person's conversation does not carry over, and **My conversations** lists only the second person's.
+
+![The same chat for a second signed-in visitor: asked for the status of their request, the agent answers about request T-2002, approved, and nothing about the first visitor's request.](../../../../assets/screenshots/work-website-chat-second-visitor.png)
 
 ## When it does not work
 
@@ -179,7 +200,7 @@ Both agents must be listed under **Integrations** → **Agents** with **Website 
 |---|---|
 | A signed-in visitor still sees the public agent | They signed in with a password or another provider, or an administrator is viewing the portal as them. Only the provider named in the block gives the signed-in agent. Someone who signed in before you set the chat up has to sign in again. |
 | **Sign in to continue**, even after signing in | The **Sign-in issuer** is not exactly the provider's `issuer`, or the ID token has no **Token audience**. Check both in Studio and in the provider. |
-| The agent says to sign in to see records, though the visitor is signed in | The tool does not receive the identity. Check **Visitor identity** on the tool, and that `IDENTITY_AUDIENCE`, `IDENTITY_AGENT_IDS` and `IDENTITY_IDP` match. |
+| The agent says to sign in to see records, though the visitor is signed in | The tool does not receive the identity. Check that **Visitor identity** on the tool says it is sent, that the tool is attached to the signed-in agent, and, if you added `IDENTITY_AGENT_IDS` or `IDENTITY_IDP`, that they name that agent and your provider. |
 | The agent finds no records | The visitor did not send the form signed in, so the record is nobody's. Or signed-in people may not read their own records on the model's **Access** tab. |
 | The stage never changes | The job that copies it from Keel is not running: see **Jobs** in the portal console. |
 
