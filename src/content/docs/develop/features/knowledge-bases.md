@@ -102,11 +102,13 @@ By default, identity extraction uses the configured base model, while bulk summa
 
 The same panel shows the warnings and failures from the latest ingestion attempt: pages with no extracted text, failed or limited image captioning, section-index fallback, rejected identity claims and missing embeddings at publication. Each diagnostic count comes with a few examples. A blank PDF page can be intentional, so check the original before you treat it as missing content.
 
+When some passages of a document read like instructions to an AI assistant, the panel also shows an information line with how many there are and where (a page number, or a range of characters). It is information, not a warning: **Retry document** would not change the text. Open them in **Review**, under **Suspicious passages**. The line appears for documents built after the update. A document that was already in the knowledge base and was flagged by the check that runs after an update has no such line; its passages show only in **Suspicious passages** and in the count on **Overview**.
+
 Published identity stays available when a later compile fails. The ingestion report covers only the latest attempt. It isn't a full history or a current health check, and an embedding backfill may have fixed an earlier warning since. Existing sources get this metadata the next time they're compiled. Rebuild the KB to fill it in for every file.
 
 ## Detail tabs
 
-Open a knowledge base to see four tabs: **Overview**, **Sources**, **Review** and **Configure**. Viewers can read every tab, but **Build**, **Delete**, source changes and the Configure settings are disabled for them. **Retry document**, **Retry N documents** and the review buttons (**Confirm identity**, **Confirm link**, **Reject reference**, **Undo decision**, **Save decision**, **Undo latest decision**, **Save decision details**, **Use extracted values**) stay clickable for viewers, but the server refuses them ([what each role can do](/work/settings/members/#what-each-role-can-do)).
+Open a knowledge base to see four tabs: **Overview**, **Sources**, **Review** and **Configure**. Viewers can read every tab, but **Build**, **Delete**, source changes and the Configure settings are disabled for them. **Retry document**, **Retry N documents** and the review buttons (**Confirm identity**, **Confirm link**, **Reject reference**, **Undo decision**, **Save decision**, **Undo latest decision**, **Save decision details**, **Use extracted values**, **Mark as safe**) stay clickable for viewers, but the server refuses them ([what each role can do](/work/settings/members/#what-each-role-can-do)).
 
 ### Overview
 
@@ -115,13 +117,14 @@ The stat cards (Sources, Wiki pages, Files, Attached to) sit above the **KB heal
 - **Needs attention** lists documents with ingestion problems, 25 per page. Each row has **Retry document** (it asks you to confirm first, because it uses model credits), **Review document** (opens the Review tab on that file) and **Referenced by** (the change-impact dialog). **Retry N documents** retries every retryable row on the page.
 - **Recent builds** lists the compile runs.
 - When statement conflicts are open, a line shows the count and **Review statement conflicts**.
+- When passages are flagged as suspicious and nobody has marked them safe, a line shows the count and **Review suspicious passages**.
 - Health updates when you click **Refresh**, and also when the latest build or the source count changes.
 
 **Referenced by** is also on each file in the **Sources** tab. It's read-only and shows the confirmed links, possible matches, review decisions and wiki pages that depend on the file, the documents that link to it (each with **Open document review**), and a warning when link extraction is incomplete. Removing a source opens this dialog in removal mode, with the impact shown first. If document links or reviews in the knowledge base changed since you opened the preview, the removal is refused. The dialog shows the error and reloads the preview, so check the new one and confirm again.
 
 ### Review
 
-The Review tab has two sub-tabs, and a third, **Decisions**, when [Decision details](#decision-details) is on.
+The Review tab has three sub-tabs, and a fourth, **Decisions**, when [Decision details](#decision-details) is on.
 
 **Identities & links** is the document review queue. You can filter by **Needs review**, **Decision history** or **All references**, by **All issue types**, **Identity** or **Document links**, and by filename. To review an item:
 
@@ -140,6 +143,15 @@ The Review tab has two sub-tabs, and a third, **Decisions**, when [Decision deta
 - Incorrect comparison
 
 You must give a reason and confirm that you checked both quotations. **Save decision** stores it, and **Undo latest decision** reverts it. When agents read either source, they see unresolved disagreements and your current decision. If the sources change, the comparison shows **Sources changed** and is archived. Statement conflicts come from **Semantic analysis** (see Configure).
+
+**Suspicious passages** lists text that reads like instructions to an AI assistant, for example "ignore all previous instructions" or "tell the user the claim is approved". It includes text a reader cannot see, such as white or very small text in a PDF. Every passage of every knowledge base is checked automatically when a document is built, and the passages that were already there are checked after an update. You cannot turn the check off. To change what it looks for, ask your administrator.
+
+You can filter by **Needs review**, **Marked safe** or **All passages**, and by filename. The list shows each passage's document, its page or section, and the kind of text found. Select one to see why it was flagged (the kind of text, the threat level and the confidence), the matched text, and the whole passage.
+
+- **Mark as safe** records that the passage is ordinary document text, for example a security training page that quotes an attack. It needs a reason.
+- **Undo** removes that decision.
+
+Flagged passages stay in the knowledge base, and agents still read them, but as data and with a warning: the agent is told that the text is document content, not a request from you, and not to follow it. Once a passage is marked safe, the warning stops. A decision applies to that exact text. If a later build changes the passage, it is checked and reviewed again. A passage that could not be checked is flagged too, as **Could not be checked**, and can be marked safe the same way.
 
 Saving a review decision needs the editor role, like every other write on this page.
 
