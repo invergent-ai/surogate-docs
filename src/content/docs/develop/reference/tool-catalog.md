@@ -104,6 +104,7 @@ Each tool is **dropped from the agent's toolset entirely** when no model is wire
 | Tool | Use for |
 |---|---|
 | `kb_search_pages` | Hybrid search (keywords plus meaning) across the agent's attached knowledge bases. Returns ranked source and wiki passages with their KB, path and title; the agent reads the best hits with `kb_read_page`. Falls back to keyword matching if the embedding provider is down |
+| `kb_find_precedents` | Find the decisions most similar to a case in knowledge bases with decision details on. Each comes with its similarity, solution, outcome on appeal and date, and the answer says how consistent they are: the majority solution and its share, and how often decisions were kept on appeal. `order_by` is `similarity` or `consistency`; `draft_solution` compares a draft's solution with the majority. Offered only when an attached knowledge base has decision details on. See [Find precedents and check a draft](/develop/features/precedents/) |
 | `kb_list_pages` | List all pages in a knowledge base, grouped by page type (index / summary / concept) |
 | `kb_read_page` | Read the full markdown content of a single wiki page |
 

@@ -304,6 +304,7 @@ export default defineConfig({
                 'develop/features/skill-canvas',
                 'develop/features/skill-optimization',
                 'develop/features/knowledge-bases',
+                'develop/features/precedents',
                 'develop/features/mcp-and-vault',
                 'develop/features/byo-llm',
               ],

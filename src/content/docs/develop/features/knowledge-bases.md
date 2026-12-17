@@ -106,7 +106,7 @@ Published identity stays available when a later compile fails. The ingestion rep
 
 ## Detail tabs
 
-Open a knowledge base to see four tabs: **Overview**, **Sources**, **Review** and **Configure**. Viewers can read every tab, but **Build**, **Delete**, source changes and the Configure settings are disabled for them. **Retry document**, **Retry N documents** and the review buttons (**Confirm identity**, **Confirm link**, **Reject reference**, **Undo decision**, **Save decision**, **Undo latest decision**) stay clickable for viewers, but the server refuses them ([what each role can do](/work/settings/members/#what-each-role-can-do)).
+Open a knowledge base to see four tabs: **Overview**, **Sources**, **Review** and **Configure**. Viewers can read every tab, but **Build**, **Delete**, source changes and the Configure settings are disabled for them. **Retry document**, **Retry N documents** and the review buttons (**Confirm identity**, **Confirm link**, **Reject reference**, **Undo decision**, **Save decision**, **Undo latest decision**, **Save decision details**, **Use extracted values**) stay clickable for viewers, but the server refuses them ([what each role can do](/work/settings/members/#what-each-role-can-do)).
 
 ### Overview
 
@@ -121,7 +121,7 @@ The stat cards (Sources, Wiki pages, Files, Attached to) sit above the **KB heal
 
 ### Review
 
-The Review tab has two sub-tabs.
+The Review tab has two sub-tabs, and a third, **Decisions**, when [Decision details](#decision-details) is on.
 
 **Identities & links** is the document review queue. You can filter by **Needs review**, **Decision history** or **All references**, by **All issue types**, **Identity** or **Document links**, and by filename. To review an item:
 
@@ -154,8 +154,40 @@ Settings save as soon as you change them and apply from the next compile. They'r
 | **Vision model** | Describes figures extracted from PDFs. **Platform default** or a deployed model. It must accept images. |
 | **Semantic analysis** | Extracts references and stated facts, then compares statements across documents. Feeds link review and statement conflicts. It is the slowest part of a compile. |
 | **Concept pages** | Writes pages that gather what many documents say about one topic. Slow on large KBs, but without them, answers that combine many documents take longer. |
+| **Decision details** | Reads each document as a decision: its solution, what happened on appeal and its date. Turning it on shows the list of **Solutions** below it. See [Decision details](#decision-details). |
 
 **Rebuild knowledge base** appears at the bottom once the KB has sources. **Build** only processes new documents and missing search vectors. Rebuild re-curates every document from scratch, including text extraction, summaries, analysis and the wiki, so use it to apply a changed setting to documents that were already processed. If some documents were curated with a different curator model, language or prompt, a note tells you how many. The confirmation dialog shows how many documents will be processed, warns that it can take hours on a large KB and uses model credits, and says "Reviews remain valid only while their source and target versions still match." When statement comparisons are affected, it also says how many and that reviews will need re-checking. Confirm with **Rebuild everything**.
+
+## Decision details
+
+A knowledge base of court or administrative decisions can read each document as a decision, so agents can compare a case with earlier ones. This costs one more model call per document, so it is off by default.
+
+Turn on **Decision details** in **Configure**. Under it, **Solutions** lists the outcomes a decision can have in this knowledge base. It starts with `admis`, `admis în parte` and `respins` when the knowledge base's language is Romanian, and `granted`, `partially granted` and `dismissed` otherwise. Edit the list to match your documents, then click **Save solutions**. Give between 2 and 20 solutions, each different from the others and at most 80 characters. The name `other` is reserved: it is what a decision is read as when none of your solutions fits.
+
+On the next build, each document is read for four things:
+
+- **Is it a decision?** A note, a procedure or an article is not one, and has no solution.
+- **Its solution**, one of your solutions or `other`.
+- **What happened on appeal**: kept (a higher court upheld it), modified, annulled or unknown, when the text does not say.
+- **Its date.**
+
+For the solution and the appeal outcome, the reading also keeps the sentence of the document it rests on. Documents that were built before you turned the setting on are read on the next **Rebuild**. After you change the solutions, rebuild too, so the documents already read are counted under the new ones. Nothing else about those documents is read again.
+
+The appeal outcome of a decision is often not in its own text. A first-instance sentence says nothing about what the court of appeal did. Such documents are read as **unknown**, and the rate at which decisions were kept on appeal is only as good as what the documents say, or what you correct.
+
+### Check and correct the details
+
+**Review → Decisions** lists the documents with what they were read as. Choose **All documents** or **Needs review**, which shows documents that were not read, decisions with no known solution, appeal outcome or date, and reviews that are out of date. Each row shows where its values come from:
+
+- **Extracted**: read from the document.
+- **Reviewed by** a person: someone corrected them.
+- **Review out of date**: someone corrected them, but the document has changed since, so the extracted values count until it is reviewed again.
+
+Select a document to correct it beside the sentences it was read from. **Read source** opens the document. Set **This document is a decision**, **Solution**, **After appeal** and **Date** (as `YYYY-MM-DD`), add a reason if you like, tick **I checked the source** and click **Save decision details**. Agents use your values from then on. **Use extracted values** takes the correction back. A correction belongs to the document as it was when you reviewed it, so a new upload is read again and reviewed again.
+
+If someone else saved a correction while you were editing, you see **Someone changed this. Reload.** Click **Reload** and look again.
+
+Agents use these details with the `kb_find_precedents` tool. See [Find precedents and check a draft](/develop/features/precedents/).
 
 ## Wiki search
 
@@ -218,6 +250,9 @@ The agent's tools also gain `kb_search_pages`, `kb_list_pages` and `kb_read_page
 | `POST` | `/api/knowledge-bases/{id}/compiles/stop` | Stop the active compile |
 | `GET` | `/api/knowledge-bases/{id}/compiles` | List compiles |
 | `GET` | `/api/knowledge-bases/{id}/wiki/pages` | List wiki pages |
+| `PATCH` | `/api/knowledge-bases/{id}` | Change settings, including `precedent_metadata` (Decision details) and `precedent_solutions` |
+| `GET` | `/api/knowledge-bases/{id}/precedents` | List documents with their decision details (`status=needs_review`, `q`, `offset`, `limit`) |
+| `POST` | `/api/knowledge-bases/{id}/precedents/{file_id}` | Correct a document's decision details, or take the correction back (`action` is `set_precedent` or `reset`) |
 
 ## What's next
 
