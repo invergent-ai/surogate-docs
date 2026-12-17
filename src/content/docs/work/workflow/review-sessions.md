@@ -19,7 +19,7 @@ In the global view:
 Left rail: pick an agent (or "All agents")
 Top filters: Status combobox (All / Active / Processing / Paused / Completed /
              Failed / Archived)
-             Filter chips: Denied · Overridden · Crashed · 👎 · 👍
+             Filter chips: Denied · Overridden · Crashed · Blocked · 👎 · 👍
 Search box: title, ID, model
 ```
 
@@ -32,6 +32,11 @@ The filter chips are the quickest way to find **specific kinds** of sessions:
 - **Denied**: sessions where the governance gate blocked a tool call
 - **Crashed**: sessions where the agent's runtime crashed
 - **Overridden**: sessions where a rater gave an expert's answer a thumbs-down
+- **Blocked**: sessions where a message was refused as a likely prompt injection. See [Prompt injection screening](/work/workflow/governance/#prompt-injection-screening)
+
+Select **Blocked** to list only those sessions. They also count under **Needs attention**.
+
+![The Sessions list with the Blocked chip selected: three website-widget sessions, each marked Blocked, and the same three counted under Needs attention.](../../../../assets/screenshots/work-sessions-blocked-chip.png)
 
 The **Intent** filter narrows the list to conversations where a given intent was detected. It appears once the agent has [intents](/work/workflow/intents/) and at least one was detected.
 
@@ -57,6 +62,10 @@ The three audit tabs, **EVENTS**, **POLICIES** and **METADATA**, are only in Dev
 This is the cleanest view. To share a session with a teammate, copy the link from this tab.
 
 ![The THREAD tab: the conversation as the user saw it, with each tool call named inline](../../../../assets/screenshots/work-session-thread.png)
+
+Where a message was refused as a likely prompt injection, the thread shows a short line at that point: "Message blocked: it looked like a prompt injection (direct override). The sender was asked to rephrase." The name in brackets says which kind of attempt it matched, and the last sentence appears for the website widget and the messaging apps only. A message that was only recorded, not refused, reads "Message flagged as a likely prompt injection. It was recorded, not refused." and does not mark the session **Blocked**. A refused message itself is not part of the conversation.
+
+![A session's THREAD tab after a refused message: the visitor's question and the agent's answer, then the line "Message blocked: it looked like a prompt injection (direct override). The sender was asked to rephrase." and the Blocked chip in the header.](../../../../assets/screenshots/work-session-thread-blocked.png)
 
 You can also click 👍 / 👎 on any assistant turn. Your mark becomes a quality flag on the session, and later feeds into training-data extraction.
 
@@ -123,9 +132,10 @@ Quality flags
   ✗ saga.compensated
   ✗ expert.override
   ✗ expert.endorse
+  ✗ security.injection_blocked
 ```
 
-The seven quality flags drive everything downstream:
+The eight quality flags drive everything downstream:
 
 - 👍 / 👎: user feedback you set
 - `policy.denied`: governance blocked something
@@ -133,6 +143,7 @@ The seven quality flags drive everything downstream:
 - `saga.compensated`: a multi-step rollback fired
 - `expert.override`: an expert's answer got a thumbs-down, either from a person in the UI or from an automated judge
 - `expert.endorse`: an expert's answer got a thumbs-up, from either of the same two
+- `security.injection_blocked`: a message was refused as a likely prompt injection; the chip is **Blocked**
 
 Filter the Sessions list by any combination of these to slice your traffic however you need.
 

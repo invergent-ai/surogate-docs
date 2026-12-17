@@ -19,14 +19,14 @@ For a lighter walk-through aimed at operators, see [Work mode → Review what yo
 | **TOOLS** | Only `tool.call` and `tool.result`. The fastest way to answer "what did the agent actually do?" |
 | **SKILLS** | Which skills loaded into context and which ones the LLM invoked. A gap between the two tells you something: if a skill loaded but didn't fire, the `trigger` keywords don't match or the `description` is wrong. |
 | **POLICIES** | Governance denials (`policy.denied`), plus allowed calls when the deployment enables `governance.log_allowed`. AI-disclosure events (`disclosure.presented` / `disclosure.confirmed`) appear in EVENTS. |
-| **METADATA** | Counters (turns, tokens, cost, duration), the 7 quality flags, the agent's frozen config snapshot at session start. |
+| **METADATA** | Counters (turns, tokens, cost, duration), the 8 quality flags, the agent's frozen config snapshot at session start. |
 | **Skill path** | The path the agent took through a procedure skill's steps. The tab appears only when a procedure skill ran in the session. |
 
 Develop mode shows all of these tabs. Work mode's Sessions page shows only **THREAD**, **TOOLS**, **SKILLS** and **Skill path**, so open a session from **Dev → Sessions** when you need **EVENTS**, **POLICIES** or **METADATA** for auditing.
 
-The Sessions list lets you filter by agent and by status (Active / Processing / Paused / Completed / Failed / Archived), and has a chip for each quality flag (Denied, Overridden, Crashed, 👍, 👎). Filters become URL params, so you can bookmark a filtered view.
+The Sessions list lets you filter by agent and by status (Active / Processing / Paused / Completed / Failed / Archived), and has a chip for each quality flag (Denied, Overridden, Crashed, Blocked, 👍, 👎). Filters become URL params, so you can bookmark a filtered view.
 
-## The 7 quality flags
+## The 8 quality flags
 
 Each flag is set when the matching event happens during the session:
 
@@ -38,6 +38,7 @@ Each flag is set when the matching event happens during the session:
 | `saga.compensated` | A multi-step rollback fired |
 | `expert.override` | Base LLM rejected an expert's answer |
 | `expert.endorse` | Base LLM accepted an expert's answer |
+| `security.injection_blocked` | A message was refused as a likely prompt injection. The chip is **Blocked**. See [Prompt injection screening](/work/workflow/governance/#prompt-injection-screening) |
 
 Use them to slice your traffic. They combine on the Sessions list, for example "sessions in the last 7 days where the saga compensated AND the user gave a thumbs-down."
 
