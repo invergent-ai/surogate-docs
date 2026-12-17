@@ -43,3 +43,22 @@ Open a session and pick the **NLU** tab. Each message a person sent is listed wi
 On **Sessions**, the **Intent** filter lists the intents found in your conversations, with how many conversations each one appears in. Pick one to see only those conversations. The filter appears once at least one intent has been detected, and it works together with the other filters.
 
 ![The Sessions filters with the Intent list open: each intent found in the conversations and the number of conversations it appears in.](../../../../assets/screenshots/work-sessions-intent-filter.png)
+
+## See the most frequent topics
+
+Open the agent → **Configure** → **Metrics** and scroll to the **Topics** card. In Studio it is at the bottom of the agent's **Overview** tab. It shows what people ask about, from the intents detected in their messages. It is not shown for the platform's own agents, such as the Copilot.
+
+Pick the period at the top right of the card: **Last 7 days**, **Last 30 days** (the default), **Last 90 days** or **Custom**. For **Custom**, fill in **From** and **To** and click **Apply**. Both days are included, days run on UTC time, and a period can cover at most 366 days.
+
+The table has one row per intent, the most frequent first. **No intent** (messages where no intent fitted) is always the last row.
+
+- **Conversations**: how many conversations had a message with this intent in the period. A conversation counts once for an intent, however many of its messages had it.
+- **Share**: that number as a share of all conversations that had an intent detected in the period. One conversation can have several intents, so the shares can add up to more than 100%.
+- **Resolved**: the share of those conversations whose last answer ended normally and in which the agent did not hand the person to your team. The **Resolved** figure in **Conversations, last 7 days** only checks that the last answer ended normally, so the two differ for an agent that hands conversations to your team.
+- **Thumbs up** and **thumbs down**: the ratings on the answers to messages with this intent. A rating counts for the intent of the message that answer replied to, so a thumbs-down on the answer to one question does not count against an intent asked about later in the same conversation.
+
+Under the table, **Entities** lists each entity the agent found, the number of conversations it appeared in, and its most frequent values, up to ten, with the number of conversations for each. Values that differ only in capital letters or spaces are counted together.
+
+**Export CSV** at the top of the card saves the intents table as a file for a spreadsheet, for the period you picked. **Export CSV** under **Entities** saves the entities and their values the same way.
+
+The card says so when there is nothing to show: if intent detection is off for the agent, it offers **Open Intents**, which takes you to the **Intents** tab to turn it on. If detection is on but no message was labelled in the period, it says that.

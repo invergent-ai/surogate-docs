@@ -4,6 +4,10 @@ title: What's new
 
 <!-- releases -->
 
+## December 17, 2026: Surogate 1.49.0
+
+- **Most frequent topics.** The Metrics tab shows the intents detected most often in a period, with conversations, resolution and thumbs per intent, and exports them to CSV. See [See the most frequent topics](/work/workflow/intents/#see-the-most-frequent-topics).
+
 ## December 17, 2026: New guides
 
 - **Licences and enterprise mode.** Which licence each part of the platform is published under, and what an enterprise installation changes: every project on the Enterprise plan, every allowance unlimited and nothing debited. See [Licences and enterprise mode](/develop/reference/licenses/).
