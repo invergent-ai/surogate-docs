@@ -80,6 +80,10 @@ Press **Add provider**. [Sign in with your organisation account](/portal/console
 
 Use a provider for your visitors, not the one your staff sign in with.
 
+Saved, the provider looks like this. The **Client secret** field stays empty, because the console never shows a saved secret again.
+
+![A sign-in provider in the portal console after it was added: Display name Surogate account, Slug keycloak, the Callback URL with Copy, the Issuer, the Client ID, an empty Client secret field, Scopes, and Create the account at first sign-in ticked.](../../../../assets/screenshots/portal-provider-visitors.png)
+
 ### Make the signed-in agent
 
 In Studio, open the agent, then **Publish** → **Channels** → **Website widget** → **Manage**. Under **Visitor sign-in**:
@@ -105,8 +109,12 @@ The public agent is any agent with its website channel on and **no** sign-in set
 The tool asks the portal for a signed-in visitor's records, as a program that acts for that visitor. In the portal console:
 
 1. Open **Service accounts** and press **New service account**. Name it `Record status`, with the slug `record-status`, and tick no roles.
-2. On the account's page, under **OAuth clients**, press **New client**. Tick **Act for a person** and **Read a person's own records**, and nothing else. Press **Create client**.
+2. On the account's page, under **OAuth clients**, press **New client**. Tick **Act for a person** and **Read a person's own records**, and nothing else. **Read users, groups and settings** is ticked when the form opens: untick it. Press **Create client**.
 3. Copy the **Client ID** and the **Client secret**. The secret is shown only once.
+
+![The New service account form filled in with the name Record status and the slug record-status, and none of the roles ticked.](../../../../assets/screenshots/portal-service-account-new.png)
+
+![The New client form with only Act for a person and Read a person's own records ticked, before Create client is pressed.](../../../../assets/screenshots/portal-service-account-client-scopes.png)
 
 [Service accounts](/portal/console/service-accounts/#oauth-clients) explains the rest.
 
@@ -178,6 +186,8 @@ In the portal console, open **Pages**, open the page, press **Add…**, then **A
 
 Both agents must be listed under **Integrations** → **Agents** with **Website chat** ticked and their publishable keys. Press **Save**. [A chat for visitors](/portal/sites/assistants/#a-chat-for-visitors) covers the other settings.
 
+![The Website chat block open in the portal's page editor: Agent set to the public assistant, Agent for people who signed in set to the signed-in assistant, and Sign-in provider of those people set to Surogate account, beside a preview of the page.](../../../../assets/screenshots/portal-page-editor-website-chat.png)
+
 <!-- /steps -->
 
 ## Try it
@@ -189,7 +199,9 @@ Both agents must be listed under **Integrations** → **Agents** with **Website 
 
 ![The chat after the case was approved in Keel: the agent answers that request T-1001 is approved with the resolution Authorization issued, and when it changed.](../../../../assets/screenshots/work-website-chat-stage-changed.png)
 
-5. Open **Audit log** in the portal console. Each answer shows as **Read a person's own records, for a service**, with the person and the records returned.
+5. Open **Audit log** in the portal console. Each answer shows as **Read a person's own records, for a service**, with the person and the records returned. Choose that action in the **Action** filter to see only these.
+
+![The Audit log filtered to Read a person's own records, for a service: each row says that Record status read records for Visitor One or Visitor Two, with the time and Done.](../../../../assets/screenshots/portal-audit-read-on-behalf.png)
 6. Sign out, and sign in as someone else in the same browser. The first person's conversation does not carry over, and **My conversations** lists only the second person's.
 
 ![The same chat for a second signed-in visitor: asked for the status of their request, the agent answers about request T-2002, approved, and nothing about the first visitor's request.](../../../../assets/screenshots/work-website-chat-second-visitor.png)

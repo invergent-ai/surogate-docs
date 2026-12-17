@@ -61,6 +61,10 @@ An OpenID Connect provider can also sign visitors in to a [website chat](/portal
 - Name the provider in the chat's settings, under **Sign-in provider of those people**, on the page editor: see [Assistants](/portal/sites/assistants/#a-chat-for-visitors-who-sign-in).
 - While a chat names a provider, the portal keeps each person's sign-in with it for as long as their session in the portal lasts, to give to the chat. If you turn the provider off or delete it, the chat gives everyone its first agent again.
 
+Here is a provider for visitors, once saved. **Create the account at first sign-in** is ticked, and the **Client secret** field is empty because the console never shows a saved secret.
+
+![A saved provider for website visitors: Display name Surogate account, Slug keycloak, the Callback URL with Copy, the Issuer, the Client ID, an empty Client secret field, Scopes, and Create the account at first sign-in ticked.](../../../../assets/screenshots/portal-provider-visitors.png)
+
 [Let visitors sign in to your website chat](/work/channels/signed-in-visitors/) sets up the whole thing, from the provider to the tool that answers about a person's own records.
 
 ## Change or delete a provider
