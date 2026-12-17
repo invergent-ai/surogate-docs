@@ -26,6 +26,19 @@ Search keeps up with the site. When you save a page, publish, unpublish or delet
 - A small typo still finds the word.
 - Every word must appear, in the title or the text. Quotes, stars and other symbols are read as plain words.
 
+## Narrow the results
+
+Under the box, rows of links narrow the results. Each link shows how many results it holds, such as **Pages (12)**:
+
+- **Kind:** **Pages**, **Content** or **Files**. It shows when the results are of more than one kind.
+- **Content type:** one of the site's [content types](/portal/sites/content-types/), such as news or notices. It shows when the results are of more than one type, for the 20 types with the most results.
+- **Category:** one of the categories of a [vocabulary](/portal/console/vocabularies/), written as the vocabulary's name and the category's. It shows when some results have categories, for the 30 with the most results.
+- **Tag:** one of the tags of the content. It shows when some results have tags, for the 30 with the most results.
+
+Pick a link to keep only those results. **All** at the start of its row removes that choice. The numbers don't change when you pick a link, so people can still see what else they could pick. Picking one always goes back to the first page of results. The links are ordinary links, so they work without scripts, and a screen reader finds them as a navigation landmark named **Narrow down**.
+
+Each result shows a short passage of its text around the words that matched, and those words are highlighted. A result that matched only by its title or its name has no passage. The passage is shown as plain text, so markup in a page never runs in it.
+
 ## Suggestions while typing
 
 Once someone has typed two letters, the search box suggests up to five titles below it. They can pick one with the arrow keys and press Enter to open it, or press Enter straight away to search for what they typed. Escape closes the list. With scripts turned off, the box simply searches as usual.
@@ -40,7 +53,7 @@ A site can also leave pages, content types and folders out of the results for so
 
 In the [page editor](/portal/console/pages/#search), choose **Add a search box** in a part of the page. A page of its own, such as `/cautare`, works well, with a link to it in the site's layout.
 
-The box shows its results below it, with links to narrow them to pages or content, to one content type or one tag, and to move to the next page of results. It works without scripts. A page of results shows 10 results by default. You can set anything from 1 to 50 with **Results on a page** in the box's block in the page editor. Developers: see [Developer: Search](/portal/developer/search/#a-search-box-on-a-page).
+The box shows its results below it, with links to [narrow them](#narrow-the-results) and to move to the next page of results. It works without scripts. A page of results shows 10 results by default. You can set anything from 1 to 50 with **Results on a page** in the box's block in the page editor. Developers: see [Developer: Search](/portal/developer/search/#a-search-box-on-a-page).
 
 When search isn't available, the box says so, and the rest of the page shows as usual.
 

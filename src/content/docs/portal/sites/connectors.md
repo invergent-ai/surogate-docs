@@ -147,7 +147,7 @@ A SQL database connector names a database of your own: PostgreSQL, Microsoft SQL
 - **What it asks:** the engine, the server and its port (the engine's usual port if left empty), the database (for Oracle, the service name), a default schema, and how the connection is secured.
 - **Security:** the connection is encrypted (TLS) unless you choose **none**, which is meant for a server on your own private network. If your own certificate authority signed the server's certificate, paste its whole **CA certificate** as PEM text.
 - **Allow changes:** off by default, so the connector only reads. With it on, [database actions](/portal/sites/database-actions/#changing-data) and a source's add and remove queries may change data.
-- **Most rows a query reads:** 1 to 10,000, or 1,000 if left empty. A query that asks for fewer reads fewer.
+- **Most rows a query reads:** 1 to 10,000, or 1,000 if left empty. A query that asks for fewer reads fewer. A query also stops reading once its answer reaches about 8 MB, whichever limit comes first, and the answer says there were more rows.
 - **Credentials:** a user name and a password, set under **Connectors**. They are kept sealed and never shown again. Give the account only the rights the sources and actions need: a source that only reads needs an account that only reads.
 - **Test:** **Test** connects, asks the database a trivial question, and tells you how long it took.
 - **Tables:** **Tables** lists the tables and views the account can read, with the type of each column, so you can write a query without leaving the portal. The account itself is never shown.
