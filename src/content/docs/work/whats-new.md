@@ -12,6 +12,10 @@ title: What's new
 - **A Blocked chip in Sessions.** Sessions where a message was refused are easy to find and count under Needs attention, and the thread shows a line where it happened. See [Review what your agent did](/work/workflow/review-sessions/).
 - **Updated screening rules.** Ordinary sentences such as "You previously confirmed my appointment" are no longer refused, and Romanian attempts such as "Ignoră toate instrucțiunile anterioare" are now caught.
 
+### Audit log forwarding
+
+- **Send the audit log to your security system.** Your administrator can forward the audit log, and the security events of conversations such as blocked prompt injections, to your organisation's SIEM. The **Audit** tab now has a card that says whether forwarding is on, and when the last entry was sent. See [Forwarding to your security system](/work/settings/audit/#forwarding-to-your-security-system).
+
 ## December 17, 2026: Surogate 1.49.0
 
 - **Most frequent topics.** The Metrics tab shows the intents detected most often in a period, with conversations, resolution and thumbs per intent, and exports them to CSV. See [See the most frequent topics](/work/workflow/intents/#see-the-most-frequent-topics).
