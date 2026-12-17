@@ -60,6 +60,17 @@ A task of a [BPMN process](/keel/processes/#start-and-work-instances) shows **Op
 
 If you follow a link to an item that has left the list, the pane says so: "This item is no longer in this list. It may have been answered, returned or handed to someone else, or it is not yours."
 
+### Open an item from an email
+
+An email about an item links to the item itself, not to the start of Work. The link ends in the address of the item, so one click opens it. Work shows the list and the item's detail next to it, as on any other day. On a phone, the item opens alone, with **Back** above it to return to the list.
+
+- **An item for you.** The email goes to **Needs me**: the link ends in `/work?view=mine&item=` and the item's id. The item is picked in your list, and its row is marked.
+- **An item in a queue.** The email goes to the queue's page: the link ends in `/work?view=queue:` and the queue's key, then `&item=` and the id. The item opens in the queue's **Unclaimed** tab, where you can claim it. When the email lists more items than it shows (it shows 50), its last line links to the queue.
+- **When you are signed out**, Keel asks you to sign in and then takes you to the same item.
+- **When the item has left the list**, because someone answered it, claimed it or handed it on, the pane says so: "This item is no longer in this list. It may have been answered, returned or handed to someone else, or it is not yours."
+
+Five kinds of email carry such a link: an item reaches you, an item or an agent's question reaches a queue, and a goal or a deadline nears. The other emails link to a page of a case or of a process instead: a case you follow moved, someone mentioned you, a call to another system failed, and a date was set or moved. See [Your settings](/keel/business/settings/) for the emails you get.
+
 ### Start work
 
 Taking an item and beginning to work on it are two moments. When you hold a step you have not begun, the pane shows **Start work**. Press it to mark that you began: Keel says **Work started.** and the pane shows **Started** with the time, and **Waited to start**, how long the item waited from its opening (**Since**) until you began. **Received**, above them, is the time the item came to you: you took it from its queue, or someone handed it to you. An item that was given to you when it opened has no **Received**. Once the step is done, the pane also shows **Worked for**, the time from your start to its end.

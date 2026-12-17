@@ -4,6 +4,10 @@ title: What's new
 
 <!-- releases -->
 
+## December 17, 2026: New guides
+
+- **Licences and enterprise mode.** Which licence each part of the platform is published under, and what an enterprise installation changes: every project on the Enterprise plan, every allowance unlimited and nothing debited. See [Licences and enterprise mode](/develop/reference/licenses/).
+
 ## December 17, 2026: Surogate 1.47.0 (runtime 2.58.0)
 
 ### The widget's look, on every page
