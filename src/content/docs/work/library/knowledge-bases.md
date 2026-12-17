@@ -185,6 +185,20 @@ The agent gets back the share of statements that are checked, the statements wit
 Each check is recorded on the session as a `citations.verified` event, so you can see in the session's events how well a draft was supported when it was delivered.
 
 
+## Highlighted sources
+
+When a proposal cites the original documents of a case (the knowledge base's source pages, not its summaries), the agent highlights the cited passages in the copies of those documents in the conversation's workspace: yellow highlights in PDF and Word files, exactly the passages that support the proposal. When the proposal changes and is checked again, passages that are no longer cited lose their highlight. The author's own highlighting is never removed.
+
+Each citation in the agent's answer becomes a link such as **contract.pdf, p. 4**. Click it to open the document in the editor, scrolled to the highlighted passage. If the passage can't be found any more (for example the document was edited since), the document still opens and a short note says so.
+
+For this to work:
+
+- the documents of the case must be in a knowledge base (add them with an [automatic build](#automatic-build)) and in the conversation's workspace;
+- the agent must be allowed to edit documents (office editing on for the deployment);
+- the agent should cite the source pages (`sources/…`), which it is asked to do for proposals.
+
+A scanned PDF without a text layer in the workspace can't be highlighted; the agent says which citations it couldn't highlight and why.
+
 ## Explanation of a proposal
 
 After checking a proposal's citations, the agent records why it proposes what it does with `record_rationale`. The record holds:
