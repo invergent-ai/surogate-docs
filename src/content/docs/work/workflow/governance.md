@@ -207,7 +207,7 @@ When you turn retention on, shorten the period, switch to **Delete** or stop kee
 | **The conversation** | Stays, but is masked. Names, email addresses, phone numbers and IDs that Studio knows about the person are replaced with placeholders such as [NAME] and [EMAIL]. So are emails, phone numbers, national ID numbers, IBANs and card numbers found anywhere in the text. | Removed. |
 | **Its link to the person** | Removed. The person can no longer open it, carry on with it or find it in **My conversations**. | Removed with it. |
 | **Files** | Deleted. | Deleted. |
-| **Inbox items, missions, notes and approvals it created** | Deleted. | Deleted. |
+| **Inbox items, missions, notes and approvals it created, and the labels reviewers gave its messages** | Deleted. | Deleted. |
 | **Scheduled work it created** | Kept. It is no longer tied to the conversation. | Kept. It is no longer tied to the conversation. |
 | **The model requests and responses stored for its model calls** | Deleted, when your administrator has set the model-call log up to match them to conversations. | Deleted, on the same condition. |
 | **Counts, tokens, cost, tool use, quality flags and intents** | Kept, so your analytics don't change. | Removed with the conversation. |
