@@ -9,6 +9,14 @@ Here's what changed in Surogate Portal, newest first. Each change links to the p
 
 <!-- releases -->
 
+## December 17, 2026: Surogate Portal 0.125.0
+
+### A website chat that knows who is asking
+
+- **A second agent for people who signed in.** A website chat can name another agent, and the sign-in provider the people use, so everyone who signed in through it chats with an agent that knows who they are. Everyone else keeps the first agent. See [A chat for visitors who sign in](/portal/sites/assistants/#a-chat-for-visitors-who-sign-in).
+- **Programs can read a person's own records.** A new scope for OAuth clients, **Read a person's own records**, lets a program, such as a website chat's record status tool, read what one person owns, for that person and nobody else. See [Service accounts](/portal/console/service-accounts/#oauth-clients). Developers: see [Records for a service](/portal/developer/data-models/#records-for-a-service).
+- **A record that keeps its case's stage.** Build, in the console, a model, a form and two jobs that keep a record's stage and decision in step with its Keel case. See [Keep a record in step with its case](/portal/sites/keel/#keep-a-record-in-step-with-its-case).
+
 ## November 17, 2026: Surogate Portal 0.123.0
 
 ### Data models that do the work
