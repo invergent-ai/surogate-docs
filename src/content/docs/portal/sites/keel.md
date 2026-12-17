@@ -120,6 +120,10 @@ Under **Data**, press **New model**, or **Edit** the model your requests already
 | `case_resolution` | Text | How the case was decided. |
 | `case_changed_at` | Date and time | When the stage last changed. |
 
+The **Data** page lists the model with the labels you gave its fields.
+
+![The Data page listing a model of test requests, with its fields: Request number, Case id, Stage, Resolution and Changed at.](../../../../assets/screenshots/portal-data-model-cereri-test.png)
+
 Add your own fields too, such as the person's request. Then, on the model's **Access** tab, put **People signed in** under **Read their own records** and under **Add records**. A record is its sender's own, so people read the ones they sent. Don't hide these five fields from the people who should read them: a field hidden from a role is missing from everything that role reads. See [Data models](/portal/sites/data-models/#who-may-do-what).
 
 ### The form

@@ -96,6 +96,8 @@ A website chat can give the people who signed in a second agent of their own. Th
 3. **Add the sign-in provider** under **Sign-in**, as [Sign in with your organisation account](/portal/console/sign-in-providers/) describes. Give it the name visitors will see on the button, and tick **Create the account at first sign-in**.
 4. **Set the website chat** on its page: choose **Agent**, then **Agent for people who signed in** and **Sign-in provider of those people**.
 
+![The Website chat block open in the portal's page editor: Agent set to the public assistant, Agent for people who signed in set to the signed-in assistant, and Sign-in provider of those people set to Surogate account, beside a preview of the page.](../../../../assets/screenshots/portal-page-editor-website-chat.png)
+
 **What people see:**
 - A visitor who isn't signed in chats with **Agent**. It can invite them to sign in when they ask about something personal.
 - Someone who signs in through the provider named in the chat comes back to the same page, and now chats with **Agent for people who signed in**.
