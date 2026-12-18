@@ -1,6 +1,6 @@
 ---
 title: "Installation"
-lastUpdated: 2026-12-08
+lastUpdated: 2026-12-17
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/docs/getting-started/installation.md"
 ---
 This page gets Surogate onto your machine. Most people should use the install script (Option A); build from source only if you are working on Surogate itself.
@@ -9,6 +9,7 @@ This page gets Surogate onto your machine. Most people should use the install sc
 
 - Linux x86_64
 - Linux aarch64 on a DGX Spark (GB10)
+- Ubuntu 24.04 LTS, natively. A host with an older glibc, such as RHEL 9.x or Ubuntu 22.04, runs Surogate in the container image, which needs the NVIDIA Container Toolkit. [Compatibility](/engine/appendix/compatibility/#operating-system-and-glibc) explains why.
 - NVIDIA GPU, SM89+ (Ada, Hopper, Blackwell) or newer. Ampere (SM80–87) and older are not supported. [GPUs, from zero](/engine/learn/gpus/) explains what fits on which card.
 
 ## GPU / CUDA

@@ -1,6 +1,6 @@
 ---
 title: "Inference"
-lastUpdated: 2026-12-05
+lastUpdated: 2026-12-18
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/docs/inference/index.md"
 ---
 You serve models with the same CLI you train them with. Start a server, then point any
@@ -25,6 +25,8 @@ surogate serve Qwen/Qwen3.6-27B --port 8080
   [`surogate serve --stt`](/engine/inference/speech/).
 - Romanian speech generation on CPU, with named and cloned voices through
   [`surogate serve --tts`](/engine/inference/tts/).
+- Turn detection for voice agents over a WebSocket, with Fish Audio's Realtime1-Mini-ATD, through
+  [`surogate serve --turns`](/engine/inference/turns/).
 
 See [Serving models](/engine/inference/serving-models/) for worked examples.
 

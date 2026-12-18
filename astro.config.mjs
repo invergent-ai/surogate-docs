@@ -673,6 +673,7 @@ export default defineConfig({
                 ['examples/recipes/serve', 'Serving recipes'],
                 ['inference/speech', 'Romanian speech recognition'],
                 ['inference/tts', 'Romanian text to speech'],
+                ['inference/turns', 'Turn detection'],
                 ['inference/cpu-kernels', 'Speech on CPU: validation'],
                 ['inference/stt-cpu-kernels', 'Speech on CPU: measurements'],
               ] },

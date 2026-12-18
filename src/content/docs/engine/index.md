@@ -1,6 +1,6 @@
 ---
 title: "Surogate Engine"
-lastUpdated: 2026-12-08
+lastUpdated: 2026-12-17
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/docs/index.md"
 ---
 Surogate Engine trains and serves language models on your own NVIDIA GPUs. It is written in C++ and CUDA, so one tool takes you from a first fine-tune on a single card to a model answering many people at once, in BF16, FP8, NVFP4 or GGUF.
@@ -49,7 +49,7 @@ For other models and methods, the [examples library](/engine/examples/) has read
 |---|---|
 | Write a config and prepare data | [Configuration](/engine/guides/configuration/), [Datasets](/engine/guides/datasets/) |
 | Train with less memory | [LoRA and QLoRA](/engine/guides/qlora/), [Precision](/engine/guides/precision-and-recipes/), [Fit in memory](/engine/guides/memory/), [Offloading](/engine/guides/offloading/) |
-| Go faster or bigger | [Speed](/engine/guides/performance/), [Multiple GPUs](/engine/guides/multi-gpu/), [Multiple machines](/engine/guides/multi-node/), [Pipeline parallelism](/engine/guides/dispatch-pp/) |
+| Go faster or bigger | [Speed](/engine/guides/performance/), [Multiple GPUs](/engine/guides/multi-gpu/), [Multiple machines](/engine/guides/multi-node/), [Shared storage](/engine/guides/storage/), [Pipeline parallelism](/engine/guides/dispatch-pp/) |
 | Train special models | [Mixture-of-experts](/engine/guides/moe/), [Long context](/engine/guides/long-context/), [MiniCPM5 and Spark-X2.5](/engine/guides/minicpm5-spark/), [Distillation](/engine/guides/distillation/) |
 | Do reinforcement learning | [GRPO training](/engine/guides/rl-training/), [Environments and rewards](/engine/guides/rl-environments/), [GRPO on one GPU](/engine/guides/rl-colocate/) |
 | Watch a run and fix it | [Metrics](/engine/guides/metrics/), [Debugging](/engine/guides/debugging/) |
@@ -91,6 +91,7 @@ The full list, in reading order.
 - [Performance](/engine/guides/performance/)
 - [Multi-GPU Training](/engine/guides/multi-gpu/)
 - [Multi-Node Training](/engine/guides/multi-node/)
+- [Shared Storage](/engine/guides/storage/)
 - [Dispatch Pipeline Parallelism](/engine/guides/dispatch-pp/)
 - [Long Context Training](/engine/guides/long-context/)
 - [Mixture-of-Experts (MoE) Models](/engine/guides/moe/)
