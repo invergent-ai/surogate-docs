@@ -13,7 +13,7 @@ The **Security** tab raises an alert when one source behaves like an attacker ag
 
 You'll find the tab in **Settings**. It shows the active project.
 
-<!-- Screenshot owed: work-settings-security-alerts.png, the Security tab with the monitor line and the Alerts list, one alert opened to its evidence. Take it from the development Studio after some alerts have been raised. -->
+![The Security tab in Settings: the line "Monitoring is on", the Alerts list filtered to Open with one High alert, Repeated injection attempts, for the test agent, opened to show its evidence: the first and last event, three blocked prompt injections, the kind of injection found, and the conversation it names.](../../../../assets/screenshots/work-settings-security-alerts.png)
 
 ## What is watched
 
@@ -38,6 +38,10 @@ Open **Settings**, then **Security**. The **Alerts** list shows one row for each
 
 Click **Acknowledge** to say you have seen an alert. You can add a note. The alert stays in the list under **Acknowledged** with your name and the note, and the acknowledgement is recorded in the audit log. Acknowledging does not stop the quiet period: the same source does not raise the same alert again until it ends.
 
+![The question Studio asks when you acknowledge an alert: the alert it names and the optional Note box filled in, with the Cancel and Acknowledge buttons.](../../../../assets/screenshots/work-settings-security-acknowledge-dialog.png)
+
+![The Alerts list filtered to Acknowledged: the same alert with a line under it saying who acknowledged it and the note, and its evidence opened.](../../../../assets/screenshots/work-settings-security-acknowledged.png)
+
 At the top of the tab, one line says whether monitoring is running:
 
 | The line says | It means |
@@ -51,7 +55,7 @@ At the top of the tab, one line says whether monitoring is running:
 
 The **Security alerts** card on the [Metrics tab](/work/workflow/configure-agent/#metrics) shows the agent's five newest alerts: every open one first, however old, then the ones already acknowledged in the last seven days, with **Acknowledge** next to each open one. It says how many are open, or **None open**. Owners also see a link to **All alerts and rules**.
 
-<!-- Screenshot owed: work-metrics-security-alerts.png, the Security alerts card on the Metrics tab with open alerts, taken once the development agent has open alerts. -->
+![The Security alerts card on an agent's Metrics tab: 1 open, the High alert Repeated injection attempts with what happened, the Acknowledge button next to it, and the link All alerts and rules.](../../../../assets/screenshots/work-metrics-security-alerts.png)
 
 ## Rules
 
@@ -91,7 +95,7 @@ The switch at the start of a row turns a rule off without deleting it. **Delete*
 
 Changes stay on the page until you click **Save rules**. Studio checks every rule and, if it refuses one, shows why under the field. **Reset to defaults** removes your rules after you confirm. A saved change applies within seconds, with nothing to restart, and changing what a rule counts or its window starts that rule's count again from that moment. Saving or resetting the rules is recorded in the audit log.
 
-<!-- Screenshot owed: work-settings-security-rules.png, the Rules list with the rule form open on a new rule. -->
+![The Add rule form on the Rules list: Name, What to count set to Events of these types with Messages ticked, Per set to Visitor, Limit, Window, Severity, and After an alert, stay quiet for, with the Cancel and Done buttons.](../../../../assets/screenshots/work-settings-security-rules.png)
 
 ## Where alerts go
 
@@ -107,7 +111,7 @@ Click **Save** to keep your changes. **Send a test alert** sends one made-up ale
 
 Changes to where alerts go are recorded in the audit log. The secret is never in it.
 
-<!-- Screenshot owed: work-settings-security-delivery.png, the Where alerts go section with the webhook set and the test alert result. -->
+![The Webhook part of Where alerts go, with the switch off: the URL box, the line that says each alert is sent as signed JSON, Signing secret: not set with Rotate secret, and the Save and Send a test alert buttons.](../../../../assets/screenshots/work-settings-security-delivery.png)
 
 ## Prompt-injection patterns
 
@@ -132,4 +136,4 @@ A new pattern is checked before it is kept, because a bad one slows every conver
 | **That is one of the bundled patterns already: turn it on instead.** | You tried to add a pattern the product has; turn it back on in the list instead. |
 | **An installation can add at most 100 patterns.** | Delete one you no longer need. |
 
-<!-- Screenshot owed (optional): the Prompt-injection patterns section as an administrator sees it, with the Test a message box showing "Blocked". -->
+![The bottom of Prompt-injection patterns as an administrator sees it: Add a pattern with a pattern that Studio refused and the reason in red under it, and Test a message with a message that would be refused: Blocked, direct_override, 90%, and the pattern it matched.](../../../../assets/screenshots/work-settings-security-patterns.png)

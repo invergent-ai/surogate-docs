@@ -43,7 +43,7 @@ When there's nothing to show, the tab says so plainly. An agent on a **self-depl
 
 ![Hourly charts for requests, errors, latency and tokens](../../../../assets/screenshots/work-metrics-charts.png)
 
-<!-- Screenshot owed: work-metrics-security-alerts.png, the Security alerts card on the Metrics tab, taken once the development agent has open alerts. -->
+![The Security alerts card on the Metrics tab with one open alert, Repeated injection attempts, and its Acknowledge button.](../../../../assets/screenshots/work-metrics-security-alerts.png)
 
 ## Identity
 
