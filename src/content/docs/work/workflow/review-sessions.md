@@ -201,6 +201,10 @@ The hold covers the whole conversation: everything it started, such as its sub-a
 
 To set one, open the conversation and click **Legal hold** in its header. Studio asks for a **Reason**, between 1 and 500 characters, and **Put on hold** applies it. Everyone who can open the conversation sees a **Legal hold** badge. To lift it, an owner clicks **Lift legal hold** and confirms: "Retention and Delete apply to this conversation again." Editors and viewers see the badge and have no button.
 
+![The question Studio asks when a conversation is put on legal hold: the explanation that retention will not remove it, the Reason box filled in, and the Cancel and Put on hold buttons.](../../../../assets/screenshots/work-session-legal-hold-dialog.png)
+
+![The header of a conversation under legal hold: the Blocked chip, the Legal hold badge, and the Lift legal hold button in place of Legal hold.](../../../../assets/screenshots/work-session-legal-hold-header.png)
+
 Each change is recorded in the [Audit log](/work/settings/audit/) as **Legal hold changed**, with the reason and who made it.
 
 ## What's next

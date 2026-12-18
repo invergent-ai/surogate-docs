@@ -198,7 +198,11 @@ An agent can remove its old conversations by itself. The **Data retention** card
 
 Under the settings, the card counts what the next run would do, for example "12 conversations would be anonymized at the next run. 3 are kept because people saved them. 1 is kept under legal hold." It also says when the last run was and what it did, when the next one starts, or "Not run yet." If there are too many conversations to count, it says so.
 
+![The Data retention card on Configure → Governance: Remove old conversations automatically turned on, Keep conversations for 3650 days, Anonymize chosen, Keep conversations people saved ticked, and under them the line "0 conversations would be anonymized at the next run", the last run and the next run.](../../../../assets/screenshots/work-governance-data-retention.png)
+
 When you turn retention on, shorten the period, switch to **Delete** or stop keeping saved conversations, Studio asks **Change data retention?** and shows the count first. **Apply** saves the change and **Cancel** saves nothing. A run starts within a few minutes of saving and then once a day. Changing the settings while a run is under way stops that run and starts a new one.
+
+![The question Studio asks before a change is saved: Change data retention?, the count of conversations the next run would anonymize, the warning that this cannot be undone, and the Cancel and Apply buttons.](../../../../assets/screenshots/work-governance-retention-confirm.png)
 
 ### Anonymize or Delete
 

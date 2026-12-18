@@ -52,9 +52,14 @@ Open **Settings**, then **Audit**.
 - **User** matches the start of a username, ignoring case.
 - **Action** narrows to a kind of entry, for example **Retention and legal holds**. By default the log shows the actions above; other platform entries (sign-ins, tool calls) only when you pick them.
 - **Agent** and the **From** / **To** dates (your local days) narrow it further. Click **Apply**.
-- Click a row to see its details. For a prompt change you see the lines removed and added.
+- Click the arrow at the start of a row to see its details. For a prompt change you see the lines removed and added.
 
 ![A row of the log opened: the intents added to an agent and the entity that was added with them.](../../../../assets/screenshots/work-settings-audit-entry.png)
+
+![The Audit tab with the Action filter set to Retention and legal holds: two Legal hold changed entries, one for putting a conversation on hold and one for lifting it, and a Retention run entry that says Retention found no conversations to remove.](../../../../assets/screenshots/work-audit-retention-entries.png)
+
+![A Retention run entry opened: the settings the run used (3650 days, anonymize, keep saved conversations), how many conversations it handled, kept because they were saved or held, and skipped, and the first conversations it handled.](../../../../assets/screenshots/work-audit-retention-run-open.png)
+
 - **Load more** shows older entries.
 
 **Export CSV** downloads the entries that match the filters, up to 20,000 rows; if there are more, Studio tells you to narrow the dates. Times in the file are in UTC.
