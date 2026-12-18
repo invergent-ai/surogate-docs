@@ -97,7 +97,11 @@ If your administrator has connected Studio to your organisation's directory (see
 2. Choose **Save groups**.
 3. To drop a mapping, remove its row and choose **Save groups** again.
 
+![The Organisation groups card with one row: the directory group staff mapped to Viewer, with Remove, Add group and Save groups](../../../../assets/screenshots/work-settings-members-organisation-groups.png)
+
 People who get a role this way show **From groups** in the table. They follow the groups: when someone leaves the group, the role goes at their next sign-in. A role someone gave by hand, or changed by hand afterwards, stays as it is. Changing the role of someone who came from a group makes it a hand-given role. A project never loses its last owner this way: the change is skipped.
+
+![A member row marked From groups, with the role Viewer and a Remove button](../../../../assets/screenshots/work-settings-members-from-groups.png)
 
 Where anyone can create projects, only your administrator changes the groups, and owners see the card read-only with **Your administrator manages organisation groups.** On a single-organisation installation, owners change them. Every change is written to the project's [audit log](/work/settings/audit/) as **Changed organisation groups**.
 

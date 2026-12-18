@@ -83,7 +83,11 @@ If your administrator has connected the agents' web app to your organisation's d
 - **Allowed groups** limits it to people in those directory groups. Empty means everyone in your organisation's directory. Someone outside the groups is refused with **Your account is not allowed to use this agent. Ask your administrator.**
 - **Require two-step verification** asks for a second step, such as an authenticator code, when they sign in.
 
+![The Organisation sign-in card on the Users tab: the switch on, the allowed group staff, the two-step verification switch off, and Save organisation sign-in](../../../../assets/screenshots/work-publish-users-organisation-sign-in.png)
+
 The card only works once your administrator has connected the agents' web app to the directory. Until then the switch changes nothing.
+
+![The agent's web app login: the Sign in with Organisation account button above the email and password form](../../../../assets/screenshots/work-web-app-organisation-sign-in.png)
 
 Each sign-in is for the agent it was made at: someone allowed on one agent can't use the same sign-in on another agent of the project. If the person leaves the group, or your organisation turns their account off, their sign-in ends within about half an hour, when the web app next renews it. They can also sign out, which ends their session at your organisation's sign-in too. When someone signs in to the Desktop app from the web app's sign-in page this way, the Desktop's sign-in is for the same agent and ends with theirs. People who sign in this way have no password in the web app, so their Settings page has no password controls.
 

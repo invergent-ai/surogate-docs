@@ -21,6 +21,8 @@ Your administrator sets this up in the server configuration. If you don't see th
 2. Choose it. You go to your organisation's sign-in page. Sign in there, as you do anywhere else.
 3. You come back to Studio, signed in.
 
+![The Studio login page: Sign in, Access your workspace, the Sign in with Organisation account button above the username and password form](../../../../assets/screenshots/work-sign-in-login.png)
+
 The first time, Studio finds your account by the email address your organisation holds for you. If you already had a Studio account with the same address, it is linked to your organisation account. From then on you sign in with your organisation account, and the old password stops working. If you have no Studio account yet, one is made for you.
 
 If the address belongs to a different kind of account, or to an account that is already linked to another organisation account, Studio can't link it, and says so. Ask your administrator. The attempt is recorded in **Sign-in activity**.
@@ -61,6 +63,8 @@ Choose **Log out**. Studio signs you out and then also ends your session at your
 
 Platform administrators see the **Sign-in** tab in **Settings**. Everyone else doesn't see it. Your server administrator connects the directory in the server configuration. This tab shows what they set and holds the choices that are yours to make.
 
+![Settings → Sign-in: the Single sign-on card with the issuer, client id and groups claim and the two addresses to register at the provider, and the Administrators card with one group, studio-admins](../../../../assets/screenshots/work-settings-sign-in.png)
+
 ### Single sign-on
 
 Shows which organisation sign-in is connected, what the button says, which directory claim carries groups and what counts as a second step. It also shows the two addresses your server administrator registers at the directory, each with a **Copy** button. If nothing is connected, the card says "Set up by your server administrator in the server configuration." and the other cards stay off, except **Sign-in activity**.
@@ -83,5 +87,7 @@ Choose **All accounts** (the default) or **Emergency accounts only**.
 ### Sign-in activity
 
 A list of the installation's sign-ins, refused sign-ins, sign-outs and changes to these settings, newest first, with the time, what happened, who, and the details (for example "wrong username or password" or "two-step verification is required"). Choose **Load more** for older ones. Opening the list is recorded in the audit log.
+
+![The Sign-in activity card: a password sign-in by an administrator, two refused password sign-ins, and a sign-out and a sign-in with the organisation account, each with its time, account and details](../../../../assets/screenshots/work-settings-sign-in-activity.png)
 
 Disabling a person in your directory ends their Studio session within the hour. It doesn't turn off their Studio account or their app tokens: do that under **Settings → Users** when someone leaves.
