@@ -26,7 +26,7 @@ You'll find the tab in **Settings**. It shows the active project.
 
 Messages sent by Surogate itself (scheduled runs, automatic check-ins, test conversations, and the conversations you start yourself in Studio) are never counted.
 
-A visitor on your website is recognised by a code, not by the id your site gave them. A person on Slack, Teams, Telegram, WhatsApp or Discord is recognised as a person, not as the group chat they write in. A phone number is never shown in an alert.
+A visitor on your website is recognised by a code, not by the id your site gave them. A person on Slack, Teams, Telegram or Discord is recognised as a person, not as the group chat they write in, and shown by the id that app gave them. On every other channel (WhatsApp, a phone call, the API, the web chat) a sender is shown as a code: a phone number, an e-mail address or the id your own site gave the person never appears in an alert.
 
 ## Alerts
 
