@@ -629,7 +629,7 @@ server refuses to start when the template does not accept `E`, or with `--no-thi
 | Flag | Default | Meaning |
 |---|---|---|
 | `--reasoning-parser NAME` | `qwen3` | Read reasoning in the model's output format; also accepts `deepseek_r1`, `glm4_moe`, `think`, or `none`/`off` |
-| `--tool-call-parser NAME` | `hermes` (`qwen3_coder` for Qwen3.5 / Qwen3.6, `gemma4` for Gemma 4) | Read tool calls; also accepts `qwen3_coder` / `qwen3_xml` (one parser, as in vLLM), `spark25`, `muse_glimmer`, `llama3_json`, `llama4_json`, `gemma4`, or `none`/`off`. `qwen3_coder` reads a finished generation exactly as vLLM 0.31's qwen3_coder parser does, from its token ids: any function name is a call, a call cut off by `max_tokens` or missing its closing tags is still a call, `<tool_call>` inside the reasoning ends it, and text after a call is dropped. A checkpoint whose vocabulary has `<tool_call>` as one token and whose template asks for `<function=...>` calls gets `qwen3_coder`; a Gemma 4 checkpoint gets `gemma4`; either unless the flag names another. `hermes` also reads a JSON body inside `<tool_call>`. The gemma4 parser does not constrain `tool_choice: "required"` or a named function, and refuses them |
+| `--tool-call-parser NAME` | `hermes` (`qwen3_coder` for Qwen3.5 / Qwen3.6, `gemma4` for Gemma 4) | Read tool calls; also accepts `qwen3_coder` / `qwen3_xml` (one parser, as in vLLM), `spark25`, `muse_glimmer`, `llama3_json`, `llama4_json`, `gemma4`, `mistral`, or `none`/`off`. `qwen3_coder` reads a finished generation exactly as vLLM 0.31's qwen3_coder parser does, from its token ids: any function name is a call, a call cut off by `max_tokens` or missing its closing tags is still a call, `<tool_call>` inside the reasoning ends it, and text after a call is dropped. A checkpoint whose vocabulary has `<tool_call>` as one token and whose template asks for `<function=...>` calls gets `qwen3_coder`; a Gemma 4 checkpoint gets `gemma4`, and a Mistral tekken checkpoint (NemoChonk-Nano) gets `mistral`; each unless the flag names another. `hermes` also reads a JSON body inside `<tool_call>`. The gemma4 parser does not constrain `tool_choice: "required"` or a named function, and refuses them |
 | `--enable-auto-tool-choice` | off | Allow the model to choose a tool automatically; requires an enabled tool parser |
 | `--chat-template FILE` | model template | Use this Jinja file to format chat prompts |
 | `--thinking-retention off\|loop\|all` | `off` | Keep the reasoning of every chat completion in RAM and put it back into a later request of the same conversation whose assistant turn comes without it: `loop` for the turns after the last user message, `all` for every turn |
@@ -774,7 +774,8 @@ sets how much processed media to retain for reuse; `0` disables retention. `--me
 (default 2048) limits memory for media currently being processed or used by requests.
 `--media-preprocess-threads N` chooses processing threads; `0` selects automatically, up to 16.
 
-Qwen3-VL dense and MoE, vision-enabled Gemma 3 and Gemma 4, and LFM2-VL/LFM2.5-VL
+Qwen3-VL dense and MoE, vision-enabled Gemma 3 and Gemma 4, LFM2-VL/LFM2.5-VL and NemoChonk-Nano
+([converted with its vision encoder](/engine/inference/serving-models/#nemochonk-nano-in-nvfp4))
 checkpoints support image requests. Video requests sample frames; Gemma 3 and LFM2-VL
 receive those frames as a sequence of images. For example:
 
@@ -912,7 +913,9 @@ Serves Fish Audio's Realtime1-Mini-ATD on a CUDA GPU: a voice agent streams the 
 | `--soft-reset-chunks N`, `--hard-reset-chunks N` | the model's (906, 2000) | Context resets, in chunks of 0.32 s; hard at most 2000, soft below hard |
 | `--preroll-chunks N` | the model's (4) | Chunks of silence the model reads before the call's audio |
 | `--threads N` | 2 | CPU threads for the log-mel front end |
-| `--step-threads N` | 4 | Model steps that run at once (1-8, at most `--max-num-seqs`), each on its own CUDA stream; results don't depend on it |
+| `--max-batch N` | 32 | Calls one model step runs together (1-256, at most `--max-num-seqs`) |
+| `--step-threads N` | 1 | Model steps that run at once (1-8, at most `--max-num-seqs`), each on its own CUDA stream |
+| `--cuda-graphs on\|off` | `on` | Replay each step's fixed-shape parts from CUDA graphs captured at startup; the results are the same either way. See [CUDA graphs](/engine/inference/turns/#cuda-graphs) |
 
 ## Environment
 
