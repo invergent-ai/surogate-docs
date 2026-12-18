@@ -23,7 +23,7 @@ Once enabled, the **Manage** screen shows:
 - **Embed code**: the script snippet, with a **Copy** button.
 - **Allowed origins**: the same editor. Adding or removing an origin saves right away.
 - **Messages per chat**: the most messages a visitor can send in one chat. `0` means no limit. Handy for keeping costs in check on a public widget.
-- **Voice input** and **Visitor sign-in**: see [Voice input](#voice-input) and [Visitor sign-in](#visitor-sign-in).
+- **Voice input**, **Read replies aloud** and **Visitor sign-in**: see [Voice input](#voice-input), [Listening to replies](#listening-to-replies) and [Visitor sign-in](#visitor-sign-in).
 - **Advanced → Publishable key**: the generated key (read-only).
 - **Turn off**: removes the bubble from your site. Your key and settings stay in place.
 
@@ -276,6 +276,32 @@ A visitor's files are in the conversation's files in Studio, with that conversat
 ### What the widget does not do
 
 The widget does not decide whether a document is the right one, current or signed. Formal checks of that kind belong in your portal or document system. The widget only hands the files to the agent.
+
+## Listening to replies
+
+Visitors can hear the agent's replies, in Romanian. Turn on **Read replies aloud (Romanian)** on the widget's **Manage** screen, then pick a **Voice**.
+
+![The Read replies aloud (Romanian) switch on the widget's Manage screen in Studio, turned on, with the Voice list under it set to female.](../../../../assets/screenshots/work-channel-website-read-aloud.png)
+
+**What visitors see.** Every reply gets a **Listen** button under it. While a reply is being read, the same button says **Stop**. At the top of the chat there is also a **Read replies aloud** switch: while it is on, each new reply is read by itself, one after the other. The visitor's choice is remembered in their browser, so the chat is as they left it next time. Replies from an earlier visit, shown again in **My conversations**, have a Listen button but are never read by themselves.
+
+![A reply in the chat with the Listen button under it, in Romanian, and the speaker switch at the top of the chat turned off.](../../../../assets/screenshots/work-website-widget-listen-button.png)
+
+![The chat while a reply is read aloud: the speaker switch at the top is on, and the button under the reply now says Stop.](../../../../assets/screenshots/work-website-widget-listen-stop.png)
+
+Reading stops when the visitor sends a message, starts the microphone, opens **My conversations**, closes the chat or turns the switch off. Only one reply is read at a time.
+
+**The voice.** The **Voice** list shows the Romanian voices that are available to you. **Default voice** leaves the choice to the speech service. If a voice you chose is no longer offered, Studio keeps it and says so. Replies cannot be read in a voice the speech service no longer has, so pick another. If Studio cannot reach the speech service, the list says so and keeps what you had chosen.
+
+- **Ask your administrator** if you turn the switch on and visitors still see no Listen button. Reading aloud has to be allowed for the whole installation as well.
+- Replies are read in Romanian. Text in another language is read with Romanian pronunciation, so it sounds wrong. Code blocks, web addresses and pictures are skipped, and a link is read as its words. Inline code, the short pieces of code inside a sentence, is read as ordinary text. A table is read row by row.
+- A very long reply is read up to a sentence boundary, about three minutes of speech at most.
+- Each conversation has a daily allowance for reading aloud. When it is used up, the chat says so and stops reading new replies; the visitor can still read them. Only a few readings can run at once for one agent, and a busy phone line comes first. When it is busy, the chat says so and the visitor can press **Listen** again a little later.
+- Browsers play sound only after the visitor has clicked or pressed a key on the page. A reply that arrives before that waits, and the chat tells the visitor to press **Listen**. After the first click or message, replies play by themselves while the switch is on.
+- Nothing is recorded: the audio is made from the reply each time and is not kept.
+- A buyer's own embed of the widget follows your setting. Turning it off turns it off for them too.
+
+**Screen readers.** While the switch is on, the visitor's screen reader does not read out a reply that the voice is reading, because two voices at once would be unusable. A reply that nothing reads is read out by the screen reader as usual: when the reading fails or is refused, when the microphone is on, or when the browser has not yet allowed sound. It always reads out a question the agent asks. Listen and the switch are ordinary buttons: Tab reaches them, Enter or Space presses them, and the focus stays on the button while a reply is read. See [Website widget accessibility](/work/channels/website-widget-accessibility/).
 
 ## Visitor sign-in
 

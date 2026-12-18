@@ -4,14 +4,20 @@ title: What's new
 
 <!-- releases -->
 
-## December 18, 2026: Sign in with your organisation account
+## December 18, 2026: Surogate 1.55.0 (runtime 2.65.0)
 
-### Studio and the agent web app
+### Sign in with your organisation account
 
 - **One account for everything.** If your administrator connects Studio to your organisation's directory, you sign in with your organisation account and keep no separate password. Administrators and owners of shared projects are asked for a second step. Signing out also ends your session at your organisation's sign-in. See [Sign in with your organisation account](/work/settings/sign-in/).
 - **Roles from your groups.** Your administrator chooses the directory groups that make platform administrators, and each project maps groups to **Viewer**, **Editor** or **Owner** on the new **Organisation groups** card of the Members tab. See [Organisation groups](/work/settings/members/#organisation-groups).
 - **Per agent.** The agent's **Users** tab has an **Organisation sign-in** card: who may sign in to that agent's web app, by group, and whether they need a second step. See [Sign in with the organisation account](/work/channels/web/#sign-in-with-the-organisation-account).
 - **Emergency accounts and a record of every sign-in.** Administrators can limit password sign-in to a few emergency accounts, and **Settings → Sign-in** lists every sign-in, refused sign-in and sign-out.
+
+### Listen to replies in the website widget
+
+- **A Listen button under every reply.** Visitors hear the reply in a Romanian voice, and the button turns into **Stop** while it plays. A switch at the top of the chat reads every new reply by itself. See [Listening to replies](/work/channels/website-widget/#listening-to-replies).
+- **You choose the voice.** Turn on **Read replies aloud (Romanian)** on the widget's **Manage** screen and pick a voice from the list.
+- **Made for screen readers too.** While the switch is on the screen reader leaves the replies to the voice, and both buttons work from the keyboard. See [Website widget accessibility](/work/channels/website-widget-accessibility/).
 
 ## December 18, 2026: Surogate 1.54.0 (runtime 2.64.0)
 
