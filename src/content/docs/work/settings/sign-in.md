@@ -23,7 +23,7 @@ Your administrator sets this up in the server configuration. If you don't see th
 
 The first time, Studio finds your account by the email address your organisation holds for you. If you already had a Studio account with the same address, it is linked to your organisation account. From then on you sign in with your organisation account, and the old password stops working. If you have no Studio account yet, one is made for you.
 
-If the address belongs to a different kind of account, Studio can't link it, and says so. Ask your administrator.
+If the address belongs to a different kind of account, or to an account that is already linked to another organisation account, Studio can't link it, and says so. Ask your administrator. The attempt is recorded in **Sign-in activity**.
 
 ## The second step
 
@@ -38,7 +38,7 @@ Your **platform administrator** role and your role in each project come from the
 - Your administrator chooses which group makes a platform administrator.
 - A project's owners (or your administrator) choose which group gives which role in that project. See [Organisation groups](/work/settings/members/#organisation-groups).
 
-Studio applies them when you sign in, and again when it renews your sign-in during the day. If you are added to or taken out of a group, the change reaches you at your next sign-in, or within the hour. A role someone gave you by hand is never changed by your groups.
+Studio applies them when you sign in, and again when it renews your sign-in during the day. If you are added to or taken out of a group, the change reaches you at your next sign-in, or within the hour. A role someone gave you by hand is never changed by your groups. A change that your groups make when your sign-in is renewed, or that Studio cannot make (for example, taking the last owner out of a project), is written to **Sign-in activity** as a roles change.
 
 ## Signing out
 
@@ -75,6 +75,8 @@ Choose **All accounts** (the default) or **Emergency accounts only**.
 
 - With **Emergency accounts only**, nobody signs in with a password except the emergency accounts you pick below. Everyone else uses the button.
 - Pick **at least one emergency account that is an active administrator**. It is the way in when your organisation's sign-in is down. The tab refuses to save without one.
+- While **Emergency accounts only** is on, you can't deactivate, delete or take the administrator role from the last emergency account that is an active administrator. Name another one first.
+- If an emergency account you named has since been deactivated or deleted, the list shows it as such with a **Remove** button. It never stops you saving the other choices.
 - An emergency account is a local account that doesn't use your organisation account. It signs in with a password and no second step, so keep two of them, store their passwords somewhere sealed, and test one every quarter. Every time one is used, Sign-in activity says "emergency account".
 - This choice is only on single-organisation installations. Where anyone can create projects, it is switched off and says **Available on single-organisation installations.**
 

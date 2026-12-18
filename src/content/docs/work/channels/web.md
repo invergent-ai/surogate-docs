@@ -85,7 +85,7 @@ If your administrator has connected the agents' web app to your organisation's d
 
 The card only works once your administrator has connected the agents' web app to the directory. Until then the switch changes nothing.
 
-Each sign-in is for the agent it was made at: someone allowed on one agent can't use the same sign-in on another agent of the project. If the person leaves the group, or your organisation turns their account off, their sign-in ends within about half an hour, when the web app next renews it. They can also sign out, which ends their session at your organisation's sign-in too. People who sign in this way have no password in the web app, so their Settings page has no password controls.
+Each sign-in is for the agent it was made at: someone allowed on one agent can't use the same sign-in on another agent of the project. If the person leaves the group, or your organisation turns their account off, their sign-in ends within about half an hour, when the web app next renews it. They can also sign out, which ends their session at your organisation's sign-in too. When someone signs in to the Desktop app from the web app's sign-in page this way, the Desktop's sign-in is for the same agent and ends with theirs. People who sign in this way have no password in the web app, so their Settings page has no password controls.
 
 ## The user's Settings page
 
