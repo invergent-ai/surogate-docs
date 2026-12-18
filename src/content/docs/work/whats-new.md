@@ -4,7 +4,7 @@ title: What's new
 
 <!-- releases -->
 
-## December 18, 2026: Surogate 1.54.0 (runtime 2.64.0)
+## December 18, 2026: Surogate 1.55.0 (runtime 2.65.0)
 
 ### Listen to replies in the website widget
 
