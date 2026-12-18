@@ -1,9 +1,9 @@
 ---
 title: Security and privacy
-description: How passwords are stored, which cookies the website widget sets, and how the widget refuses forged requests.
+description: How passwords and stored secrets are protected, which cookies the website widget sets, and how the widget refuses forged requests.
 ---
 
-This page answers two questions people ask before they put an agent in front of customers: how are passwords stored, and what does the website widget leave in a visitor's browser. For what an agent may do, see [Governance & AI disclosure](/work/workflow/governance/). For who looked at which conversation, see the [Audit log](/work/settings/audit/). For alerts on unusual use of your agents, see [Security alerts](/work/settings/security/).
+This page answers three questions people ask before they put an agent in front of customers: how are passwords stored, how are the keys and tokens you save stored, and what does the website widget leave in a visitor's browser. For what an agent may do, see [Governance & AI disclosure](/work/workflow/governance/). For who looked at which conversation, see the [Audit log](/work/settings/audit/). For alerts on unusual use of your agents, see [Security alerts](/work/settings/security/).
 
 ## Passwords
 
@@ -15,6 +15,12 @@ A password is never stored as typed, and nobody can read one back. A forgotten p
 | **People who sign in to Studio** | A PBKDF2-HMAC-SHA256 hash with 100,000 iterations and a random salt for every password. |
 
 When people sign in with Google, GitHub or your own Firebase project, Surogate doesn't hold a password for them at all. See [Authentication](/work/settings/authentication/).
+
+## Stored secrets
+
+The keys and tokens you save in Surogate are stored encrypted with AES-256-GCM. This covers the model API keys, the secrets of MCP servers and channels, the other keys and tokens in the [Vault](/work/settings/vault/), and the browser sign-ins an agent reuses (see [Browser profiles](/develop/features/browser-profiles/)).
+
+You enter a value once and Studio never shows it again. It is decrypted only when Surogate uses it, for example when the MCP proxy adds a key to a call, and it never reaches the agent's sandbox. There is nothing for you to set up or change.
 
 ## The website widget's cookies
 
