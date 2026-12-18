@@ -4,6 +4,14 @@ title: What's new
 
 <!-- releases -->
 
+## December 18, 2026: Surogate 1.54.0 (runtime 2.64.0)
+
+### Listen to replies in the website widget
+
+- **A Listen button under every reply.** Visitors hear the reply in a Romanian voice, and the button turns into **Stop** while it plays. A switch at the top of the chat reads every new reply by itself. See [Listening to replies](/work/channels/website-widget/#listening-to-replies).
+- **You choose the voice.** Turn on **Read replies aloud (Romanian)** on the widget's **Manage** screen and pick a voice from the list.
+- **Made for screen readers too.** While the switch is on the screen reader leaves the replies to the voice, and both buttons work from the keyboard. See [Website widget accessibility](/work/channels/website-widget-accessibility/).
+
 ## December 17, 2026: Surogate 1.53.0 (runtime 2.63.0)
 
 ### The website widget is accessible
