@@ -59,6 +59,8 @@ Some skills produce an answer a program reads, not a person: a summary as data, 
 
 The box takes JSON. It is checked as you type: text that is not a JSON object shows **Not valid JSON** and the skill can't be saved. A JSON object that is not a valid schema is refused when you save, and the box shows what is wrong. A schema may not point outside itself: a `$ref` has to start with `#` and name something inside the schema (`#/$defs/item` needs an `item` under `$defs`), a reference may not loop back to itself without reading the reply (a schema that is only `{"$ref": "#"}`), `patternProperties` is not supported, and a pattern has to be a valid regular expression. The save is refused with the reason otherwise.
 
+![The Output schema box of the skill form with a schema that stops half way: the line Not valid JSON in red under the box. The skill cannot be saved until the text is valid.](../../../../assets/screenshots/work-skill-output-schema-not-json.png)
+
 ```json
 {
   "type": "object",
@@ -69,6 +71,8 @@ The box takes JSON. It is checked as you type: text that is not a JSON object sh
   "required": ["total", "currency"]
 }
 ```
+
+![The Output schema box of the skill form with the schema above in it and no message under the box.](../../../../assets/screenshots/work-skill-output-schema-valid.png)
 
 While the skill is in use, the agent's final reply (the one that is not followed by a tool call) must be only a JSON value that matches the schema. A reply inside a single code fence is accepted, and stored without the fence. The skill is in use when the agent loaded it for this question, or when the person ran it with its slash command.
 

@@ -71,6 +71,8 @@ Where a message was refused as a likely prompt injection, the thread shows a sho
 
 Where a reply was replaced, the thread shows a short line after it saying why: "Reply replaced after moderation (hate)." when the moderation check refused it, "Reply replaced: the moderation check could not run." when the agent is set to replace a reply it could not check, or "Reply refused: it did not match the output schema of skill …". The reply in the thread is the replacement text; the original is not part of the conversation, and the first part of it is in the **EVENTS** tab, with personal data masked.
 
+![The THREAD tab after the moderation check replaced a reply: the replacement message, and under it the line "Reply replaced after moderation."](../../../../assets/screenshots/work-session-thread-reply-replaced.png)
+
 You can also click 👍 / 👎 on any assistant turn. Your mark becomes a quality flag on the session, and later feeds into training-data extraction.
 
 ### EVENTS — the full story

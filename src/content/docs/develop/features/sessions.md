@@ -173,6 +173,12 @@ Use them to slice your traffic. They combine on the Sessions list, for example "
 
 Each row is a typed event with a JSON payload. For the full list of event types and what their payloads contain, see [Event types](/develop/reference/event-types/).
 
+The chips above the list filter the events by kind. **OUTPUT** shows what output validation did to the replies:
+
+![The EVENTS tab filtered to OUTPUT: an output.redacted event saying 3 values were masked (one CNP, one IBAN, one card number), and an output.blocked event opened to show that the moderation check replaced a reply, with the first part of the original reply, personal data masked.](../../../../assets/screenshots/work-session-events-output-redacted.png)
+
+![The EVENTS tab filtered to OUTPUT after a reply that did not match its skill's output schema: an output.format_invalid event for the first miss and an output.blocked event with reason format for the second.](../../../../assets/screenshots/work-session-events-output-format.png)
+
 Where to look when something goes wrong:
 
 - **Agent didn't search the KB** → use the SKILLS tab to check that the relevant skill loaded. If it did, check whether the `trigger` keywords match the user's wording.
