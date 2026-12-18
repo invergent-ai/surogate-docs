@@ -147,6 +147,7 @@ title: What's new
 - **Which tools a signed-in visitor can use.** The new switch **Send the signed-in visitor's identity** on an MCP server decides it: they can use only the servers that have it on. See [Signed-in website visitors](/work/library/mcp-servers/#signed-in-website-visitors).
 - **A record status tool.** A ready-made MCP server tells a signed-in visitor where their own requests stand, from your Surogate Portal. See [Add the record status tool in Studio](/work/channels/signed-in-visitors/#add-the-record-status-tool-in-studio).
 - **My conversations.** A signed-in visitor can open their earlier conversations with the agent, save them and start a new one. See [My conversations](/work/channels/website-widget/#my-conversations).
+- **Saved conversations in the agent's web app.** In the agent's own web app, a signed-in person can save a conversation from the list and narrow the list to **Saved**.
 
 ### MCP servers
 
@@ -160,6 +161,15 @@ title: What's new
 - **The passages behind a proposal are highlighted in the document.** When a proposal cites the original documents of a case, the agent highlights the cited passages in yellow in the copies of those documents in the conversation's workspace, in PDF and Word files. When the proposal changes and is checked again, a passage that is no longer cited loses its highlight, and the author's own highlighting is never removed. See [Highlighted sources](/work/library/knowledge-bases/#highlighted-sources).
 - **Each citation is a link.** A citation in the agent's answer, such as **contract.pdf, p. 4**, opens the document in the editor, scrolled to the highlighted passage. A document that was edited since still opens, with a note that the passage can't be found.
 
+## December 17, 2026: Surogate 1.43.0 (runtime 2.52.0)
+
+### Voice input in the website widget
+
+- **Visitors can ask by voice, in Romanian.** Turn on **Voice input (Romanian)** on the widget's **Manage** screen and a microphone button appears next to the text box. The visitor speaks and the words appear in the text box as they talk.
+- **Send it by itself, or let them edit.** With **Send the transcription automatically** on, the default, the question is sent when they finish speaking, exactly as if they had typed it. With it off, the text stays in the box to edit and send.
+- **Limits.** Each visitor can dictate up to 10 minutes per conversation per day. Only a few visitors can dictate at the same time for one agent; when it is busy, the widget says so and they can type instead. If the agent shows an AI notice that must be accepted, the microphone works only after the visitor accepts it.
+- **Nothing they say is recorded.** Only the text they send becomes part of the conversation. See [Voice input](/work/channels/website-widget/#voice-input).
+
 ## December 16, 2026: Surogate 1.42.0 (runtime 2.51.0)
 
 ### Explanation of a proposal
@@ -167,12 +177,56 @@ title: What's new
 - **Why the agent proposes what it does.** After it checks a proposal's citations, the agent records its explanation: the decision factors for and against, each with its weight and the sources it rests on; a confidence score and the measured signals it is built from; the missing information and the uncertainties; and the documents it considered but did not use and the alternatives it rejected, each with a reason. See [Explanation of a proposal](/work/library/knowledge-bases/#explanation-of-a-proposal).
 - **Where you read it.** It shows as an **Explanation** card in the chat, in the **Explanation** tab of the session in Studio, and as an annex at the end of the draft. Ask "why didn't you propose Z?" and the agent answers from the reasons it recorded. See [The session detail page](/work/workflow/review-sessions/#the-session-detail-page).
 
+## December 16, 2026: Surogate 1.41.0
+
+### Knowledge bases that build by themselves
+
+- **A build starts when the files arrive.** A new knowledge base builds on its own a few seconds after the last file of an upload arrives, and files added together, such as a ZIP or several files picked at once, go into one build. While it waits, the page shows **Build queued…** and a **Build now** button. Turn it off or on under **Configure → Automatic build**; knowledge bases created earlier start with it off. The Copilot tells you when a build will start by itself and asks before it adds the first file, since a build follows. See [Automatic build](/work/library/knowledge-bases/#automatic-build).
+- **Pictures of pages are read.** You can add images of pages (`.png`, `.jpg`, `.jpeg`, `.tif`, `.tiff`, `.bmp` and `.webp`), and their text is read with OCR, so it is searchable like any other document. The OCR language follows the knowledge base's language. See [Adding sources](/work/library/knowledge-bases/#adding-sources).
+- **Progress for each file.** While a build runs, each file shows its stage and how long it has been at it, a document is searchable as soon as its own **Publishing** finishes, and a finished file shows its time, its pages and **OCR: N pages**. The build banner counts the whole build, including the wait before it started, and the build history shows each build's time. See [Watching a build](/work/library/knowledge-bases/#watching-a-build).
+
+## December 16, 2026: Surogate 1.40.0 (runtime 2.50.0)
+
+### The AI label, the AI notice and the privacy link
+
+- **A label on every reply.** Every assistant reply in the website widget and the web chat carries a short label: "AI-generated", or "Generat automat" for a Romanian agent. You can write your own under **Configure → Governance**. See [Reply label, document marking and privacy link](/work/workflow/governance/#reply-label-document-marking-and-privacy-link).
+- **Documents the agent edits are marked.** A Word document gets a footer line, a PDF a note at the top of page 1, and a spreadsheet or presentation a mark in its document properties, once per document. The default is "AI-generated – draft", or "Generat automat – proiect" in Romanian.
+- **A Privacy link.** The **Privacy policy URL**, which must start with `https://`, shows as a permanent **Privacy** link in the website widget's footer and at the top of the web chat.
+- **The AI notice in the website widget.** The notice shows at the top of the chat. At the Enhanced and Full levels the visitor can't write until they click **Accept**, and the server refuses a message sent before. A visitor who already accepted the same notice in the last 180 days isn't asked again. See [AI notice, reply label and privacy link](/work/channels/website-widget/#ai-notice-reply-label-and-privacy-link).
+
+## December 16, 2026: Surogate 1.39.0
+
+### The audit log
+
+- **Who looked at what, and who changed what.** **Settings → Audit**, for a project's owners, records when someone reads a conversation they did not start, exports one, archives or deletes one, searches across conversations, or changes an agent or a knowledge base. A change to an agent's prompts shows the lines added and removed, and no secret value is ever written. Reading the audit log is recorded too.
+- **The record comes first.** If the audit log can't be written, the conversation does not open, and an export, an archive or a delete is refused.
+- **Filter it and download it.** Narrow the log by user, action, agent and dates, and download it as CSV. See [Audit log](/work/settings/audit/).
+
 ## December 16, 2026: Surogate 1.38.0 (runtime 2.49.0)
 
 ### Citation check
 
 - **Every claim is backed by a source and its exact passage.** Before the agent hands over a draft such as a report, a proposal or a decision, it checks the draft itself. Each quoted passage must really be on the knowledge-base page it cites, and a model reads each statement with its quote and says whether the quote supports it, only partly supports it, does not support it or contradicts it. The agent fixes what failed and checks again. See [Checking a draft's citations](/work/library/knowledge-bases/#checking-a-drafts-citations).
 - **A record on the session.** Each check is recorded on the session, so you can see in its events how well a draft was supported when it was delivered.
+
+### Intents and entities
+
+- **Say what each message is about.** Define **intents** (what a person wants, such as checking the status of a request) and **entities** (the details they gave, such as a case number) on the agent's **Intents** tab. A separate, short model call labels every message a person sends while the agent starts working on it, and the label is added to what the agent reads before it answers, so its persona can say what to do for each intent. See [Define the intents and entities](/work/workflow/intents/#define-the-intents-and-entities).
+- **See what was detected.** A session's **NLU** tab lists each message with its intent, confidence and entities, and shows a value that was refused, crossed out, with the reason. See [See what was detected](/work/workflow/intents/#see-what-was-detected).
+- **Find sessions by intent.** The **Intent** filter on **Sessions** narrows the list to the conversations where that intent was detected, and shows how many conversations each intent appears in. See [Find sessions by intent](/work/workflow/intents/#find-sessions-by-intent).
+
+## December 16, 2026: Surogate 1.37.0 (runtime 2.48.0)
+
+### Suggested questions in the website widget
+
+- **Questions as buttons before the first message.** Under **Appearance** in the widget's settings, write up to six **Suggested Questions**, each up to 200 characters. The widget shows them as buttons when the chat opens, and a click sends the question once. The **Appearance preview** in Dev mode shows how they look. See [Look and suggested questions](/work/channels/website-widget/#look-and-suggested-questions).
+
+## December 15, 2026: Surogate 1.36.4 (runtime 2.47.6)
+
+### Knowledge base search shows how close each result is
+
+- **A similarity score for each result.** Each hit of an agent's knowledge base search carries a score from 0 to 1 for how close the passage's meaning is to the question, so searches can be compared. A hit shows `n/a` when its passage has no meaning search entry yet.
+- **One result per document.** The agent can ask for one result per source document, ordered by the best score among that document's passages, to find documents similar to a description. See [Wiki search](/develop/features/knowledge-bases/#wiki-search).
 
 ## December 12, 2026: Surogate 1.36.2 (runtime 2.47.4)
 
