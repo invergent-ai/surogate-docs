@@ -15,6 +15,12 @@ title: What's new
 
 ## December 18, 2026: Surogate 1.54.0 (runtime 2.64.0)
 
+### Data retention and legal hold
+
+- **Old conversations can remove themselves.** An agent's owners set a number of days after the last activity and choose **Anonymize** or **Delete**; conversations people saved can be kept. Studio shows what the next run would do and asks before a change that removes more. See [Data retention](/work/workflow/governance/#data-retention).
+- **Legal hold.** A project owner can put a conversation on hold, with a reason, so that retention and Delete leave it alone. See [Legal hold](/work/workflow/review-sessions/#legal-hold).
+- **The audit log shows retention runs and holds.** One entry per run, even when nothing was removed, and one for each hold set or lifted. Entries now name a conversation by what it is called today instead of a copy of its title. See [Audit log](/work/settings/audit/).
+
 ### Documents in the website widget
 
 - **Visitors can attach documents.** With **Document upload** on, the widget gets a paperclip, and visitors can also drop PDF, Word and image files on the chat. The agent reads the text of PDF and Word files and can look at images, so it can say which documents are missing or unreadable. You choose the allowed types, the largest file and how many files a visitor can upload in a day. See [Documents from visitors](/work/channels/website-widget/#documents-from-visitors).

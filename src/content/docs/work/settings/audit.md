@@ -26,11 +26,15 @@ Who signed in to Studio, who was refused and who signed out are not here: they b
 | **Asked to archive / delete a conversation** | Before the conversation is archived or deleted. |
 | **Searched conversations** | Someone asked the [Copilot](/develop/tools/copilot/#looking-things-up) to find conversations by what was said in them. One entry per search, with who asked, which agents were searched, what they asked for, and how many passages were read and matched. |
 | **Changed an agent** | Its SOUL and other prompts (with the lines added and removed), governance, channels, attached knowledge bases, phone numbers or intents. Secret values are never written to the log: for environment variables only the names that changed are shown. Changes made through the copilot, a simulation fix or the platform itself are recorded with who or what made them. |
+| **Retention run** | An agent's retention policy ran. One entry per agent per run, even when nothing was removed: "Retention anonymized 3 conversations", "Retention deleted 1 conversation, 2 failed" or "Retention found no conversations to remove". Open it to see the settings it ran under, how many conversations were kept because they were saved or on hold, how many were left for the next run, and the first conversations it handled. A run that was stopped because the policy changed, or because retention was turned off, says so. See [Data retention](/work/workflow/governance/#data-retention). |
+| **Legal hold changed** | A project owner put a conversation on legal hold or lifted the hold, with the reason. See [Legal hold](/work/workflow/review-sessions/#legal-hold). |
 | **Changed a knowledge base** | Created, renamed, deleted, sources or files added or removed, released or built. |
 | **Changed organisation groups** | An owner or administrator changed which directory groups give a role in the project (see [Organisation groups](/work/settings/members/#organisation-groups)). |
 | **Read the audit log** | An owner opened or exported this log. |
 
-Reading your own conversations is not recorded. Each entry shows who did it, when, on which conversation or agent, and what changed. An administrator acting as another user is recorded as themselves.
+Reading your own conversations is not recorded. Each entry shows who did it, when, on which conversation or agent, and what changed. Retention runs show as **Retention**, not as a person.
+
+An entry names a conversation by what it is called now: rename it and the entry shows the new name, anonymize it and the entry shows the masked name, delete it and the entry says "a deleted conversation". New entries don't copy the conversation's title, because a title comes from what the person wrote. Entries written before this change keep the title they had. An administrator acting as another user is recorded as themselves.
 
 ## Searches across conversations
 
@@ -49,11 +53,16 @@ Every read of a conversation is recorded before the conversation is shown. If th
 Open **Settings**, then **Audit**.
 
 - **User** matches the start of a username, ignoring case.
-- **Action** narrows to a kind of entry. By default the log shows the actions above; other platform entries (sign-ins, tool calls) only when you pick them.
+- **Action** narrows to a kind of entry, for example **Retention and legal holds**. By default the log shows the actions above; other platform entries (sign-ins, tool calls) only when you pick them.
 - **Agent** and the **From** / **To** dates (your local days) narrow it further. Click **Apply**.
-- Click a row to see its details. For a prompt change you see the lines removed and added.
+- Click the arrow at the start of a row to see its details. For a prompt change you see the lines removed and added.
 
 ![A row of the log opened: the intents added to an agent and the entity that was added with them.](../../../../assets/screenshots/work-settings-audit-entry.png)
+
+![The Audit tab with the Action filter set to Retention and legal holds: two Legal hold changed entries, one for putting a conversation on hold and one for lifting it, and a Retention run entry that says Retention found no conversations to remove.](../../../../assets/screenshots/work-audit-retention-entries.png)
+
+![A Retention run entry opened: the settings the run used (3650 days, anonymize, keep saved conversations), how many conversations it handled, kept because they were saved or held, and skipped, and the first conversations it handled.](../../../../assets/screenshots/work-audit-retention-run-open.png)
+
 - **Load more** shows older entries.
 
 **Export CSV** downloads the entries that match the filters, up to 20,000 rows; if there are more, Studio tells you to narrow the dates. Times in the file are in UTC.
