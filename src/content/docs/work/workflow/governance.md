@@ -195,7 +195,7 @@ An agent can remove its old conversations by itself. The **Data retention** card
 | **Remove old conversations automatically** | Turns retention on for this agent. It is off until an owner turns it on, and **Policy enforcement** doesn't switch it. |
 | **Keep conversations for … days after their last activity** | A whole number from 1 to 3650. A conversation is old when nothing has happened in it for that long. What it started, such as its sub-agents' conversations, counts with it: activity anywhere in it keeps all of it. |
 | **When a conversation expires** | **Anonymize** or **Delete**, described below. |
-| **Keep conversations people saved** | On by default. A conversation a visitor saved in [My conversations](/work/channels/website-widget/#my-conversations) is left alone. Turn it off and saved conversations expire like the others. |
+| **Keep conversations people saved** | On by default. A conversation a person saved, in the widget's [My conversations](/work/channels/website-widget/#my-conversations) or in the agent's [web app](/work/channels/web/#saved-conversations), is left alone. Turn it off and saved conversations expire like the others. |
 
 Under the settings, the card counts what the next run would do, for example "12 conversations would be anonymized at the next run. 3 are kept because people saved them. 1 is kept under legal hold." It also says when the last run was and what it did, when the next one starts, or "Not run yet." If there are too many conversations to count, it says so.
 

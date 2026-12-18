@@ -24,7 +24,7 @@ People get a clean, branded chat with:
 
 - The agent's name and avatar
 - A composer at the bottom
-- A session history sidebar (their own sessions only)
+- A session history sidebar (their own sessions only), where they can [save conversations](#saved-conversations)
 - File upload and download
 - A live browser pane (when the agent's **Live browser support** capability is on)
 - An inbox icon for items needing the user's attention
@@ -48,6 +48,16 @@ When the agent asks something with `ask_user_question`, a tabbed question widget
 A user's inbox belongs to **the user**, not to the agent whose app they happen to be in. Someone with accounts on several of your agents sees every agent's items in one list.
 
 An item that belongs to a *different* agent opens that agent's app in a new browser tab, at that session. Items for the current agent open in place.
+
+### Saved conversations
+
+Each conversation in the session history has a bookmark. Click it (**Save conversation**) to keep that conversation, and click the filled bookmark (**Remove from saved**) to let it go. The **Saved** toggle above the list narrows it to the saved conversations; click it again to see them all. When none is saved, the list says **No saved conversations**.
+
+![The session history in the agent's web app: three conversations, the first with a filled bookmark because it is saved, and the Saved toggle above the list.](../../../../assets/screenshots/work-web-saved-conversation.png)
+
+![The same list after the Saved toggle is clicked: only the saved conversation is listed.](../../../../assets/screenshots/work-web-saved-filter.png)
+
+Saving is not activity: the conversation keeps its place in the list. A conversation's sub-agent sessions have no bookmark. If Surogate can't save the change, the sidebar says **Failed to update saved conversation** and the bookmark goes back. A conversation that someone saved is also the one an agent's [data retention](/work/workflow/governance/#data-retention) can keep: with **Keep conversations people saved** on, retention leaves it alone. Agents that allow only one conversation per person have no list, and so no bookmark.
 
 ### Single-session agents
 
