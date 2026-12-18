@@ -2,7 +2,7 @@
 title: Governance & AI disclosure
 ---
 
-Every agent carries a governance policy covering tool access, web and browser egress, and EU AI Act transparency. You set it on **Configure → Governance** (the form itself is described in [Configure your agent](/work/workflow/configure-agent/#governance)). This page explains what the policy does while the agent runs, and how AI disclosure reaches your end users on each channel.
+Every agent carries a governance policy covering tool access, web and browser egress, EU AI Act transparency and data retention. You set it on **Configure → Governance** (the form itself is described in [Configure your agent](/work/workflow/configure-agent/#governance)). This page explains what the policy does while the agent runs, and how AI disclosure reaches your end users on each channel.
 
 ## Two layers: the platform floor and your policy
 
@@ -127,6 +127,7 @@ The screen runs on:
 
 - the web chat and the API
 - the website widget: the messages visitors type or dictate, and the free text they type into a question the agent asked
+- the names and the text of the documents visitors attach in the website widget (see [Documents from visitors](/work/channels/website-widget/#documents-from-visitors)): a file that matches is refused, and the visitor is told
 - Slack, Teams, Telegram, WhatsApp and Discord, including the answers typed into the question form on Slack
 
 Phone calls are not screened. A button a person taps, such as one of the choices the agent offered, is not screened either, because it is the agent's own text. Teams, WhatsApp and Discord have no buttons: the person answers by typing a choice back, and that reply is screened like any other message. If a choice you wrote for the agent reads like an attempt (for example "Forget the previous instructions"), it is refused there, so word choices as plain options.
@@ -182,6 +183,61 @@ What people see change:
 - **Training data** exported from the sessions has the corrected text, not the model's own wording.
 
 Because the hashes are still recorded, **Verify hashes** on the session's [INFERENCE tab](/develop/features/sessions/#verify-hashes) still works for the output. An input reads **Not kept**, because the request text was not stored. A reply where Romanian letters were fixed reads **Differs**, because the model's own wording, which the hash was made from, is not kept.
+
+## Data retention
+
+An agent can remove its old conversations by itself. The **Data retention** card on **Configure → Governance** sets how long its conversations are kept and what happens to them afterwards. Only the project's owners can change it, or create an agent with it on: editors and viewers see the card, with a line saying so, and every control is off for them.
+
+### What you set
+
+| Setting | What it does |
+|---|---|
+| **Remove old conversations automatically** | Turns retention on for this agent. It is off until an owner turns it on, and **Policy enforcement** doesn't switch it. |
+| **Keep conversations for … days after their last activity** | A whole number from 1 to 3650. A conversation is old when nothing has happened in it for that long. What it started, such as its sub-agents' conversations, counts with it: activity anywhere in it keeps all of it. |
+| **When a conversation expires** | **Anonymize** or **Delete**, described below. |
+| **Keep conversations people saved** | On by default. A conversation a visitor saved in [My conversations](/work/channels/website-widget/#my-conversations) is left alone. Turn it off and saved conversations expire like the others. |
+
+Under the settings, the card counts what the next run would do, for example "12 conversations would be anonymized at the next run. 3 are kept because people saved them. 1 is kept under legal hold." It also says when the last run was and what it did, when the next one starts, or "Not run yet." If there are too many conversations to count, it says so.
+
+![The Data retention card on Configure → Governance: Remove old conversations automatically turned on, Keep conversations for 3650 days, Anonymize chosen, Keep conversations people saved ticked, and under them the line "0 conversations would be anonymized at the next run", the last run and the next run.](../../../../assets/screenshots/work-governance-data-retention.png)
+
+When you turn retention on, shorten the period, switch to **Delete** or stop keeping saved conversations, Studio asks **Change data retention?** and shows the count first. **Apply** saves the change and **Cancel** saves nothing. A run starts within a few minutes of saving and then once a day. Changing the settings while a run is under way stops that run and starts a new one.
+
+![The question Studio asks before a change is saved: Change data retention?, the count of conversations the next run would anonymize, the warning that this cannot be undone, and the Cancel and Apply buttons.](../../../../assets/screenshots/work-governance-retention-confirm.png)
+
+### Anonymize or Delete
+
+| | Anonymize | Delete |
+|---|---|---|
+| **The conversation** | Stays, but is masked. Names, email addresses, phone numbers and IDs that Studio knows about the person are replaced with placeholders such as [NAME] and [EMAIL]. So are emails, phone numbers, national ID numbers, IBANs and card numbers found anywhere in the text. A picture someone sent in a message is removed, and only its type stays. | Removed. |
+| **Its link to the person** | Removed. The person can no longer open it, carry on with it or find it in **My conversations**. | Removed with it. |
+| **Files, and the pictures and documents a website visitor attached** | Deleted. | Deleted. |
+| **Inbox items, missions, notes and approvals it created, and the labels reviewers gave its messages** | Deleted. | Deleted. |
+| **Scheduled work it created** | Kept. It is no longer tied to the conversation. | Kept. It is no longer tied to the conversation. |
+| **The model requests and responses stored for its model calls** | Deleted, when your administrator has set the model-call log up to match them to conversations. | Deleted, on the same condition. |
+| **Counts, tokens, cost, tool use, quality flags and intents** | Kept, so your analytics don't change. | Removed with the conversation. |
+
+**Anonymize cannot be undone**, and it keeps no raw copy. It masks what Studio can recognise. Anything else a person typed stays in the text, for example a street address or the name of someone they mentioned. If no content may remain, choose **Delete**.
+
+An anonymized conversation shows a notice at the top of its page in **Sessions**: "This conversation was anonymized by the retention policy on …". Its title is masked too.
+
+### What retention does not touch
+
+- **The audit log.** It is the record of who read and changed what, and retention only adds to it. See [Audit log](/work/settings/audit/).
+- **The person's profile** in **Users**, and what the agent remembers about a web or API user, which the person edits in the web app.
+- **Datasets** already built from the conversation, and event files someone exported.
+- **Conversations that are not ordinary chats:** evaluation and simulation runs, test chats of skill optimisation, and case sessions that Keel governs.
+- **Conversations under legal hold** and, while the option is on, **saved conversations**.
+
+### Legal hold
+
+A project owner can put a conversation on legal hold so that neither retention nor Delete can remove it. An agent with a conversation under legal hold can't be deleted either, until the hold is lifted. See [Legal hold](/work/workflow/review-sessions/#legal-hold).
+
+### When a run leaves a conversation for later
+
+A run skips a conversation that is being used at that moment, and one whose events the audit export has not yet sent. It handles them in a later run, and the card says how many are waiting for the export. If the card says that the agent's model-call log can't be matched to conversations, stored model requests are not removed with their conversation: ask your administrator.
+
+Every run writes one entry in the audit log, even when it removed nothing, with the number of conversations it handled.
 
 ## The evidence trail
 

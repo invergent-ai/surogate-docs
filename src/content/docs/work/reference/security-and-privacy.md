@@ -45,4 +45,4 @@ Because the cookies ride along on requests from other sites, the agent's server 
 
 ## Removing a conversation
 
-**Delete** in Studio removes a conversation for good, with its files. **Archive** hides it, keeps its record and can't be undone from Studio. See [Sessions retention](/work/workflow/review-sessions/#sessions-retention) for what each one removes.
+**Delete** in Studio removes a conversation for good, with its files. **Archive** hides it, keeps its record and can't be undone from Studio. See [Sessions retention](/work/workflow/review-sessions/#sessions-retention) for what each one removes. To have old conversations removed automatically, set a retention policy on the agent: it can anonymize them, which masks the personal data Studio knows about, or delete them, and a project owner can put a conversation on legal hold so that nothing removes it. See [Data retention](/work/workflow/governance/#data-retention).
