@@ -4,6 +4,30 @@ title: What's new
 
 <!-- releases -->
 
+## December 18, 2026: Surogate 1.58.0 (runtime 2.68.0)
+
+### Skills, the audit log and security alerts
+
+- **A refused skill keeps what you typed.** When Surogate refuses a skill you create or import, the form stays as it was, with every field and file you chose, and the reason shows under the **Output schema** field, or next to the buttons when it is about something else. See [Output schema](/work/library/skills/#output-schema).
+- **A Security alerts filter in the audit log.** The **Action** filter on **Settings, Audit** now has a **Security alerts** group: the alerts, their acknowledgements and changes to the alert rules and to where alerts go. See [Reading the log](/work/settings/audit/#reading-the-log).
+- **The security tables fit the page.** On **Settings, Security**, the alerts table and the rules table no longer run past the right edge of a window 1440 pixels wide, so **Acknowledge**, the limit, the severity and the buttons to edit and delete a rule can be reached without scrolling sideways. A narrower window still scrolls them. See [Security alerts](/work/settings/security/).
+
+### Conversations nobody used
+
+- **They are closed after 30 minutes.** A conversation that was opened and never written to, such as a visitor who opens the website widget and leaves, is closed after 30 minutes. A message opens it again.
+- **They no longer count in an agent's overview.** The number of sessions, the resolved rate, the daily bars, the channels, the session titles and the median time to a reply now leave such conversations out, so a visitor who leaves without writing no longer raises the resolved rate. See [Metrics](/work/workflow/configure-agent/#metrics).
+
+### Replies
+
+- **Moderation and masked values.** The moderation model is now told that a tag such as `[IBAN]` or `[CNP]` is a value that was already masked, not personal data, so it no longer replaces a reply because it contains one. See [Check replies with a moderation model](/work/workflow/governance/#check-replies-with-a-moderation-model).
+- **"Busy" when reading aloud is rate-limited.** When too many requests for reading aloud come from one visitor or for one agent, the website widget now says that reading aloud isn't available right now and to try again in a moment, instead of saying the reply couldn't be read. See [Listening to replies](/work/channels/website-widget/#listening-to-replies).
+
+## December 18, 2026: Surogate 1.57.0 (runtime 2.67.0)
+
+### Stored secrets are encrypted with AES-256-GCM
+
+- **A stronger encryption for what Surogate keeps for you.** The model API keys, the secrets of MCP servers and channels, and the browser sign-ins an agent reuses are now stored encrypted with AES-256-GCM. There is nothing for you to do. See [Stored secrets](/work/reference/security-and-privacy/#stored-secrets).
+
 ## December 18, 2026: Surogate 1.56.0 (runtime 2.66.0)
 
 ### Checks on the agent's replies
@@ -128,6 +152,27 @@ title: What's new
 
 - **Server ID.** A server's details show its id, with a copy button.
 - **Secrets for local commands.** Pass keys from your Vault to a local command as environment variables, without typing them again or ever seeing them. See [What happens to a local command's secrets](/work/library/mcp-servers/#what-happens-to-a-local-commands-secrets).
+
+## December 17, 2026: Surogate 1.44.0 (runtime 2.53.0)
+
+### Highlighted passages
+
+- **The passages behind a proposal are highlighted in the document.** When a proposal cites the original documents of a case, the agent highlights the cited passages in yellow in the copies of those documents in the conversation's workspace, in PDF and Word files. When the proposal changes and is checked again, a passage that is no longer cited loses its highlight, and the author's own highlighting is never removed. See [Highlighted sources](/work/library/knowledge-bases/#highlighted-sources).
+- **Each citation is a link.** A citation in the agent's answer, such as **contract.pdf, p. 4**, opens the document in the editor, scrolled to the highlighted passage. A document that was edited since still opens, with a note that the passage can't be found.
+
+## December 16, 2026: Surogate 1.42.0 (runtime 2.51.0)
+
+### Explanation of a proposal
+
+- **Why the agent proposes what it does.** After it checks a proposal's citations, the agent records its explanation: the decision factors for and against, each with its weight and the sources it rests on; a confidence score and the measured signals it is built from; the missing information and the uncertainties; and the documents it considered but did not use and the alternatives it rejected, each with a reason. See [Explanation of a proposal](/work/library/knowledge-bases/#explanation-of-a-proposal).
+- **Where you read it.** It shows as an **Explanation** card in the chat, in the **Explanation** tab of the session in Studio, and as an annex at the end of the draft. Ask "why didn't you propose Z?" and the agent answers from the reasons it recorded. See [The session detail page](/work/workflow/review-sessions/#the-session-detail-page).
+
+## December 16, 2026: Surogate 1.38.0 (runtime 2.49.0)
+
+### Citation check
+
+- **Every claim is backed by a source and its exact passage.** Before the agent hands over a draft such as a report, a proposal or a decision, it checks the draft itself. Each quoted passage must really be on the knowledge-base page it cites, and a model reads each statement with its quote and says whether the quote supports it, only partly supports it, does not support it or contradicts it. The agent fixes what failed and checks again. See [Checking a draft's citations](/work/library/knowledge-bases/#checking-a-drafts-citations).
+- **A record on the session.** Each check is recorded on the session, so you can see in its events how well a draft was supported when it was delivered.
 
 ## December 12, 2026: Surogate 1.36.2 (runtime 2.47.4)
 

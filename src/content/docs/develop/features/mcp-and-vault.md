@@ -153,7 +153,7 @@ At runtime, the proxy looks up each ref in the Vault and injects it into the out
 
 ### Encryption
 
-Vault credentials are encrypted at rest with Fernet (AES-128-CBC + HMAC-SHA256). The symmetric key lives in a K8s cluster secret.
+Vault credentials are encrypted at rest with AES-256-GCM. The key lives in a K8s cluster secret.
 
 ## Where MCP servers are registered
 
