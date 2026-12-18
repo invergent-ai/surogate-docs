@@ -9,6 +9,7 @@ The Web channel is **always on** for every deployed agent. Once the agent is `ru
 <!-- summary -->
 - Visitors chat anonymously by default, or you allow only the users you authorise.
 - Signed-in users get their own **Settings** page, with password controls that depend on how they sign in.
+- You can let people sign in with your organisation's directory account, for the groups you choose.
 - The same endpoint speaks the OpenAI chat API, with per-agent keys.
 - On monetized agents, the web app is the one channel a buyer's package can never exclude: every purchase includes it.
 
@@ -74,6 +75,22 @@ When the agent's **Browser notifications** switch is on (Programs → Settings �
 
 Authorised users sign in with the credentials you set (email and password, Google SSO, or GitHub SSO). Their turns count against the user's [per-user allowance](/work/monetize/#how-usage-is-spent). When they hit a limit, the composer shows a clear message, with a buy link on monetized agents.
 
+### Sign in with the organisation account
+
+If your administrator has connected the agents' web app to your organisation's directory, you can let people sign in to this agent with their organisation account instead of an email and password. Open the agent → **Publish** → **Users**, and find the **Organisation sign-in** card. Editors and above can change it, and viewers can read it.
+
+- **Let people sign in with their organisation account** turns it on for this agent. The agent's login page then shows a **Sign in with ...** button above the email and password form.
+- **Allowed groups** limits it to people in those directory groups. Empty means everyone in your organisation's directory. Someone outside the groups is refused with **Your account is not allowed to use this agent. Ask your administrator.**
+- **Require two-step verification** asks for a second step, such as an authenticator code, when they sign in.
+
+![The Organisation sign-in card on the Users tab: the switch on, the allowed group staff, the two-step verification switch off, and Save organisation sign-in](../../../../assets/screenshots/work-publish-users-organisation-sign-in.png)
+
+The card only works once your administrator has connected the agents' web app to the directory. Until then the switch changes nothing.
+
+![The agent's web app login: the Sign in with Organisation account button above the email and password form](../../../../assets/screenshots/work-web-app-organisation-sign-in.png)
+
+Each sign-in is for the agent it was made at: someone allowed on one agent can't use the same sign-in on another agent of the project. If the person leaves the group, or your organisation turns their account off, their sign-in ends within about half an hour, when the web app next renews it. They can also sign out, which ends their session at your organisation's sign-in too. When someone signs in to the Desktop app from the web app's sign-in page this way, the Desktop's sign-in is for the same agent and ends with theirs. People who sign in this way have no password in the web app, so their Settings page has no password controls.
+
 ## The user's Settings page
 
 Signed-in users get their own **Settings** page with up to five tabs. Three of them appear only when the matching capability is on:
@@ -95,6 +112,7 @@ The password options a user sees depend on how they sign in. The server records 
 | **Accounts you created on the Users tab** (local accounts) | An in-app change-password form (current, new and confirm, with an 8-character minimum) |
 | **Self-registered with email/password** (Firebase) | A **Send reset email** button. The confirmation message is deliberately neutral, so it never reveals whether an address is registered |
 | **Signed in with Google or GitHub** | None, because their provider holds the credential. If one of them asks how to change their password, point them to Google or GitHub |
+| **Signed in with the organisation account** | None: the directory holds the credential, so they change it there |
 
 ### Linking a messaging channel (`/link`)
 

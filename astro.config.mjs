@@ -220,6 +220,7 @@ export default defineConfig({
                 'work/channels/teams',
                 'work/channels/voice',
                 'work/channels/website-widget',
+                'work/channels/website-widget-accessibility',
                 'work/channels/signed-in-visitors',
                 'work/channels/users',
                 'work/channels/self-registration',
@@ -241,6 +242,7 @@ export default defineConfig({
               items: [
                 'work/settings/profile',
                 'work/settings/authentication',
+                'work/settings/sign-in',
                 'work/settings/usage',
                 'work/settings/billing',
                 'work/settings/members',

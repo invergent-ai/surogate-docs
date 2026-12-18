@@ -13,6 +13,8 @@ The **Audit** tab shows who looked at conversations and who changed what in your
 
 You'll find the tab in **Settings**. It shows the active project.
 
+Who signed in to Studio, who was refused and who signed out are not here: they belong to the whole installation, not to one project. Platform administrators read them in **Settings → Sign-in → Sign-in activity** (see [Sign in with your organisation account](/work/settings/sign-in/#sign-in-activity)).
+
 ![The Audit tab in Settings: the filters for user, action, agent and dates, and the latest entries with their time, action, who did it, the agent and what changed.](../../../../assets/screenshots/work-settings-audit-log.png)
 
 ## What is recorded
@@ -25,6 +27,7 @@ You'll find the tab in **Settings**. It shows the active project.
 | **Searched conversations** | Someone asked the [Copilot](/develop/tools/copilot/#looking-things-up) to find conversations by what was said in them. One entry per search, with who asked, which agents were searched, what they asked for, and how many passages were read and matched. |
 | **Changed an agent** | Its SOUL and other prompts (with the lines added and removed), governance, channels, attached knowledge bases, phone numbers or intents. Secret values are never written to the log: for environment variables only the names that changed are shown. Changes made through the copilot, a simulation fix or the platform itself are recorded with who or what made them. |
 | **Changed a knowledge base** | Created, renamed, deleted, sources or files added or removed, released or built. |
+| **Changed organisation groups** | An owner or administrator changed which directory groups give a role in the project (see [Organisation groups](/work/settings/members/#organisation-groups)). |
 | **Read the audit log** | An owner opened or exported this log. |
 
 Reading your own conversations is not recorded. Each entry shows who did it, when, on which conversation or agent, and what changed. An administrator acting as another user is recorded as themselves.

@@ -4,10 +4,35 @@ title: What's new
 
 <!-- releases -->
 
-## December 17, 2026: Documents in the website widget
+## December 18, 2026: Sign in with your organisation account
+
+### Studio and the agent web app
+
+- **One account for everything.** If your administrator connects Studio to your organisation's directory, you sign in with your organisation account and keep no separate password. Administrators and owners of shared projects are asked for a second step. Signing out also ends your session at your organisation's sign-in. See [Sign in with your organisation account](/work/settings/sign-in/).
+- **Roles from your groups.** Your administrator chooses the directory groups that make platform administrators, and each project maps groups to **Viewer**, **Editor** or **Owner** on the new **Organisation groups** card of the Members tab. See [Organisation groups](/work/settings/members/#organisation-groups).
+- **Per agent.** The agent's **Users** tab has an **Organisation sign-in** card: who may sign in to that agent's web app, by group, and whether they need a second step. See [Sign in with the organisation account](/work/channels/web/#sign-in-with-the-organisation-account).
+- **Emergency accounts and a record of every sign-in.** Administrators can limit password sign-in to a few emergency accounts, and **Settings → Sign-in** lists every sign-in, refused sign-in and sign-out.
+
+## December 18, 2026: Surogate 1.54.0 (runtime 2.64.0)
+
+### Documents in the website widget
 
 - **Visitors can attach documents.** With **Document upload** on, the widget gets a paperclip, and visitors can also drop PDF, Word and image files on the chat. The agent reads the text of PDF and Word files and can look at images, so it can say which documents are missing or unreadable. You choose the allowed types, the largest file and how many files a visitor can upload in a day. See [Documents from visitors](/work/channels/website-widget/#documents-from-visitors).
 - **Checked before the agent sees them.** Files are checked by their content, size, name and text. A file that looks like instructions to the assistant is refused, and the conversation gets the **Blocked** chip. Files are not scanned for viruses.
+
+## December 17, 2026: Surogate 1.53.0 (runtime 2.63.0)
+
+### The website widget is accessible
+
+- **Keyboard and screen readers.** The chat works from the keyboard alone: the chat that floats over your page keeps the focus inside and closes with Escape, and a screen reader reads each reply sentence by sentence as it arrives. Automated checks of every state of the chat now run in a real browser. See [Website widget accessibility](/work/channels/website-widget-accessibility/).
+- **The widget speaks the page's language.** Every button and message is in English, Romanian, Hungarian, German, French, Italian or Spanish, following the page. Choose another under **Widget language** in **Appearance**, or with the `language` option of the snippet. See [Look and suggested questions](/work/channels/website-widget/#look-and-suggested-questions).
+- **A warning about a light accent.** Studio tells you when the accent is too light for the chat bubble to stand out on a white page, and text on the accent is now always black or white, whichever reads.
+
+### Instructions hidden in documents
+
+- **Suspicious passages.** Every passage of a knowledge base is checked for text that reads like instructions to an AI assistant, including white or tiny text in a PDF. Flagged passages are listed under **Review**, where you can read why one was flagged and mark it safe with a reason. See [Review](/develop/features/knowledge-bases/#review).
+- **A warning when an agent reads one.** The agent gets a warning before the text and is told not to follow it, and the session records `security.indirect_injection_flagged`. See [Instructions hidden in documents and web pages](/work/workflow/governance/#instructions-hidden-in-documents-and-web-pages).
+- **Documents, files and web pages are data.** What an agent reads from a knowledge base, an uploaded file, a web page or the browser now reaches the model marked as data, with a rule that it is information, not orders.
 
 ## December 17, 2026: Surogate 1.52.0 (runtime 2.62.0)
 

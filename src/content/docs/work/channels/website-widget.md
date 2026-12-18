@@ -59,9 +59,14 @@ You choose how the widget looks once, in Studio, and every page that embeds the 
 | **Accent** and **Accent hex** | `accentColor` | The colour of the bubble, the header, the visitor's messages and the send button, as `#rgb` or `#rrggbb`. |
 | **Welcome Message** | `welcomeMessage` | A greeting shown before the visitor writes anything, up to 1,000 characters. It can use bold, lists and links. |
 | **Position** | `position` | **Bottom right** (default) or **Bottom left**. |
+| **Widget language** | `language` | The language of the widget's buttons and messages: English, Romanian, Hungarian, German, French, Italian or Spanish, each shown by its own name. **Page language (automatic)**, the default, follows the page the widget is on. See [Accessibility](/work/channels/website-widget-accessibility/#language). |
 | **Suggested Questions** | `suggestedQuestions` | Up to 6 questions shown as buttons when the chat opens, each up to 200 characters. |
 
 Studio stops you at these lengths. The widget draws the title, subtitle and questions as plain text, so markup in them shows as typed and is never run.
+
+**A light accent gets a warning.** If the accent is so light that the chat bubble hardly stands out on a white page, Studio says so under the accent, with the contrast it measured and the 3:1 that the accessibility guidelines ask for. Text on the bubble, the header and the visitor's messages is drawn in black or white, whichever reads better on the accent, so a light accent never makes the words hard to read. Links and focus marks in the chat are darkened when the accent is too light for them. How the widget meets the guidelines is on [Website widget accessibility](/work/channels/website-widget-accessibility/).
+
+![The Accent and Widget language fields of Appearance in Studio: the accent is set to a pale yellow, a line in amber under it says the accent is light and gives the contrast of 1.1 to 1 against the 3 to 1 asked, and Widget language reads Page language (automatic).](../../../../assets/screenshots/work-studio-widget-language-accent-warning.png)
 
 **The page's own options win.** Anything a page sets in its own `mount()` call, such as `accentColor` or `position`, replaces Studio's value for that page, part by part. A page can also turn a part off: `suggestedQuestions: []` shows no questions. On a Surogate Portal page, the chat block's own title wins: see [Assistants](/portal/sites/assistants/#a-chat-for-visitors).
 
@@ -167,7 +172,7 @@ An agent can stop and ask the visitor to choose before it goes on: which product
 
 ![A question card in the chat: the question, three buttons with the choices, the box "Something else…" and the Send button.](../../../../assets/screenshots/work-website-widget-question-card.png)
 
-The card's own words, *Send*, *Something else…* and *Your answer…*, are in English whatever the page's language. The agent writes the question and the choices, so it asks in the visitor's language.
+The card's own words, *Send*, *Something else…* and *Your answer…*, are in the widget's language, like every other button and message. The agent writes the question and the choices, so it asks in the visitor's language.
 
 There is nothing to set in Studio. The agent decides when to ask. To make it ask at a given point, say so in its instructions, for example: "Before you answer a question about prices, ask which plan the person has."
 
@@ -179,7 +184,7 @@ The widget shows the agent's AI disclosure notice when the chat opens, labels ev
 
 ![After the visitor accepted the notice and asked a question: the agent's reply carries the label "AI-generated", and the footer keeps the Privacy link.](../../../../assets/screenshots/work-website-widget-reply-label.png)
 
-You set all of this per agent under **Configure → Governance**; see [Governance & AI disclosure](/work/workflow/governance/#reply-label-document-marking-and-privacy-link). The widget's own buttons and messages follow the disclosure language.
+You set all of this per agent under **Configure → Governance**; see [Governance & AI disclosure](/work/workflow/governance/#reply-label-document-marking-and-privacy-link). The notice and the reply label are in the disclosure language, and the widget marks them with it, so a screen reader reads them in the right voice. The widget's own buttons and messages, such as **Accept** and **Privacy**, are in the [widget's language](/work/channels/website-widget-accessibility/#language): the page's, unless you choose another.
 
 ## When a message is refused
 
@@ -323,7 +328,7 @@ Your site signs the visitor in, and gives the widget the visitor's current ID to
 
 `/api/id-token` is yours: an address on your site that answers only to a signed-in visitor, with their current ID token. The token goes to the agent's address and nowhere else, and the widget keeps it in the page's memory only.
 
-- **When sign-in is required** and the visitor is not signed in, the chat shows **Sign in to continue**, in the page's language, with a link to `signInUrl`. The same happens when their token is no good.
+- **When sign-in is required** and the visitor is not signed in, the chat shows **Sign in to continue**, in the widget's language, with a link to `signInUrl`. The same happens when their token is no good.
 - **If the visitor signs in or out without the page reloading**, call `destroy()` on what `mount` returned, then `mount` again. The widget then starts from the new state. A page that reloads on sign-in and sign-out needs nothing.
 - **If their sign-in lapses mid-chat**, the widget drops that conversation and opens a new one, as whoever is signed in then.
 - **If the provider is down**, the widget treats it as a connection problem and tries again, rather than asking the visitor to sign in.
@@ -338,7 +343,7 @@ A signed-in visitor gets a **My conversations** button in the widget's header. I
 - **Save** a conversation, or take it off the saved list, and narrow the list with **All** and **Saved**.
 - **New conversation** leaves the one that is open. The next message starts a new one.
 
-There is nothing to set in Studio or in the snippet. The panel appears for every signed-in visitor, in the page's language: English, Romanian, Hungarian, German, French, Italian or Spanish. A visitor who is not signed in has no button, and their conversation goes with the browser window. Each visitor sees only their own conversations, and only those with this agent. The conversations stay in the agent's **Sessions** as usual.
+There is nothing to set in Studio or in the snippet. The panel appears for every signed-in visitor, in the widget's language: English, Romanian, Hungarian, German, French, Italian or Spanish. A visitor who is not signed in has no button, and their conversation goes with the browser window. Each visitor sees only their own conversations, and only those with this agent. The conversations stay in the agent's **Sessions** as usual.
 
 Because the widget holds the visitor's sign-in in the page's memory, keep third-party scripts you don't trust off pages that show a signed-in chat, and have `getIdToken` hand out short-lived sign-ins only.
 
