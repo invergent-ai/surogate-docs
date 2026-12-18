@@ -57,7 +57,7 @@ Only `name` and `description` are required, but the body can't be empty: it's th
 
 Some skills produce an answer a program reads, not a person: a summary as data, a form filled in, a classification. For those, give the skill an **Output schema**: a JSON Schema that describes the reply. It is in the **From scratch** form and in the skill's **Edit** form, under **Tags**. Leave it empty and the skill answers in free text.
 
-The box takes JSON. It is checked as you type: text that is not a JSON object shows **Not valid JSON** and the skill can't be saved. A JSON object that is not a valid schema is refused when you save, and the box shows what is wrong.
+The box takes JSON. It is checked as you type: text that is not a JSON object shows **Not valid JSON** and the skill can't be saved. A JSON object that is not a valid schema is refused when you save, and the box shows what is wrong. A schema may not point outside itself: a `$ref` has to start with `#` and name something inside the schema (`#/$defs/item` needs an `item` under `$defs`), `patternProperties` is not supported, and a pattern has to be a valid regular expression. The save is refused with the reason otherwise.
 
 ```json
 {
