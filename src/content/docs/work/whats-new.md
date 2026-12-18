@@ -147,7 +147,7 @@ title: What's new
 - **Which tools a signed-in visitor can use.** The new switch **Send the signed-in visitor's identity** on an MCP server decides it: they can use only the servers that have it on. See [Signed-in website visitors](/work/library/mcp-servers/#signed-in-website-visitors).
 - **A record status tool.** A ready-made MCP server tells a signed-in visitor where their own requests stand, from your Surogate Portal. See [Add the record status tool in Studio](/work/channels/signed-in-visitors/#add-the-record-status-tool-in-studio).
 - **My conversations.** A signed-in visitor can open their earlier conversations with the agent, save them and start a new one. See [My conversations](/work/channels/website-widget/#my-conversations).
-- **Saved conversations in the agent's web app.** In the agent's own web app, a signed-in person can save a conversation from the list and narrow the list to **Saved**.
+- **Saved conversations in the agent's web app.** In the agent's own web app, a signed-in person can save a conversation from the list and narrow the list to **Saved**. See [Saved conversations](/work/channels/web/#saved-conversations).
 
 ### MCP servers
 
@@ -225,8 +225,8 @@ title: What's new
 
 ### Knowledge base search shows how close each result is
 
-- **A similarity score for each result.** Each hit of an agent's knowledge base search carries a score from 0 to 1 for how close the passage's meaning is to the question, so searches can be compared. A hit shows `n/a` when its passage has no meaning search entry yet.
-- **One result per document.** The agent can ask for one result per source document, ordered by the best score among that document's passages, to find documents similar to a description. See [Wiki search](/develop/features/knowledge-bases/#wiki-search).
+- **A similarity score for each result.** Each result of an agent's knowledge base search carries a score from 0 to 1 for how close the passage's meaning is to the question, so searches can be compared. You see it in the session's **TOOLS** tab. A result shows `n/a` when its passage has no meaning search entry yet.
+- **One result per document.** The agent can ask for one result per source document, ordered by the best score among that document's passages, to find documents similar to a description. See [Search results and their similarity](/work/library/knowledge-bases/#search-results-and-their-similarity), and [Wiki search](/develop/features/knowledge-bases/#wiki-search) for the details.
 
 ## December 12, 2026: Surogate 1.36.2 (runtime 2.47.4)
 

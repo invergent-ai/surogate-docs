@@ -182,6 +182,20 @@ These knowledge bases are your authoritative source for the topics they cover. .
 
 The agent also gets the `kb_search_pages`, `kb_list_pages`, `kb_read_page` and `verify_citations` tools. The LLM uses them on its own, so you don't need a skill to call them.
 
+## Search results and their similarity
+
+Each result of the agent's search carries a **similarity** from 0 to 1: how close the passage's meaning is to the question. To see it, open a conversation in **Sessions** and its **TOOLS** tab, and open the agent's `kb_search_pages` call (see [the session detail page](/work/workflow/review-sessions/#the-session-detail-page)). Each result ends with its score, such as `similarity 0.67`.
+
+![The TOOLS tab of a session with the agent's kb_search_pages call opened: the question it searched for and its results, each with its similarity, such as 0.67 and 0.68.](../../../../assets/screenshots/work-session-kb-search-similarity.png)
+
+The score says how close the meaning is, whatever else the search weighed, so it can be compared across searches. The order of the results can't be: they are ranked by meaning and by the words that match, so a result with a lower score can come first. A result that shows `similarity n/a` has no score: its passage was found by words alone, because it has no search entry yet or because meaning search was unavailable. A line under the results says so.
+
+**One result per document.** To find the documents closest to a description, ask the agent for them, one result per document. Each document then appears once, with the best score among its passages, and the documents with a score come first. In the call, the arguments show `"group_by": "document"`.
+
+![The same call for a question asked as one result per document: group_by document in the arguments, and the Bike sizing guide first with a similarity of 0.54, then a repair booking page with 0.27.](../../../../assets/screenshots/work-session-kb-search-one-per-document.png)
+
+For the details of the search, see [Wiki search](/develop/features/knowledge-bases/#wiki-search).
+
 ## Checking a draft's citations
 
 In the default **Grounding** mode the agent backs each statement with the page it came from and the exact words it quotes, like `[summaries/01-intro.md] "quoted words from the page"`. Before it hands over a written draft (a report, a proposal, a decision), the agent runs `verify_citations` on it. The check is mechanical, not the model's own opinion:
