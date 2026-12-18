@@ -20,12 +20,12 @@ For a lighter walk-through aimed at operators, see [Work mode → Review what yo
 | **SKILLS** | Which skills loaded into context and which ones the LLM invoked. A gap between the two tells you something: if a skill loaded but didn't fire, the `trigger` keywords don't match or the `description` is wrong. |
 | **INFERENCE** | Every call the session made to a model, with when, for whom, how long and a hash of what was sent and returned. **Verify hashes** checks them against the kept text. See [The inference log](#the-inference-log). |
 | **POLICIES** | Governance denials (`policy.denied`), plus allowed calls when the deployment enables `governance.log_allowed`. AI-disclosure events (`disclosure.presented` / `disclosure.confirmed`) appear in EVENTS. |
-| **METADATA** | Counters (turns, tokens, cost, duration), the 8 quality flags, the agent's frozen config snapshot at session start. |
+| **METADATA** | Counters (turns, tokens, cost, duration), the 9 quality flags, the agent's frozen config snapshot at session start. |
 | **Skill path** | The path the agent took through a procedure skill's steps. The tab appears only when a procedure skill ran in the session. |
 
 Develop mode shows all of these tabs. Work mode's Sessions page shows only **THREAD**, **TOOLS**, **SKILLS** and **Skill path**, so open a session from **Dev → Sessions** when you need **EVENTS**, **INFERENCE**, **POLICIES** or **METADATA** for auditing.
 
-The Sessions list lets you filter by agent and by status (Active / Processing / Paused / Completed / Failed / Archived), and has a chip for each quality flag (Denied, Overridden, Crashed, Blocked, 👍, 👎). Filters become URL params, so you can bookmark a filtered view.
+The Sessions list lets you filter by agent and by status (Active / Processing / Paused / Completed / Failed / Archived), and has a chip for each quality flag (Denied, Overridden, Crashed, Blocked, Reply blocked, 👍, 👎). Filters become URL params, so you can bookmark a filtered view.
 
 ## The inference log
 
@@ -150,7 +150,7 @@ for e in events:
 
 A reply the platform changed before keeping it (it masked a secret, or fixed Romanian letters written with a cedilla) reads `False`. For the cedilla fix, the event keeps the model's own wording as `raw_content` when the agent keeps full model events: put it in place of `content` and compare again.
 
-## The 8 quality flags
+## The 9 quality flags
 
 Each flag is set when the matching event happens during the session:
 
@@ -163,6 +163,7 @@ Each flag is set when the matching event happens during the session:
 | `expert.override` | Base LLM rejected an expert's answer |
 | `expert.endorse` | Base LLM accepted an expert's answer |
 | `security.injection_blocked` | A message was refused as a likely prompt injection. The chip is **Blocked**. See [Prompt injection screening](/work/workflow/governance/#prompt-injection-screening) |
+| `output.blocked` | A reply was replaced: the moderation check refused it, or it did not match its skill's output schema. The chip is **Reply blocked**. See [Output validation](/work/workflow/governance/#output-validation) |
 
 Use them to slice your traffic. They combine on the Sessions list, for example "sessions in the last 7 days where the saga compensated AND the user gave a thumbs-down."
 
@@ -171,6 +172,12 @@ Use them to slice your traffic. They combine on the Sessions list, for example "
 ![The THREAD tab: the conversation as the user saw it](../../../../assets/screenshots/work-session-thread.png)
 
 Each row is a typed event with a JSON payload. For the full list of event types and what their payloads contain, see [Event types](/develop/reference/event-types/).
+
+The chips above the list filter the events by kind. **OUTPUT** shows what output validation did to the replies:
+
+![The EVENTS tab filtered to OUTPUT: an output.redacted event saying 3 values were masked (one CNP, one IBAN, one card number), and an output.blocked event opened to show that the moderation check replaced a reply, with the first part of the original reply, personal data masked.](../../../../assets/screenshots/work-session-events-output-redacted.png)
+
+![The EVENTS tab filtered to OUTPUT after a reply that did not match its skill's output schema: an output.format_invalid event for the first miss and an output.blocked event with reason format for the second.](../../../../assets/screenshots/work-session-events-output-format.png)
 
 Where to look when something goes wrong:
 

@@ -48,9 +48,33 @@ You are a code reviewer. When asked to review code:
 | `tags` | list | no | Metadata for categorisation |
 | `requires_tools` | list | no | Hidden unless ALL listed tools are available |
 | `fallback_for_tools` | list | no | Hidden when ALL listed tools are available |
+| `output_schema` | mapping | no | A JSON Schema the final reply must match while the skill is in use. See [Output schema](#output-schema) |
 | `enabled` | bool | no | Parsed but not enforced. A skill file loads whether or not it's set |
 
 The body after the frontmatter is the skill's prompt content. It's inlined into the system prompt when the skill triggers, or returned by `skill_view` when someone invokes it explicitly.
+
+### Output schema
+
+`output_schema` declares the shape of the skill's answer, as a JSON Schema written as a YAML (or JSON) mapping:
+
+```yaml
+---
+name: invoice-summary
+description: Summarises an invoice as data
+output_schema:
+  type: object
+  properties:
+    total: {type: number}
+    currency: {type: string}
+  required: [total, currency]
+---
+```
+
+- **When it applies.** While the skill is in use, the turn's final reply (the one with no tool call after it) must be only a JSON value that matches the schema, optionally in one code fence. The skill is in use when the model loaded it with `skill_view(name)` in the current turn (a call with a `file_path`, or one that failed, does not count), or when the person ran it with its slash command. A message folded into a running turn starts a turn of its own.
+- **When it fails.** A reply that does not match is not stored. The model is told what did not match and asked once more; a second miss is replaced by a fixed message in the agent's disclosure language.
+- **What the model is told.** `skills_list` marks a skill that has a schema. `skill_view` returns the schema with a note that loading the skill commits the final reply to it. A slash command's expansion states the schema.
+- **Limits.** The schema must be a valid JSON Schema and no larger than 20 000 characters as JSON. Studio and `skill_manage` refuse one that is not; a skill file that already carries one that is not loads without it.
+- **Off switch.** **Check replies against a skill's output schema**, on **Configure → Governance**, is on by default. See [Output validation](/work/workflow/governance/#output-validation).
 
 ## The 4-layer loading model
 

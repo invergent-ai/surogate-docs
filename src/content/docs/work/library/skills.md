@@ -49,8 +49,36 @@ Frontmatter fields:
 | **trigger** | No | Comma-separated keywords for when the skill is relevant. The agent sees them as a hint. |
 | **tags** | No | Labels for organizing and filtering in the studio. |
 | **tools** | No | The tools this skill is allowed to call. |
+| **output_schema** | No | A JSON Schema the agent's final reply must match while the skill is in use. In Studio it is the **Output schema** box. See [Output schema](#output-schema). |
 
 Only `name` and `description` are required, but the body can't be empty: it's the set of instructions the LLM actually follows.
+
+## Output schema
+
+Some skills produce an answer a program reads, not a person: a summary as data, a form filled in, a classification. For those, give the skill an **Output schema**: a JSON Schema that describes the reply. It is in the **From scratch** form and in the skill's **Edit** form, under **Tags**. Leave it empty and the skill answers in free text.
+
+The box takes JSON. It is checked as you type: text that is not a JSON object shows **Not valid JSON** and the skill can't be saved. A JSON object that is not a valid schema is refused when you save, and the box shows what is wrong. A schema may not point outside itself: a `$ref` has to start with `#` and name something inside the schema (`#/$defs/item` needs an `item` under `$defs`), a reference may not loop back to itself without reading the reply (a schema that is only `{"$ref": "#"}`), `patternProperties` is not supported, and a pattern has to be a valid regular expression. The save is refused with the reason otherwise.
+
+![The Output schema box of the skill form with a schema that stops half way: the line Not valid JSON in red under the box. The skill cannot be saved until the text is valid.](../../../../assets/screenshots/work-skill-output-schema-not-json.png)
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "total": { "type": "number" },
+    "currency": { "type": "string" }
+  },
+  "required": ["total", "currency"]
+}
+```
+
+![The Output schema box of the skill form with the schema above in it and no message under the box.](../../../../assets/screenshots/work-skill-output-schema-valid.png)
+
+While the skill is in use, the agent's final reply (the one that is not followed by a tool call) must be only a JSON value that matches the schema. A reply inside a single code fence is accepted, and stored without the fence. The skill is in use when the agent loaded it for this question, or when the person ran it with its slash command.
+
+A reply that does not match is not shown. The agent is told what did not match and writes it again, once. If the second reply does not match either, people read a fixed message in the agent's disclosure language and the session is marked **Reply blocked** in Sessions. The agent can turn the check off with **Check replies against a skill's output schema** on **Configure → Governance**; see [Check replies against a skill's output schema](/work/workflow/governance/#check-replies-against-a-skills-output-schema).
+
+Two things to know. A skill that has a schema is marked as such when the agent lists its skills, and loading one tells the agent its final reply is now committed to the schema, so an agent that only wants to describe a skill does not have to load it. And while the check waits for a reply, the reply is not shown word by word.
 
 ## Adding a skill
 
@@ -59,7 +87,7 @@ Click **New skill** in the Skills tab to open the **Add a skill** panel. Choose 
 | Tab | What it is |
 |---|---|
 | **Browse** | The curated **template** library: categories on the left, a searchable template list in the middle, and a read-only preview on the right (description, triggers, "View full content"). Click **Add to Library** to import a template as your own editable copy. |
-| **From scratch** | A form with Name, Display Name, Description, Trigger, Tags, and a markdown editor for the content. |
+| **From scratch** | A form with Name, Display Name, Description, Trigger, Tags, Output schema, and a markdown editor for the content. |
 | **Import** | Drop in a `SKILL.md` file or a `.zip` archive (for example one exported from [agentskills.io](https://agentskills.io)). Every file in the archive is uploaded to the skill's repository. |
 
 If an imported `.zip` includes a `SKILL.graph.json` (any zip that **Export** made from a canvas skill does), it stays a canvas skill that you can edit on the canvas. If that `SKILL.graph.json` is invalid, it's dropped and the skill imports as a markdown skill. You need the editor role to import.

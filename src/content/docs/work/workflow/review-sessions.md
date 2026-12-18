@@ -19,7 +19,7 @@ In the global view:
 Left rail: pick an agent (or "All agents")
 Top filters: Status combobox (All / Active / Processing / Paused / Completed /
              Failed / Archived)
-             Filter chips: Denied · Overridden · Crashed · Blocked · 👎 · 👍
+             Filter chips: Denied · Overridden · Crashed · Blocked · Reply blocked · 👎 · 👍
 Search box: title, ID, model
 ```
 
@@ -35,6 +35,8 @@ The filter chips are the quickest way to find **specific kinds** of sessions:
 - **Blocked**: sessions where a message was refused as a likely prompt injection. See [Prompt injection screening](/work/workflow/governance/#prompt-injection-screening)
 
 Select **Blocked** to list only those sessions. They also count under **Needs attention**.
+
+- **Reply blocked**: sessions where one of the agent's replies was replaced, because the moderation check refused it or because it did not match its skill's output schema. They count under **Needs attention** too. See [Output validation](/work/workflow/governance/#output-validation)
 
 ![The Sessions list with the Blocked chip selected: three website-widget sessions, each marked Blocked, and the same three counted under Needs attention.](../../../../assets/screenshots/work-sessions-blocked-chip.png)
 
@@ -66,6 +68,10 @@ This is the cleanest view. To share a session with a teammate, copy the link fro
 Where a message was refused as a likely prompt injection, the thread shows a short line at that point: "Message blocked: it looked like a prompt injection (direct override). The sender was asked to rephrase." The name in brackets says which kind of attempt it matched, and the last sentence appears for the website widget and the messaging apps only. A message that was only recorded, not refused, reads "Message flagged as a likely prompt injection. It was recorded, not refused." and does not mark the session **Blocked**. A refused message itself is not part of the conversation.
 
 ![A session's THREAD tab after a refused message: the visitor's question and the agent's answer, then the line "Message blocked: it looked like a prompt injection (direct override). The sender was asked to rephrase." and the Blocked chip in the header.](../../../../assets/screenshots/work-session-thread-blocked.png)
+
+Where a reply was replaced, the thread shows a short line after it saying why: "Reply replaced after moderation (hate)." when the moderation check refused it, "Reply replaced: the moderation check could not run." when the agent is set to replace a reply it could not check, or "Reply refused: it did not match the output schema of skill …". The reply in the thread is the replacement text, and the session shows the **Reply blocked** chip in its header. The original is not part of the conversation. Its first part, with personal data masked, is in the session's event list, which is in Develop mode: see [Reading the events log](/develop/features/sessions/#reading-the-events-log).
+
+![The THREAD tab after the moderation check replaced a reply: the replacement message, and under it the line "Reply replaced after moderation."](../../../../assets/screenshots/work-session-thread-reply-replaced.png)
 
 You can also click 👍 / 👎 on any assistant turn. Your mark becomes a quality flag on the session, and later feeds into training-data extraction.
 
@@ -139,7 +145,7 @@ Quality flags
   ✗ security.injection_blocked
 ```
 
-The eight quality flags drive everything downstream:
+The nine quality flags drive everything downstream:
 
 - 👍 / 👎: user feedback you set
 - `policy.denied`: governance blocked something
@@ -148,6 +154,7 @@ The eight quality flags drive everything downstream:
 - `expert.override`: an expert's answer got a thumbs-down, either from a person in the UI or from an automated judge
 - `expert.endorse`: an expert's answer got a thumbs-up, from either of the same two
 - `security.injection_blocked`: a message was refused as a likely prompt injection; the chip is **Blocked**
+- `output.blocked`: a reply was replaced; the chip is **Reply blocked**
 
 Filter the Sessions list by any combination of these to slice your traffic however you need.
 

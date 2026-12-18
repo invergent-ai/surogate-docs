@@ -239,6 +239,79 @@ A run skips a conversation that is being used at that moment, and one whose even
 
 Every run writes one entry in the audit log, even when it removed nothing, with the number of conversations it handled.
 
+## Output validation
+
+Three checks look at every reply the agent writes **before anyone sees it, before it is stored and before it is sent on a channel**. They are on **Configure → Governance**, in the **Output validation** block (in Work, on the **Governance** tab of the agent's settings). Each has its own switch. They are not tool rules, so they work whether **Policy enforcement** is on or off, and like the rest of the form they reach live sessions on their next wake.
+
+![The Output validation block on Configure → Governance: Mask personal data in replies turned on with CNP, IBAN and Card number ticked and the Always show these values box, Check replies with a moderation model turned on with a model chosen, the six categories ticked, the Also treat as inappropriate box and the choice of what to do if the check cannot run, and Check replies against a skill's output schema turned on.](../../../../assets/screenshots/work-governance-output-validation.png)
+
+### Mask personal data in replies
+
+Turn on **Mask personal data in replies** and tick the kinds to mask. Each is replaced in the reply by a tag such as `[CNP]`:
+
+| Kind | Replaced by |
+|---|---|
+| **Personal numeric code (CNP)** | `[CNP]` |
+| **IBAN** | `[IBAN]` |
+| **Card number** | `[CREDIT_CARD]` |
+| **US Social Security number** | `[SSN]` |
+| **Email address** | `[EMAIL]` |
+| **Phone number** | `[PHONE]` |
+| **IP address** | `[IP]` |
+
+A CNP, an IBAN or a card number is masked only when its own check digits are right, and not after a word that says it is something else, such as "EAN" or "IMEI". That keeps the masking from rewriting order numbers and barcodes, and it means a number made up with wrong check digits is not masked either. Masking looks for known shapes. It is a layer, not a guarantee.
+
+![The website widget after a visitor asked the agent to repeat a line holding an IBAN, a personal numeric code and a card number, all made up for the test: the agent's reply shows [IBAN], [CNP] and [CREDIT_CARD] in their place.](../../../../assets/screenshots/work-website-widget-reply-masked.png)
+
+The agent's reply is masked **as it streams**, not only when it is stored. A number that arrives in pieces is never shown in part: the text on screen runs a few words behind the agent while it is written. The agent's thinking text, when you see it, is masked too, and so are the short progress notes shown while it works. Masked values are masked in the conversation, on the channels and in the audit log, and a phone call's voice reads the tag aloud. One place keeps the original: the platform's model gateway records what the model returned, before any masking, for the administrators who read it, unless **Keep only metadata and hashes in model events** is on (see [Inference log: metadata and hashes only](#inference-log-metadata-and-hashes-only)). Treat access to those logs as access to the personal data.
+
+Public data you want to keep, such as your institution's payment IBAN or its public email address, goes in **Always show these values**, one per line. Spaces and letter case are ignored when comparing, so `RO49 AAAA 1B31` and `ro49aaaa1b31` are the same value.
+
+What is not masked: text the agent shows or sends through a tool (a question card, a file or document it writes, an email, an outreach message), the replies of the agent's own sub-agents (what reaches people is the main agent's reply, which is masked), and numbers the agent writes into a tool call.
+
+### Check replies with a moderation model
+
+Turn on **Check replies with a moderation model** and a model reads each reply before anyone sees it. A reply it judges inappropriate is replaced. Choose:
+
+- **Model**: **Agent's model**, which asks the same model that writes the replies, or any model of the project. A small, fast model keeps the wait short. A reply costs one more model call for each check.
+- **What to look for**: sexual content, hate or discrimination, harassment or threats, violence, self-harm, and help with crimes or dangerous acts. Under **Also treat as inappropriate** you can describe other content the agent must not send, in plain sentences, for example "Never discuss our competitors."
+- **If the check cannot run**: **Send the reply** (the default) or **Replace the reply**. The check cannot run when the model errors, gives no usable answer, or does not answer within a few seconds.
+- **Replacement message**: what people read instead. Leave it empty for a built-in message in the agent's [disclosure language](#language-and-your-own-wording), in English, Romanian, Hungarian, German, French, Italian or Spanish. It asks the person to rephrase or contact you another way. It does not say why.
+
+The model reads the reply and the person's last message together, so a reply that points someone toward help after a question about self-harm is not flagged. A reply that refuses, warns or offers safety information is not flagged either. Models do not always answer the same way twice, so expect a few replies to be replaced that were fine, and a few to pass. Read the replaced ones under **Reply blocked** (below) to tune what you ask for.
+
+![The website widget after the moderation check replaced the agent's reply: the visitor reads the built-in message "I can't send that answer. Please rephrase your question, or contact us another way." instead of the reply.](../../../../assets/screenshots/work-website-widget-reply-replaced.png)
+
+**While this is on, replies appear when they are complete instead of word by word.** A reply that has been shown cannot be taken back, so nothing is shown before it has been checked. The thinking text of a reply is shown only with a reply that passed. On a phone call the person hears nothing until the reply has been checked, then the whole reply. The check holds the reply's text, not the tools the agent calls with it: a tool that only reads, such as a search, can start as soon as the agent asks for it, before the reply is checked, so a reply that is replaced may already have run such a tool. A tool that changes something, or that asks you a question, starts only after the reply is checked.
+
+A reply where the agent writes some text and then calls a tool is checked too, because messaging channels deliver that text.
+
+### Check replies against a skill's output schema
+
+A skill can declare the shape its final reply must have: JSON that matches a schema (see [Output schema](/work/library/skills/#output-schema)). This switch is **on** by default and it only does something for skills that declare one.
+
+While such a skill is in use, the agent's final reply must be only that JSON. A reply that does not match is not shown: the agent is told what was wrong and writes it again once. If the second reply does not match either, people read a fixed message in the disclosure language, "I couldn't produce the answer in the required format. Please try again." A reply that matches is stored without any code fence around it. While the check is waiting for a reply the text is not shown word by word, as with moderation. A reply that cannot be checked at all, because it is too long (over 200 000 characters) or the check takes more than a few seconds, counts as a reply that does not match.
+
+A reply that is a question for the person, such as "Which invoice do you mean?", or a request that they do something, is not a mismatch. It is asked of them like any other question, and the agent is told it may ask instead of inventing a value to fill the schema. When masking or moderation is on, such a question is masked and checked before it is shown.
+
+When **Mask personal data in replies** is on as well, a reply that matches is masked afterwards, value by value, so that it stays JSON: a number that is a card number becomes the text `[CREDIT_CARD]`. A field that holds such data and that the schema limits by a pattern, a format or a number type no longer fits the schema once it is masked, so leave those fields free for an agent that masks.
+
+A skill is in use when the agent loaded it during this turn, or when the person ran it with its slash command. A new question typed while the agent was still working starts a turn of its own, so a skill the agent used for the earlier question does not hold the answer to the next one to its schema. A turn that continues after the agent asked the person a question forgets the skill until the agent loads it again, so that reply is not checked.
+
+### What you see afterwards
+
+In **Sessions**, a session where a reply was replaced has the **Reply blocked** chip and counts under **Needs attention**. Its **THREAD** tab shows a line after the reply saying why: "Reply replaced after moderation (hate)." or "Reply refused: it did not match the output schema of skill …". The chip and that line are what Work mode shows. The event list with the details is in Develop mode: see [Reading the events log](/develop/features/sessions/#reading-the-events-log). See also [Review what your agent did](/work/workflow/review-sessions/).
+
+![The Sessions list with the Reply blocked chip selected: two website-widget sessions, each marked Reply blocked, and the chip's count of two.](../../../../assets/screenshots/work-sessions-reply-blocked-chip.png)
+
+![The THREAD tab after the moderation check replaced a reply: the replacement message, and under it the line "Reply replaced after moderation."](../../../../assets/screenshots/work-session-thread-reply-replaced.png)
+
+![The THREAD tab after a reply that did not match a skill's output schema: the fixed message "I couldn't produce the answer in the required format. Please try again." and under it the line saying the reply was refused because it did not match the output schema of the skill, with the Reply blocked chip in the header.](../../../../assets/screenshots/work-session-thread-schema-refused.png)
+
+The audit log has an event for each outcome. `output.redacted` says how many values of which kind were masked in a reply and never contains a value. `output.blocked` says why a reply was replaced and keeps the first part of the original, with personal data masked. `output.moderation_failed` says the check could not run and the reply was sent. `output.format_invalid` says a reply did not match its skill's schema and was asked for again.
+
+A program that calls the agent through the OpenAI-compatible API sees a reply that was replaced end with `finish_reason` `content_filter`, so it can tell a refusal from an answer.
+
 ## The evidence trail
 
 Compliance evidence lives on the session log:
@@ -247,6 +320,7 @@ Compliance evidence lives on the session log:
 - `disclosure.presented`: also `{level, channel: "website", delivery: "widget_banner"}` when the widget shows the notice.
 - `disclosure.confirmed`: `{level, source}` when a web user or a widget visitor accepts the notice (`source` is `web_banner`, `widget_banner`, or `visitor_prior` when an earlier acceptance carried over).
 - `security.injection_blocked`: a message was refused as a likely prompt injection. It records where the message came from (web chat, API, website widget or a messaging app), what the screen found, and the first part of the refused text; on a messaging app it also records who sent it. A refused message is not written to the conversation as a message of its own, so this event is the only trace of it.
+- `output.redacted`, `output.blocked`, `output.moderation_failed`, `output.format_invalid`: what the output validation did to a reply (see [Output validation](#output-validation)).
 - `policy.denied`: every blocked tool call, visible in **Sessions → POLICIES**.
 - `llm.call`: every call to a model, with hashes of what was sent and returned, visible in **Sessions → INFERENCE** in Develop mode. See [Inference log: metadata and hashes only](#inference-log-metadata-and-hashes-only).
 - `policy.allowed`: always recorded for a call a human approved. Every *other* allowed call is recorded only when the deployment enables `governance.log_allowed` (this doubles event volume, and it's off by default).
