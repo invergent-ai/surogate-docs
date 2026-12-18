@@ -12,7 +12,7 @@ Each tab saves on its own. Most tabs have a **SAVE** button, which flashes a gre
 
 | Tab | What you set here |
 |---|---|
-| **Metrics** | Read-only dashboard: traffic, errors, latency, tokens, conversations, connected resources |
+| **Metrics** | Read-only dashboard: traffic, errors, latency, tokens, conversations, security alerts, connected resources |
 | **Identity** | Name, slug, description, and the SOUL.md persona |
 | **Capabilities** | Brainstorming gate, live browser, Whiteboard, multi-session, Programs, the built-in slash commands, and Saga where the deployment enables it |
 | **Knowledge Bases** | Attach KBs the agent can search, in **Grounding**, **Grounding, no quotes** or **Reference** mode |
@@ -36,11 +36,14 @@ A read-only overview of the agent's health and footprint, with nothing to edit. 
 - **Conversations, last 7 days**: Sessions (with ↑/↓ against the previous 7 days), Resolved %, **Flagged** (a policy denial, a crash, or a thumbs-down), and Time worked (total model processing time, which leaves out wall-clock waiting), plus per-channel chips and the last-active time.
 - **Topics**: the intents people raise most often in a period you pick, with the resolution and thumbs for each, and the entity values mentioned most. It is not shown for the platform's own agents. See [See the most frequent topics](/work/workflow/intents/#see-the-most-frequent-topics).
 - **Deployment** / **Resources** (only for agents on a self-deployed model): model, base model, image, endpoint and creation time, plus the replica and CPU/memory figures stored on the agent record. Agents run on the shared runtime, so nothing uses those figures and Studio can't change them. Only the model deployment has replicas. The **Resources** card appears only when the agent record holds a CPU figure, a memory figure with its limit, or resource limits.
+- **Security alerts**: the agent's five newest alerts, every open one first however old, then the ones acknowledged in the last seven days. Each says which rule fired, how serious it is, who was behind it and what they did, such as "23 messages in 1 minute from Website visitor v-3f2a". **Acknowledge** marks an alert as seen. It is not shown for the platform's own agents. The rules and where alerts go are in [Security alerts](/work/settings/security/).
 - **Connected**: attached skills and MCP servers (with a dot showing whether each server is enabled), and **Manage skills →** / **Manage MCP →** shortcuts into those tabs.
 
 When there's nothing to show, the tab says so plainly. An agent on a **self-deployed model** points you to that model's own Models page instead of showing empty cards, and an agent with no traffic yet tells you the charts appear after the first conversation. A **BYO model active** banner appears when the agent runs on your own model, as a reminder that Surogate doesn't bill its token traffic.
 
 ![Hourly charts for requests, errors, latency and tokens](../../../../assets/screenshots/work-metrics-charts.png)
+
+![The Security alerts card on the Metrics tab with one open alert, Repeated injection attempts, and its Acknowledge button.](../../../../assets/screenshots/work-metrics-security-alerts.png)
 
 ## Identity
 

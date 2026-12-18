@@ -26,6 +26,11 @@ title: What's new
 - **Visitors can attach documents.** With **Document upload** on, the widget gets a paperclip, and visitors can also drop PDF, Word and image files on the chat. The agent reads the text of PDF and Word files and can look at images, so it can say which documents are missing or unreadable. You choose the allowed types, the largest file and how many files a visitor can upload in a day. See [Documents from visitors](/work/channels/website-widget/#documents-from-visitors).
 - **Checked before the agent sees them.** Files are checked by their content, size, name and text. A file that looks like instructions to the assistant is refused, and the conversation gets the **Blocked** chip. Files are not scanned for viruses.
 
+### Security alerts
+
+- **An alert when one source behaves like an attacker.** Surogate watches for too many messages from one visitor, IP address or API key, repeated blocked prompt-injection attempts, a sweep through a knowledge base, and a flood of different prompts. An alert shows on the agent's **Metrics** tab and in **Settings, Security**, goes by e-mail and to a signed webhook, and is written to the audit log and so to your SIEM. See [Security alerts](/work/settings/security/).
+- **Rules you edit in Studio.** Owners change what is counted, the limits, the windows and the severity, and add their own rules. A change applies within seconds. Your administrator can also add prompt-injection patterns and turn bundled ones off for the whole installation.
+
 ## December 17, 2026: Surogate 1.53.0 (runtime 2.63.0)
 
 ### The website widget is accessible
