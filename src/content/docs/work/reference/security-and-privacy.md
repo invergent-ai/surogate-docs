@@ -43,6 +43,10 @@ Because the cookies ride along on requests from other sites, the agent's server 
 - **The page's address.** The signed token in `surg_ws` records the address of the page that started the chat. Every request must come from an address on the agent's **Allowed origins** list, and from the same address that started the chat. A cookie copied to another site is refused.
 - **A code only the real widget knows.** When the chat starts, the server gives the widget a random code, and a copy sits inside the signed cookie. Every request that changes something, such as sending a message, accepting the AI notice or answering a question, must send the code back in an `X-CSRF-Token` header, and the server compares it with the copy in the cookie. A page on another site can make the browser send the cookie but can't read the code, so its request fails. Reading the conversation changes nothing and doesn't need it.
 
+## Personal data in the agent's replies
+
+An agent can quote what it reads: a knowledge-base document that holds a personal numeric code, an IBAN or a card number. Turn on **Mask personal data in replies** under **Configure → Governance → Output validation** and the kinds you pick (CNP, IBAN, card number, US Social Security number, email address, phone number, IP address) are replaced by a tag such as `[CNP]` before the reply is shown, stored or sent on a channel, also while it streams in. Values you list under **Always show these values**, such as your institution's payment IBAN, stay as written. The masking looks for known shapes and checks a number's own check digits, so it is a layer and not a guarantee. A model can also check each reply and replace one it judges inappropriate. See [Output validation](/work/workflow/governance/#output-validation).
+
 ## Removing a conversation
 
 **Delete** in Studio removes a conversation for good, with its files. **Archive** hides it, keeps its record and can't be undone from Studio. See [Sessions retention](/work/workflow/review-sessions/#sessions-retention) for what each one removes.

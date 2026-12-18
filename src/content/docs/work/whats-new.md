@@ -4,6 +4,14 @@ title: What's new
 
 <!-- releases -->
 
+## December 18, 2026: Checks on the agent's replies
+
+- **Mask personal data in replies.** Pick the kinds (CNP, IBAN, card number, US Social Security number, email, phone, IP address) and they are replaced by a tag such as `[CNP]` before a reply is shown, stored or sent, also while it streams. A list of values to always show keeps your institution's own IBAN and email. See [Mask personal data in replies](/work/workflow/governance/#mask-personal-data-in-replies).
+- **A moderation model checks each reply.** A model of your choice reads each reply before anyone sees it, and a reply it judges inappropriate is replaced. You choose what to look for, your own rules and what happens when the check cannot run. While it is on, replies appear when complete instead of word by word. See [Check replies with a moderation model](/work/workflow/governance/#check-replies-with-a-moderation-model).
+- **A skill can set the shape of its reply.** The **Output schema** of a skill is a JSON Schema the final reply must match. A reply that does not match is asked for again once, then refused. See [Output schema](/work/library/skills/#output-schema).
+- **A Reply blocked chip in Sessions.** Sessions where a reply was replaced are easy to find and count under Needs attention, and the thread shows a line saying why. See [Review what your agent did](/work/workflow/review-sessions/).
+- **For API callers.** A reply that was replaced ends with `finish_reason` `content_filter`.
+
 ## December 17, 2026: Surogate 1.53.0 (runtime 2.63.0)
 
 ### The website widget is accessible
