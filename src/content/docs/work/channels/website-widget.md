@@ -219,7 +219,13 @@ The visitor clicks it, speaks, and the words appear in the text box as they talk
 
 Visitors can hear the agent's replies, in Romanian. Turn on **Read replies aloud (Romanian)** on the widget's **Manage** screen, then pick a **Voice**.
 
+![The Read replies aloud (Romanian) switch on the widget's Manage screen in Studio, turned on, with the Voice list under it set to female.](../../../../assets/screenshots/work-channel-website-read-aloud.png)
+
 **What visitors see.** Every reply gets a **Listen** button under it. While a reply is being read, the same button says **Stop**. At the top of the chat there is also a **Read replies aloud** switch: while it is on, each new reply is read by itself, one after the other. The visitor's choice is remembered in their browser, so the chat is as they left it next time. Replies from an earlier visit, shown again in **My conversations**, have a Listen button but are never read by themselves.
+
+![A reply in the chat with the Listen button under it, in Romanian, and the speaker switch at the top of the chat turned off.](../../../../assets/screenshots/work-website-widget-listen-button.png)
+
+![The chat while a reply is read aloud: the speaker switch at the top is on, and the button under the reply now says Stop.](../../../../assets/screenshots/work-website-widget-listen-stop.png)
 
 Reading stops when the visitor sends a message, starts the microphone, opens **My conversations**, closes the chat or turns the switch off. Only one reply is read at a time.
 
