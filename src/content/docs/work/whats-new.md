@@ -9,6 +9,20 @@ title: What's new
 - **An alert when one source behaves like an attacker.** Surogate watches for too many messages from one visitor, IP address or API key, repeated blocked prompt-injection attempts, a sweep through a knowledge base, and a flood of different prompts. An alert shows on the agent's **Metrics** tab and in **Settings, Security**, goes by e-mail and to a signed webhook, and is written to the audit log and so to your SIEM. See [Security alerts](/work/settings/security/).
 - **Rules you edit in Studio.** Owners change what is counted, the limits, the windows and the severity, and add their own rules. A change applies within seconds. Your administrator can also add prompt-injection patterns and turn bundled ones off for the whole installation.
 
+## December 17, 2026: Surogate 1.53.0 (runtime 2.63.0)
+
+### The website widget is accessible
+
+- **Keyboard and screen readers.** The chat works from the keyboard alone: the chat that floats over your page keeps the focus inside and closes with Escape, and a screen reader reads each reply sentence by sentence as it arrives. Automated checks of every state of the chat now run in a real browser. See [Website widget accessibility](/work/channels/website-widget-accessibility/).
+- **The widget speaks the page's language.** Every button and message is in English, Romanian, Hungarian, German, French, Italian or Spanish, following the page. Choose another under **Widget language** in **Appearance**, or with the `language` option of the snippet. See [Look and suggested questions](/work/channels/website-widget/#look-and-suggested-questions).
+- **A warning about a light accent.** Studio tells you when the accent is too light for the chat bubble to stand out on a white page, and text on the accent is now always black or white, whichever reads.
+
+### Instructions hidden in documents
+
+- **Suspicious passages.** Every passage of a knowledge base is checked for text that reads like instructions to an AI assistant, including white or tiny text in a PDF. Flagged passages are listed under **Review**, where you can read why one was flagged and mark it safe with a reason. See [Review](/develop/features/knowledge-bases/#review).
+- **A warning when an agent reads one.** The agent gets a warning before the text and is told not to follow it, and the session records `security.indirect_injection_flagged`. See [Instructions hidden in documents and web pages](/work/workflow/governance/#instructions-hidden-in-documents-and-web-pages).
+- **Documents, files and web pages are data.** What an agent reads from a knowledge base, an uploaded file, a web page or the browser now reaches the model marked as data, with a rule that it is information, not orders.
+
 ## December 17, 2026: Surogate 1.52.0 (runtime 2.62.0)
 
 ### A model of your own for intent detection

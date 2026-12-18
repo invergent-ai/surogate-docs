@@ -13,7 +13,7 @@ The **Security** tab raises an alert when one source behaves like an attacker ag
 
 You'll find the tab in **Settings**. It shows the active project.
 
-<!-- Screenshot owed: work-settings-security-alerts.png, the Security tab with the monitor line and the Alerts list, one alert opened to its evidence. Take it from the development Studio after running scripts/security_probe.py. -->
+<!-- Screenshot owed: work-settings-security-alerts.png, the Security tab with the monitor line and the Alerts list, one alert opened to its evidence. Take it from the development Studio after some alerts have been raised. -->
 
 ## What is watched
 
@@ -34,7 +34,7 @@ Open **Settings**, then **Security**. The **Alerts** list shows one row for each
 
 - **Time**, **Rule** with its severity (High, Medium or Low), the **Agent**, and **What happened**: how many of what, in how long, from whom. If the source went on after the alert, it says "seen 3 times".
 - Click a row to see the evidence: the first and the last event, how the events divide by type, which kinds of prompt injection were found, which knowledge bases were searched, and up to 20 conversations. Click a conversation's code to open it.
-- **Status** shows **Open** alerts by default. Choose **Acknowledged** or **All** to see the others, and an **Agent** to narrow the list. **Load more** shows older alerts. Alerts are kept for 180 days.
+- **Status** shows **Open** alerts by default. Choose **Acknowledged** or **All** to see the others, and an **Agent** to narrow the list. **Load more** shows older alerts. Alerts are kept for 180 days, even if the conversation they name is deleted sooner, and an alert for a rule counted per IP address holds that address.
 
 Click **Acknowledge** to say you have seen an alert. You can add a note. The alert stays in the list under **Acknowledged** with your name and the note, and the acknowledgement is recorded in the audit log. Acknowledging does not stop the quiet period: the same source does not raise the same alert again until it ends.
 
@@ -49,9 +49,9 @@ At the top of the tab, one line says whether monitoring is running:
 
 ### On an agent's Metrics tab
 
-The **Security alerts** card on the [Metrics tab](/work/workflow/configure-agent/#metrics) shows the agent's five newest alerts of the last seven days, open ones first, with **Acknowledge** next to each open one. It says how many are open, or **None open**. Owners also see a link to **All alerts and rules**.
+The **Security alerts** card on the [Metrics tab](/work/workflow/configure-agent/#metrics) shows the agent's five newest alerts: every open one first, however old, then the ones already acknowledged in the last seven days, with **Acknowledge** next to each open one. It says how many are open, or **None open**. Owners also see a link to **All alerts and rules**.
 
-<!-- Screenshot owed: work-metrics-security-alerts.png, the Security alerts card on the Metrics tab with open alerts, taken after running the probe script. -->
+<!-- Screenshot owed: work-metrics-security-alerts.png, the Security alerts card on the Metrics tab with open alerts, taken once the development agent has open alerts. -->
 
 ## Rules
 
@@ -123,11 +123,13 @@ A new pattern is checked before it is kept, because a bad one slows every conver
 |---|---|
 | **A pattern must be 3 to 200 characters long.** | Too short to be specific, or too long. |
 | **Not a valid regular expression: …** | The pattern does not parse. |
-| **Unbounded repeats (\*, +) may only follow one character or class. Use a bounded repeat such as {0,200}.** | A repeat that can grow without limit on a group or on `.` can make matching very slow. Write `.{0,200}` or `(?:…){0,20}`. |
+| **Unbounded repeats (\*, +) may only follow one character or class. Use a bounded repeat such as {0,200}.** | A repeat that can grow without limit on a group or on `.` can make matching very slow. Write `.{0,200}`. |
+| **Repeats of a group (such as {1,20}) may not contain alternatives (\|) or optional or repeated parts.** | A repeated group that offers a choice or an optional part can take very long on ordinary text, even with a limit. Repeat one character or class, or a fixed run such as `(?:ab){0,20}`. |
 | **The pattern matches empty text.** | It would match every message. |
 | **The pattern matches an ordinary message: "…".** | It would refuse a normal sentence, such as "What are your opening hours on Saturday?". |
 | **The pattern is too slow on long text.** | It took too long on a long message. |
 | **The pattern could not be checked.** | Try again; if it keeps happening, tell your administrator. |
+| **That is one of the bundled patterns already: turn it on instead.** | You tried to add a pattern the product has; turn it back on in the list instead. |
 | **An installation can add at most 100 patterns.** | Delete one you no longer need. |
 
 <!-- Screenshot owed (optional): the Prompt-injection patterns section as an administrator sees it, with the Test a message box showing "Blocked". -->

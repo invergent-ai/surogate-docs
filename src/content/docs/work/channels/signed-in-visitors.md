@@ -34,7 +34,7 @@ A signed-in visitor also gets a **My conversations** button in the chat's header
 - **Save** one so it is easy to find again, and narrow the list with **All** and **Saved**.
 - Press **New conversation** to leave the one that is open and start afresh.
 
-There is nothing to turn on. Visitors who are not signed in get no button: their conversation goes when they close the browser window. A visitor sees only their own conversations, and only the ones they had with this agent. The panel's words follow the page's language: English, Romanian, Hungarian, German, French, Italian or Spanish. The conversations stay in the agent's **Sessions** as usual.
+There is nothing to turn on. Visitors who are not signed in get no button: their conversation goes when they close the browser window. A visitor sees only their own conversations, and only the ones they had with this agent. The panel's words follow the widget's language: English, Romanian, Hungarian, German, French, Italian or Spanish. The conversations stay in the agent's **Sessions** as usual.
 
 ## What you need
 
