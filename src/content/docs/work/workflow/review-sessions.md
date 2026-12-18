@@ -46,18 +46,20 @@ The **Intent** filter narrows the list to conversations where a given intent was
 
 ![A session header: title, agent, channel, message and tool-call counts, tokens, duration and quality flag](../../../../assets/screenshots/work-session-header.png)
 
-Click a session to open the detail view, with its tabs across the top. **Work mode shows five**, plus a sixth when a procedure skill ran:
+Click a session to open the detail view. The header carries the title, the agent, the channel, and the counts of messages and tool calls, the tokens and the duration. A status chip shows the first quality flag the session has (see [Quality flags](#quality-flags)). **Export events** downloads the session's events; see [Export](#export).
+
+The tabs are across the top. **Work mode shows five**, plus a sixth when a procedure skill ran:
 
 | Tab | What it shows |
 |---|---|
-| **THREAD** | The conversation as the user saw it. Markdown renders, artifacts display, files are downloadable. |
+| **THREAD** | The conversation as the user saw it. Markdown renders, artifacts display, files are downloadable. Each tool call and its result appear in the order they happened, and a short line says where a message was refused or a reply was replaced. |
+| **NLU** | The intent, confidence, entities and emotion detected on each message a person sent. You can confirm or correct them there. See [Intents and entities](/work/workflow/intents/#see-what-was-detected). |
+| **Explanation** | The explanation of a proposal the agent recorded: factors and weights, the confidence score and its components, missing information, uncertainties, documents not used and alternatives rejected. See [Explanation of a proposal](/work/library/knowledge-bases/#explanation-of-a-proposal). |
 | **TOOLS** | Only the tool calls and their results. |
 | **SKILLS** | Which skills loaded into the session, and which the agent actually used. |
 | **Skill path** | The path the agent took through a procedure skill's steps. The tab appears only when a procedure skill ran in the session. |
-| **NLU** | The intent, confidence, entities and emotion detected on each message a person sent. You can confirm or correct them there. See [Intents and entities](/work/workflow/intents/#see-what-was-detected). |
-| **Explanation** | The explanation of a proposal the agent recorded: factors and weights, the confidence score and its components, missing information, uncertainties, documents not used and alternatives rejected. See [Explanation of a proposal](/work/library/knowledge-bases/#explanation-of-a-proposal). |
 
-The four audit tabs, **EVENTS**, **INFERENCE**, **POLICIES** and **METADATA**, are only in Develop mode, on purpose. **INFERENCE** lists every call the session made to a model, with hashes of what was sent and returned; see [The inference log](/develop/features/sessions/#the-inference-log). Open the same session from **Dev → Sessions** to get them, along with multi-select and **Add to dataset**. They're described below and documented in full in [Sessions (Develop mode)](/develop/features/sessions/).
+The four audit tabs, **EVENTS**, **INFERENCE**, **POLICIES** and **METADATA**, are not in Work mode. They are in Develop mode, on purpose. Open the same session from **Dev → Sessions** to get them, along with multi-select and **Add to dataset**. [What is only in Develop mode](#what-is-only-in-develop-mode) says what each one holds, and [Sessions (Develop mode)](/develop/features/sessions/) documents them in full.
 
 ### THREAD — what the user saw
 
@@ -75,32 +77,13 @@ Where a reply was replaced, the thread shows a short line after it saying why: "
 
 You can also click 👍 / 👎 on any assistant turn. Your mark becomes a quality flag on the session, and later feeds into training-data extraction.
 
-### EVENTS — the full story
-
-When the THREAD doesn't explain why something happened, switch to EVENTS:
-
-```
-12:43:01  user.message       "What's the refund policy?"
-12:43:02  llm.request         model=surogate-default, tokens_in=1247
-12:43:04  llm.response        "Let me check that..."  tokens_out=18
-12:43:04  tool.call           kb_read_page("billing/refund-policy")     tool_call_id=tc_1
-12:43:05  tool.result         "Refunds within 30 days..."    tc_1
-12:43:06  llm.request         tokens_in=1429
-12:43:08  llm.response        "Our refund policy is..."      tokens_out=146
-12:43:09  session.complete
-```
-
-The answer the user sees is the **last** `llm.response`. The earlier ones are the agent narrating before a tool call.
-
-Here you can see whether the LLM understood the question, whether it searched the right KB, and whether its tool calls succeeded.
-
 ### TOOLS — just the calls
 
 ![The TOOLS tab with one call expanded to show its arguments and result](../../../../assets/screenshots/work-session-tools.png)
 
 When you care about what the agent **did** rather than what it said, use this tab. It hides everything except tool calls and their results.
 
-Each row shows the tool name, the arguments (the JSON the LLM sent), the result, the duration, and the status (success / error / denied by governance / saga-compensated).
+Each row shows the tool name, when it was called and how long it took. Click a row to open it: you see the arguments (the JSON the LLM sent) and the result, and a call that has no result yet is marked **PENDING**. A call that governance blocked comes back to the agent as an error that says it was blocked and why, so that is its result here; the tab doesn't mark it any other way. The **Denied** chip on the Sessions list and in the header tells you the session had one.
 
 ### SKILLS — what loaded vs what fired
 
@@ -115,54 +98,67 @@ If a skill loaded but never fired, the LLM didn't think it was relevant. The `de
 
 The **NLU** tab lists what detection read in each message a person sent. Use **Confirm** when it was right and **Edit** to say what the message really means. Your answers are the labels a model for detection is trained and tested on, and they go away with the conversation when it is deleted. See [Label messages](/work/workflow/intents/#label-messages).
 
-### POLICIES — governance decisions
+### Quality flags
 
-Every `policy.denied` event (a tool call the governance gate blocked) is listed here with the tool, the reason, and a timestamp. Not every one is a hard block: a call held for [human approval](/work/workflow/governance/#tools-that-need-approval-first) is denied first, then shows a matching `policy.allowed` once someone approves it. Allowed calls are logged too (as `policy.allowed`) when the deployment enables `governance.log_allowed`. This tab is handy for compliance audits ("which agents tried to do destructive things, and were any of them allowed through?").
-
-The AI-disclosure evidence trail (`disclosure.presented` when a messaging channel posts the notice, `disclosure.confirmed` when a web user accepts the banner) lives in the session's **EVENTS** tab. See [Governance & AI disclosure](/work/workflow/governance/).
-
-### METADATA — counters and quality flags
-
-```
-Counters
-  Turns: 6
-  User messages: 3
-  Assistant messages: 3
-  Tool calls: 7
-  Tokens in: 12,841
-  Tokens out: 1,203
-  Cost: $0.024
-  Duration: 2m 14s
-
-Quality flags
-  ✓ thumbs_up
-  ✗ thumbs_down
-  ✗ policy.denied
-  ✗ harness.crash
-  ✗ saga.compensated
-  ✗ expert.override
-  ✗ expert.endorse
-  ✗ security.injection_blocked
-```
-
-The nine quality flags drive everything downstream:
+Each flag is set when the matching thing happens during the session. Most are filter chips on the Sessions list, and the header shows the first one the session has.
 
 - 👍 / 👎: user feedback you set
-- `policy.denied`: governance blocked something
-- `harness.crash`: the runtime died mid-session
+- `policy.denied`: governance blocked something; the chip is **Denied**
+- `harness.crash`: the runtime died mid-session; the chip is **Crashed**
 - `saga.compensated`: a multi-step rollback fired
-- `expert.override`: an expert's answer got a thumbs-down, either from a person in the UI or from an automated judge
+- `expert.override`: an expert's answer got a thumbs-down, either from a person in the UI or from an automated judge; the chip is **Overridden**
 - `expert.endorse`: an expert's answer got a thumbs-up, from either of the same two
 - `security.injection_blocked`: a message was refused as a likely prompt injection; the chip is **Blocked**
 - `output.blocked`: a reply was replaced; the chip is **Reply blocked**
 
 Filter the Sessions list by any combination of these to slice your traffic however you need.
 
+## What is only in Develop mode
+
+Work mode shows you the conversation, what was detected in it, why the agent proposed what it did, and what it did and used. The audit tabs are for the person who has to prove or debug something, and they are in Develop mode: open the session from **Dev → Sessions**.
+
+### EVENTS — the full story
+
+The THREAD doesn't show every step between the user's message and the answer. The EVENTS tab does: the full, ordered log of everything that happened, one typed row each, with its payload:
+
+```
+12:43:01  user.message       "What's the refund policy?"
+12:43:02  llm.request         model=surogate-default, tokens_in=1247
+12:43:04  llm.response        "Let me check that..."  tokens_out=18
+12:43:04  tool.call           kb_read_page("billing/refund-policy")     tool_call_id=tc_1
+12:43:05  tool.result         "Refunds within 30 days..."    tc_1
+12:43:06  llm.request         tokens_in=1429
+12:43:08  llm.response        "Our refund policy is..."      tokens_out=146
+12:43:09  session.complete
+```
+
+The answer the user sees is the **last** `llm.response`. The earlier ones are the agent narrating before a tool call.
+
+There you can see whether the LLM understood the question, whether it searched the right KB, and whether its tool calls succeeded. See [Reading the events log](/develop/features/sessions/#reading-the-events-log) for the chips that filter the list and where to look when something goes wrong, and [Event types](/develop/reference/event-types/) for every event and what its payload holds.
+
+In Work mode, **THREAD** and **TOOLS** show which tools the agent called and what they returned. **Export events** in the session header downloads the same list as a JSON file, without the streamed token pieces. That list also holds evidence that nothing else in Work mode shows, such as the AI-disclosure trail (`disclosure.presented` when a messaging channel posts the notice, `disclosure.confirmed` when a web user accepts the banner). See [Governance & AI disclosure](/work/workflow/governance/).
+
+### POLICIES — governance decisions
+
+Every `policy.denied` event (a tool call the governance gate blocked) is listed here with the tool, the reason, and a timestamp. Not every one is a hard block: a call held for [human approval](/work/workflow/governance/#tools-that-need-approval-first) is denied first, then shows a matching `policy.allowed` once someone approves it. Allowed calls are logged too (as `policy.allowed`) when the deployment enables `governance.log_allowed`. This tab is handy for compliance audits ("which agents tried to do destructive things, and were any of them allowed through?").
+
+In Work mode, the **Denied** chip finds the sessions that had a blocked call, and the call's result in **TOOLS** or in the **THREAD** shows the refusal and its reason.
+
+### INFERENCE — every call to a model
+
+Lists every call the session made to a model, with hashes of what was sent and returned, and **Verify hashes** to check them against the kept text. See [The inference log](/develop/features/sessions/#the-inference-log).
+
+### METADATA — counters and the config snapshot
+
+The counters for the session: turns, user and assistant messages, tool calls, tokens in and out, cost and duration. Then the quality flags, and the agent's frozen config snapshot from when the session started. In Work mode, the header shows the message count, the tool-call count, the tokens and the duration; the quality flags are the chips described above.
+
 ## Export
 
 To share a session with a teammate, copy the browser's address bar. The open session is kept in the URL. Only people in your tenant can open it.
 
-Everything else is in Develop mode. **Dev → Sessions** adds a checkbox per row and an **Add to dataset** action that captures the selected transcripts into a dataset; the full event log is on that view's **EVENTS** tab. See [Datasets](/develop/features/datasets/) for what to do with them.
+**Export events** in the session header downloads the session's events as a JSON file, without the streamed token pieces. The download is recorded in the [Audit log](/work/settings/audit/).
+
+Everything else is in Develop mode. **Dev → Sessions** adds a checkbox per row and an **Add to dataset** action that captures the selected transcripts into a dataset; the full event list is on that view's **EVENTS** tab. See [Datasets](/develop/features/datasets/) for what to do with them.
 
 ## Sessions across channels
 

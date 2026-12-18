@@ -147,7 +147,7 @@ Your administrator can set the API so that a message from a service account is r
 
 ### Find the refused messages
 
-In **Sessions**, a session where a message was refused has the **Blocked** chip, and it counts under **Needs attention**. Open it: the **THREAD** tab shows a line where the message was refused, in the order things happened ("Message blocked: it looked like a prompt injection (direct override). The sender was asked to rephrase." on the widget and the messaging apps; the web chat and the API line stops after the pattern, because nothing asked the sender to rephrase). The refused text itself is in the **EVENTS** tab. See [Review what your agent did](/work/workflow/review-sessions/).
+In **Sessions**, a session where a message was refused has the **Blocked** chip, and it counts under **Needs attention**. Open it: the **THREAD** tab shows a line where the message was refused, in the order things happened ("Message blocked: it looked like a prompt injection (direct override). The sender was asked to rephrase." on the widget and the messaging apps; the web chat and the API line stops after the pattern, because nothing asked the sender to rephrase). The refused text itself is not in the thread. Its first part is in the session's event list, which is in Develop mode (see [Reading the events log](/develop/features/sessions/#reading-the-events-log)), and in the file that **Export events** in the session header downloads. See [Review what your agent did](/work/workflow/review-sessions/).
 
 ### What you can change
 
@@ -182,7 +182,7 @@ What people see change:
 - Live viewers still see a reply as it streams, as long as your deployment supports it. Ask your administrator if the text only appears at the end for everyone.
 - **Training data** exported from the sessions has the corrected text, not the model's own wording.
 
-Because the hashes are still recorded, **Verify hashes** on the session's [INFERENCE tab](/develop/features/sessions/#verify-hashes) still works for the output. An input reads **Not kept**, because the request text was not stored. A reply where Romanian letters were fixed reads **Differs**, because the model's own wording, which the hash was made from, is not kept.
+Because the hashes are still recorded, **Verify hashes** on the [INFERENCE tab](/develop/features/sessions/#verify-hashes) of the session in Develop mode still works for the output. An input reads **Not kept**, because the request text was not stored. A reply where Romanian letters were fixed reads **Differs**, because the model's own wording, which the hash was made from, is not kept.
 
 ## Data retention
 
@@ -321,11 +321,11 @@ Compliance evidence lives on the session log:
 - `disclosure.confirmed`: `{level, source}` when a web user or a widget visitor accepts the notice (`source` is `web_banner`, `widget_banner`, or `visitor_prior` when an earlier acceptance carried over).
 - `security.injection_blocked`: a message was refused as a likely prompt injection. It records where the message came from (web chat, API, website widget or a messaging app), what the screen found, and the first part of the refused text; on a messaging app it also records who sent it. A refused message is not written to the conversation as a message of its own, so this event is the only trace of it.
 - `output.redacted`, `output.blocked`, `output.moderation_failed`, `output.format_invalid`: what the output validation did to a reply (see [Output validation](#output-validation)).
-- `policy.denied`: every blocked tool call, visible in **Sessions → POLICIES**.
-- `llm.call`: every call to a model, with hashes of what was sent and returned, visible in **Sessions → INFERENCE** in Develop mode. See [Inference log: metadata and hashes only](#inference-log-metadata-and-hashes-only).
+- `policy.denied`: every blocked tool call. It is listed in the **POLICIES** tab of the session in Develop mode; in Work mode, the **Denied** chip on **Sessions** finds the sessions that had one.
+- `llm.call`: every call to a model, with hashes of what was sent and returned, listed in the **INFERENCE** tab of the session in Develop mode. See [Inference log: metadata and hashes only](#inference-log-metadata-and-hashes-only).
 - `policy.allowed`: always recorded for a call a human approved. Every *other* allowed call is recorded only when the deployment enables `governance.log_allowed` (this doubles event volume, and it's off by default).
 
-The disclosure events appear in the session's **EVENTS** tab and in the events API.
+The disclosure events appear in the **EVENTS** tab of the session in Develop mode (see [Reading the events log](/develop/features/sessions/#reading-the-events-log)), in the file that **Export events** in the session header downloads, and in the events API. Work mode's session tabs don't show them.
 
 When an agent reads a flagged knowledge-base passage, the session also records `security.indirect_injection_flagged`. In the **EVENTS** tab, in Develop mode, its row gives the document's path in the knowledge base and the kind of text found, for example "Flagged KB passage read: sources/… (direct override)". Open the row for the knowledge base, the page when there is one, and the tool that read it. It is recorded once for each passage in a session, however many times the agent reads it, and not at all for a passage a reviewer marked safe. See [Instructions hidden in documents and web pages](#instructions-hidden-in-documents-and-web-pages).
 

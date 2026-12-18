@@ -295,9 +295,9 @@ Open the agent → Configure → Knowledge Bases tab → **Browse Library** → 
 
 Open a chat and ask: *"What's included in the Pro plan?"*
 
-### Watch the events
+### Watch the tool calls
 
-In the EVENTS tab you see a `tool.call` for `kb_search_pages` (its tool description tells the agent to search first), then `kb_read_page` for each page it chose to read, then an answer grounded in those pages.
+Open the session and look at the THREAD or the TOOLS tab. You see a call to `kb_search_pages` (its tool description tells the agent to search first), then `kb_read_page` for each page it chose to read, then an answer grounded in those pages. The model's own steps between the calls are in the EVENTS tab in Develop mode: see [Reading the events log](/develop/features/sessions/#reading-the-events-log).
 
 <!-- /steps -->
 

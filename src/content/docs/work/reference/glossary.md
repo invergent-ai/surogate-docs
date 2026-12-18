@@ -20,7 +20,7 @@ Every Surogate term you'll meet in Work mode, in one place.
 | **Develop mode** | The Studio area for builders (`/studio/*`). It adds Models, Compute, Hub, Datasets, Training and Evaluations. |
 | **Entitlement** | What one buyer holds on one agent: subscription status, balances (usage, browsing, media), and their effective package across the subscription and pack planes. |
 | **Escalation** | Something the agent flagged for a person on the team, either urgent or needing attention. It's claimed and resolved from Programs or the Inbox. |
-| **EVENTS tab** | The full ordered log of everything that happened in a session: user messages, LLM responses, tool calls, results, decisions. |
+| **EVENTS tab** | The full ordered log of everything that happened in a session: user messages, LLM responses, tool calls, results, decisions. It is only in Develop mode; Work mode has THREAD and TOOLS, and **Export events** in the session header downloads the same list. See [Reading the events log](/develop/features/sessions/#reading-the-events-log). |
 | **Free trial** | A one-time usage grant for new users of a monetized agent, advertised on the buy page. It never refills, and a lapsed subscriber doesn't get a second one. |
 | **Goal (`/goal`)** | A slash command that defines an outcome. The agent keeps working until an evaluator says satisfied / failed / blocked, or 20 iterations are used. |
 | **Governance policy** | An agent's enforced guardrails: tool allow/deny, web and browser egress, and AI disclosure. They're checked before every tool call, on top of the always-on platform floor. |

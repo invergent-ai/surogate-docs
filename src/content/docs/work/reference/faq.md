@@ -14,9 +14,9 @@ When something isn't working, look for it here. This page lists known platform b
 
 ## Sessions
 
-**Agent doesn't respond.** Check these in order: the agent is `running`; you haven't hit a rate limit (Settings → Usage); there are no `policy.denied` or `harness.crash` events in EVENTS; the prompt-injection guard isn't blocking the message.
+**Agent doesn't respond.** Check these in order: the agent is `running`; you haven't hit a rate limit (Settings → Usage); the session has no **Denied** or **Crashed** chip on **Sessions**; the prompt-injection guard isn't blocking the message (a **Blocked** chip, and a line in the THREAD). The events behind the chips, `policy.denied` and `harness.crash`, are in the session's EVENTS tab in Develop mode: see [Reading the events log](/develop/features/sessions/#reading-the-events-log).
 
-**Response was wrong.** Give the turn a thumbs-down. Then check EVENTS to see which tool calls ran (and which should have but didn't), and SKILLS to see which skills loaded. Most wrong answers come from missing KB content or a skill that didn't trigger.
+**Response was wrong.** Give the turn a thumbs-down. Then open the session's TOOLS tab to see which tool calls ran (and which should have but didn't), and SKILLS to see which skills loaded. The model's own steps in between are in the EVENTS tab in Develop mode. Most wrong answers come from missing KB content or a skill that didn't trigger.
 
 **Message rejected with `delimiter_attack`.** The prompt-injection guard found a chat-template control token in the message, such as `<|im_start|>`, `[INST]` or `END SYSTEM`. Pasted code in fenced blocks is no longer flagged. Remove the token, or put a character other than a space inside it (for example `END_SYSTEM`). A space is not enough for `END SYSTEM` and `BEGIN USER`, which match with any spacing.
 
@@ -32,7 +32,7 @@ When something isn't working, look for it here. This page lists known platform b
 
 **CSV upload shows 0 samples.** A known issue. As a workaround, convert the CSV to a markdown summary and upload that.
 
-**Agent doesn't use the KB.** Check that the KB status is `active` (it compiled successfully). In EVENTS, see whether the model called `kb_search_pages`, `kb_list_pages` or `kb_read_page`. If it didn't, it decided the KB wasn't relevant. Mentioning the KB by name in SOUL.md helps.
+**Agent doesn't use the KB.** Check that the KB status is `active` (it compiled successfully). In the session's TOOLS tab, see whether the model called `kb_search_pages`, `kb_list_pages` or `kb_read_page`. If it didn't, it decided the KB wasn't relevant. Mentioning the KB by name in SOUL.md helps.
 
 ## Channels
 
