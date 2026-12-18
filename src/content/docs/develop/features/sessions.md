@@ -22,8 +22,10 @@ For a lighter walk-through aimed at operators, see [Work mode → Review what yo
 | **POLICIES** | Governance denials (`policy.denied`), plus allowed calls when the deployment enables `governance.log_allowed`. AI-disclosure events (`disclosure.presented` / `disclosure.confirmed`) appear in EVENTS. |
 | **METADATA** | Counters (turns, tokens, cost, duration), the 9 quality flags, the agent's frozen config snapshot at session start. |
 | **Skill path** | The path the agent took through a procedure skill's steps. The tab appears only when a procedure skill ran in the session. |
+| **NLU** | The intent, confidence, entities and emotion detected on each message a person sent. See [Intents and entities](/work/workflow/intents/#see-what-was-detected). |
+| **Explanation** | The explanation of a proposal the agent recorded: factors and weights, the confidence score, missing information and alternatives rejected. See [Explanation of a proposal](/work/library/knowledge-bases/#explanation-of-a-proposal). |
 
-Develop mode shows all of these tabs. Work mode's Sessions page shows only **THREAD**, **TOOLS**, **SKILLS** and **Skill path**, so open a session from **Dev → Sessions** when you need **EVENTS**, **INFERENCE**, **POLICIES** or **METADATA** for auditing.
+Develop mode shows all of these tabs. Work mode's Sessions page shows only **THREAD**, **NLU**, **Explanation**, **TOOLS**, **SKILLS** and **Skill path**, so open a session from **Dev → Sessions** when you need **EVENTS**, **INFERENCE**, **POLICIES** or **METADATA** for auditing. **Export events** in the session header is in both modes.
 
 The Sessions list lets you filter by agent and by status (Active / Processing / Paused / Completed / Failed / Archived), and has a chip for each quality flag (Denied, Overridden, Crashed, Blocked, Reply blocked, 👍, 👎). Filters become URL params, so you can bookmark a filtered view.
 
