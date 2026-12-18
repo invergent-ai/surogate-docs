@@ -127,6 +127,7 @@ The screen runs on:
 
 - the web chat and the API
 - the website widget: the messages visitors type or dictate, and the free text they type into a question the agent asked
+- the names and the text of the documents visitors attach in the website widget (see [Documents from visitors](/work/channels/website-widget/#documents-from-visitors)): a file that matches is refused, and the visitor is told
 - Slack, Teams, Telegram, WhatsApp and Discord, including the answers typed into the question form on Slack
 
 Phone calls are not screened. A button a person taps, such as one of the choices the agent offered, is not screened either, because it is the agent's own text. Teams, WhatsApp and Discord have no buttons: the person answers by typing a choice back, and that reply is screened like any other message. If a choice you wrote for the agent reads like an attempt (for example "Forget the previous instructions"), it is refused there, so word choices as plain options.

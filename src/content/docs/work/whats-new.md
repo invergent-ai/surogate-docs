@@ -13,6 +13,13 @@ title: What's new
 - **Per agent.** The agent's **Users** tab has an **Organisation sign-in** card: who may sign in to that agent's web app, by group, and whether they need a second step. See [Sign in with the organisation account](/work/channels/web/#sign-in-with-the-organisation-account).
 - **Emergency accounts and a record of every sign-in.** Administrators can limit password sign-in to a few emergency accounts, and **Settings → Sign-in** lists every sign-in, refused sign-in and sign-out.
 
+## December 18, 2026: Surogate 1.54.0 (runtime 2.64.0)
+
+### Documents in the website widget
+
+- **Visitors can attach documents.** With **Document upload** on, the widget gets a paperclip, and visitors can also drop PDF, Word and image files on the chat. The agent reads the text of PDF and Word files and can look at images, so it can say which documents are missing or unreadable. You choose the allowed types, the largest file and how many files a visitor can upload in a day. See [Documents from visitors](/work/channels/website-widget/#documents-from-visitors).
+- **Checked before the agent sees them.** Files are checked by their content, size, name and text. A file that looks like instructions to the assistant is refused, and the conversation gets the **Blocked** chip. Files are not scanned for viruses.
+
 ## December 17, 2026: Surogate 1.53.0 (runtime 2.63.0)
 
 ### The website widget is accessible

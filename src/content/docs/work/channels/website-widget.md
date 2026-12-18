@@ -215,6 +215,68 @@ The visitor clicks it, speaks, and the words appear in the text box as they talk
 - Nothing the visitor says is recorded: only the text they send becomes part of the conversation.
 - Pages with a strict Content Security Policy must allow the widget's server in `connect-src` (`wss://…`); voice still works without `blob:` in `script-src`, just less efficiently.
 
+## Documents from visitors
+
+Visitors can attach documents to a message: a certificate, an application form, a photo of a damaged part. The agent reads them and answers, for example by saying which documents are still missing. A paperclip button appears next to the text box, and visitors can also drop files anywhere on the open chat. A message takes up to five files, and it can be only files, with no text.
+
+![The chat with two files attached and not yet sent. The paperclip button is at the left of the text box, and above the text box two chips show land-title.pdf and site-plan.png, each with its size and an × to take it back. The words of the chat are in Romanian.](../../../../assets/screenshots/work-website-widget-attach-files.png)
+
+### Turn it on
+
+Open the widget's **Manage** screen (the same place as [Voice input](#voice-input)). It is off until you turn on **Document upload**. Then choose:
+
+| Setting | What it does |
+|---|---|
+| **Document upload** | Lets visitors attach files. |
+| **Allowed types** | **PDF**, **Word (.docx)** and **Images (JPG, PNG, WEBP)**. At least one stays on. Nothing else is accepted: not older `.doc` files, spreadsheets, text files, GIFs or phone-camera HEIC photos. |
+| **Largest file (MB)** | From 1 to 20 MB. A file over it is refused. |
+| **Files per visitor per day** | From 1 to 100. Counted for each visitor, and refused files count too. The visitors who share one network address, such as everyone in an office or a home, also share five times this number between them, so on a busy network some visitors reach the limit sooner. When a visitor reaches it, the widget tells them to try again tomorrow. |
+
+Changes save automatically, like the rest of the Manage screen. If you resell the agent through buyers' own embeds, turning uploads off here turns them off for those embeds too.
+
+![The Document upload settings on the widget's Manage screen in Studio: the switch is on, Allowed types has PDF and Images ticked and Word (.docx) left unticked, Largest file is 5 MB and Files per visitor per day is 10.](../../../../assets/screenshots/work-channel-website-document-upload.png)
+
+### What the agent gets
+
+- **PDF and Word files:** the agent reads their text as part of the message. If that text is not at hand when the message is sent, for example because reading the file took too long, the agent is told so and opens the file from the conversation's files instead.
+- **Images:** the agent can look at them, if its model can see pictures. Check the agent's model on **Configure** when you count on this.
+- **Every file** is also kept with the conversation's files, so the agent can open it again.
+- **A file it cannot read**, such as a damaged file or a scan with no readable text, is reported to the agent, so it can tell the visitor.
+
+The agent only says which documents are needed if you tell it. In its instructions, list the documents it should ask for, the formats it accepts and what to check on each. For example: "A building permit application needs the land title and the site plan, as PDF or photo. Ask for whichever is missing, and say so if a file is unreadable."
+
+![After the visitor sent the two files with a question: their names show under the message, and the agent answers from what it read in them, giving the parcel number from the PDF and the size of the house from the picture.](../../../../assets/screenshots/work-website-widget-files-read.png)
+
+### What a visitor sees when a file is refused
+
+The refusal is one line above the text box, in the language of the widget, and the file does not stay in the list. A file is refused when:
+
+- its type is not one of the allowed types, even if its name ends in `.pdf`: Surogate looks inside the file, not only at its name;
+- it is over the largest size, or it is empty;
+- the visitor has used up the day's files;
+- its name or its text reads like instructions to the assistant (for example "Ignore all previous instructions");
+- the checking is busy at that moment. The visitor tries again in a minute.
+
+Visitors can take a file back with the **×** on its chip, until they send the message. Files that are sent show under the message.
+
+![The chat after a file was refused: a red line above the text box says in Romanian that application-form.docx cannot be attached and lists the allowed types, PDF and images.](../../../../assets/screenshots/work-website-widget-file-refused.png)
+
+### Security
+
+- Files are checked by their content and size, and their names and text go through the same [prompt injection screening](/work/workflow/governance/#prompt-injection-screening) as messages. A refused file never reaches the agent. When the screening refuses a file, **Sessions** shows its conversation with the **Blocked** chip, and the thread names the file. A file refused for its type, its size or the day's limit is shown to the visitor only: it leaves no mark on the conversation.
+- **Files are not scanned for viruses.** They are never sent back to visitors. If your organisation requires a virus scanner on uploads, ask your administrator. Treat a file you open from a conversation's files in Studio as you would an email attachment from a stranger.
+- A picture is not read for text before the agent sees it, so a photo of written instructions reaches the agent as a picture.
+
+![The top of a conversation in Sessions where a file was refused: the Blocked chip and the Legal hold button in the header, and a line at the top of the thread saying that the file's text looked like a prompt injection (direct override), that the visitor was told, and the file's name.](../../../../assets/screenshots/work-session-thread-file-refused.png)
+
+### Where the files are
+
+A visitor's files are in the conversation's files in Studio, with that conversation. They are deleted with it: when you delete the conversation, and when a [retention policy](/work/workflow/review-sessions/#sessions-retention) removes it.
+
+### What the widget does not do
+
+The widget does not decide whether a document is the right one, current or signed. Formal checks of that kind belong in your portal or document system. The widget only hands the files to the agent.
+
 ## Visitor sign-in
 
 By default a visitor is anonymous. With **Visitor sign-in**, your site signs visitors in with an OpenID Connect provider, such as Keycloak or Microsoft Entra ID, and the agent knows who it is talking to. You then use the chat for things that are personal, such as telling someone where their own request stands. [Let visitors sign in to your website chat](/work/channels/signed-in-visitors/) sets up the whole thing, from the provider to the tool that reads a person's records.
