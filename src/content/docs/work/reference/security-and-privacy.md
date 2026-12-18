@@ -3,7 +3,7 @@ title: Security and privacy
 description: How passwords are stored, which cookies the website widget sets, and how the widget refuses forged requests.
 ---
 
-This page answers two questions people ask before they put an agent in front of customers: how are passwords stored, and what does the website widget leave in a visitor's browser. For what an agent may do, see [Governance & AI disclosure](/work/workflow/governance/). For who looked at which conversation, see the [Audit log](/work/settings/audit/).
+This page answers two questions people ask before they put an agent in front of customers: how are passwords stored, and what does the website widget leave in a visitor's browser. For what an agent may do, see [Governance & AI disclosure](/work/workflow/governance/). For who looked at which conversation, see the [Audit log](/work/settings/audit/). For alerts on unusual use of your agents, see [Security alerts](/work/settings/security/).
 
 ## Passwords
 
@@ -49,4 +49,4 @@ An agent can quote what it reads: a knowledge-base document that holds a persona
 
 ## Removing a conversation
 
-**Delete** in Studio removes a conversation for good, with its files. **Archive** hides it, keeps its record and can't be undone from Studio. See [Sessions retention](/work/workflow/review-sessions/#sessions-retention) for what each one removes.
+**Delete** in Studio removes a conversation for good, with its files. **Archive** hides it, keeps its record and can't be undone from Studio. See [Sessions retention](/work/workflow/review-sessions/#sessions-retention) for what each one removes. To have old conversations removed automatically, set a retention policy on the agent: it can anonymize them, which masks the personal data Studio knows about, or delete them, and a project owner can put a conversation on legal hold so that nothing removes it. See [Data retention](/work/workflow/governance/#data-retention).

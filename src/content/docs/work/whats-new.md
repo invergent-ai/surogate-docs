@@ -4,13 +4,48 @@ title: What's new
 
 <!-- releases -->
 
-## December 18, 2026: Checks on the agent's replies
+## December 18, 2026: Surogate 1.56.0 (runtime 2.66.0)
+
+### Checks on the agent's replies
 
 - **Mask personal data in replies.** Pick the kinds (CNP, IBAN, card number, US Social Security number, email, phone, IP address) and they are replaced by a tag such as `[CNP]` before a reply is shown, stored or sent, also while it streams. A list of values to always show keeps your institution's own IBAN and email. See [Mask personal data in replies](/work/workflow/governance/#mask-personal-data-in-replies).
 - **A moderation model checks each reply.** A model of your choice reads each reply before anyone sees it, and a reply it judges inappropriate is replaced. You choose what to look for, your own rules and what happens when the check cannot run. While it is on, replies appear when complete instead of word by word. See [Check replies with a moderation model](/work/workflow/governance/#check-replies-with-a-moderation-model).
 - **A skill can set the shape of its reply.** The **Output schema** of a skill is a JSON Schema the final reply must match. A reply that does not match is asked for again once, then refused. See [Output schema](/work/library/skills/#output-schema).
 - **A Reply blocked chip in Sessions.** Sessions where a reply was replaced are easy to find and count under Needs attention, and the thread shows a line saying why. See [Review what your agent did](/work/workflow/review-sessions/).
 - **For API callers.** A reply that was replaced ends with `finish_reason` `content_filter`.
+
+## December 18, 2026: Surogate 1.55.0 (runtime 2.65.0)
+
+### Sign in with your organisation account
+
+- **One account for everything.** If your administrator connects Studio to your organisation's directory, you sign in with your organisation account and keep no separate password. Administrators and owners of shared projects are asked for a second step. Signing out also ends your session at your organisation's sign-in. See [Sign in with your organisation account](/work/settings/sign-in/).
+- **Roles from your groups.** Your administrator chooses the directory groups that make platform administrators, and each project maps groups to **Viewer**, **Editor** or **Owner** on the new **Organisation groups** card of the Members tab. See [Organisation groups](/work/settings/members/#organisation-groups).
+- **Per agent.** The agent's **Users** tab has an **Organisation sign-in** card: who may sign in to that agent's web app, by group, and whether they need a second step. See [Sign in with the organisation account](/work/channels/web/#sign-in-with-the-organisation-account).
+- **Emergency accounts and a record of every sign-in.** Administrators can limit password sign-in to a few emergency accounts, and **Settings → Sign-in** lists every sign-in, refused sign-in and sign-out.
+
+### Listen to replies in the website widget
+
+- **A Listen button under every reply.** Visitors hear the reply in a Romanian voice, and the button turns into **Stop** while it plays. A switch at the top of the chat reads every new reply by itself. See [Listening to replies](/work/channels/website-widget/#listening-to-replies).
+- **You choose the voice.** Turn on **Read replies aloud (Romanian)** on the widget's **Manage** screen and pick a voice from the list.
+- **Made for screen readers too.** While the switch is on the screen reader leaves the replies to the voice, and both buttons work from the keyboard. See [Website widget accessibility](/work/channels/website-widget-accessibility/).
+
+## December 18, 2026: Surogate 1.54.0 (runtime 2.64.0)
+
+### Data retention and legal hold
+
+- **Old conversations can remove themselves.** An agent's owners set a number of days after the last activity and choose **Anonymize** or **Delete**; conversations people saved can be kept. Studio shows what the next run would do and asks before a change that removes more. See [Data retention](/work/workflow/governance/#data-retention).
+- **Legal hold.** A project owner can put a conversation on hold, with a reason, so that retention and Delete leave it alone. See [Legal hold](/work/workflow/review-sessions/#legal-hold).
+- **The audit log shows retention runs and holds.** One entry per run, even when nothing was removed, and one for each hold set or lifted. Entries now name a conversation by what it is called today instead of a copy of its title. See [Audit log](/work/settings/audit/).
+
+### Documents in the website widget
+
+- **Visitors can attach documents.** With **Document upload** on, the widget gets a paperclip, and visitors can also drop PDF, Word and image files on the chat. The agent reads the text of PDF and Word files and can look at images, so it can say which documents are missing or unreadable. You choose the allowed types, the largest file and how many files a visitor can upload in a day. See [Documents from visitors](/work/channels/website-widget/#documents-from-visitors).
+- **Checked before the agent sees them.** Files are checked by their content, size, name and text. A file that looks like instructions to the assistant is refused, and the conversation gets the **Blocked** chip. Files are not scanned for viruses.
+
+### Security alerts
+
+- **An alert when one source behaves like an attacker.** Surogate watches for too many messages from one visitor, IP address or API key, repeated blocked prompt-injection attempts, a sweep through a knowledge base, and a flood of different prompts. An alert shows on the agent's **Metrics** tab and in **Settings, Security**, goes by e-mail and to a signed webhook, and is written to the audit log and so to your SIEM. See [Security alerts](/work/settings/security/).
+- **Rules you edit in Studio.** Owners change what is counted, the limits, the windows and the severity, and add their own rules. A change applies within seconds. Your administrator can also add prompt-injection patterns and turn bundled ones off for the whole installation.
 
 ## December 17, 2026: Surogate 1.53.0 (runtime 2.63.0)
 

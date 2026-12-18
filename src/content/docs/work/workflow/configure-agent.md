@@ -12,7 +12,7 @@ Each tab saves on its own. Most tabs have a **SAVE** button, which flashes a gre
 
 | Tab | What you set here |
 |---|---|
-| **Metrics** | Read-only dashboard: traffic, errors, latency, tokens, conversations, connected resources |
+| **Metrics** | Read-only dashboard: traffic, errors, latency, tokens, conversations, security alerts, connected resources |
 | **Identity** | Name, slug, description, and the SOUL.md persona |
 | **Capabilities** | Brainstorming gate, live browser, Whiteboard, multi-session, Programs, the built-in slash commands, and Saga where the deployment enables it |
 | **Knowledge Bases** | Attach KBs the agent can search, in **Grounding**, **Grounding, no quotes** or **Reference** mode |
@@ -36,11 +36,14 @@ A read-only overview of the agent's health and footprint, with nothing to edit. 
 - **Conversations, last 7 days**: Sessions (with ↑/↓ against the previous 7 days), Resolved %, **Flagged** (a policy denial, a crash, or a thumbs-down), and Time worked (total model processing time, which leaves out wall-clock waiting), plus per-channel chips and the last-active time.
 - **Topics**: the intents people raise most often in a period you pick, with the resolution and thumbs for each, and the entity values mentioned most. It is not shown for the platform's own agents. See [See the most frequent topics](/work/workflow/intents/#see-the-most-frequent-topics).
 - **Deployment** / **Resources** (only for agents on a self-deployed model): model, base model, image, endpoint and creation time, plus the replica and CPU/memory figures stored on the agent record. Agents run on the shared runtime, so nothing uses those figures and Studio can't change them. Only the model deployment has replicas. The **Resources** card appears only when the agent record holds a CPU figure, a memory figure with its limit, or resource limits.
+- **Security alerts**: the agent's five newest alerts, every open one first however old, then the ones acknowledged in the last seven days. Each says which rule fired, how serious it is, who was behind it and what they did, such as "23 messages in 1 minute from Website visitor v-3f2a". **Acknowledge** marks an alert as seen. It is not shown for the platform's own agents. The rules and where alerts go are in [Security alerts](/work/settings/security/).
 - **Connected**: attached skills and MCP servers (with a dot showing whether each server is enabled), and **Manage skills →** / **Manage MCP →** shortcuts into those tabs.
 
 When there's nothing to show, the tab says so plainly. An agent on a **self-deployed model** points you to that model's own Models page instead of showing empty cards, and an agent with no traffic yet tells you the charts appear after the first conversation. A **BYO model active** banner appears when the agent runs on your own model, as a reminder that Surogate doesn't bill its token traffic.
 
 ![Hourly charts for requests, errors, latency and tokens](../../../../assets/screenshots/work-metrics-charts.png)
+
+![The Security alerts card on the Metrics tab with one open alert, Repeated injection attempts, and its Acknowledge button.](../../../../assets/screenshots/work-metrics-security-alerts.png)
 
 ## Identity
 
@@ -166,5 +169,6 @@ These are the agent's guardrails, and they are **enforced**: the combined policy
 - **SSH** holds the agent's own SSH keys and remote targets: which hosts the agent can reach, and with which credentials. It works independently of the policy toggle.
 - **EU AI Act transparency** has an **AI disclosure** toggle ("Tell end-users they are talking to an AI. Art. 50 of the EU AI Act requires this from 2 Aug 2026 on every channel.") and a **Disclosure level**: **Basic** (a short AI notice before the first interaction), **Enhanced** (adds a summary of capabilities and limitations), **Full** (the complete Art. 50 disclosure with legal references), or **None** (no disclosure text, which is not compliant for end-user chat). Below the level, **Disclosure language** picks the language of the built-in notice (English, Romanian, Hungarian, German, French, Italian or Spanish, shown in the list by their own names, for example Română), and **Custom disclosure text** replaces the built-in text with your own, up to 500 characters. [Governance & AI disclosure](/work/workflow/governance/) covers how each channel delivers the disclosure and the fields below the level.
 - **Inference log** has one switch, **Keep only metadata and hashes in model events**. Each model call is always logged with its time, caller, model, duration, errors and hashes of what was sent and returned. With the switch on, streamed text, reasoning text and the model's uncorrected wording are not stored, and the conversation stays in the session. It works whether **Policy enforcement** is on or off. See [Inference log: metadata and hashes only](/work/workflow/governance/#inference-log-metadata-and-hashes-only).
+- **Data retention** removes old conversations by itself: a number of days after the last activity, then **Anonymize** or **Delete**, with saved conversations kept if you want. Only project owners can change it. See [Data retention](/work/workflow/governance/#data-retention).
 
 A denial goes back to the model as a tool error and is recorded as a `policy.denied` event, which you can see per session under **Sessions → POLICIES**.
