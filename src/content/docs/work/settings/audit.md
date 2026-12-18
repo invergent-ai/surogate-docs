@@ -13,6 +13,8 @@ The **Audit** tab shows who looked at conversations and who changed what in your
 
 You'll find the tab in **Settings**. It shows the active project.
 
+Who signed in to Studio, who was refused and who signed out are not here: they belong to the whole installation, not to one project. Platform administrators read them in **Settings → Sign-in → Sign-in activity** (see [Sign in with your organisation account](/work/settings/sign-in/#sign-in-activity)).
+
 ![The Audit tab in Settings: the filters for user, action, agent and dates, and the latest entries with their time, action, who did it, the agent and what changed.](../../../../assets/screenshots/work-settings-audit-log.png)
 
 ## What is recorded
@@ -27,6 +29,7 @@ You'll find the tab in **Settings**. It shows the active project.
 | **Retention run** | An agent's retention policy ran. One entry per agent per run, even when nothing was removed: "Retention anonymized 3 conversations", "Retention deleted 1 conversation, 2 failed" or "Retention found no conversations to remove". Open it to see the settings it ran under, how many conversations were kept because they were saved or on hold, how many were left for the next run, and the first conversations it handled. A run that was stopped because the policy changed, or because retention was turned off, says so. See [Data retention](/work/workflow/governance/#data-retention). |
 | **Legal hold changed** | A project owner put a conversation on legal hold or lifted the hold, with the reason. See [Legal hold](/work/workflow/review-sessions/#legal-hold). |
 | **Changed a knowledge base** | Created, renamed, deleted, sources or files added or removed, released or built. |
+| **Changed organisation groups** | An owner or administrator changed which directory groups give a role in the project (see [Organisation groups](/work/settings/members/#organisation-groups)). |
 | **Read the audit log** | An owner opened or exported this log. |
 
 Reading your own conversations is not recorded. Each entry shows who did it, when, on which conversation or agent, and what changed. Retention runs show as **Retention**, not as a person.

@@ -59,9 +59,14 @@ You choose how the widget looks once, in Studio, and every page that embeds the 
 | **Accent** and **Accent hex** | `accentColor` | The colour of the bubble, the header, the visitor's messages and the send button, as `#rgb` or `#rrggbb`. |
 | **Welcome Message** | `welcomeMessage` | A greeting shown before the visitor writes anything, up to 1,000 characters. It can use bold, lists and links. |
 | **Position** | `position` | **Bottom right** (default) or **Bottom left**. |
+| **Widget language** | `language` | The language of the widget's buttons and messages: English, Romanian, Hungarian, German, French, Italian or Spanish, each shown by its own name. **Page language (automatic)**, the default, follows the page the widget is on. See [Accessibility](/work/channels/website-widget-accessibility/#language). |
 | **Suggested Questions** | `suggestedQuestions` | Up to 6 questions shown as buttons when the chat opens, each up to 200 characters. |
 
 Studio stops you at these lengths. The widget draws the title, subtitle and questions as plain text, so markup in them shows as typed and is never run.
+
+**A light accent gets a warning.** If the accent is so light that the chat bubble hardly stands out on a white page, Studio says so under the accent, with the contrast it measured and the 3:1 that the accessibility guidelines ask for. Text on the bubble, the header and the visitor's messages is drawn in black or white, whichever reads better on the accent, so a light accent never makes the words hard to read. Links and focus marks in the chat are darkened when the accent is too light for them. How the widget meets the guidelines is on [Website widget accessibility](/work/channels/website-widget-accessibility/).
+
+![The Accent and Widget language fields of Appearance in Studio: the accent is set to a pale yellow, a line in amber under it says the accent is light and gives the contrast of 1.1 to 1 against the 3 to 1 asked, and Widget language reads Page language (automatic).](../../../../assets/screenshots/work-studio-widget-language-accent-warning.png)
 
 **The page's own options win.** Anything a page sets in its own `mount()` call, such as `accentColor` or `position`, replaces Studio's value for that page, part by part. A page can also turn a part off: `suggestedQuestions: []` shows no questions. On a Surogate Portal page, the chat block's own title wins: see [Assistants](/portal/sites/assistants/#a-chat-for-visitors).
 
@@ -167,7 +172,7 @@ An agent can stop and ask the visitor to choose before it goes on: which product
 
 ![A question card in the chat: the question, three buttons with the choices, the box "Something else…" and the Send button.](../../../../assets/screenshots/work-website-widget-question-card.png)
 
-The card's own words, *Send*, *Something else…* and *Your answer…*, are in English whatever the page's language. The agent writes the question and the choices, so it asks in the visitor's language.
+The card's own words, *Send*, *Something else…* and *Your answer…*, are in the widget's language, like every other button and message. The agent writes the question and the choices, so it asks in the visitor's language.
 
 There is nothing to set in Studio. The agent decides when to ask. To make it ask at a given point, say so in its instructions, for example: "Before you answer a question about prices, ask which plan the person has."
 
@@ -179,7 +184,7 @@ The widget shows the agent's AI disclosure notice when the chat opens, labels ev
 
 ![After the visitor accepted the notice and asked a question: the agent's reply carries the label "AI-generated", and the footer keeps the Privacy link.](../../../../assets/screenshots/work-website-widget-reply-label.png)
 
-You set all of this per agent under **Configure → Governance**; see [Governance & AI disclosure](/work/workflow/governance/#reply-label-document-marking-and-privacy-link). The widget's own buttons and messages follow the disclosure language.
+You set all of this per agent under **Configure → Governance**; see [Governance & AI disclosure](/work/workflow/governance/#reply-label-document-marking-and-privacy-link). The notice and the reply label are in the disclosure language, and the widget marks them with it, so a screen reader reads them in the right voice. The widget's own buttons and messages, such as **Accept** and **Privacy**, are in the [widget's language](/work/channels/website-widget-accessibility/#language): the page's, unless you choose another.
 
 ## When a message is refused
 
@@ -209,6 +214,68 @@ The visitor clicks it, speaks, and the words appear in the text box as they talk
 - If the agent shows an AI notice that must be accepted, the microphone works only after the visitor accepts it.
 - Nothing the visitor says is recorded: only the text they send becomes part of the conversation.
 - Pages with a strict Content Security Policy must allow the widget's server in `connect-src` (`wss://…`); voice still works without `blob:` in `script-src`, just less efficiently.
+
+## Documents from visitors
+
+Visitors can attach documents to a message: a certificate, an application form, a photo of a damaged part. The agent reads them and answers, for example by saying which documents are still missing. A paperclip button appears next to the text box, and visitors can also drop files anywhere on the open chat. A message takes up to five files, and it can be only files, with no text.
+
+![The chat with two files attached and not yet sent. The paperclip button is at the left of the text box, and above the text box two chips show land-title.pdf and site-plan.png, each with its size and an × to take it back. The words of the chat are in Romanian.](../../../../assets/screenshots/work-website-widget-attach-files.png)
+
+### Turn it on
+
+Open the widget's **Manage** screen (the same place as [Voice input](#voice-input)). It is off until you turn on **Document upload**. Then choose:
+
+| Setting | What it does |
+|---|---|
+| **Document upload** | Lets visitors attach files. |
+| **Allowed types** | **PDF**, **Word (.docx)** and **Images (JPG, PNG, WEBP)**. At least one stays on. Nothing else is accepted: not older `.doc` files, spreadsheets, text files, GIFs or phone-camera HEIC photos. |
+| **Largest file (MB)** | From 1 to 20 MB. A file over it is refused. |
+| **Files per visitor per day** | From 1 to 100. Counted for each visitor, and refused files count too. The visitors who share one network address, such as everyone in an office or a home, also share five times this number between them, so on a busy network some visitors reach the limit sooner. When a visitor reaches it, the widget tells them to try again tomorrow. |
+
+Changes save automatically, like the rest of the Manage screen. If you resell the agent through buyers' own embeds, turning uploads off here turns them off for those embeds too.
+
+![The Document upload settings on the widget's Manage screen in Studio: the switch is on, Allowed types has PDF and Images ticked and Word (.docx) left unticked, Largest file is 5 MB and Files per visitor per day is 10.](../../../../assets/screenshots/work-channel-website-document-upload.png)
+
+### What the agent gets
+
+- **PDF and Word files:** the agent reads their text as part of the message. If that text is not at hand when the message is sent, for example because reading the file took too long, the agent is told so and opens the file from the conversation's files instead.
+- **Images:** the agent can look at them, if its model can see pictures. Check the agent's model on **Configure** when you count on this.
+- **Every file** is also kept with the conversation's files, so the agent can open it again.
+- **A file it cannot read**, such as a damaged file or a scan with no readable text, is reported to the agent, so it can tell the visitor.
+
+The agent only says which documents are needed if you tell it. In its instructions, list the documents it should ask for, the formats it accepts and what to check on each. For example: "A building permit application needs the land title and the site plan, as PDF or photo. Ask for whichever is missing, and say so if a file is unreadable."
+
+![After the visitor sent the two files with a question: their names show under the message, and the agent answers from what it read in them, giving the parcel number from the PDF and the size of the house from the picture.](../../../../assets/screenshots/work-website-widget-files-read.png)
+
+### What a visitor sees when a file is refused
+
+The refusal is one line above the text box, in the language of the widget, and the file does not stay in the list. A file is refused when:
+
+- its type is not one of the allowed types, even if its name ends in `.pdf`: Surogate looks inside the file, not only at its name;
+- it is over the largest size, or it is empty;
+- the visitor has used up the day's files;
+- its name or its text reads like instructions to the assistant (for example "Ignore all previous instructions");
+- the checking is busy at that moment. The visitor tries again in a minute.
+
+Visitors can take a file back with the **×** on its chip, until they send the message. Files that are sent show under the message.
+
+![The chat after a file was refused: a red line above the text box says in Romanian that application-form.docx cannot be attached and lists the allowed types, PDF and images.](../../../../assets/screenshots/work-website-widget-file-refused.png)
+
+### Security
+
+- Files are checked by their content and size, and their names and text go through the same [prompt injection screening](/work/workflow/governance/#prompt-injection-screening) as messages. A refused file never reaches the agent. When the screening refuses a file, **Sessions** shows its conversation with the **Blocked** chip, and the thread names the file. A file refused for its type, its size or the day's limit is shown to the visitor only: it leaves no mark on the conversation.
+- **Files are not scanned for viruses.** They are never sent back to visitors. If your organisation requires a virus scanner on uploads, ask your administrator. Treat a file you open from a conversation's files in Studio as you would an email attachment from a stranger.
+- A picture is not read for text before the agent sees it, so a photo of written instructions reaches the agent as a picture.
+
+![The top of a conversation in Sessions where a file was refused: the Blocked chip and the Legal hold button in the header, and a line at the top of the thread saying that the file's text looked like a prompt injection (direct override), that the visitor was told, and the file's name.](../../../../assets/screenshots/work-session-thread-file-refused.png)
+
+### Where the files are
+
+A visitor's files are in the conversation's files in Studio, with that conversation. They are deleted with it: when you delete the conversation, and when a [retention policy](/work/workflow/review-sessions/#sessions-retention) removes it.
+
+### What the widget does not do
+
+The widget does not decide whether a document is the right one, current or signed. Formal checks of that kind belong in your portal or document system. The widget only hands the files to the agent.
 
 ## Visitor sign-in
 
@@ -261,7 +328,7 @@ Your site signs the visitor in, and gives the widget the visitor's current ID to
 
 `/api/id-token` is yours: an address on your site that answers only to a signed-in visitor, with their current ID token. The token goes to the agent's address and nowhere else, and the widget keeps it in the page's memory only.
 
-- **When sign-in is required** and the visitor is not signed in, the chat shows **Sign in to continue**, in the page's language, with a link to `signInUrl`. The same happens when their token is no good.
+- **When sign-in is required** and the visitor is not signed in, the chat shows **Sign in to continue**, in the widget's language, with a link to `signInUrl`. The same happens when their token is no good.
 - **If the visitor signs in or out without the page reloading**, call `destroy()` on what `mount` returned, then `mount` again. The widget then starts from the new state. A page that reloads on sign-in and sign-out needs nothing.
 - **If their sign-in lapses mid-chat**, the widget drops that conversation and opens a new one, as whoever is signed in then.
 - **If the provider is down**, the widget treats it as a connection problem and tries again, rather than asking the visitor to sign in.
@@ -276,7 +343,7 @@ A signed-in visitor gets a **My conversations** button in the widget's header. I
 - **Save** a conversation, or take it off the saved list, and narrow the list with **All** and **Saved**.
 - **New conversation** leaves the one that is open. The next message starts a new one.
 
-There is nothing to set in Studio or in the snippet. The panel appears for every signed-in visitor, in the page's language: English, Romanian, Hungarian, German, French, Italian or Spanish. A visitor who is not signed in has no button, and their conversation goes with the browser window. Each visitor sees only their own conversations, and only those with this agent. The conversations stay in the agent's **Sessions** as usual.
+There is nothing to set in Studio or in the snippet. The panel appears for every signed-in visitor, in the widget's language: English, Romanian, Hungarian, German, French, Italian or Spanish. A visitor who is not signed in has no button, and their conversation goes with the browser window. Each visitor sees only their own conversations, and only those with this agent. The conversations stay in the agent's **Sessions** as usual.
 
 Because the widget holds the visitor's sign-in in the page's memory, keep third-party scripts you don't trust off pages that show a signed-in chat, and have `getIdToken` hand out short-lived sign-ins only.
 
