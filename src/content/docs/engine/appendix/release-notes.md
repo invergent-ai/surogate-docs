@@ -1,6 +1,6 @@
 ---
 title: "Release notes"
-lastUpdated: 2026-12-18
+lastUpdated: 2026-12-19
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/docs/appendix/release-notes.md"
 ---
 Here is what changed in each Surogate Engine release, newest first.
@@ -8,6 +8,14 @@ Here is what changed in each Surogate Engine release, newest first.
 The full list of changes in every release is on the [GitHub Releases](https://github.com/invergent-ai/surogate/releases) page.
 
 <!-- releases -->
+
+## December 19, 2026: Turn detection context memory
+
+### Speech
+
+- **Turn detection keeps each call's context in blocks taken on demand.** A call holds 49.5 MiB of state from startup and takes its attention keys and values in blocks of 64 chunks as its context grows. A reset gives back every block but the first, and the end of the call gives back all of them. `--max-num-seqs auto` admits as many calls as the blocks that fit hold at contexts spread evenly up to the hard reset, with a margin of 4 standard deviations: 53 calls on an RTX 5090 of its own, where 37 fitted before. A call that needs a block when none is free is closed with WebSocket code 4429, counted in `surogate_turns_context_full_total`, and the other calls go on. `--kv-blocks N` sets the pool. See [Context memory](/engine/inference/turns/#context-memory)
+- **FP8 keys and values for turn detection.** `--kv-cache-dtype fp8` stores them as e4m3 with a power-of-two scale per token and head, in half the memory: 98 calls fit on an RTX 5090. BF16 stays the default (`auto`). On long test calls, FP8 changed 0.11 % of the chunks' top tokens, all at near-ties, but it moved one end of turn by three chunks, and each step is slower today. See [FP8 keys and values](/engine/inference/turns/#fp8-keys-and-values)
+- **`surogate-turns-bench --soak MINUTES`** runs a churn soak: calls at ages spread evenly up to `--cap-chunks`, closed at the cap and replaced, with latency percentiles, 4429 closures per call-hour and the GPU's busy share. On an RTX 5090 of its own, 40 calls had a 99th percentile of 60 ms in a 10-minute soak, and 48 calls 94 ms. See [Measure a server](/engine/inference/turns/#measure-a-server)
 
 ## December 18, 2026: NemoChonk-Nano
 
