@@ -1,6 +1,6 @@
 ---
 title: "Serving models"
-lastUpdated: 2026-12-18
+lastUpdated: 2026-12-20
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/docs/inference/serving-models.md"
 ---
 This page shows how to serve the common cases. `surogate serve <model>` takes a Hugging Face
@@ -766,9 +766,12 @@ surogate serve --turns fishaudio/realtime1-mini-atd --device 0 \
 
 The agent opens one WebSocket per call at `/v1/audio/turns`, streams the caller's 16 kHz PCM16 audio, sends
 `{"playing": true|false}` when its own reply starts and stops, and reads events such as
-`{"type": "end", "at": 7.055}`. Each call holds a context slot of about 0.55 GiB on the GPU, reserved at startup
-for `--max-num-seqs` calls; one RTX 5090 keeps up with 32 calls. To share a GPU with the speech servers or
-an LLM, give it `--gpu-memory-limit-mib` and `--max-num-seqs auto`; see [Placement](/engine/inference/turns/#placement). See
+`{"type": "end", "at": 7.055}`. Each call holds 49.5 MiB of state on the GPU from startup and takes its context
+in blocks shared by all calls as it grows, up to 258 MiB with FP8 storage, the default. With `--max-num-seqs auto`,
+one RTX 5090 of its own admits 98 calls and serves them at a 99th percentile of 43 ms; see
+[Calls a card serves](/engine/inference/turns/#calls-a-card-serves). To share a GPU with the speech servers or an LLM, give it
+`--gpu-memory-limit-mib` and `--max-num-seqs auto` or a number of calls the shared card serves at your latency; see
+[Placement](/engine/inference/turns/#placement) and [Calls a card serves](/engine/inference/turns/#calls-a-card-serves). See
 [Turn detection](/engine/inference/turns/) for the protocol, the two end rules and capacity.
 
 Next: the [OpenAI-compatible API](/engine/inference/api/) covers the requests these servers answer, and the
