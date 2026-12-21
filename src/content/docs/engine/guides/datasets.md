@@ -1,6 +1,6 @@
 ---
 title: "Datasets"
-lastUpdated: 2026-12-03
+lastUpdated: 2026-12-21
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/docs/guides/datasets.md"
 ---
 You point Surogate at your data under `datasets` (and optionally `validation_datasets`) and tell it which format each dataset is in. Surogate then applies the chat template, tokenizes and masks the data for you.
@@ -70,6 +70,12 @@ datasets:
     type: conversation
     messages_field: messages
     split: train_sft
+```
+
+An optional `reasoning_effort` column (`reasoning_effort_field`) holds the effort each row was collected at, for models whose prompt carries it. The row is then rendered at that effort. A row with no value is rendered at the model's default effort. A row whose effort the model does not know is dropped, like any conversation that cannot be rendered. `type: auto` reads the column too when it finds chat data. Datasets with images do not use it.
+
+```json
+{"reasoning_effort": "low", "messages": [{"role": "user", "content": "2 + 2?"}, {"role": "assistant", "reasoning_content": "Simple sum.", "content": "4"}]}
 ```
 
 ## Preference
