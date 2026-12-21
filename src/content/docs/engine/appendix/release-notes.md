@@ -9,6 +9,27 @@ The full list of changes in every release is on the [GitHub Releases](https://gi
 
 <!-- releases -->
 
+## December 21, 2026: Packed documents under dispatch-PP
+
+### Training
+
+- **Dispatch-PP keeps packed documents apart.** With `sample_packing: true`, every stage now reads the rows' position ids and keeps each packed document to itself, as the one-GPU path does. Attention is masked per document, and the gated delta rule and the causal convolutions restart at every document. Before, a dispatch-PP row was one sequence for every layer, so a packed document attended to, and carried state from, the ones before it.
+  - Under `sequence_chunks > 1`, attention keeps the documents apart window by window. Models with gated-delta-rule or causal-convolution layers then refuse supervised packed rows, as the one-GPU path does, unless `allow_packed_chunked_gdn` is set. Mamba2 models refuse packed rows in any case, and so does Qwen4 (its per-layer n-gram embeddings), now before any work starts.
+  - The SFT trainer passes the position ids when it packs. The native `dispatch_pp_forward_logprobs_multigpu` and `dispatch_pp_train_step_multigpu` take them as an optional `position_ids` argument.
+  - See [Packed documents](/engine/guides/dispatch-pp/#packed-documents).
+- **Packed documents on NemoChonk-Nano.** Its gated delta product runs three recurrence steps per token, and the per-document gated delta rule now maps documents onto those steps. Before, a packed row failed with "packed documents cover ... tokens".
+
+## December 21, 2026: NemoChonk-Nano trains long rows as served
+
+### Training
+
+- **DSA sparse attention in training.** Past 2,048 positions, NemoChonk-Nano's MQA layers attend only to the 2,048 positions their frozen DSA indexer selects. The trainer now does the same, so rows longer than 2,048 tokens train the function the engine serves instead of dense attention.
+  - The selection runs the serving engine's indexer kernels: e4m3 queries and keys under power-of-two scales, FP8 tensor-core scores, and the top 2,048 with ties to the lower position.
+  - The attention forward and backward run over the selected positions only, with a deterministic backward. They reuse the QSA training kernels with a block of one position.
+  - Chunked rows (`sequence_chunks`) carry the indexer keys of their earlier windows. On six RTX 5090s, a step of 6 rows of 5,000 to 30,000 tokens in windows of 1,024 takes the same time and memory as dense attention.
+  - `SUROGATE_TRAIN_DSA=0` trains dense attention, and `1` makes every dense fallback an error.
+  - See [NemoChonk-Nano: DSA sparse attention as served](/engine/guides/dispatch-pp/#nemochonk-nano-dsa-sparse-attention-as-served).
+
 ## December 21, 2026: Fine-tune NemoChonk-Nano
 
 ### Training
