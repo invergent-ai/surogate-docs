@@ -603,6 +603,7 @@ export default defineConfig({
                   ['examples/sft/qwen3-qlora', 'Qwen3 with QLoRA'],
                   ['examples/sft/qwen3moe-lora', 'Qwen3 MoE with QLoRA'],
                   ['guides/minicpm5-spark', 'MiniCPM5 and Spark-X2.5'],
+                  ['guides/nemochonk', 'NemoChonk-Nano'],
                   ['examples/recipes/sft-glm', 'Tiny GLM-5.3-Flash'],
                 ] },
                 { label: 'Preferences (DPO)', collapsed: true, items: [

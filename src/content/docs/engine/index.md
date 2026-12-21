@@ -1,6 +1,6 @@
 ---
 title: "Surogate Engine"
-lastUpdated: 2026-12-17
+lastUpdated: 2026-12-21
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/docs/index.md"
 ---
 Surogate Engine trains and serves language models on your own NVIDIA GPUs. It is written in C++ and CUDA, so one tool takes you from a first fine-tune on a single card to a model answering many people at once, in BF16, FP8, NVFP4 or GGUF.
@@ -96,6 +96,7 @@ The full list, in reading order.
 - [Long Context Training](/engine/guides/long-context/)
 - [Mixture-of-Experts (MoE) Models](/engine/guides/moe/)
 - [Fine-tuning MiniCPM5 and Spark-X2.5](/engine/guides/minicpm5-spark/)
+- [Fine-tuning NemoChonk-Nano](/engine/guides/nemochonk/)
 - [Knowledge Distillation](/engine/guides/distillation/)
 - [GRPO training](/engine/guides/rl-training/)
 - [RL Environments](/engine/guides/rl-environments/)
