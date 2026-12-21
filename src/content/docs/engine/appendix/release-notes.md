@@ -1,6 +1,6 @@
 ---
 title: "Release notes"
-lastUpdated: 2026-12-20
+lastUpdated: 2026-12-21
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/docs/appendix/release-notes.md"
 ---
 Here is what changed in each Surogate Engine release, newest first.
@@ -8,6 +8,39 @@ Here is what changed in each Surogate Engine release, newest first.
 The full list of changes in every release is on the [GitHub Releases](https://github.com/invergent-ai/surogate/releases) page.
 
 <!-- releases -->
+
+## December 21, 2026: Fine-tune NemoChonk-Nano
+
+### Training
+
+- **LoRA fine-tuning of NemoChonk-Nano** (NemoChonk-Nano-95B-A7B-Preview-NVFP4A16) from its release, on six 32 GB GPUs with dispatch pipeline parallelism.
+  - Every projection takes an adapter: the GDP and MQA mixers, the dense FFNs, the shared expert, the latent projections, and the 512 NVFP4 routed experts.
+  - `scripts/nemochonk_training_view.py` writes the directory the trainer loads.
+  - Adapters export under the release's module names, which the engine serves.
+  - The trainer's log-probs and LoRA gradients agree with an independent reference.
+  - A training step on six RTX 5090s takes about 4 s for 6 rows of 1,024 tokens.
+  - See [Fine-tuning NemoChonk-Nano](/engine/guides/nemochonk/).
+- **Mistral chat rendering for training.** Checkpoints that ship no chat template, but spell the Mistral tekken v15 protocol markers as special tokens, now render training conversations with the serving engine's own Mistral renderer. The trained tokens are the served prompt's tokens. That covers system prompts, tools, `[MODEL_SETTINGS]`, `[THINK]` and tool calls.
+- **MoE routing with more than 8 experts per token.** The routing kernels sized their per-token arrays for 8 entries, and the combine summed at most 8 experts. A model routing to more experts read past those arrays and dropped its 9th and later experts. Up to 16 now work, and more are refused.
+  - The combine now sums in FP32 and rounds once. This changes the numerics of top-8 models such as Qwen MoE models slightly: their combined expert output is now closer to an FP32 sum.
+- **Fixes.**
+  - The dequant buffer pool shares buffers of equal size across layouts. An expert stack's up and down weights held two buffers with one slot.
+  - The RMSNorm backward of a frozen weight no longer fails.
+  - A split's zero gradient now runs under dispatch-PP.
+  - SFT evaluation under dispatch-PP scores through the stage pipeline instead of running the whole model on every GPU.
+
+## December 21, 2026: NemoChonk-Nano adapters in the engine
+
+### NemoChonk-Nano
+
+- **Serve LoRA adapters on NemoChonk-Nano.** `--enable-lora` now binds every projection the trainer adapts.
+  - The GDP mixers' fused in-projection (`attention.wqkv`, `wo_gate`, `w_decay`, `w_beta`) and `attention.wo`.
+  - The MQA `wq`, `wk`, `wv`, `wo`.
+  - The dense FFNs, the shared expert, the latent projections, and every routed expert.
+
+  This works on one card and over `--devices`, where each stage binds the adapters of its own blocks. A routed expert's up-projection delta is added before its clamped ReLU², as in training. Expert adapters may have their own rank (`rank_pattern`, `--max-expert-lora-rank`, up to 64). With no adapter, or a zero one, the experts compute exactly what they did before.
+
+  Against the trainer, the per-token log-prob change each adapter makes agrees for every target group, and four planted export faults are all caught. A fine-tuned adapter loads and serves with the held-out loss the trainer measured. The expert adapters cost about 266 MiB of GPU memory per adapter slot per unit of expert rank, so set `--max-expert-lora-rank`. See [NemoChonk-Nano in NVFP4](/engine/inference/serving-models/#nemochonk-nano-in-nvfp4).
 
 ## December 20, 2026: Reply sampling flags in `surogate serve`
 
@@ -24,6 +57,16 @@ The full list of changes in every release is on the [GitHub Releases](https://gi
 - **Serve NemoChonk-Nano over several GPUs.** `--devices` splits its 40 blocks into one pipeline stage per card, balanced by the weight bytes each stage holds. Each stage keeps only its own blocks; the embedding is on the first stage and the LM head on the last. With `--spec mtp`, the last stage also holds the MTP head and a second copy of the embedding, which the MTP head drafts from. On RTX 5090 cards, three or four cards serve 131,072-token contexts to eight sequences with `--spec mtp --draft-tokens 3`. Two cards serve it without MTP, or with MTP at `--max-num-batched-tokens 512`. One user decodes at about 180 tokens/s with MTP and greedy sampling, and four users at about 400 in total. Two, three and four cards give the same greedy tokens, with and without MTP, and a split of the first 14 blocks matches them on one card. Images stay on one card, and host-memory offload flags are refused for this model. See [NemoChonk-Nano in NVFP4](/engine/inference/serving-models/#nemochonk-nano-in-nvfp4)
 - **No MTP head without MTP.** Started without `--spec mtp`, the engine no longer loads the MTP head, about 1.8 GiB, on one card either. A converted draft head is loaded only when MTP drafts with it
 - **Kernel settings per device.** The sparse-attention and expert kernels set their shared-memory limit on every card they run on, instead of only on the first
+
+## December 20, 2026: Muse-Glimmer 1.5
+
+### Muse-Glimmer 1.5
+
+- **Serve Muse-Glimmer-1.5-30B-NVFP4** from its safetensors release: `surogate serve meta-models/Muse-Glimmer-1.5-30B-NVFP4 --vision --enable-auto-tool-choice --tool-call-parser muse_glimmer`. The ModelOpt mixed-precision export is served as it ships: the MLP in NVFP4 with its static activation scales; the attention projections, embeddings and head as NVFP4 weights over BF16 activations; and the sandwich norms' `1 + w`. Against vLLM with the release's model code, prompt token ids are identical, and teacher-forced loss agrees within 0.005 nats. On a DGX Spark one user decodes at about 14 tokens/s, four at about 52 in total and eight at about 103. See [Muse-Glimmer 1.5 in NVFP4](/engine/inference/serving-models/#muse-glimmer-15-in-nvfp4)
+- **DFlash-2.** `--spec dflash --draft-tokens 7` drafts with the release's separate assistant, found beside the model or as its `-assistant` repository: about 30 tokens/s for one user (28 to 40 on English and code), and 87 in total for four and 156 for eight. 7 drafted tokens beat 10 and 15 on a DGX Spark
+- **Images and video.** The 50-layer tower runs from the release's MXFP8 and NVFP4 weights. Images are loaded as vLLM's server loads them, transparency pasted onto white, and resized as the release's processor does. Videos are sampled at 2 frames per second, up to 600 frames, in pairs. Each pair's 2 x 2 patch blocks are averaged, as the release's processor does, so a pair costs at most 256 tokens
+- **The 1.5 chat template**, token for token as vLLM renders it: reasoning efforts `low` to `xhigh`, deferred tools, and escaped special-token text. The template engine gained Jinja's `sameas` test, `unique`'s keywords and the `replace` filter. The model's `commentary` messages, written to the user before or between tool calls, come back in `content`
+- **Muse-Glimmer 1.0 images** with transparency are also pasted onto white now, as vLLM does; before, transparent pixels kept their stored colour
 
 ## December 20, 2026: Turn detection FP8 by default, delta rule kernel
 

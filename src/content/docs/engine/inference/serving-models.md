@@ -1,6 +1,6 @@
 ---
 title: "Serving models"
-lastUpdated: 2026-12-20
+lastUpdated: 2026-12-21
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/docs/inference/serving-models.md"
 ---
 This page shows how to serve the common cases. `surogate serve <model>` takes a Hugging Face
@@ -449,6 +449,93 @@ the sparse attention selects keys. A split of the model's first 14 blocks also m
 blocks on one card, token for token. Images are served on one card only: `--vision` is refused
 with `--devices`. Host-memory offload (`--host-moe-layers`, `--gpu-layers` and the `--offload-*`
 flags) is refused for this model.
+
+**Adapters.** `--enable-lora` serves LoRA adapters trained with Surogate on this model (see
+[Fine-tuning NemoChonk-Nano](/engine/guides/nemochonk/)), on one card or over `--devices`, where each stage
+binds the adapters of its own blocks. The modules are named as the trainer exports them, by the release's
+sublayers: in the GDP blocks `attention.wqkv` (one adapter over the fused q, k and v rows; the release stores `wq`,
+`wk` and `wv` apart, and adapters naming those are refused), `attention.wo_gate`, `attention.w_decay`, `attention.w_beta` and
+`attention.wo`; in the MQA blocks `attention.wq`, `wk`, `wv` and `wo`; the dense FFNs `ffn.ffn.w1` and
+`w2`; and in the MoE blocks the shared expert (`shared_experts.w1`, `w2`), the latent projections
+(`routed_expert_down_proj`, `routed_expert_up_proj`) and every routed expert (`experts.<e>.w1`, `w2`).
+A routed expert's up-projection delta is added before its clamped ReLU², as in training. The
+router, the DSA indexer, the norms, the embedding, the LM head and the MTP head take no adapter.
+The experts may have their own, smaller rank (`rank_pattern` in `adapter_config.json`, served
+with `--max-expert-lora-rank`); expert ranks above 64 are refused. The routed experts' adapter storage is large:
+14,336 expert projections per adapter slot cost about 266 MiB of GPU memory (and as much host memory) per unit of
+expert rank, 4.3 GiB at rank 16. Set `--max-expert-lora-rank` to the adapter's expert rank. Adapter rounds run the
+routed experts unfused (the up projection, the deltas and the activation as separate kernels); their speed is not
+tuned yet.
+
+```bash
+surogate serve ~/models/nemochonk-nano.sinfer --served-model-name nemochonk-nano --port 8080 \
+  --devices 0,1,2,3 --max-model-len 131072 --enable-lora --max-lora-rank 16 --max-expert-lora-rank 4 \
+  --lora-modules my-adapter=/path/to/adapter
+```
+
+## Muse-Glimmer 1.5 in NVFP4
+
+[Muse-Glimmer-1.5-30B-NVFP4](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-NVFP4) is the
+1.5 release of Muse-Glimmer: the same 52-layer dense decoder as 1.0 (gated attention, sliding and
+NoPE global layers, sandwich norms), a 50-layer vision tower for images and video, and a ModelOpt
+export that keeps the MLP in NVFP4 (W4A4), the attention projections, embeddings and head in
+NVFP4 weights with BF16 activations, and the tower's attention in MXFP8. Serve the repository or
+its local directory; the first start converts it (under a minute, about 18 GB of text weights and
+7 GB of vision tower):
+
+```bash
+surogate serve meta-models/Muse-Glimmer-1.5-30B-NVFP4 --served-model-name muse-glimmer-1.5 \
+  --vision --enable-auto-tool-choice --tool-call-parser muse_glimmer
+```
+
+**DFlash-2.** The release's separate assistant,
+[Muse-Glimmer-1.5-30B-NVFP4-assistant](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-NVFP4-assistant),
+drafts up to 15 tokens a round. Add `--spec dflash --draft-tokens 7`: the assistant is found beside a
+local model directory, or as the `-assistant` repository of a repo id, or give it with
+`--dflash-model PATH`. On a DGX Spark, 7 drafted tokens decode faster than 10 or 15, since a verify
+round's cost grows with its width. The target checks every drafted token, so the model's distribution
+doesn't change. Greedy output can still differ from a server without speculation where two candidate
+tokens are almost tied, since a verify round adds up its products in a different order from a one-token
+step.
+
+Prompts are rendered with the release's chat template, token for token as vLLM renders them:
+`reasoning_effort` (`low`, `medium`, `high`, `xhigh`; default `xhigh`), tools (`--tool-call-parser
+muse_glimmer`), earlier reasoning, and the date of the request. The model's reasoning comes back as
+`reasoning_content`; what it tells the user before or between tool calls (its `commentary` messages) is
+part of `content`. Images are loaded as vLLM's server loads them (transparency pasted onto white)
+and resized to at most 4,096 tokens. Videos are sampled at 2 frames per second up to 600 frames, in pairs; each pair is resized to at
+most 256 tokens after its 2 x 2 patch blocks are averaged, as the release's processor does. The server
+decodes at most 128 megapixels of a video's sampled frames (64 frames of 1080p, about 140 of 720p),
+and refuses a longer one.
+
+On a DGX Spark, one user decodes at about 14 tokens/s without speculation, near what the memory
+bandwidth allows when every step reads about 15 GB of weights. Users who decode together share that
+read, so the total grows almost in proportion. With DFlash-2 at 7 drafted tokens, one user decodes
+at about 30 tokens/s (28 to 40 on English and code, about 17 on Romanian, which the assistant drafts
+poorly). Totals on English and code prompts, time to first token included:
+
+| Users | No speculation | DFlash-2, 7 drafted tokens |
+|---|---|---|
+| 1 | 14 tokens/s | 29 tokens/s |
+| 2 | 26 tokens/s | 52 tokens/s |
+| 4 | 52 tokens/s | 87 tokens/s |
+| 8 | 103 tokens/s | 156 tokens/s |
+
+For several users, set `--max-num-seqs` (default 1) and, with an explicit `--max-model-len`, also
+`--kv-capacity`: the table ran with `--max-num-seqs 8 --max-model-len 16384 --kv-capacity 131072`.
+Each conversation reserves cache for its sliding window, about as much as 12,900 tokens of context,
+so without `--kv-capacity` a fourth user can wait in the queue until another finishes.
+
+Prompts prefill at about 2,600 tokens/s; a prompt with a 4,080-token image starts answering after
+about 4 s.
+
+Against vLLM with the release's own model code, on the same GPU: prompt token ids are identical for
+text, images and video. Teacher-forced loss on English and code agrees within 0.005 nats. Greedy text
+diverges only where vLLM's two best tokens are within about 0.4 logits. The vision tower's embeddings
+are as far from an FP32 run of the release's weights as vLLM's: a BF16 tower drifts on a few
+sensitive tokens of large images, in either engine. vLLM's default video loader takes 32 frames
+from any longer clip before the release's processor samples 2 per second, so for video its prompts
+match this server's only for clips recorded at 2 frames per second, up to 16 seconds.
 
 ## A model larger than the card
 

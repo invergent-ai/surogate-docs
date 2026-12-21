@@ -1,6 +1,6 @@
 ---
 title: "Models"
-lastUpdated: 2026-12-08
+lastUpdated: 2026-12-21
 editUrl: "https://github.com/invergent-ai/surogate/edit/main/docs/getting-started/models.md"
 ---
 Every training run starts from a base model: someone else's pretrained weights that you adapt. This page helps you pick one, lists every model family Surogate trains and serves, and shows the models we trained with Surogate ourselves, so you can try the result before you train your own.
@@ -39,6 +39,7 @@ Surogate reads the architecture from the checkpoint's `config.json` and builds t
 | **Llama 3.1 / 3.2** | 3.1: 8B, 70B, 405B; 3.2: 1B, 3B | [Llama](https://github.com/invergent-ai/surogate/tree/main/examples/sft/llama) |
 | **Gemma 4** | E2B, 12B, 26B-A4B (text) | [LoRA](https://github.com/invergent-ai/surogate/tree/main/examples/sft/gemma4) |
 | **Nemotron 3 / Cascade 2** | Nano 30B-A3B, Super 120B-A12B, Cascade 2 30B-A3B | [Nemotron](https://github.com/invergent-ai/surogate/tree/main/examples/sft/nemotron3) |
+| **NemoChonk-Nano** | 95B-A7B Preview (NVFP4 experts) | [LoRA on six 32 GB GPUs](https://github.com/invergent-ai/surogate/tree/main/examples/sft/nemochonk), [guide](/engine/guides/nemochonk/) |
 | **GPT-OSS** | 20B, 120B | [GPT-OSS](https://github.com/invergent-ai/surogate/tree/main/examples/sft/gpt-oss) |
 | **MiniCPM5** | 1B, 2B | [BF16 LoRA](https://github.com/invergent-ai/surogate/tree/main/examples/sft/minicpm5) |
 | **Spark-X2.5** | 1.7B, 4B | [BF16 LoRA](https://github.com/invergent-ai/surogate/tree/main/examples/sft/spark) |
