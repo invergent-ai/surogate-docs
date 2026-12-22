@@ -1,54 +1,62 @@
 ---
 title: Superstar
-description: A workspace where a sales and marketing team works with a crew of agents. Agents research, score and draft. A person sends.
+description: Superstar writes and posts for your company and your people on their own LinkedIn and X profiles, with a crew of five agents. A person approves every post.
 sidebar:
   label: Welcome
 ---
 
-import { Card, CardGrid, LinkCard } from '@astrojs/starlight/components';
-import PlaybookCards from '../../../components/superstar/PlaybookCards.astro';
+import { Card, CardGrid } from '@astrojs/starlight/components';
 import CrewCards from '../../../components/superstar/CrewCards.astro';
 
-Superstar is a workspace for sales and marketing: pages, live tables and one calendar, shared with a crew of agents. The agents research, score and draft. A person sends every email and every message to a prospect.
+Superstar writes and posts for your company and your people on their own profiles, with a crew of five agents. The agents draft, schedule, read the replies and find people worth talking to. A person approves every post, unless an admin has put its profile on Autopilot.
 
-![Halcyon Data's workspace a week after the Sales desk template: How we work, the Pipeline tables and the Plays in the sidebar, Ask in the corner](../../../assets/screenshots/superstar-home.png)
+![Home in Superstar: what needs you, what goes out today, and the profiles that can't post](../../../assets/screenshots/superstar/home.webp)
 
-Every example in these docs comes from one fictional company, **Halcyon Data**: three people (Maya, Tom and Lina) selling data-quality checks to finance and risk teams, a week into using Superstar.
+The app is at [app.superstar.surogate.ai](https://app.superstar.surogate.ai). You sign in with your Surogate account, and the crew runs on your Surogate plan.
 
-## The crew at a glance
+## Who it's for
 
-Each agent has one job, a face in the sidebar and an inbox. To ask one, start a block with its name, like `@Signal scout`, or press **Ask** and let Superstar pick.
+- **A founder-led company** that wants the founders and the company page to post every week without anyone writing at midnight.
+- **A small sales or growth team** that sells to a list of target companies and wants to know who is talking, who replied and who to follow up with.
+- **A company with several voices**: the brand, a product, and the people behind them, each with its own tone, profiles and approvers.
+- **An agency or a partner** who runs posting for a client and lets the client approve as a guest.
+
+## What it does
+
+- **Posts and Calendar.** Every post, for every voice, on one plan. Drag a post to another day. See [Posts and Calendar](/superstar/posts-and-calendar/).
+- **Needs you.** Posts to approve, posts that didn't go out, replies the crew drafted, and the agents' questions, in one list. See [Needs you](/superstar/needs-you/).
+- **Signals.** Replies, comments and mentions the Listener read on your profiles, ranked, with a reply one click away. See [Signals](/superstar/signals/).
+- **Pipeline.** The contacts and accounts you sell to, your ideal customer profiles, the searches that find more, and who takes care of each. See [Pipeline](/superstar/pipeline/).
+- **Engagement.** Replies, comments, reposts, quotes and follow-ups, drafted by the Writer and sent only after a person approves them, within daily caps. See [Engagement](/superstar/engagement/).
+- **Results.** Impressions, reactions, comments, reposts and followers, read from the platforms. A number nobody could read shows as not read, never as zero. See [Results](/superstar/results/).
+
+## The crew
+
+Five agents, each with one job. Ask them with **Ask** (**Ctrl J**, **⌘ J** on a Mac), or start a line on a page with their name.
 
 <CrewCards compact />
 
 [What each one does and never does](/superstar/crew/).
 
-## I want to…
-
-Each playbook covers one job from start to finish: the steps, the template, the prompts and what good looks like. Many also have a short tutorial. The same playbooks are in Superstar's Help (the **?** at the bottom of the sidebar), with **Start it with Superstar** and a link back here.
-
-![Help in Superstar: All playbooks as cards, each with its tutorial, crew and time, filtered by group](../../../assets/screenshots/superstar-help-playbooks.png)
-
-<PlaybookCards filter />
-
-Or see [all playbooks](/superstar/playbooks/) and [every tutorial](/superstar/tutorials/) on one page.
-
 ## Where to start
 
 <CardGrid>
-  <Card title="Ten minutes" icon="rocket">
-    The [quickstart](/superstar/quickstart/) takes you from an empty workspace to a sales desk with owners, a first lead and a first ask.
+  <Card title="Get started" icon="rocket">
+    The [quickstart](/superstar/quickstart/) takes you from sign-up to your first post: the crew, who you post as, your voice and a first draft.
   </Card>
   <Card title="How it works" icon="open-book">
-    [Pages, tables, asks, runs and approvals](/superstar/how-it-works/), and the rules every agent keeps.
+    [Workspaces, identities, profiles, logins and the crew](/superstar/how-it-works/), and how a post goes out.
   </Card>
-  <Card title="Watch it done" icon="seti:video">
-    [Tutorials](/superstar/tutorials/): each one a job done in Halcyon Data's workspace, under a minute, captioned.
+  <Card title="Use cases" icon="document">
+    [Six stories](/superstar/use-cases/) of teams using Superstar, each one walked through the views.
   </Card>
-  <Card title="Copy a prompt" icon="pencil">
-    The [prompt library](/superstar/prompts/): every prompt from the playbooks, grouped by job.
+  <Card title="Safety and limits" icon="warning">
+    [What Superstar never does](/superstar/safety-and-limits/): approvals, session limits, private identities and your data.
   </Card>
-  <Card title="Stay inside the rules" icon="warning">
-    [Outreach rules](/superstar/outreach-rules/) for B2B email and LinkedIn in the EU and Romania, with sources.
+  <Card title="Playbooks" icon="list-format">
+    [One job each](/superstar/playbooks/), from a week on LinkedIn to following up with a quiet contact.
+  </Card>
+  <Card title="Stuck?" icon="information">
+    [FAQ and troubleshooting](/superstar/faq/): a login that needs signing in, a missed post, a security check.
   </Card>
 </CardGrid>
