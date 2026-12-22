@@ -70,6 +70,8 @@ export default defineConfig({
     '/ops/features/hub': '/develop/features/hub/',
     '/ops/features/templates': '/develop/tools/templates/',
     '/search': '/',
+    // The Superstar tutorial videos showed the v1 app; the walk-throughs are now the use cases.
+    '/superstar/tutorials': '/superstar/use-cases/',
     // Upstream renamed work/settings/settings.md to authentication.md. The old
     // URL is in the pre-migration sitemap, so point it at the renamed page
     // rather than letting it 404 — it has in fact been 404ing in production
@@ -800,15 +802,54 @@ export default defineConfig({
             'superstar/whats-new',
             'superstar/quickstart',
             'superstar/how-it-works',
-            'superstar/crew',
+            {
+              label: 'Use it',
+              collapsed: true,
+              items: [
+                'superstar/needs-you',
+                'superstar/posts-and-calendar',
+                'superstar/composer',
+                'superstar/notifications',
+                'superstar/my-tasks',
+                'superstar/signals',
+                'superstar/engagement',
+                'superstar/pipeline',
+                'superstar/results',
+                'superstar/crew',
+                'superstar/pages-and-archive',
+                'superstar/search-and-shortcuts',
+              ],
+            },
+            {
+              label: 'Set up',
+              collapsed: true,
+              items: ['superstar/setup', 'superstar/permissions', 'superstar/plans'],
+            },
+            {
+              label: 'Use cases',
+              collapsed: true,
+              items: [
+                'superstar/use-cases',
+                'superstar/use-cases/founder-led-company',
+                'superstar/use-cases/target-accounts',
+                'superstar/use-cases/several-identities',
+                'superstar/use-cases/same-day-replies',
+                'superstar/use-cases/launch-week',
+                'superstar/use-cases/client-onboarding',
+              ],
+            },
             'superstar/playbooks',
-            'superstar/tutorials',
             ...['Sales', 'Marketing', 'Content', 'Growth ops'].map((grp) => ({
               label: `${grp} playbooks`,
+              collapsed: true,
               items: PLAYBOOKS.filter((p) => p.grp === grp).map((p) => `superstar/playbooks/${p.id}`),
             })),
             'superstar/prompts',
-            'superstar/outreach-rules',
+            {
+              label: 'Reference',
+              collapsed: true,
+              items: ['superstar/agent-tools', 'superstar/safety-and-limits', 'superstar/outreach-rules', 'superstar/faq'],
+            },
           ],
         },
       ]),
