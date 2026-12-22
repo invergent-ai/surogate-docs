@@ -1,7 +1,7 @@
 // Sidebar dressing: an icon from Superstar's set for each top-level entry, picked by its label.
 
 const RULES = [
-  [/^(welcome|overview|introduction|home)$|^surogate (engine|keel|dms|portal)$|^superstar$/i, 'house'],
+  [/^(welcome|overview|introduction|home)$|^surogate (engine|keel|dms|portal)$|^superstar$|^ai gateway$/i, 'house'],
   [/training settings/i, 'sliders-horizontal'],
   [/quickstart|get(ting)? started|start here|first steps/i, 'rocket-launch'],
   [/reinforcement/i, 'target'],

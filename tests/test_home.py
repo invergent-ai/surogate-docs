@@ -29,6 +29,11 @@ TASKS = [
     ('Find a sourced reason to write to an account now', '/superstar/playbooks/signals/'),
     ('Run a cold sequence that stops when they reply', '/superstar/playbooks/cold-outbound/'),
     ('Turn call notes into the follow-up and the next step', '/superstar/playbooks/follow-ups/'),
+    ('Make your first call with the SDK you already use', '/ai-gateway/quickstart/'),
+    ('Run Claude Code on any model', '/ai-gateway/claude-code/'),
+    ('Move from OpenRouter without rewriting your code', '/ai-gateway/from-openrouter/'),
+    ('Keep every request on providers in the EU', '/ai-gateway/guides/eu-only-inference/'),
+    ('Retry a failed request without paying twice', '/ai-gateway/retries-and-idempotency/'),
 ]
 
 
@@ -38,13 +43,14 @@ class Home(unittest.TestCase):
 
     def test_hero(self):
         self.assertIn('Surogate documentation', self.doc)
-        self.assertIn('Guides, tutorials and reference for Surogate Agents, Surogate Keel, Surogate DMS, Surogate Portal, Superstar and Surogate Engine.', self.doc)
+        self.assertIn('Guides, tutorials and reference for Surogate Agents, Surogate Keel, Surogate DMS, Surogate Portal, Superstar, Surogate Engine and the llm.buzz AI Gateway.', self.doc)
 
     def test_product_cards(self):
-        self.assertEqual(self.doc.count('data-docs="product-card"'), 6)
-        self.assertIn('Six products, built to work together.', self.doc)
+        self.assertEqual(self.doc.count('data-docs="product-card"'), 7)
+        self.assertIn('Seven products, built to work together.', self.doc)
         for href in ('href="/work/"', 'href="/work/quickstart/"', 'href="/keel/"', 'href="/keel/quickstart/"', 'href="/dms/"', 'href="/dms/quickstart/"',
-                     'href="/portal/"', 'href="/portal/quickstart/"', 'href="/superstar/"', 'href="/superstar/quickstart/"'):
+                     'href="/portal/"', 'href="/portal/quickstart/"', 'href="/superstar/"', 'href="/superstar/quickstart/"',
+                     'href="/ai-gateway/"', 'href="/ai-gateway/quickstart/"'):
             self.assertIn(href, self.doc)
 
     def test_tasks_link_to_real_sections(self):

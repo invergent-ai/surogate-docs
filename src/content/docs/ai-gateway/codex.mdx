@@ -1,0 +1,101 @@
+---
+title: "Codex"
+description: "Codex speaks the OpenAI Responses API to a custom provider. Add llm.buzz as its provider in Codex's config file and it runs through llm.buzz on OpenAI's GPT models and on the GLM, Kimi and DeepSeek models listed below."
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+
+Codex speaks the OpenAI Responses API to a custom provider. Add llm.buzz as its provider in Codex's config file and it runs through llm.buzz on OpenAI's GPT models and on the GLM, Kimi and DeepSeek models listed below.
+
+## Install Codex
+
+Codex needs Node.js 18 or newer. Homebrew users can run `brew install codex` instead.
+
+```bash
+npm install -g @openai/codex
+```
+
+## Save your key
+
+Create a key in the console under [Keys](https://app.llm.buzz/console/keys) and put it in place of `exp_vk_...`. The block adds the key to your shell's startup file, so every new terminal has it. On macOS, bash reads `~/.bash_profile`: use that file in place of `~/.bashrc`.
+
+<Tabs syncKey="shell">
+<TabItem label="zsh (macOS)">
+
+```bash
+cat >> ~/.zshrc <<'EOF'
+export LLM_BUZZ_KEY="exp_vk_..."
+EOF
+source ~/.zshrc
+```
+
+</TabItem>
+<TabItem label="bash (Linux)">
+
+```bash
+cat >> ~/.bashrc <<'EOF'
+export LLM_BUZZ_KEY="exp_vk_..."
+EOF
+source ~/.bashrc
+```
+
+</TabItem>
+<TabItem label="PowerShell (Windows)">
+
+```powershell
+$env:LLM_BUZZ_KEY = "exp_vk_..."
+[Environment]::SetEnvironmentVariable("LLM_BUZZ_KEY", $env:LLM_BUZZ_KEY, "User")
+```
+
+</TabItem>
+</Tabs>
+
+For one terminal session only, set it with `export LLM_BUZZ_KEY="exp_vk_..."` (PowerShell: `$env:LLM_BUZZ_KEY = "exp_vk_..."`).
+
+## Add llm.buzz as Codex's provider
+
+Put these lines in `~/.codex/config.toml` (`%USERPROFILE%\.codex\config.toml` on Windows), creating the folder and the file if they do not exist. In an existing file, put `model` and `model_provider` at the top, above the first `[section]` line, replacing any `model` or `model_provider` already there: a line below a `[section]` belongs to that section. Codex ignores a provider set in a project's `.codex/config.toml`, so keep it in the file in your home folder.
+
+```toml
+model = "openai/gpt-6-sol"
+model_provider = "llmbuzz"
+
+[model_providers.llmbuzz]
+name = "llm.buzz"
+base_url = "https://api.llm.buzz/api/v1"
+env_key = "LLM_BUZZ_KEY"
+wire_api = "responses"
+```
+
+Each of these models was run in Codex on llm.buzz with a file edit and a shell command. Set `model` to the one you want:
+
+| Model | When |
+|---|---|
+| `openai/gpt-6-sol` | The default |
+| `openai/gpt-6-astra` | The hardest work |
+| `openai/gpt-6.1-terra` | The lowest cost of these three GPT models |
+| `z-ai/glm-5.3` | GLM |
+| `moonshotai/kimi-k3.1-pro` | Kimi |
+| `deepseek/deepseek-v4-pro` | DeepSeek |
+
+## Start Codex
+
+If you saved the key, open a new terminal. If you set it for this session, start Codex in the same terminal:
+
+```bash
+codex
+```
+
+## Check that it runs on llm.buzz
+
+Ask Codex anything, then open [Logs](https://app.llm.buzz/console/logs) in the console: the request is listed with the model that answered and what it cost.
+
+### Claude in Codex
+
+Claude is not confirmed in Codex on llm.buzz: with `model_reasoning_effort = "high"`, Claude Sonnet 5.5 stopped mid-session with a `400` about assistant message prefill. Claude Opus 5.5 gave no clear result, and Claude Haiku 5.5 was not run. To run Claude, use [Claude Code](/ai-gateway/claude-code/) or [OpenCode](/ai-gateway/opencode/).
+
+### If something is off
+
+- With a model that is not OpenAI's, Codex warns ``Model metadata for `...` not found`` and goes on with its default settings for the model.
+- Running the save block twice adds a second copy of the line, and the last one wins. To change the key, edit the `LLM_BUZZ_KEY` line; on Windows, run the block again with the new key.
+- To go back to OpenAI's own service, delete the lines from `config.toml`.

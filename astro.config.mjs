@@ -10,8 +10,9 @@ import rehypeLead from './src/plugins/rehype-lead.mjs';
 import rehypeTables from './src/plugins/rehype-tables.mjs';
 import { PLAYBOOKS } from './src/data/superstar-playbooks.mjs';
 import { engineSidebar } from './src/lib/engine-sidebar.mjs';
+import { gatewayApiSidebar } from './src/lib/gateway-api.mjs';
 
-const DESCRIPTION = 'Guides, tutorials and reference for Surogate Agents, Surogate Keel, Surogate DMS, Surogate Portal, Superstar and Surogate Engine.';
+const DESCRIPTION = 'Guides, tutorials and reference for Surogate Agents, Surogate Keel, Surogate DMS, Surogate Portal, Superstar, Surogate Engine and the llm.buzz AI Gateway.';
 
 // Expressive Code shows a header strip only on titled blocks. Title every block with its fence language, so code
 // gets the strip; plain-text blocks and blocks with no language get none.
@@ -156,7 +157,7 @@ export default defineConfig({
       plugins: [
         starlightLinksValidator(),
         starlightLlmsTxt(),
-        // One sidebar per track. Work and Develop are Surogate Agents; Surogate Keel, Surogate DMS, Surogate Portal and Superstar are their own products.
+        // One sidebar per track. Work and Develop are Surogate Agents; Surogate Keel, Surogate DMS, Surogate Portal, Superstar, Surogate Engine and the AI Gateway are their own products.
         // Each topic's items are the track's former sidebar group, unchanged and in order.
         starlightSidebarTopics([
         {
@@ -698,6 +699,78 @@ export default defineConfig({
                 ['appendix/compatibility', 'Compatibility'],
               ] },
             ]),
+          ],
+        },
+        {
+          // The API reference pages are built from src/data/ai-gateway/openapi.json (npm run gateway:api), and
+          // so is their part of this sidebar.
+          id: 'ai-gateway',
+          label: 'AI Gateway',
+          link: '/ai-gateway/',
+          items: [
+            'ai-gateway',
+            'ai-gateway/whats-new',
+            'ai-gateway/quickstart',
+            {
+              label: 'Get started',
+              collapsed: true,
+              items: ['ai-gateway/choosing-an-api', 'ai-gateway/from-openrouter'],
+            },
+            {
+              label: 'Coding agents',
+              collapsed: true,
+              items: ['ai-gateway/coding-agents', 'ai-gateway/claude-code', 'ai-gateway/codex', 'ai-gateway/opencode', 'ai-gateway/cline-kilo-roo'],
+            },
+            {
+              label: 'APIs',
+              collapsed: true,
+              items: [
+                'ai-gateway/chat-completions',
+                'ai-gateway/responses',
+                'ai-gateway/messages',
+                'ai-gateway/embeddings',
+                'ai-gateway/images',
+                'ai-gateway/audio',
+                'ai-gateway/decisions',
+              ],
+            },
+            {
+              label: 'Text generation',
+              collapsed: true,
+              items: [
+                'ai-gateway/tools-and-structured-output',
+                'ai-gateway/streaming',
+                'ai-gateway/reasoning',
+                'ai-gateway/images-in-requests',
+                'ai-gateway/prompt-caching',
+              ],
+            },
+            {
+              label: 'How llm.buzz works',
+              collapsed: true,
+              items: [
+                'ai-gateway/authentication',
+                'ai-gateway/models-and-routing',
+                'ai-gateway/pricing',
+                'ai-gateway/usage-and-limits',
+                'ai-gateway/retries-and-idempotency',
+                'ai-gateway/errors',
+              ],
+            },
+            {
+              label: 'Guides',
+              collapsed: true,
+              items: [
+                'ai-gateway/guides',
+                'ai-gateway/guides/cheapest-models-for-coding-agents',
+                'ai-gateway/guides/eu-only-inference',
+                'ai-gateway/guides/routing-and-failover-for-agents',
+                'ai-gateway/guides/vision-and-image-pipelines',
+                'ai-gateway/guides/batch-jobs',
+                'ai-gateway/guides/listing-your-model-as-a-provider',
+              ],
+            },
+            { label: 'API reference', collapsed: true, items: gatewayApiSidebar() },
           ],
         },
         {

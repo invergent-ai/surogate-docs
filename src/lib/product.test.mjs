@@ -31,3 +31,10 @@ test('superstar', () => {
   assert.equal(trackFor('superstar/playbooks/signals'), 'superstar');
   assert.equal(productFor('superstar/crew'), 'superstar');
 });
+
+test('ai gateway', () => {
+  assert.equal(trackFor('ai-gateway'), 'ai-gateway');
+  assert.equal(trackFor('ai-gateway/api/chat-completions'), 'ai-gateway');
+  assert.equal(productFor('ai-gateway/guides/batch-jobs'), 'gateway');
+  assert.equal(trackFor('ai-gatewayx'), null);
+});

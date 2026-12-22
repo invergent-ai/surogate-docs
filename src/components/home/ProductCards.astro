@@ -1,5 +1,5 @@
 ---
-// The six products in a 3 × 2 grid divided by hairlines: each cell its logo, name, line, and two ways in.
+// The seven products in a four-column grid divided by hairlines: each cell its logo, name, line, and two ways in.
 import ProductMark from '../brand/ProductMark.astro';
 import { PRODUCTS, PRODUCT_HOME, PRODUCT_LABEL, PRODUCT_LINE, PRODUCT_QUICKSTART } from '../../lib/product.mjs';
 ---
@@ -7,7 +7,7 @@ import { PRODUCTS, PRODUCT_HOME, PRODUCT_LABEL, PRODUCT_LINE, PRODUCT_QUICKSTART
 <section class="band not-content">
   <div class="inner">
     <div class="intro">
-      <h2>Six products, built to work together.</h2>
+      <h2>Seven products, built to work together.</h2>
       <p>Pick the one you need. Each has its own quickstart, guides and reference.</p>
     </div>
     <div class="grid">
@@ -62,7 +62,7 @@ import { PRODUCTS, PRODUCT_HOME, PRODUCT_LABEL, PRODUCT_LINE, PRODUCT_QUICKSTART
   }
   .grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     border-top: 1px solid var(--d-line);
   }
   .cell {
@@ -73,7 +73,7 @@ import { PRODUCTS, PRODUCT_HOME, PRODUCT_LABEL, PRODUCT_LINE, PRODUCT_QUICKSTART
     padding: 36px 32px 36px 0;
     border-bottom: 1px solid var(--d-line);
   }
-  .cell:not(:nth-child(3n + 1)) {
+  .cell:not(:nth-child(4n + 1)) {
     padding-left: 32px;
     border-left: 1px solid var(--d-line);
   }
@@ -129,7 +129,7 @@ import { PRODUCTS, PRODUCT_HOME, PRODUCT_LABEL, PRODUCT_LINE, PRODUCT_QUICKSTART
     .grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
-    .cell:not(:nth-child(3n + 1)) {
+    .cell:not(:nth-child(4n + 1)) {
       padding-left: 0;
       border-left: 0;
     }

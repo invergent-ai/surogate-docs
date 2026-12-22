@@ -1,0 +1,139 @@
+---
+title: "OpenCode"
+description: "OpenCode takes any OpenAI-compatible provider. Add llm.buzz as one, list the models you use, and switch between Claude, GPT and open-weight models in the same session."
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+
+OpenCode takes any OpenAI-compatible provider. Add llm.buzz as one, list the models you use, and switch between Claude, GPT and open-weight models in the same session.
+
+## Install OpenCode
+
+Install it with npm, or with one of the other installers its docs list.
+
+```bash
+npm install -g opencode-ai
+```
+
+## Save your key
+
+Create a key in the console under [Keys](https://app.llm.buzz/console/keys) and put it in place of `exp_vk_...`. The block adds the key to your shell's startup file, so every new terminal has it. On macOS, bash reads `~/.bash_profile`: use that file in place of `~/.bashrc`.
+
+<Tabs syncKey="shell">
+<TabItem label="zsh (macOS)">
+
+```bash
+cat >> ~/.zshrc <<'EOF'
+export LLM_BUZZ_KEY="exp_vk_..."
+EOF
+source ~/.zshrc
+```
+
+</TabItem>
+<TabItem label="bash (Linux)">
+
+```bash
+cat >> ~/.bashrc <<'EOF'
+export LLM_BUZZ_KEY="exp_vk_..."
+EOF
+source ~/.bashrc
+```
+
+</TabItem>
+<TabItem label="PowerShell (Windows)">
+
+```powershell
+$env:LLM_BUZZ_KEY = "exp_vk_..."
+[Environment]::SetEnvironmentVariable("LLM_BUZZ_KEY", $env:LLM_BUZZ_KEY, "User")
+```
+
+</TabItem>
+</Tabs>
+
+For one terminal session only, set it with `export LLM_BUZZ_KEY="exp_vk_..."` (PowerShell: `$env:LLM_BUZZ_KEY = "exp_vk_..."`).
+
+## Add llm.buzz as OpenCode's provider
+
+Put this in `~/.config/opencode/opencode.json` (`%USERPROFILE%\.config\opencode\opencode.json` on Windows), creating the folder and the file if they do not exist. If the file exists, merge the `provider` entry into it and set `model` as shown.
+
+```json
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "llmbuzz/anthropic/claude-sonnet-5.5",
+  "provider": {
+    "llmbuzz": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "llm.buzz",
+      "options": {
+        "baseURL": "https://api.llm.buzz/api/v1",
+        "apiKey": "{env:LLM_BUZZ_KEY}"
+      },
+      "models": {
+        "anthropic/claude-sonnet-5.5": { "name": "Claude Sonnet 5.5" },
+        "z-ai/glm-5.3": { "name": "GLM 5.3" },
+        "moonshotai/kimi-k3.1-pro": { "name": "Kimi K3.1 Pro" },
+        "deepseek/deepseek-v4-pro": { "name": "DeepSeek V4 Pro" },
+        "openai/gpt-6-sol": { "name": "GPT-6 Sol" }
+      }
+    }
+  }
+}
+```
+
+Each listed model was run in OpenCode on llm.buzz with a file edit. Add any other model with tool calling under `models`, by its name on llm.buzz. `model` is the one a session starts on, written as `llmbuzz/` and the name.
+
+## Start OpenCode
+
+If you saved the key, open a new terminal. If you set it for this session, start OpenCode in the same terminal, then switch models with `/models`:
+
+```bash
+opencode
+```
+
+## Check that it runs on llm.buzz
+
+Ask OpenCode anything, then open [Logs](https://app.llm.buzz/console/logs) in the console: the request is listed with the model that answered and what it cost.
+
+### Claude through OpenCode's Anthropic provider
+
+OpenCode can also reach Claude over the Anthropic Messages API, through a second provider. This is the whole file with both providers, so use it in place of the one above. A session starts on `model`, written as the provider, a `/` and the name, and `/models` switches between all of them. Each Claude model listed under `llmbuzz-claude` was run this way with a file edit.
+
+```json
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "llmbuzz-claude/anthropic/claude-sonnet-5.5",
+  "provider": {
+    "llmbuzz": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "llm.buzz",
+      "options": {
+        "baseURL": "https://api.llm.buzz/api/v1",
+        "apiKey": "{env:LLM_BUZZ_KEY}"
+      },
+      "models": {
+        "z-ai/glm-5.3": { "name": "GLM 5.3" },
+        "moonshotai/kimi-k3.1-pro": { "name": "Kimi K3.1 Pro" },
+        "deepseek/deepseek-v4-pro": { "name": "DeepSeek V4 Pro" },
+        "openai/gpt-6-sol": { "name": "GPT-6 Sol" }
+      }
+    },
+    "llmbuzz-claude": {
+      "npm": "@ai-sdk/anthropic",
+      "name": "llm.buzz (Claude)",
+      "options": {
+        "baseURL": "https://api.llm.buzz/api/v1",
+        "apiKey": "{env:LLM_BUZZ_KEY}"
+      },
+      "models": {
+        "anthropic/claude-opus-5.5": { "name": "Claude Opus 5.5", "reasoning": true },
+        "anthropic/claude-sonnet-5.5": { "name": "Claude Sonnet 5.5", "reasoning": true },
+        "anthropic/claude-haiku-5.5": { "name": "Claude Haiku 5.5" }
+      }
+    }
+  }
+}
+```
+
+### If something is off
+
+- Running the save block twice adds a second copy of the line, and the last one wins. To change the key, edit the `LLM_BUZZ_KEY` line; on Windows, run the block again with the new key.

@@ -1,0 +1,189 @@
+---
+title: "Claude Code"
+description: "Claude Code speaks the Anthropic Messages API, which llm.buzz serves for every model with tool calling. Point it at llm.buzz, give each of its model slots a name from llm.buzz, and it runs on Claude or on an open-weight model such as GLM, Kimi or DeepSeek."
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+
+Claude Code speaks the Anthropic Messages API, which llm.buzz serves for every model with tool calling. Point it at llm.buzz, give each of its model slots a name from llm.buzz, and it runs on Claude or on an open-weight model such as GLM, Kimi or DeepSeek.
+
+## Install Claude Code
+
+Claude Code's npm package needs Node.js 22 or newer. Anthropic's setup page lists its other installers and what Windows needs.
+
+```bash
+npm install -g @anthropic-ai/claude-code
+```
+
+## Save your key and point Claude Code at llm.buzz
+
+Create a key in the console under [Keys](https://app.llm.buzz/console/keys) and put it in place of `exp_vk_...`. The block adds three lines to your shell's startup file, so every new terminal has them. On macOS, bash reads `~/.bash_profile`: use that file in place of `~/.bashrc`.
+
+<Tabs syncKey="shell">
+<TabItem label="zsh (macOS)">
+
+```bash
+cat >> ~/.zshrc <<'EOF'
+export LLM_BUZZ_KEY="exp_vk_..."
+export ANTHROPIC_BASE_URL="https://api.llm.buzz/api"
+export ANTHROPIC_AUTH_TOKEN="$LLM_BUZZ_KEY"
+EOF
+source ~/.zshrc
+```
+
+</TabItem>
+<TabItem label="bash (Linux)">
+
+```bash
+cat >> ~/.bashrc <<'EOF'
+export LLM_BUZZ_KEY="exp_vk_..."
+export ANTHROPIC_BASE_URL="https://api.llm.buzz/api"
+export ANTHROPIC_AUTH_TOKEN="$LLM_BUZZ_KEY"
+EOF
+source ~/.bashrc
+```
+
+</TabItem>
+<TabItem label="PowerShell (Windows)">
+
+```powershell
+$env:LLM_BUZZ_KEY = "exp_vk_..."
+[Environment]::SetEnvironmentVariable("LLM_BUZZ_KEY", $env:LLM_BUZZ_KEY, "User")
+[Environment]::SetEnvironmentVariable("ANTHROPIC_BASE_URL", "https://api.llm.buzz/api", "User")
+[Environment]::SetEnvironmentVariable("ANTHROPIC_AUTH_TOKEN", $env:LLM_BUZZ_KEY, "User")
+```
+
+</TabItem>
+</Tabs>
+
+To try llm.buzz in one terminal first, set the variables for that session only:
+
+<Tabs syncKey="shell">
+<TabItem label="zsh (macOS)">
+
+```bash
+export LLM_BUZZ_KEY="exp_vk_..."
+export ANTHROPIC_BASE_URL="https://api.llm.buzz/api"
+export ANTHROPIC_AUTH_TOKEN="$LLM_BUZZ_KEY"
+```
+
+</TabItem>
+<TabItem label="bash (Linux)">
+
+```bash
+export LLM_BUZZ_KEY="exp_vk_..."
+export ANTHROPIC_BASE_URL="https://api.llm.buzz/api"
+export ANTHROPIC_AUTH_TOKEN="$LLM_BUZZ_KEY"
+```
+
+</TabItem>
+<TabItem label="PowerShell (Windows)">
+
+```powershell
+$env:LLM_BUZZ_KEY = "exp_vk_..."
+$env:ANTHROPIC_BASE_URL = "https://api.llm.buzz/api"
+$env:ANTHROPIC_AUTH_TOKEN = $env:LLM_BUZZ_KEY
+```
+
+</TabItem>
+</Tabs>
+
+`ANTHROPIC_AUTH_TOKEN` takes precedence over an `ANTHROPIC_API_KEY` variable and a claude.ai sign-in, and `/status` in Claude Code shows which credential it uses.
+
+## Choose the models
+
+Claude Code's own model names do not resolve on llm.buzz, so name every slot it uses in the `env` block of `~/.claude/settings.json` (`%USERPROFILE%\.claude\settings.json` on Windows). If the file exists, merge the `env` entries into it.
+
+| Variable | What Claude Code uses it for |
+|---|---|
+| `ANTHROPIC_MODEL` | The model a session starts on |
+| `ANTHROPIC_DEFAULT_OPUS_MODEL` | `/model opus` |
+| `ANTHROPIC_DEFAULT_SONNET_MODEL` | `/model sonnet` |
+| `ANTHROPIC_DEFAULT_HAIKU_MODEL` | `/model haiku`, and background tasks such as naming a session |
+| `CLAUDE_CODE_SUBAGENT_MODEL` | Subagents |
+
+Pick a set. Each one was run on llm.buzz with a file edit and a subagent.
+
+<Tabs>
+<TabItem label="Claude">
+
+```json
+{
+  "env": {
+    "ANTHROPIC_MODEL": "anthropic/claude-sonnet-5.5",
+    "ANTHROPIC_DEFAULT_OPUS_MODEL": "anthropic/claude-opus-5.5",
+    "ANTHROPIC_DEFAULT_SONNET_MODEL": "anthropic/claude-sonnet-5.5",
+    "ANTHROPIC_DEFAULT_HAIKU_MODEL": "anthropic/claude-haiku-5.5",
+    "CLAUDE_CODE_SUBAGENT_MODEL": "anthropic/claude-sonnet-5.5"
+  }
+}
+```
+
+</TabItem>
+<TabItem label="GLM">
+
+```json
+{
+  "env": {
+    "ANTHROPIC_MODEL": "z-ai/glm-5.3",
+    "ANTHROPIC_DEFAULT_OPUS_MODEL": "z-ai/glm-5.3",
+    "ANTHROPIC_DEFAULT_SONNET_MODEL": "z-ai/glm-5.3",
+    "ANTHROPIC_DEFAULT_HAIKU_MODEL": "z-ai/glm-5.3-flash",
+    "CLAUDE_CODE_SUBAGENT_MODEL": "z-ai/glm-5.3"
+  }
+}
+```
+
+</TabItem>
+<TabItem label="Kimi">
+
+```json
+{
+  "env": {
+    "ANTHROPIC_MODEL": "moonshotai/kimi-k3.1-pro",
+    "ANTHROPIC_DEFAULT_OPUS_MODEL": "moonshotai/kimi-k3.1-pro",
+    "ANTHROPIC_DEFAULT_SONNET_MODEL": "moonshotai/kimi-k3.1-pro",
+    "ANTHROPIC_DEFAULT_HAIKU_MODEL": "z-ai/glm-5.3-flash",
+    "CLAUDE_CODE_SUBAGENT_MODEL": "moonshotai/kimi-k3.1-pro"
+  }
+}
+```
+
+</TabItem>
+<TabItem label="DeepSeek">
+
+```json
+{
+  "env": {
+    "ANTHROPIC_MODEL": "deepseek/deepseek-v4-pro",
+    "ANTHROPIC_DEFAULT_OPUS_MODEL": "deepseek/deepseek-v4-pro",
+    "ANTHROPIC_DEFAULT_SONNET_MODEL": "deepseek/deepseek-v4.1-flash",
+    "ANTHROPIC_DEFAULT_HAIKU_MODEL": "deepseek/deepseek-v4.1-flash",
+    "CLAUDE_CODE_SUBAGENT_MODEL": "deepseek/deepseek-v4.1-flash"
+  }
+}
+```
+
+</TabItem>
+</Tabs>
+
+Any model on llm.buzz with tool calling fits any slot. Model names are matched exactly, and a `:floor` suffix, such as `z-ai/glm-5.3:floor`, sends each request to the model's cheapest provider first.
+
+## Start Claude Code
+
+If you saved the variables, open a new terminal (on Windows, only a new one reads them). If you set them for this session, start it in the same terminal:
+
+```bash
+claude
+```
+
+## Check that it runs on llm.buzz
+
+Ask Claude Code anything, then open [Logs](https://app.llm.buzz/console/logs) in the console: the request is listed with the model that answered and what it cost.
+
+### If something is off
+
+- With a model that is not Claude, Claude Code prints `[claude-code:unrecognized_model]` and shows its own cost as an estimate. The console's Logs show what you pay.
+- If Claude Code stops at startup over fields the model does not know, also set `CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS=1`, as Anthropic's gateway docs suggest.
+- Running the save block twice adds a second copy of the lines, and the last one wins. To change the key, edit the `LLM_BUZZ_KEY` line; on Windows, run the block again with the new key.
+- To go back to Anthropic's own service, delete the lines from your startup file (on Windows, remove the user variables) and the `env` entries from `settings.json`.
