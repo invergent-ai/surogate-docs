@@ -1,11 +1,11 @@
 ---
 title: "Coding agents"
-description: "Point a coding agent at llm.buzz and it runs on one key and one balance: Claude Code, OpenCode and the editor agents on any model the site lists with tool calling, Codex on GPT and the GLM, Kimi and DeepSeek models its page lists. Each page below sets one agent up on macOS, Linux or Windows, with models that were run on llm.buzz with that agent."
+description: "Point a coding agent at llm.buzz and it runs on one key and one balance: Claude Code, OpenCode and the editor agents on any model the llm.buzz website lists with tool calling, Codex on GPT and the GLM, Kimi and DeepSeek models its page lists. Each page below sets one agent up on macOS, Linux or Windows, with models that were run on llm.buzz with that agent."
 sidebar:
   label: "Overview"
 ---
 
-Point a coding agent at llm.buzz and it runs on one key and one balance: Claude Code, OpenCode and the editor agents on any model the site lists with tool calling, Codex on GPT and the GLM, Kimi and DeepSeek models its page lists. Each page below sets one agent up on macOS, Linux or Windows, with models that were run on llm.buzz with that agent.
+Point a coding agent at llm.buzz and it runs on one key and one balance: Claude Code, OpenCode and the editor agents on any model the llm.buzz website lists with tool calling, Codex on GPT and the GLM, Kimi and DeepSeek models its page lists. Each page below sets one agent up on macOS, Linux or Windows, with models that were run on llm.buzz with that agent.
 
 ## Agents
 
@@ -16,7 +16,7 @@ Point a coding agent at llm.buzz and it runs on one key and one balance: Claude 
 | OpenCode | OpenAI Chat Completions; Anthropic Messages for Claude | Any model with tool calling | [OpenCode](/ai-gateway/opencode/) |
 | Cline, Kilo Code, Roo Code | OpenAI Chat Completions | Any model with tool calling | [Cline, Kilo Code and Roo Code](/ai-gateway/cline-kilo-roo/) |
 
-Other agents and tools have their setup on the Apps page.
+Other agents and tools have their setup on the [Apps](https://llm.buzz/apps) page.
 
 ## Model sets
 
