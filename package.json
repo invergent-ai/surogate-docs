@@ -13,6 +13,7 @@
     "preview": "astro preview",
     "check": "astro check",
     "assert": "python3 migration/assert_content.py",
+    "gateway:api": "node scripts/build-gateway-api.mjs",
     "test:unit": "node --test \"src/**/*.test.mjs\"",
     "test:site": "python3 -m unittest discover -s tests -p 'test_*.py' -v"
   },

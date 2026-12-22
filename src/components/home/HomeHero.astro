@@ -1,6 +1,6 @@
 ---
 // The home page hero (Starlight's Hero override), centred as on surogate.ai: the title, its tagline, the large
-// search field, and the six products as their logos and names. surogate.ai's brand rings turn behind; nothing else.
+// search field, and the seven products as their logos and names. surogate.ai's brand rings turn behind; nothing else.
 import ProductMark from '../brand/ProductMark.astro';
 import Transit from '../brand/Transit.astro';
 import { PRODUCTS, PRODUCT_HOME, PRODUCT_LABEL, PRODUCT_SHORT } from '../../lib/product.mjs';
@@ -54,9 +54,10 @@ const tagline = entry.data.hero?.tagline;
     -webkit-mask-composite: source-in;
     mask-composite: intersect;
   }
+  /* Wide enough for the seven products on one row; the tagline and the search field keep their own measures. */
   .inner {
     position: relative;
-    max-width: 760px;
+    max-width: 960px;
     margin: 0 auto;
     padding: 120px 24px 96px;
     display: flex;

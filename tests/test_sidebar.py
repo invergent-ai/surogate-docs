@@ -41,6 +41,11 @@ class Sidebar(unittest.TestCase):
         self.assertIn('Superstar', section(doc, 'product-head'))
         self.assertNotIn('data-docs="track-switch"', doc)
 
+    def test_ai_gateway_has_head_and_no_switch(self):
+        doc = page('/ai-gateway/quickstart/')
+        self.assertIn('AI Gateway', section(doc, 'product-head'))
+        self.assertNotIn('data-docs="track-switch"', doc)
+
 
 if __name__ == '__main__':
     unittest.main()

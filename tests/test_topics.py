@@ -73,6 +73,23 @@ class Topics(unittest.TestCase):
         for route in ('/keel/', '/dms/', '/portal/', '/work/quickstart/', '/develop/'):
             self.assertFalse([l for l in self.sidebar_links(route) if l.startswith('/superstar/')], route)
 
+    def test_ai_gateway_sidebar_has_only_ai_gateway_pages(self):
+        links = self.sidebar_links('/ai-gateway/')
+        for route in ('/ai-gateway/', '/ai-gateway/whats-new/', '/ai-gateway/quickstart/', '/ai-gateway/claude-code/',
+                      '/ai-gateway/errors/', '/ai-gateway/guides/', '/ai-gateway/guides/batch-jobs/',
+                      '/ai-gateway/api/', '/ai-gateway/api/chat-completions/', '/ai-gateway/api/public-models/'):
+            self.assertIn(route, links)
+        self.assertFalse([l for l in links if not l.startswith('/ai-gateway/')])
+
+    def test_ai_gateway_api_reference_is_grouped(self):
+        pane = section(page('/ai-gateway/'), '#starlight__sidebar')
+        for group in ('API reference', 'Inference', 'Models', 'Account', 'Public catalog'):
+            self.assertIn(group, pane)
+
+    def test_other_sidebars_have_no_ai_gateway_pages(self):
+        for route in ('/keel/', '/dms/', '/portal/', '/superstar/', '/work/quickstart/', '/develop/'):
+            self.assertFalse([l for l in self.sidebar_links(route) if l.startswith('/ai-gateway/')], route)
+
     def test_work_sidebar_has_only_work_pages(self):
         links = self.sidebar_links('/work/quickstart/')
         self.assertIn('/work/channels/slack/', links)
@@ -92,6 +109,7 @@ class Topics(unittest.TestCase):
         self.assertNotIn('rel="next"', page('/portal/developer/security/'))
         self.assertNotIn('rel="prev"', page('/superstar/'))
         self.assertNotIn('rel="next"', page('/superstar/outreach-rules/'))
+        self.assertNotIn('rel="prev"', page('/ai-gateway/'))
 
 
 if __name__ == '__main__':

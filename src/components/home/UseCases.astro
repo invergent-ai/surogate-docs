@@ -1,5 +1,5 @@
 ---
-// Thirty real tasks, five per product, each linking to the guide that does it.
+// Thirty-five real tasks, five per product, each linking to the guide that does it.
 import ProductMark from '../brand/ProductMark.astro';
 import { PRODUCTS, PRODUCT_LABEL } from '../../lib/product.mjs';
 
@@ -45,6 +45,13 @@ const TASKS = {
     ['Teach a small model one job with RL, on one GPU', 'Kits', '/engine/examples/kits/'],
     ['Distil a big model into a small one', 'Guide', '/engine/guides/distillation/'],
     ['Serve your model behind an OpenAI-compatible API', 'Inference', '/engine/inference/cli/'],
+  ],
+  gateway: [
+    ['Make your first call with the SDK you already use', 'Quickstart', '/ai-gateway/quickstart/'],
+    ['Run Claude Code on any model', 'Coding agents', '/ai-gateway/claude-code/'],
+    ['Move from OpenRouter without rewriting your code', 'Get started', '/ai-gateway/from-openrouter/'],
+    ['Keep every request on providers in the EU', 'Guide', '/ai-gateway/guides/eu-only-inference/'],
+    ['Retry a failed request without paying twice', 'Reference', '/ai-gateway/retries-and-idempotency/'],
   ],
 };
 ---
@@ -109,10 +116,11 @@ const TASKS = {
     line-height: 1.6;
     color: var(--d-muted);
   }
+  /* Four across, like the product grid above: the seven products as a row of four and a row of three. */
   .columns {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 56px 48px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 56px 36px;
   }
   .column {
     min-width: 0;
