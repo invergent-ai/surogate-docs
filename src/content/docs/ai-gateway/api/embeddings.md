@@ -1,6 +1,6 @@
 ---
-title: "Embeddings"
-description: "OpenAI's Embeddings API, for embeddings models: vectors for one or more inputs, never streamed. A call bills the input tokens the provider reports at that provider's input price, with no output. A request without dimensions gets vectors of the model's declared dimensions. Send no stream, or false; unknown fields are dropped. There is no answer store: Idempotency-Key is ignored, so a retry is a new, billed call. GET /api/v1/embeddings/models lists the embeddings models your key can call."
+title: "Create embeddings"
+description: "OpenAI's Embeddings API, for embeddings models: vectors for one or more inputs, never streamed."
 ---
 
 <!-- Generated from src/data/ai-gateway/openapi.json by `npm run gateway:api`. Edit the document, not this page. -->

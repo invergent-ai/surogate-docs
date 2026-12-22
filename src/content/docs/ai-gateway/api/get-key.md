@@ -1,6 +1,6 @@
 ---
 title: "Get the current key"
-description: "The key you send, inference or management, in OpenRouter's current-key shape: its label, limit, limit_remaining and limit_reset, its spend over its life (usage) and in the current UTC day, week and month, expires_at, is_management_key, and is_free_tier, true until your organization has bought credit. A key with a limit has one entry in budgets, whose resets_at says when its period ends (null for a lifetime limit). USD amounts are JSON numbers."
+description: "The key you send, inference or management, in OpenRouter's current-key shape: its label, limit, limit_remaining and limit_reset, its spend over its life…"
 ---
 
 <!-- Generated from src/data/ai-gateway/openapi.json by `npm run gateway:api`. Edit the document, not this page. -->

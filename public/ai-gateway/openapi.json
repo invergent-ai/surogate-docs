@@ -37,7 +37,7 @@
     "/api/v1/chat/completions": {
       "post": {
         "operationId": "chat-completions",
-        "summary": "Chat Completions",
+        "summary": "Create a chat completion",
         "description": "Send a conversation, get the next message. OpenAI's Chat Completions API: the OpenAI and OpenRouter SDKs call it unchanged. Set `stream: true` for server-sent events, which end with a usage chunk and `data: [DONE]`.",
         "tags": [
           "Inference"
@@ -332,7 +332,7 @@
     "/api/v1/responses": {
       "post": {
         "operationId": "responses",
-        "summary": "Responses",
+        "summary": "Create a response",
         "description": "OpenAI's Responses API. Continue a conversation with `previous_response_id`. Set `stream: true` for Responses stream events.",
         "tags": [
           "Inference"
@@ -577,7 +577,7 @@
     "/api/v1/messages": {
       "post": {
         "operationId": "messages",
-        "summary": "Messages",
+        "summary": "Create a message",
         "description": "Anthropic's Messages API, for the Anthropic SDK and the tools built on it. The key may also come in `x-api-key`. Errors keep Anthropic's error body.",
         "tags": [
           "Inference"
@@ -887,7 +887,7 @@
     "/api/v1/embeddings": {
       "post": {
         "operationId": "embeddings",
-        "summary": "Embeddings",
+        "summary": "Create embeddings",
         "description": "OpenAI's Embeddings API, for embeddings models: vectors for one or more inputs, never streamed. A call bills the input tokens the provider reports at that provider's input price, with no output. A request without `dimensions` gets vectors of the model's declared dimensions. Send no `stream`, or `false`; unknown fields are dropped. There is no answer store: `Idempotency-Key` is ignored, so a retry is a new, billed call. `GET /api/v1/embeddings/models` lists the embeddings models your key can call.",
         "tags": [
           "Inference"
@@ -1063,7 +1063,7 @@
     "/api/v1/images": {
       "post": {
         "operationId": "images",
-        "summary": "Images",
+        "summary": "Generate images",
         "description": "OpenRouter's Image API: a text prompt in, images out, never streamed. The request resolves to one size the model declares: an explicit `size`; else `resolution` keeps the sizes of that tier and `aspect_ratio` picks the first of them with that ratio; with neither, the model's first size. Only the parameters the model declares reach the provider. A provider may return fewer images than `n`, and you pay for the images returned: a model priced per image bills each image, one priced per token the tokens the provider reports. A high-quality image can take minutes, so allow a long client timeout. `GET /api/v1/images/models` lists the image models your key can call and the values each takes.",
         "tags": [
           "Inference"
@@ -1240,7 +1240,7 @@
     "/api/v1/images/generations": {
       "post": {
         "operationId": "image-generations",
-        "summary": "Image generation",
+        "summary": "Generate images, OpenAI shape",
         "description": "OpenAI's Images API, generations only, for the OpenAI SDK: a prompt in, images out as `b64_json`, never streamed. It serves the same models and checks the same declarations as `POST /api/v1/images`: `model` and `prompt` suffice, and the model's first declared size is the default. `style` is accepted and never forwarded, the SDK's `standard` and `hd` qualities match no declared quality, and unknown fields are dropped. `GET /api/v1/images/models` lists the image models your key can call.",
         "tags": [
           "Inference"

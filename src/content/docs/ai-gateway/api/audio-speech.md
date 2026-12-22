@@ -1,6 +1,6 @@
 ---
 title: "Text to speech"
-description: "OpenRouter's text-to-speech API: one text in, the whole audio out as MP3 or raw PCM, never streamed. A call bills the input's characters, and settles before the first byte is sent. The answer has no JSON body, so its cost is in the generation record that X-Generation-Id names. GET /api/v1/models?output_modalities=speech lists the models your key can call, each with its supported_voices, default_voice and speech_speed."
+description: "OpenRouter's text-to-speech API: one text in, the whole audio out as MP3 or raw PCM, never streamed."
 ---
 
 <!-- Generated from src/data/ai-gateway/openapi.json by `npm run gateway:api`. Edit the document, not this page. -->

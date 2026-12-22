@@ -1,5 +1,5 @@
 ---
-title: "Messages"
+title: "Create a message"
 description: "Anthropic's Messages API, for the Anthropic SDK and the tools built on it. The key may also come in x-api-key. Errors keep Anthropic's error body."
 ---
 

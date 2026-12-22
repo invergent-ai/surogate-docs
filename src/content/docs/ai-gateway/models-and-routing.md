@@ -1,6 +1,6 @@
 ---
 title: "Models and routing"
-description: "Each model on llm.buzz is served by one or more providers. You name the model; llm.buzz picks a provider, moves to the next one when a provider fails, and follows your preferences when you give them."
+description: "You name the model; llm.buzz picks a provider, moves to the next when one fails, and follows your provider preferences."
 ---
 
 Each model on llm.buzz is served by one or more providers. You name the model; llm.buzz picks a provider, moves to the next one when a provider fails, and follows your preferences when you give them.
@@ -10,6 +10,8 @@ Each model on llm.buzz is served by one or more providers. You name the model; l
 A model's name is `author/slug`, such as `qwen/qwen3.8-27b`, or a bare slug. Names use lowercase letters and digits joined by `.`, `_`, `:` or `-`, and are matched exactly. A variant such as `:thinking` is part of the name.
 
 `GET https://api.llm.buzz/api/v1/models` lists the models your key can call. `GET https://api.llm.buzz/api/v1/models/{author}/{slug}/endpoints` lists one model's providers, each with its prices, limits and `tag`; for a bare name it is `/models/{name}/endpoints`. Both answer without a key too, for the public models.
+
+![A model's providers on its llm.buzz page: who answers now, then each provider with its prices, latency, throughput and uptime, in the order requests try them](../../../assets/screenshots/aig-model-providers.png)
 
 ## Suffixes
 

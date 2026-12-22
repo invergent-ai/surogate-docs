@@ -1,6 +1,6 @@
 ---
 title: "Public model"
-description: "One public model with its providers in rank order, each with its prices, limits, residency, data policy and metrics, plus the model's uptime, usage, questions and similar models. auto_price is true on the row of llm.buzz's own provider, whose prices are the lowest live direct price of each component (the Auto price). A model whose name has no / is GET /public/v1/models/{name}. Send the name's / as it is: an encoded %2F is a 404. It is the website's data, not a stable API."
+description: "One public model with its providers in rank order, each with its prices, limits, residency, data policy and metrics, plus the model's uptime, usage, questions…"
 ---
 
 <!-- Generated from src/data/ai-gateway/openapi.json by `npm run gateway:api`. Edit the document, not this page. -->

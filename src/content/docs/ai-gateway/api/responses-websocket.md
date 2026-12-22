@@ -1,6 +1,6 @@
 ---
 title: "Responses WebSocket"
-description: "The same Responses API over a WebSocket, the transport the Codex CLI uses. Send response.create frames; each Responses stream event arrives as one text frame, and a request that fails arrives as an {\"type\": \"error\", ...} frame. The key is checked before the upgrade is accepted. A GET without an upgrade answers 426."
+description: "The same Responses API over a WebSocket, the transport the Codex CLI uses."
 ---
 
 <!-- Generated from src/data/ai-gateway/openapi.json by `npm run gateway:api`. Edit the document, not this page. -->

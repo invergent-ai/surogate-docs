@@ -1,6 +1,6 @@
 ---
 title: "Count tokens"
-description: "An estimate of a Messages request's input tokens, from llm.buzz's own tokenizer, never the provider's. It costs nothing and is not refused for a key's spending limit. The body names the estimate in x-sgr-ignored-parameters as input_tokens->estimated(gateway_tokenizer)."
+description: "An estimate of a Messages request's input tokens, from llm.buzz's own tokenizer, never the provider's."
 ---
 
 <!-- Generated from src/data/ai-gateway/openapi.json by `npm run gateway:api`. Edit the document, not this page. -->

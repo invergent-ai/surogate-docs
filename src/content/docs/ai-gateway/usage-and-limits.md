@@ -1,6 +1,6 @@
 ---
 title: "Usage and limits"
-description: "Every answer says what the request used and what it cost, and a few limits decide when a request is refused. This page lists both, and where to read them again afterwards."
+description: "What every answer reports about usage and cost, the limits that refuse a request, and where to read both afterwards."
 ---
 
 Every answer says what the request used and what it cost, and a few limits decide when a request is refused. This page lists both, and where to read them again afterwards.

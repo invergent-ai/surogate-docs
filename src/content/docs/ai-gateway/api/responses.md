@@ -1,5 +1,5 @@
 ---
-title: "Responses"
+title: "Create a response"
 description: "OpenAI's Responses API. Continue a conversation with previous_response_id. Set stream: true for Responses stream events."
 ---
 

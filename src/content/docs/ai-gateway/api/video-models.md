@@ -1,6 +1,6 @@
 ---
 title: "List video models"
-description: "OpenRouter's video model list: one entry per video model your key may call, with the durations, resolutions, aspect ratios and sizes it serves, whether it makes audio and takes seed, and pricing_skus, its price per second in US dollars in OpenRouter's SKU names (duration_seconds_with_audio, or one per resolution such as duration_seconds_720p). A key is required, and the answer is never cached."
+description: "OpenRouter's video model list: one entry per video model your key may call, with the durations, resolutions, aspect ratios and sizes it serves, whether it…"
 ---
 
 <!-- Generated from src/data/ai-gateway/openapi.json by `npm run gateway:api`. Edit the document, not this page. -->

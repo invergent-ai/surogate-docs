@@ -224,9 +224,32 @@ function fieldLines(field, indent = '') {
 /** A string as a front-matter value. */
 const quoted = (text) => JSON.stringify(text);
 
-/** A description's text without Markdown, for the page's meta description. */
+/** A description's text without Markdown. */
 function plain(text) {
-  return text.replace(/`([^`]*)`/g, '$1').replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/\s+/g, ' ').trim();
+  return text.replace(/`([^`]*)`/g, '$1').replace(/\*\*([^*]*)\*\*/g, '$1').replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/\s+/g, ' ').trim();
+}
+
+/** The longest meta description search engines show whole. */
+const META_MAX = 160;
+
+/**
+ * A page's meta description: the description's whole sentences that fit in META_MAX characters, or its first
+ * sentence cut at a word when that alone is longer.
+ *
+ * @param {string} text The description, plain.
+ * @returns {string} The meta description.
+ */
+export function metaDescription(text) {
+  const sentences = text.split(/(?<=[.!?])\s+/);
+  let out = '';
+  for (const sentence of sentences) {
+    const next = `${out} ${sentence.trim()}`.trim();
+    if (next.length > META_MAX) break;
+    out = next;
+  }
+  if (out) return out;
+  const cut = text.slice(0, META_MAX - 1);
+  return `${cut.slice(0, cut.lastIndexOf(' ')).replace(/[,;:]$/, '')}…`;
 }
 
 /**
@@ -241,7 +264,7 @@ export function operationPage(op) {
   const lines = [
     '---',
     `title: ${quoted(op.summary)}`,
-    `description: ${quoted(plain(op.description) || op.summary)}`,
+    `description: ${quoted(metaDescription(plain(op.description)) || op.summary)}`,
     '---',
     '',
     MARKER,

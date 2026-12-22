@@ -1,6 +1,6 @@
 ---
 title: "Speech to text"
-description: "OpenRouter's speech-to-text API: one audio file in, its text out, never streamed. Send the audio as base64 in input_audio, or as an OpenAI multipart upload with the audio in a file part and every other field as a text part. The file is at most 25 MiB in wav, mp3, flac, ogg, webm, m4a, aac or pcm; its duration is measured before any provider is called, and a file that cannot be read is a 400, never billed. A call bills the seconds of audio. GET /api/v1/models?output_modalities=transcription lists the models your key can call, each with verbose_json."
+description: "OpenRouter's speech-to-text API: one audio file in, its text out, never streamed."
 ---
 
 <!-- Generated from src/data/ai-gateway/openapi.json by `npm run gateway:api`. Edit the document, not this page. -->

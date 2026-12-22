@@ -1,6 +1,6 @@
 ---
-title: "Images"
-description: "OpenRouter's Image API: a text prompt in, images out, never streamed. The request resolves to one size the model declares: an explicit size; else resolution keeps the sizes of that tier and aspect_ratio picks the first of them with that ratio; with neither, the model's first size. Only the parameters the model declares reach the provider. A provider may return fewer images than n, and you pay for the images returned: a model priced per image bills each image, one priced per token the tokens the provider reports. A high-quality image can take minutes, so allow a long client timeout. GET /api/v1/images/models lists the image models your key can call and the values each takes."
+title: "Generate images"
+description: "OpenRouter's Image API: a text prompt in, images out, never streamed."
 ---
 
 <!-- Generated from src/data/ai-gateway/openapi.json by `npm run gateway:api`. Edit the document, not this page. -->

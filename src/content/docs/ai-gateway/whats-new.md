@@ -5,78 +5,74 @@ sidebar:
   label: "What's new"
 ---
 
-What changed on llm.buzz for callers of the API and people choosing a model, newest first.
+Here is what changed on llm.buzz, newest first. Each change links to the page that explains it.
 
-## October 22, 2026: Sampling settings follow each model
+## December 21, 2026: Notifications
 
-_Version 0.7.281, 0.7.282 · Models, API, Providers_
+- **A notification center in the console.** A bell beside the account box and a Notifications page list your organization's notices, with an unread count. Each notice opens the page it is about.
+- **Notices by email.** Each new notice also arrives by email. Turn emails off for your account under Preferences.
+- **For providers.** Review verdicts, what an operator did to your supplier account, and changes to a model you list each reach Notifications, with what changed. See [List your model as a provider](/ai-gateway/guides/listing-your-model-as-a-provider/).
 
-A sampling setting a model refuses is now dropped and named, instead of failing the request.
+## November 26, 2026: Activity and Logs for busy organizations
 
-- The Claude models that only think adaptively (Opus 4.7 onward, Sonnet 5, Haiku 5, Fable 5, Mythos 5) take no `temperature`, `top_p` or `top_k`. A value you send is dropped and named in `x-sgr-ignored-parameters` as `temperature->dropped(unsupported_by_provider)`. Haiku 5 now thinks adaptively, like the rest of the 5 generation.
-- OpenAI's reasoning models take `temperature` and `top_p` only where OpenAI does. GPT-5, GPT-5 mini, GPT-5 nano, GPT-6 Astra and GPT-6.1 Sol take neither; the others take them only at reasoning effort `none`, and otherwise drop them as `temperature->dropped(set_reasoning_effort_none)`.
-- GPT-5.1 and GPT-5.2 now run at reasoning effort `none` when you name no effort, like the GPT-5.4 family, so a `temperature` with no effort reaches them.
-- The reasoning efforts for GPT-5.6 and GPT-6 match OpenAI's current values: the GPT-5.6 family, GPT-6 Luna and GPT-6 Sol take `none` through `max` without `minimal`, and GPT-6.1 Sol takes `low` through `max`.
-- For providers: the capability check sends no sampling settings, and on Claude models that refuse a forced tool choice its tools step lets the model pick the tool.
+- The console's Activity page for a 7, 30 or 90 day window, and its Logs page, load again for organizations with a lot of traffic.
 
-Read more: [Sampling settings a model does not take](/ai-gateway/api/#sampling-settings-a-model-does-not-take), [Dropped fields are not errors](/ai-gateway/errors/#dropped-fields-are-not-errors)
+## November 21, 2026: Coding agents on every model
 
-## October 22, 2026: Provider discounts
+- **Codex on any model.** Codex's default Responses requests are served on every model. A model's reasoning survives tool calls even when a request moves between providers: the provider that wrote it gets it back as it was, another provider gets only its text. See [Reasoning](/ai-gateway/reasoning/) and [Codex](/ai-gateway/codex/).
+- **A Codex fix on Claude.** A history that records a function call before its message no longer fails with a 400 on Claude.
+- **Coding agents docs.** A [Coding agents](/ai-gateway/coding-agents/) group with setups for [Claude Code](/ai-gateway/claude-code/), [Codex](/ai-gateway/codex/), [OpenCode](/ai-gateway/opencode/) and [Cline, Kilo Code and Roo Code](/ai-gateway/cline-kilo-roo/), for zsh, bash and PowerShell, each with models that were run with it.
+- **Setup when you create a key.** The console's key reveal shows copy-ready setup for Claude Code, Codex CLI and OpenCode.
+- **Messages** accepts `thinking.block_binding`. See [Messages](/ai-gateway/messages/).
 
-_Version 0.7.283 · Pricing, Providers_
+## November 20, 2026: Video generation
 
-A provider can now run a discount for a set time, from 1 to 99 percent off every price it bills.
+- **Video models.** `POST /api/v1/videos` starts a job and answers 202, `GET /api/v1/videos/{jobId}` polls it, and `GET /api/v1/videos/{jobId}/content` downloads the MP4. A job is billed once, per second of video, when its video is delivered. A refused, failed, expired or undelivered job costs nothing. See [Create a video](/ai-gateway/api/create-video/).
 
-- While it runs, every request that provider serves is billed at the discounted price, including a request that started before the discount ended.
-- `smart` and `cheapest` routing compare the discounted prices.
-- The model page shows a shield and "N% off" next to that provider, with the original price struck through beside the price you pay.
-- `GET {API_BASE_URL}/models/{author}/{slug}/endpoints` lists the discounted prices with `discount`, the fraction off (`0.51` for 51% off), as OpenRouter does, and `0` when none runs.
-- The price history on a model page shows prices before discounts.
+## November 18, 2026: Claude Fable 5.2 and Mythos 5.2
 
-Read more: [Discounts](/ai-gateway/models-and-routing/#discounts)
+- Claude Fable 5.2 and Claude Mythos 5.2 refuse a forced tool choice and a trailing assistant turn. A request that forces a tool on them is served with `auto`, and the change is named in `x-sgr-ignored-parameters`. See [Tools and structured output](/ai-gateway/tools-and-structured-output/).
 
-## October 22, 2026: Prices follow each provider's own list
+## October 29, 2026: Large images
 
-_Version 0.7.279, 0.7.280 · Pricing, Providers_
+- An inline image larger than 5 MiB is served. The only limit llm.buzz sets is the 64 MiB request body; a provider with a narrower limit answers its own 400. See [Images in requests](/ai-gateway/images-in-requests/).
+- A provider's verdict on your own content, such as Anthropic's `image exceeds 5 MB maximum`, reaches you as the provider wrote it.
 
-Each provider's prices now sync from its own published price list, such as DeepInfra's, Novita's or Scaleway's, so the price you pay follows the price the provider publishes.
+## October 27, 2026: Reasoning across providers
 
-- Scaleway's prices come from its public product catalog. Scaleway lists them in euros, converted to US dollars at the European Central Bank's daily rate plus 3%, the cost of converting. Every price you see or pay is in US dollars.
-- Where a provider publishes no list, or a price is set by hand, that price is what you pay and what the model pages show.
+- **A model reasons the same way on every provider.** Your earlier reasoning is replayed to the provider that serves the next turn, and the answer tells you when a fallback could take only its text. See [Reasoning](/ai-gateway/reasoning/).
+- **Long prompts.** Where a provider bills long prompts at a higher rate, llm.buzz bills the same. OpenAI, for example, bills a whole request at a higher rate above 272,000 input tokens on its larger GPT-5 and GPT-6 models. See [Pricing and discounts](/ai-gateway/pricing/).
+- Chat Completions accepts `seed` instead of refusing it. No provider promises the same answer for the same seed, so it is dropped and named in `x-sgr-ignored-parameters`.
 
-Read more: [Which providers serve](/ai-gateway/models-and-routing/#which-providers-serve)
+## October 26, 2026: Fairer billing on failures
 
-## October 21, 2026: Smart routing by default
+- A request a provider refused with an error status costs nothing.
+- A request that timed out before any token arrived costs nothing.
+- Errors speak to you, the caller, and say what to do. See [Errors](/ai-gateway/errors/).
+- Messages refuses a `reasoning` object whose `enabled`, `effort` and `max_tokens` disagree.
 
-_Version 0.7.277, 0.7.278 · Routing, Providers_
+## October 25, 2026: Embeddings and image generation
 
-New models now start on the `smart` routing preset, which orders providers by price and time to first token together.
+- **Embeddings** on `POST /api/v1/embeddings` and **image generation** on `POST /api/v1/images` and `/images/generations`, in OpenRouter's and OpenAI's formats. See [Embeddings](/ai-gateway/embeddings/) and [Images](/ai-gateway/images/).
 
-- Every provider of a model passes the automated capability check before it serves, so each one serves every capability the model declares: a streamed answer with usage, then tool calls, structured output and image input where the model declares them.
-- On a model page, the answer to "How much does this model cost?" gives the price of the provider requests go to first, and names that provider.
+## October 23, 2026: Directory, Playground and phones
 
-Read more: [How a provider is chosen](/ai-gateway/models-and-routing/#how-a-provider-is-chosen), [Which providers serve](/ai-gateway/models-and-routing/#which-providers-serve)
+- **The Playground compares up to four models** side by side: chat, with images and reasoning, and audio.
+- **Free offers.** A provider discount can reach 100 percent, with a token allowance per organization. See [Pricing and discounts](/ai-gateway/pricing/#free-offers).
+- The website and the console work on phones and tablets.
+- A speech model's page lists its voices.
 
-## October 21, 2026: Site search and clearer model pages
+## October 22, 2026: Audio, organizations and discounts
 
-_Version 0.7.269, 0.7.270, 0.7.271, 0.7.273, 0.7.274, 0.7.275, 0.7.276 · Website, Console_
+- **Speech to text and text to speech** on `/api/v1/audio/transcriptions` and `/api/v1/audio/speech`, priced per second of audio and per character. See [Audio](/ai-gateway/audio/).
+- **Organizations.** Members, invites, roles and one credit wallet per organization. See [Authentication](/ai-gateway/authentication/#organizations).
+- **Provider discounts.** A provider can run a discount for a set time; `smart` and `cheapest` routing compare the discounted prices, and the endpoints route lists them with `discount`. See [Discounts](/ai-gateway/models-and-routing/#discounts).
+- **Prices from provider lists.** Each provider's prices sync from its own published price list. Euro prices are converted to US dollars at the European Central Bank's daily rate plus 3%. See [Which providers serve](/ai-gateway/models-and-routing/#which-providers-serve).
+- **Sampling settings a model refuses** are dropped and named in `x-sgr-ignored-parameters`, instead of failing the request. See [Errors](/ai-gateway/errors/).
 
-The llm.buzz header now searches the whole site, and the Models list and model pages show more of each model at a glance.
+## October 21, 2026: Smart routing and a longer time limit
 
-- Search from the header, or press Cmd+K, Ctrl+K or `/`. It finds models, providers, pages and docs; "See all" opens Models filtered by your query.
-- Each row on Models shows up to three lines of the model's description, its input and output modalities as colored icons, and its features (open weights, tools, reasoning, caching, structured outputs) as icons with a tooltip. A button copies the model ID.
-- A model page shows its whole description, with the same modality and feature icons.
-- Compare picks and swaps models with the same search.
-- The latency and throughput charts on model pages cover the last 24 hours, hour by hour, drawn as one continuous line through the measured hours.
-- A supplier who signs in on the supplier sign-in page with an account that already exists is taken to that account.
+- New models start on the `smart` routing preset, which orders providers by price and time to first token together. Every provider passes an automated capability check before it serves. See [How a provider is chosen](/ai-gateway/models-and-routing/#how-a-provider-is-chosen).
+- A request can run for 600 seconds, up from 120. A stream cut at the limit ends cleanly and is billed only for what you received. See [API reference](/ai-gateway/api/#time-limit).
+- The website searches the whole site from its header, and model pages show modalities and features at a glance.
 
-## October 21, 2026: A longer time limit and busy web searches
-
-_Version 0.7.272 · API_
-
-A request can now run for 600 seconds, up from 120, and a stream cut at the limit ends cleanly and is billed only for what you received.
-
-- A stream still generating at the limit ends with a timeout error chunk and the stream terminator, and is billed for the output delivered, not for its whole reservation. Any other request past the limit answers 504 `deadline_exceeded`.
-- When web search is busy, the search is skipped instead of holding up the request. The answer still arrives, no search is billed, and `x-sgr-ignored-parameters` names it as `web_search->dropped(search_busy)`.
-
-Read more: [Time limit](/ai-gateway/api/#time-limit), [Errors](/ai-gateway/errors/)

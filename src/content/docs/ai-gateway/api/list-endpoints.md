@@ -1,6 +1,6 @@
 ---
 title: "List a model's endpoints"
-description: "One endpoint per provider that may serve the model to you, each with its own prices, context length and output limit, its tag for provider.order and provider.only, and its recent uptime, latency and throughput. pricing.discount is the fraction a running provider discount takes off, with the prices already discounted. llm.buzz's own provider is one endpoint, provider_name llm.buzz and tag llm-buzz, priced at the lowest live direct price of each component. GET /api/v1/models/{model_id}/endpoints for a name with no /."
+description: "One endpoint per provider that may serve the model to you, each with its own prices, context length and output limit, its tag for provider.order and…"
 ---
 
 <!-- Generated from src/data/ai-gateway/openapi.json by `npm run gateway:api`. Edit the document, not this page. -->

@@ -1,32 +1,13 @@
 ---
 title: "Routing and failover for agents"
-description: "An agent that runs for hours meets every kind of provider failure. How llm.buzz orders a model's providers, moves to the next one when a provider fails, and how your agent steers both and retries safely."
+description: "How llm.buzz orders a model's providers and fails over, and how a long-running agent steers both and retries safely."
 ---
 
 Every provider fails sometimes. On llm.buzz a model can be served by more than one provider, so a failure at one of them is a reason to try the next, not a reason to fail your agent's turn. This guide covers the order providers are tried in, what moves a request on, and the fields your agent can use to steer it.
 
-:::note
-The figures on this page come from llm.buzz's public catalog, read on 22 December 2026. Models, providers and prices change: [Models](https://llm.buzz/models) lists them as they are now.
-:::
+## Models with more than one provider
 
-## Models with the most providers
-
-Failover needs somewhere to go. Right now 52 models on llm.buzz have more than one live provider.
-
-| Model | Live providers | Providers, in rank order |
-|---|---|---|
-| [MoonshotAI: Kimi K3](https://llm.buzz/models/moonshotai/kimi-k3) | 6 | llm.buzz, DeepInfra, Novita, Prime Intellect, Moonshot AI and 1 more |
-| [Z.ai: GLM 5.3](https://llm.buzz/models/z-ai/glm-5.3) | 5 | llm.buzz, Prime Intellect, Novita, Alibaba, Scaleway |
-| [Qwen: Qwen3.6 35B A3B](https://llm.buzz/models/qwen/qwen3.6-35b-a3b) | 4 | llm.buzz, Prime Intellect, DeepInfra, Scaleway |
-| [Qwen: Qwen3.8 27B](https://llm.buzz/models/qwen/qwen3.8-27b) | 4 | Prime Intellect, Novita, Scaleway, DeepInfra |
-| [DeepSeek: DeepSeek V4 Flash 0731](https://llm.buzz/models/deepseek/deepseek-v4-flash-0731) | 3 | Scaleway, DeepInfra, Prime Intellect |
-| [DeepSeek: DeepSeek V4 Pro](https://llm.buzz/models/deepseek/deepseek-v4-pro) | 3 | llm.buzz, DeepInfra, Prime Intellect |
-| [Qwen: Qwen3.8 Flash](https://llm.buzz/models/qwen/qwen3.8-flash) | 3 | llm.buzz, Alibaba, Novita, Prime Intellect |
-| [Z.ai: GLM 5.2](https://llm.buzz/models/z-ai/glm-5.2) | 3 | llm.buzz, DeepInfra, Prime Intellect |
-| [Z.ai: GLM 5.3 Flash](https://llm.buzz/models/z-ai/glm-5.3-flash) | 3 | llm.buzz, Prime Intellect, DeepInfra, Novita |
-| [Anthropic: Claude Fable 5](https://llm.buzz/models/anthropic/claude-fable-5) | 2 | llm.buzz, Anthropic |
-
-*From the public models list, read 22 December 2026, 10:08 UTC.*
+Failover needs somewhere to go: a model with more than one live provider. Each model's page on [llm.buzz](https://llm.buzz/models) lists its providers, and the endpoints route returns the same list to your code.
 
 A provider named llm.buzz is llm.buzz's own route to a model, priced at the lowest of the model's direct providers' prices, price by price, and it takes part in failover like any provider. [The llm.buzz provider](/ai-gateway/models-and-routing/#the-llmbuzz-provider) explains it.
 

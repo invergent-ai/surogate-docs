@@ -5,7 +5,7 @@ sidebar:
   label: "Overview"
 ---
 
-The llm.buzz model API speaks the OpenAI, Anthropic and OpenRouter request and response formats under `https://api.llm.buzz/api/v1`. This page covers what every route shares: the base URL, authentication, the `provider` object, request fields and errors. Each endpoint has its own page, with its fields and examples.
+The llm.buzz model API speaks the OpenAI, Anthropic and OpenRouter request and response formats under `https://api.llm.buzz/api/v1`. This page covers what every route shares: the base URL, authentication, the `provider` object, request fields and errors. Each endpoint has its own page, with its fields and examples. The whole API is also one OpenAPI document: [openapi.json](/ai-gateway/openapi.json).
 
 ## Base URL and SDKs
 

@@ -54,6 +54,8 @@ export default defineConfig({
   redirects: {
     // The Countdown kit was called "aha" for its first day (2026-12-02).
     '/engine/examples/kits/aha': '/engine/examples/kits/countdown/',
+    // The AI Gateway section was first drafted at /gateway.
+    '/gateway': '/ai-gateway/',
     '/ops': '/work/',
     '/ops/getting-started/quickstart': '/work/',
     '/ops/features/agents': '/develop/features/agents/',
@@ -156,7 +158,23 @@ export default defineConfig({
       // agents.
       plugins: [
         starlightLinksValidator(),
-        starlightLlmsTxt(),
+        // The AI Gateway gets a set of its own: llm.buzz's callers and their agents want its pages without the rest.
+        starlightLlmsTxt({
+          customSets: [
+            {
+              label: 'AI Gateway',
+              description: 'the llm.buzz API, its guides and its reference, without the other products',
+              paths: ['ai-gateway', 'ai-gateway/**'],
+            },
+          ],
+          optionalLinks: [
+            {
+              label: 'llm.buzz OpenAPI document',
+              url: 'https://docs.surogate.ai/ai-gateway/openapi.json',
+              description: 'every route of the AI Gateway API reference, as OpenAPI 3.1',
+            },
+          ],
+        }),
         // One sidebar per track. Work and Develop are Surogate Agents; Surogate Keel, Surogate DMS, Surogate Portal, Superstar, Surogate Engine and the AI Gateway are their own products.
         // Each topic's items are the track's former sidebar group, unchanged and in order.
         starlightSidebarTopics([
