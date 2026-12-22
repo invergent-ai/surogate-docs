@@ -1,114 +1,66 @@
 ---
-title: "Turn call notes into the follow-up"
-description: "Paste the notes; get the follow-up email and the deal's next buyer action with its date."
+title: "Follow up after a call"
+description: "The note on the timeline, the follow-up drafted, and the buyer's next step with a date, the same day."
 ---
 
-import { Aside, Steps } from '@astrojs/starlight/components';
-import Tutorial from '../../../../components/Tutorial.astro';
+import { Steps } from '@astrojs/starlight/components';
 import PlaybookMeta from '../../../../components/superstar/PlaybookMeta.astro';
 
-Paste the notes; get the follow-up email and the deal's next buyer action with its date.
+The note on the timeline, the follow-up drafted, and the buyer's next step with a date, the same day.
 
-<PlaybookMeta id="follow-ups" template="Deal room" />
-
-<Tutorial id="follow-ups" />
-
-## Before you start
-
-- A **Deals** row for the deal, and a deal room page (Templates → **Deal room**) for its notes.
-- Your mailbox connected.
-- The [rules](/superstar/how-it-works/#the-rules) every agent keeps.
+<PlaybookMeta id="follow-ups" />
 
 ## Steps
 
 <Steps>
 
-1. **After the call**
+1. **Write the note**
 
-   On the deal room page, paste your notes as they are. Who was there, what hurts, what was agreed, by when. Add anyone new to the page's **People** table: a deal with one contact is a deal at risk.
+   Open the contact in **Pipeline** and click **Add note** under **Activity**: what you heard, what you agreed, the next step.
 
-2. **Ask the keeper**
+2. **Set the next step**
 
-   Ask **@Follow-up keeper**. It drafts the email (what we heard, what we agreed, dates) and sets the deal's **Next buyer action** and **Next action date** on **Deals**.
+   Fill **Next step** with the buyer's step, not yours, and a **Due** date. It shows in **My tasks** on that day.
 
-   ![Tom's notes from the Vireo Logistics call, his ask, the follow-up the keeper drafted to Anna, and its answer about the deal](../../../../assets/screenshots/superstar-deal-room-followup.png)
+3. **Ask for the follow-up**
 
-3. **Send it today**
+   Click **Follow up**. The Writer reads the timeline and drafts the message; it waits in **Needs you**.
 
-   Read, fix, send from your mailbox. Your own to-dos land in **My tasks**.
+4. **Let quiet contacts come back**
 
-4. **Every morning**
-
-   The keeper checks for deals whose date has passed and tells their owner what to do.
+   A contact at **Contacted** that hasn't answered in five days gets a follow-up drafted for you, up to five a day.
 
 </Steps>
 
-## The template
-
-**Deal room** is a page. Open it from **Templates** in the sidebar. It makes a **Next step** table (Buyer's next action, Date, Owner), a **People** table, and headings for **Call notes** and the **Proposal**.
-
-![The Deal room template in Templates, before use](../../../../assets/screenshots/superstar-template-deal-room.png)
+![Pipeline: the ICP tabs, the filters, and each contact with who takes care of it and the next step](../../../../assets/screenshots/superstar/pipeline-contacts.webp)
 
 ## Prompts
 
-Copy one and change the names. A prompt that starts with an @name goes in a block on the page; the others go in **Ask** (**Ctrl J**).
+Copy one and change the names. A prompt that starts with an agent's name goes to that agent; the others go to Superstar, which picks who does it. Type them in **Ask** (**Ctrl J**), or on a line of a page.
 
-```text title="A block that starts with @Follow-up keeper"
-@Follow-up keeper Turn the notes above into the follow-up email to Anna and update the deal.
+```text title="Ask Writer"
+@Writer Turn my note on Anna Lind's timeline into a follow-up: thanks, what we heard, what we agreed, and the next step with its date.
 ```
 
-```text title="A block that starts with @Follow-up keeper"
-@Follow-up keeper Which deals have no buyer action or a date in the past? Draft a nudge for each.
-```
-
-```text title="A block that starts with @Follow-up keeper"
-@Follow-up keeper Write a mutual action plan for Ostra Retail from today to signature.
+```text title="Ask (Ctrl J)"
+Which of my contacts have a due date this week and no follow-up sent?
 ```
 
 ## What good looks like
 
-Next buyer action: "Anna reviews the 1-page pilot outline with Piotr and replies", 26 Nov. A step the buyer takes, not "follow up".
-
-Tom's notes, pasted as they were:
-
-> Call with Anna Keller (CFO) and Piotr (controller), 20 Nov. Month-end close takes 9 days, 2 of them chasing wrong cost-centre codes from the TMS. They want a pilot on the November close. Agreed: we send a 1-page pilot outline by Monday 24 Nov; Anna reviews it with Piotr and comes back by Wednesday 26 Nov. Budget sits with Anna, under 50k needs no board.
-
-The keeper's draft, for Tom to send:
-
-> **Subject:** Vireo pilot: outline by Monday, your review by Wednesday
->
-> Hi Anna,
->
-> Thank you and Piotr for the time today.
->
-> What we heard: the month-end close takes nine days, and two of them go on chasing wrong cost-centre codes coming from the TMS. You'd like to try Halcyon on the November close.
->
-> What we agreed: we send you a one-page pilot outline by Monday 24 November, and you review it with Piotr and come back to us by Wednesday 26 November.
->
-> Talk soon,
-> Tom
-
-On **Deals**, it set Next buyer action to "Anna reviews the 1-page pilot outline with Piotr and replies", dated 2026-11-26. It kept the stage at Discovery call and said why: the stage moves to Pilot proposed once the outline is sent.
-
-<Aside type="note" title="The ask changes once a deal is live">
-In Gong's analysis of 304,174 emails, a specific day and time did better than an interest question once a deal was active (37% against 25%) ([Gong](https://www.gong.io/blog/this-surprising-cold-email-cta-will-help-you-book-a-lot-more-meetings)). A follow-up ends on a date.
-</Aside>
+"Thanks for today, Anna. You said approval to run models in-house takes longer than the install; we agreed to test on one of your servers. You'll send the security questionnaire by Friday 9 January, and we'll come back with results by the 16th." What was said, the buyer's step, a date.
 
 ## Watch for
 
 - The buyer's step, not yours: "send proposal" is your to-do, "reviews it with legal" is theirs.
-- A stage moves on evidence, not hope: the keeper won't move it without one.
 - A buyer date that moves twice is a signal, not admin. Deals that slip a month win 13% of the time; a week, 18%.
 
 ## What to count
 
 - Hours from call to follow-up sent
-- Open deals with a future buyer date
+- Contacts with a future due date
 - Buyer steps done on time
-- People engaged per open deal (new deals average eight)
-
-On **Deals**, filter **Next action date** before today. The keeper's daily comment on the Deals table lists the same, by owner.
 
 ## Next
 
-[Run the weekly pipeline review](/superstar/playbooks/pipeline-review/): three deals to push, each owner's next step, and what's missing, ready before the meeting.
+[Run the weekly pipeline review](/superstar/playbooks/pipeline-review/): Every contact with a person, a next step and a date, and the overdue ones decided, in half an hour.

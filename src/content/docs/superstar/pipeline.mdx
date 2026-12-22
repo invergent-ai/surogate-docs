@@ -1,0 +1,153 @@
+---
+title: Pipeline
+description: Contacts and accounts, ideal customer profiles, saved searches and the review queue, watching, assignment, the board, bulk changes and saved views.
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+
+**Pipeline** holds the people and companies you sell to: **contacts** and **accounts**, sorted by your ideal customer profiles, each with who takes care of it, its next step and its timeline. Agents find candidates; a person decides who goes in.
+
+Open **Pipeline** in the sidebar. It was called People until December 22, 2026; old links still work.
+
+![Pipeline, Contacts: the ICP tabs, the filters, and a row per contact with its account, status, who takes care of it and the next step](../../../assets/screenshots/superstar/pipeline-contacts.webp)
+
+## Tabs
+
+- **Contacts**: people.
+- **Accounts**: companies.
+- **Review**: what your saved searches found, waiting for a person. The tab shows a count when finds are waiting.
+
+![Pipeline, Accounts: each company with its contacts, status, who takes care of it, the next step and new items from its watched sources](../../../assets/screenshots/superstar/pipeline-accounts.webp)
+
+The button at the top right is **Add contact**, **Add account** or, on Review, **New search**. Viewers don't see it: they read, an editor adds and changes.
+
+## The table
+
+Columns: **Name**, **Account** (on Accounts, **Industry**), **ICPs and tags**, **Status**, **Taking care**, **Next step**, **Activity** and **Added**. Click a header to sort; newest added comes first.
+
+- **Status** is one of **New**, **Contacted**, **Replied**, **Customer** and **Not a fit**.
+- **Taking care** shows the person who takes care of the row and the agent on it.
+- **Next step** shows the step and its due date, or **Overdue** in red.
+- **Activity** shows when something last happened, and **Watching** or **N new** when you watch the row's sources.
+- The star marks a row for you only. **Starred** shows your starred rows.
+
+### Find a row
+
+- The search box finds **Name, title, account, email** (on Accounts, **Name, domain, industry, country**).
+- **All**, **My contacts** and **Starred** narrow by whose it is.
+- **Status** and **Who takes care of it** filter right away.
+- **More filters** has **Source**, **Agent on it**, **Tag**, **Who it's for**, **Added**, **Watching**, **Watched on** and **Last activity**.
+
+### Worth acting on
+
+The strip above the ICP tabs lists what the Listener ranked worth acting on from the sources you watch, newest first. Click **Show** to open it. Each item has **Ask the Writer**, which drafts a reply or a message that waits for your approval, and **Dismiss**.
+
+## Ideal customer profiles
+
+An **ICP** is the companies you sell to and the people there who buy. Each ICP is a tab above the table, with its count and how many were added in the last seven days.
+
+<Steps>
+
+1. Click **New ICP**.
+2. Under **What it is**, give it a **Name** and a **Description**.
+3. Under **Companies that fit**, set **Industries**, **Countries**, **Fewest people** and **Most people**.
+4. Under **People who buy**, set **Roles or titles**, **Keywords**, and **Who sees it and its finds**: everyone on the team, or only those who see one identity.
+5. Save. Under **Searches**, click **Set up a search** to have the Listener find more.
+
+</Steps>
+
+Click an ICP's tab to see only its rows, its criteria, its searches, a funnel by status, and its last activity. Click the pencil on the tab to edit it. Deleting an ICP keeps its contacts and accounts, without it, and keeps its searches as freeform ones.
+
+An admin can define any ICP. An editor can define ICPs for the identities they may change.
+
+## Saved searches and the review queue
+
+A saved search is a brief the Listener runs once a day: who to look for and where.
+
+<Steps>
+
+1. On **Review**, click **New search** (or **Set up a search** in an ICP).
+2. Give it a **Name** and pick **For the ICP**, or **None: these criteria only**.
+3. Pick what it **Looks for**: **People**, **Companies** or **Both**, and write the **Criteria**.
+4. Pick **Where it looks**: **LinkedIn**, **X**, **Websites and news**, and **RocketReach** when it is connected. The Listener reads public pages in its browser. It clicks, follows and sends nothing.
+5. Under **Runs**, an admin ticks **Run it each day from 10:00** and sets **Finds a day, at most** (1 to 25).
+
+</Steps>
+
+![A saved search: its ICP, what it looks for, where, and how many finds a day](../../../assets/screenshots/superstar/saved-search.webp)
+
+Searches need a paid plan. Only an admin turns a search on and sets its daily number.
+
+### Review the finds
+
+**Review** lists each search with its state (**On, N of M today** or **Off**), how many are waiting, and how many finds people approved so far. Under it, the finds: **Waiting**, **Approved**, **Turned down** and **Dismissed**.
+
+Each find shows its facts (title, account, industry, size, country, domain), why it fits, and which search and agent found it.
+
+- **Approve** adds it to Contacts or Accounts, with the search's ICP and visibility.
+- **Approve for…** adds it and gives it to a person, who is notified.
+- **Not right because…** asks why: **wrong industry**, **too small**, **wrong role**, **a competitor**, **already a customer**, **other**, and a note. Click **Turn down**. The next run reads your last twelve reasons and looks again.
+- **Dismiss** removes it without a reason.
+
+A find that's already in Pipeline, or was turned down before, isn't offered again. Agents never add rows to Pipeline themselves: their finds wait here.
+
+![Review: the searches at the top and the finds waiting for a person](../../../assets/screenshots/superstar/pipeline-review.webp)
+
+## Add a contact or account by hand
+
+Click **Add contact**. Paste a LinkedIn or X link to fill in what Superstar can read, or type the fields. Type a new company under **Works at** and the account is made too. Set the **Status**, the **Owner** and **Who sees it**.
+
+If the person is already there, Superstar says **Already here**: adding again fills in only what is missing.
+
+**Add account** works the same way, from a website or LinkedIn link.
+
+## Open a contact
+
+Click a row. The pane saves each field when you leave it.
+
+![A contact's pane: the status track, Follow up, who takes care of it, reach, fit and the timeline](../../../assets/screenshots/superstar/contact-pane.webp)
+
+- **The status track** at the top: click a step to change it.
+- **Follow up** asks the Writer for a LinkedIn message or an email. The draft waits in Needs you. It shows when the contact has a LinkedIn link or an email.
+- **Taking care of it**: **Who takes care of it**, **Agent on it**, **Next step**, **Due** and **Tags**.
+- **Who**, **Reach** (LinkedIn, X, email, phone), **Fit** (why they matter, the ICPs, who it's for) and **Where they came from**.
+- **Watching**: the sources Superstar reads for this contact.
+- **Activity**: **Add note**, and the timeline: notes, signals, replies and comments sent, finds, and status and owner changes.
+
+An account's pane has the same parts, plus **Firmographics** (industry, size, country, funding), a fit check against each ICP, and its **Contacts** with their status.
+
+![A contact's Activity timeline: notes, what Superstar read on their sources, a comment and a follow-up sent, and their answer](../../../assets/screenshots/superstar/contact-timeline.webp)
+
+## Assign and set the next step
+
+In the pane, set **Who takes care of it** to a person. They get a notification, and the next step and due date show in their [My tasks](/superstar/my-tasks/). The person must be able to see the row's identity.
+
+Set **Agent on it** to give an agent ongoing care of the row: it keeps the timeline, suggests a next step and a date, and drafts messages for a person to approve. It never contacts anyone itself.
+
+## Watch a contact or account
+
+Under **Watching** in the pane, add a source: **a LinkedIn page, an X handle, a site, a blog or feed**, and click **Watch**. **Suggest** proposes sources; turn on the ones you want. LinkedIn and X sources need a login to read with.
+
+Superstar reads each watched row's sources once a day from 11:00, three sources per row a day. The first read keeps the last 14 days. New items land on the timeline, and the Listener ranks them. Items ranked worth acting on go to **Worth acting on**, and the Writer drafts a reply for the best of them, up to eight a day, each waiting for your approval.
+
+Watching only reads, with the logins you have. It never follows, likes, connects, comments or messages on any platform.
+
+## Board
+
+Switch **Table** to **Board** for a column per status. Drag a card to another column to change its status. Cards show the person, who takes care of it, the next step and its due date.
+
+![Pipeline, Board: a column per status](../../../assets/screenshots/superstar/pipeline-board.webp)
+
+## Group, change in bulk and save views
+
+- **Group by** (table only): **status**, **who takes care of it**, **agent on it**, **ICP**, **who it's for** or **tag**. A row with several ICPs or tags shows in each.
+- **Bulk**: tick rows, or **Select all**, then **Give to…**, **Agent…**, **Status…** or **Tag…**. Up to 200 at a time. Rows you may not change are skipped, and Superstar says how many.
+- **Views**: **Save this view…** keeps the filters, the search, the ICP, the grouping and the layout under a name only you see. Pick it later from **Views**.
+
+## Who sees what
+
+Every row, ICP and search is for **Everyone on the team** or **Only those who see** one identity. A row tied to a [private identity](/superstar/permissions/#private-identities) is hidden from anyone who can't see that identity, and notifications name it only by its number.
+
+<Aside type="note" title="Import and export">
+Pipeline has no CSV import or export yet. Add rows by hand, or let a saved search find them.
+</Aside>

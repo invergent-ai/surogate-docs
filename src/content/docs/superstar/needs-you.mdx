@@ -1,0 +1,71 @@
+---
+title: Needs you and approvals
+description: Approve posts, retry the ones that didn't go out, approve replies and comments the crew drafted, and answer the agents' questions, from one list.
+sidebar:
+  label: Needs you
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+**Needs you** is everything waiting for a person, in one list. The sidebar count, **Home** and **Notifications** show the same list, so clearing it in one place clears it everywhere.
+
+Open **Needs you** in the sidebar (or press **G** then **N**). The heading says how many are waiting.
+
+![Needs you: the posts that wait on the left, and the selected one on the right with why it is here and its one fix button](../../../assets/screenshots/superstar/needs-you.webp)
+
+## Posts
+
+Posts that wait for you are listed on the left; the selected one opens on the right, with why it is here and one main action:
+
+| The post | Main action | What it does |
+|---|---|---|
+| **Needs approval** | **Approve** | Approves the post as it reads now. It goes out at its time. |
+| **Didn't go out** | **Retry** | The panel says why it failed and what Retry will do. |
+| **Missed** | **Reschedule** | Pick a new time. The panel says why it missed, for example **Its time passed before anyone approved it**. |
+
+**Open** opens the full post to change the text, the time or who approves it.
+
+Keys: **J** and **K** (or the arrow keys) move, **A** runs the main action, **E** opens.
+
+Narrow the list by **Voice**, **Channel**, **Type** and **State** (**Didn't go out** or **Needs a person**).
+
+When a profile can't post, a line above the posts says so. Admins get the fix right there: **Log in** for a login that's gone, **Resume** for a paused profile.
+
+### Who can approve
+
+Only a person approves, never an agent and never a viewer. A workspace admin always can. Otherwise, the people the post or its profile names; if nobody is named, any person may. See [Approvals](/superstar/how-it-works/#approvals).
+
+An approval covers the exact text and files. If anyone changes either after you approve, the post needs approving again.
+
+## Engagement
+
+Replies, comments, reposts, quotes and follow-ups the crew drafted wait here too. Each shows the post or person it answers and the drafted text, which you can change in place.
+
+- **Approve and send** approves it and sends it in the next batch the login can take.
+- **Approve for the batch** approves it to go out with others from the same login, in one session, when the batch fills or has waited three hours.
+- **Send now** moves an item already waiting for its batch into the next one.
+- **Skip** asks why. The Writer reads your reason.
+
+![Needs you, Engagement: the caps used today for each identity, a comment that failed, a reply approved for the batch and a follow-up draft](../../../assets/screenshots/superstar/needs-you-engagement.webp)
+
+The line above shows each identity's caps for today, like **Tudor today: 3 of 15 replies**. See [Engagement](/superstar/engagement/).
+
+## Questions
+
+When an agent needs a decision, it ends its run with a question here. Pick one of its answers, or type under **Or say it in your words**, then click **Send answer**. **Dismiss** closes a question without answering. Tick several to dismiss them together.
+
+![Needs you, Questions: the Writer's and Studio's questions with one-click answers, and Confirm and decide below](../../../assets/screenshots/superstar/needs-you-questions.webp)
+
+A question nobody answers for seven days closes itself: **Closed, no answer in 7 days**. Answered questions fold away under **Answered**.
+
+## Confirm and decide
+
+Smaller decisions, each with **Done**:
+
+- a profile's login opened as someone, and Superstar asks whether that is who it posts as;
+- work assigned to you;
+- a rule an agent proposed, such as a change to an identity's voice, for an admin to accept.
+
+<Aside type="tip" title="Emails">
+When a post waits for your approval, Superstar can email you, at most once every 30 minutes. It also emails whoever scheduled a post that didn't go out, and the admins when a profile needs a new login. Turn these emails off in **My profile**, under **Email**.
+</Aside>

@@ -1,0 +1,144 @@
+---
+title: Setup
+description: Add identities and profiles, save a profile's login, connect Surogate and other services, set the publishing and engagement rules, invite members and manage the account.
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+
+**Setup** is where an admin connects Superstar to the world: who you post as, where, with which logins, under which rules, and who's on the team. Open it with the gear in the sidebar toolbar (or press **G** then **S**).
+
+Tabs: **Workspace**, **Identities**, **Profiles**, **Connections**, **Rules**, **Members**, **Billing** and **Account**. Each tab lists what needs a person first, with the one button that fixes it.
+
+## Workspace
+
+The open workspace's **name**, **icon** and **Time zone**, and:
+
+- **Who can see it**: **Everyone**, **Only me** or **Pick people**, each with a role in the workspace (**Admin**, **Editor** or **Viewer**).
+- **We work as**: the identities this workspace uses. With none picked, it uses all of them.
+- **Delete**: asks you to type the name. The workspace waits in Trash for 30 days. You can't delete the last one.
+
+Changing the time zone keeps each scheduled post at its moment, so its clock time moves.
+
+## Identities
+
+An identity is who the team posts as: a company, or a person as themself. See [Identities](/superstar/how-it-works/#identities).
+
+![Setup, Identities: companies and people, each with its profiles and who approves](../../../assets/screenshots/superstar/setup-identities.webp)
+
+**Add an identity**
+
+<Steps>
+
+1. Click **Add identity**.
+2. Under **It is**, pick **A company** or **A person**.
+3. Fill in the name, what it's about, its website and its story. Save.
+4. In its drawer, open **Voice** and write how it sounds, or let the Writer propose a voice from its posts: **Accept** or **Dismiss** the proposal.
+5. Add a profile for it (below).
+
+</Steps>
+
+The drawer also has **Who acts for it** (its owner and grants, see [Private identities](/superstar/permissions/#private-identities)), **Open its page**, **Edit** and **Remove**.
+
+Each identity has its own page: what's coming up in the next five weeks, what went out recently, its profiles, its last 30 days, its voice and who approves its posts. Open it from the **Identities** list in the sidebar.
+
+## Profiles
+
+A profile is where an identity posts: one account on one platform.
+
+![Setup, Profiles: each profile with its state, last post and this week's count](../../../assets/screenshots/superstar/setup-profiles.webp)
+
+**Add a profile and save its login**
+
+<Steps>
+
+1. Click **Add profile**. Pick the **Platform** and the **Identity**, and give it a **Name**.
+2. Set **Posts as**, and for a page, **Whose profile**: **A page** or **A person's own**. On X, pick **Free** (280 characters) or **Premium** (25,000).
+3. Set its rules: **Time between posts**, **Pace**, **Get each post ready this many minutes before**, and **Who approves its posts** (**Ask first**, optionally with **Ask these people**, or **Autopilot**). Save.
+4. Click **Log in**. A live browser opens in a panel. Sign in as you would in your own browser, then click **Save login** before the countdown ends.
+5. On LinkedIn, Superstar shows who the login opened as and asks whether that's who it posts as. Click **Confirm**.
+
+</Steps>
+
+If you close the panel without saving, the browser shuts down: it uses browser minutes from your plan while it's open.
+
+**A profile's state**
+
+| State | Means | Fix |
+|---|---|---|
+| **Signed in** | It can post. | |
+| **Signed in · half pace until …** | A new brand profile, posting and clicking at half pace for its first two weeks. | |
+| **Busy: …** | Another run has its browser. The next one waits. | |
+| **Signed out** | No login saved yet. | **Log in** |
+| **Needs a login** | Surogate no longer has its login, for example after the platform signed it out. | **Log in** |
+| **Paused until you resume** | Someone, or the Publisher, paused it, with the reason. | **Resume** |
+| **Test profile, never posts** | A profile for trying things out. | |
+
+The drawer also has **Log in again**, **Pause** (asks why; the reason shows wherever its posts appear), **Change where used** and **Remove profile**. Removing a profile fails its scheduled posts.
+
+## Connections
+
+The services Superstar works with. **Connect** offers **An API**, **Hugging Face**, **The GitHub bot**, **A website**, **A mailbox** and **A chat agent**. Websites and mailboxes show only when they are switched on for the account.
+
+- **Surogate**: the link to your Surogate project, your own Surogate sign-in, the team's Surogate token (admins only), and **The crew**, with **Update crew**, **Freeze crew at this version** and **Replace token**.
+- **Data and APIs**: keys for services the agents may call, such as RocketReach for saved searches. A key is encrypted and never shown again.
+- **Email**: mailboxes (Google with an app password, Microsoft 365 with **Microsoft sign-in**, your own server, or Cloudflare Email Sending), each **Just me** or **Shared**, with its own writing rules.
+- **Chat**: the agents that answer on Slack, Teams, Telegram, WhatsApp, Discord, website chat or the phone. See [the agents' tools](/superstar/agent-tools/).
+
+Each connection has **Check it**, **Edit**, **Change where used** and **Disconnect**.
+
+## Rules
+
+What the Publisher keeps for every profile, and the engagement caps for every identity. Only an admin changes them; everyone else reads **Only an admin changes these.**
+
+![Setup, Rules: the engagement caps per identity, and each profile's pace, gap, ready time and approval](../../../assets/screenshots/superstar/setup-rules.webp)
+
+**Every profile keeps these:** a person approves each post unless the profile is on Autopilot; a new profile goes at half pace for its first two weeks; a browser login does one thing at a time.
+
+**Engagement a day, per identity**: **Replies** (15 by default), **Comments on others' posts** (5), **Reposts and quotes** (3) and **Follow-ups** (5). See [Engagement](/superstar/engagement/#caps-per-identity).
+
+**Per profile:**
+
+| Column | Choices | Default |
+|---|---|---|
+| **Pace of clicks** | **Careful**, **Normal** or **Custom** | Normal |
+| **At most one post every** | 15 min, 30 min, 1 h, 2 h, 4 h or 1 day | 30 min |
+| **Ready before** | 5, 10, 15, 30, 60 or 120 min | 15 min |
+| **Approval** | the named people, **Any person**, or **Autopilot** | Any person |
+
+A **Normal** pace allows, per day: 10 follows, 30 likes, 10 replies, 5 invites, 40 views and 10 other clicks. **Careful** is half of each. Some limits don't change: see [Safety and limits](/superstar/safety-and-limits/#limits-that-dont-change).
+
+## Members
+
+Who's on the team, and their role: **Admin**, **Member** or **Viewer**. See [Permissions](/superstar/permissions/).
+
+![Setup, Members: each person with their role](../../../assets/screenshots/superstar/setup-members.webp)
+
+**Invite someone**
+
+<Steps>
+
+1. Click **Add someone**.
+2. Type their name and their **Email or Surogate username**, and pick a **Role**.
+3. Superstar emails the invite. If it can't, click **Copy invite link** and send it yourself.
+
+</Steps>
+
+The person signs in with their Surogate account and joins. Until then their row says **Invited · waits for them to accept**. A member also joins your Surogate project as an editor, so the crew can work for them.
+
+To keep someone to some workspaces only, make them a guest under **Where** (their name) **works**: a guest opens only the workspaces ticked there.
+
+**Disable** stops someone signing in (optionally also removing them from the Surogate project). **Remove** takes them off the team. The owner always keeps full access, and you can't lock yourself out.
+
+## Billing
+
+Your plan, and how much of it this month has used: **Tokens**, **Browser minutes**, **Media credits** and **Agent slots**. See [Plans and billing](/superstar/plans/).
+
+## Account
+
+- **Export everything** (owner or admin): one zip with every workspace you reach, plus the members, identities and profiles. Saved logins, keys and tokens are never in it.
+- **Leave this account**: type its name to confirm. Your work stays, signed **A former member**. The owner can't leave.
+- **Delete the account** (owner only): type its name to confirm. It closes for everyone at once. You have 30 days to undo; after that it is deleted and Superstar's agents are removed from your Surogate project. Your Surogate account and project stay.
+
+<Aside type="tip">
+Superstar can help with setup, but some things only a person may do: saving logins, connecting services, changing roles and members, and changing identities and profiles. An agent can propose a rule; an admin accepts it in Needs you.
+</Aside>

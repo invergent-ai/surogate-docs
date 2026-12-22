@@ -1,8 +1,6 @@
 ---
-// The playbooks as cards: the tutorial's poster when there is one, the job, who does it and how long it takes.
+// The playbooks as cards: the group, the job, who does it and how long it takes.
 // `filter` adds group chips that hide the other groups; without JavaScript every card stays visible.
-import { existsSync } from 'node:fs';
-import { join } from 'node:path';
 import { PLAYBOOKS } from '../../data/superstar-playbooks.mjs';
 import { crewOf } from '../../data/superstar-crew.mjs';
 
@@ -13,12 +11,7 @@ interface Props {
 }
 const { group, ids, filter = false } = Astro.props;
 const GROUPS = ['Sales', 'Marketing', 'Content', 'Growth ops'];
-const has = (p: string) => existsSync(join(process.cwd(), 'public', p));
-const list = PLAYBOOKS.filter((p) => (!group || p.grp === group) && (!ids || ids.includes(p.id))).map((p) => ({
-  ...p,
-  poster: p.video && has(`/videos/superstar/${p.video}.jpg`) ? `/videos/superstar/${p.video}.jpg` : null,
-  watch: Boolean(p.video && has(`/videos/superstar/${p.video}.mp4`)),
-}));
+const list = PLAYBOOKS.filter((p) => (!group || p.grp === group) && (!ids || ids.includes(p.id)));
 ---
 
 <div class="pb not-content" data-pb>
@@ -31,21 +24,18 @@ const list = PLAYBOOKS.filter((p) => (!group || p.grp === group) && (!ids || ids
             {g} {list.filter((p) => p.grp === g).length}
           </button>
         ))}
-        <button type="button" aria-pressed="false" data-grp="watch">▶ With a tutorial</button>
       </div>
     )
   }
   <ul class="grid">
     {
       list.map((p) => (
-        <li data-grp={p.grp} data-watch={p.watch ? '' : undefined}>
+        <li data-grp={p.grp}>
           <a href={`/superstar/playbooks/${p.id}/`}>
             <span class="media" data-g={p.grp}>
-              {p.poster ? <img src={p.poster} alt="" loading="lazy" width="640" height="360" /> : <span class="grp">{p.grp}</span>}
-              {p.watch && <span class="play">▶ Tutorial</span>}
+              <span class="grp">{p.grp}</span>
             </span>
             <span class="body">
-              {p.poster && <span class="kicker">{p.grp}</span>}
               <span class="t">{p.t}</span>
               <span class="lead">{p.lead}</span>
             </span>
@@ -73,7 +63,7 @@ const list = PLAYBOOKS.filter((p) => (!group || p.grp === group) && (!ids || ids
         const g = b.dataset.grp;
         chips.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
         root.querySelectorAll<HTMLElement>('li').forEach((li) => {
-          li.hidden = g === 'watch' ? !('watch' in li.dataset) : Boolean(g) && li.dataset.grp !== g;
+          li.hidden = Boolean(g) && li.dataset.grp !== g;
         });
       }),
     );
@@ -134,22 +124,13 @@ const list = PLAYBOOKS.filter((p) => (!group || p.grp === group) && (!ids || ids
   .media {
     position: relative;
     display: block;
-    aspect-ratio: 16 / 9;
+    aspect-ratio: 6 / 1;
     background: var(--d-card);
-  }
-  .media img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
   }
   .media[data-g='Sales'] { background: #14b8a6; }
   .media[data-g='Marketing'] { background: #ff6b3d; }
   .media[data-g='Content'] { background: #8b5cf6; }
   .media[data-g='Growth ops'] { background: #3b82f6; }
-  .media:has(img) {
-    background: var(--d-card);
-  }
   .grp {
     position: absolute;
     left: 0.9rem;
@@ -160,29 +141,12 @@ const list = PLAYBOOKS.filter((p) => (!group || p.grp === group) && (!ids || ids
     text-transform: uppercase;
     color: #fff;
   }
-  .play {
-    position: absolute;
-    right: 0.6rem;
-    bottom: 0.6rem;
-    font-size: 0.75rem;
-    font-weight: 600;
-    padding: 0.2rem 0.55rem;
-    background: rgba(0, 0, 0, 0.72);
-    color: #fff;
-  }
   .body {
     display: flex;
     flex-direction: column;
     gap: 0.35rem;
     padding: 0.85rem 0.95rem 0.5rem;
     flex: 1;
-  }
-  .kicker {
-    font-size: 0.72rem;
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--d-link);
   }
   .t {
     font-weight: 650;

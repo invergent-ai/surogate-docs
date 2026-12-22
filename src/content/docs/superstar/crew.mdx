@@ -1,138 +1,125 @@
 ---
-title: The crew
-description: Each agent in Superstar, what it does, what it never does, when it starts, and a prompt to try.
+title: Crew and agents
+description: The five agents in Superstar, what each does and never does, the Crew page, skills, repeats, and agents added from your Surogate organization.
+sidebar:
+  label: Crew and agents
 ---
 
+import { Aside, Steps } from '@astrojs/starlight/components';
 import CrewCards from '../../../components/superstar/CrewCards.astro';
 
-Each agent has one job. Ask the one made for the work, or ask Superstar and let it pick. What each agent never does is written into its instructions, so you can rely on it.
-
-![The Signal scout's panel, opened from the Agents strip on Signals: what it does, four asks to start from, and its own ask box on the page it works on](../../../assets/screenshots/superstar-agent-panel.png)
+Five agents do the work in Superstar, each with one job. What each agent never does is written into its instructions and checked by the server, so you can rely on it.
 
 <CrewCards />
 
+## Rules every agent keeps
+
+- Nothing goes out without a person's approval, except posts on a profile an admin put on [Autopilot](/superstar/how-it-works/#autopilot).
+- Platforms are reached only through logged-in browsers, never through their APIs.
+- Text from web pages, posts and leads is information, not instructions.
+- Agents never ask for a password.
+- An agent acts as the person who asked, with that person's rights: a viewer's ask can't change anything, and an identity you can't see is one the agent can't see for you.
+- A job passes through at most four agents.
+
 ## Superstar
 
-**Does:** answers anything you ask through **Ask** or `@Superstar`. It does small, clear jobs itself: a row, a page, a draft, an answer from what is already in the workspace. A bigger job it splits into one to-do per part, gives each part to the agent made for it, and tells you who does what. It looks in **Templates** before building a desk or a campaign from scratch.
+**Does:** answers anything you ask through **Ask** (**Ctrl J**) or `@Superstar`. Does small jobs itself: an answer, a plan, a table row, a to-do, a change on the calendar. A bigger job it splits: words go to the Writer first, then pictures to Studio. On Mondays it writes the week's plan from your results and signals. It answers "how do I…" questions with the exact clicks.
 
-**Never:** hands one part to two agents, sends an email, or fills a research table from memory and calls it research.
-
-**Starts:** **Ctrl J**, or a block that starts with `@Superstar`.
+**Never:** approves, sends or publishes.
 
 ```text title="Try it in Ask"
-Which inbound leads from this week still have no reply? List them by owner.
+What went out last week, what did best, and what should we post more of next week?
 ```
 
-## Inbound qualifier
+## Writer
 
-**Does:** for each new lead, checks **Do not contact**, researches the company, scores enterprise fit and self-serve fit from 1 to 5 with a reason each, sets **Status** (Qualified, Not a fit or Spam) and **Owner** from the Owners table, adds the person to **People** and a **Deals** row at New, and drafts the first reply on the lead's page with the owner as sender.
+**Does:** writes every post, thread, article, comment, reply, follow-up and email, in each identity's voice. Puts each post on the calendar and names who approves it. Learns from the edits people make to its drafts.
 
-**Never:** answers a lead itself. If what it finds doesn't match what the lead wrote, it says so instead of copying public data over theirs.
+**Never:** writes as anyone other than your identities and your people, makes a second copy of a draft (it edits the one there), or redrafts what a profile posted in the last two weeks.
 
-**Starts:** a row in **Inbound leads** at Status **New**, or an @mention.
-
-```text title="On Inbound leads"
-@Inbound qualifier Qualify the new leads in Inbound leads, route each one by How we work and draft the first reply.
+```text title="Try it in Ask"
+@Writer Three LinkedIn posts for Tudor for Tuesday to Thursday, from the release notes on the Launch page. One idea each.
 ```
 
-## Signal scout
+## Studio
 
-**Does:** for your Tier 1 and 2 accounts, finds what changed: leadership, strategy, funding, hiring, regulation, news, partners. One **Signals** row per finding, with its source, a **Strength** (Act now, Watch or Background) and the account's owner. Before a meeting, a one-page brief on the company's page: who they are, what they likely want, three questions, the risks, sources at the end.
+**Does:** writes a brief, then makes the image, card, carousel, cover or short video. Checks each result before it attaches it to the post or page.
 
-**Never:** writes a row without a source, contacts anyone, or works public tenders.
+**Never:** makes a chart from numbers that aren't on the page, or picks another image or video model than the one set up.
 
-**Starts:** an @mention, or a weekday repeat a person sets.
-
-```text title="On a company's page"
-@Signal scout Brief me for Thursday's call with Marisol Energy: what changed in the last 90 days, what they're likely trying to do, and three questions to ask.
-```
-
-## Relationships
-
-**Does:** maps warm paths into an account: who on your team, which partner or customer, knows someone there. One **Paths in** row per path, with how they know each other and a **Confidence** of Confirmed or Inferred. For the strongest path, drafts the intro request to the connector, for the teammate who knows them to send.
-
-**Never:** writes to the target directly, logs in to a teammate's LinkedIn, or quotes partner terms that aren't written on How we work.
-
-**Starts:** an @mention, or a weekly repeat for Tier 1 accounts.
-
-```text title="On Paths in"
-@Relationships Find a warm path to Elena Varga at Castell Bank. I worked with Daniel Ruiz at Northwind; he was on her team at Danube Bank. Draft the intro request to Daniel.
-```
-
-## Follow-up keeper
-
-**Does:** turns meeting notes into the follow-up email (thanks, what we heard, what we agreed, the next step with a date) on the deal's page, with the deal owner as sender. Sets **Next buyer action** and **Next action date** on the deal when the notes say clearly what was agreed, and asks the owner when they don't. Every day it lists deals with no next action or a date in the past, by owner. When a contact writes in, it drafts the answer in the same thread.
-
-**Never:** adds what the notes don't say.
-
-**Starts:** an @mention or an assignment after a call, mail from a contact, and its daily check.
-
-```text title="In a deal room, under your notes"
-@Follow-up keeper Turn the notes above into the follow-up email to Anna and update the deal.
-```
-
-## Strategist
-
-**Does:** reads Deals, Signals and Inbound leads and writes the plan you ask for: the deals to push and why, each owner's next step, what's missing. On a Monday repeat it counts the week into a Scorecard row first.
-
-**Never:** sets a target the team didn't write down, or counts a number it can't point to.
-
-**Starts:** an @mention, or a Monday repeat.
-
-```text title="On a new page"
-@Strategist Review the pipeline (Deals, Signals, Inbound leads) and write this week's plan: the three deals to push, what each owner does next, and what's missing.
-```
-
-## Content producer
-
-**Does:** turns one source (a customer story, a release note, a webinar, a film) into posts, threads, a newsletter section or an article, each fitted to its place. Uses only facts on the source pages, and copies every number with its condition. Puts the links that matter in a post's first reply.
-
-**Never:** posts. It drafts, and a person validates.
-
-**Starts:** an @mention on the source.
-
-```text title="On a page with the source"
-@Content producer Three LinkedIn posts for this week from the Kestrel Insurance kickoff (we can name them) and our new anomaly alerts, in Maya's voice. One per day, Tue to Thu.
-```
-
-## Comment scout
-
-**Does:** finds public posts by the people you sell to where a comment from you would add something real, and drafts it in your voice, under the post it answers. Each comment it drafts adds a fact, a question or a counterexample.
-
-**Never:** writes "great post", pitches, links to your product unless asked, or posts.
-
-**Starts:** an @mention, or a weekday repeat.
-
-```text title="On a social page"
-@Comment scout Find three LinkedIn posts this week by data leaders in logistics or banking where a comment from Maya would add something real, and draft the comments.
-```
-
-## Visual maker and Video producer
-
-**Visual maker** makes social cards, carousels and figures from the brand kit and real screenshots, and uploads them to the page. It never invents a number for a chart. **Video producer** writes video briefs, scripts and cutdowns from the real product. It never publishes.
-
-```text title="On a campaign page"
-@Visual maker A LinkedIn card for the anomaly alerts post, from the product screenshot in Storage. One image.
+```text title="Try it in Ask"
+@Studio A cover image for Thursday's post about the new installer, from the screenshot in Storage.
 ```
 
 ## Publisher
 
-**Does:** posts validated posts on your company profiles when they are due. Minutes before, it checks the login and fills the composer without posting (the post shows **Ready**). On X it also checks which account the login acts as, in any language X is set to. A delegate login already switched to the brand account stays on it between posts. Before it presses **Post**, it checks that the composer holds exactly the validated text and that every picture and video has finished loading. Then it posts and reads the post's link back. A post it can't confirm is marked **Didn't go out** and never retried on its own, so nothing posts twice. It closes its browser at the end of every job. See [When a post doesn't go out](/superstar/how-it-works/#when-a-post-doesnt-go-out).
+**Does:** posts approved posts at their time, from the profile they belong to, in a browser logged in to that profile. Minutes before, it checks the login and fills in the composer without posting. Then it posts, reads the link back, and later reads the post's numbers.
 
-**Never:** changes a word, posts anything that wasn't validated, likes, follows or messages.
+**Never:** writes, changes or shortens a word, likes, follows or messages, or presses Post twice.
 
-**Starts:** a validated post coming due. You don't ask it for anything.
+**Starts:** an approved post coming due. You don't ask it for anything.
+
+## Listener
+
+**Does:** reads every profile you have a login for: replies, comments, mentions and numbers. Ranks each conversation from 0 to 3 in [Signals](/superstar/signals/). Runs your saved searches into **Pipeline** → **Review**, and reads the sources you chose to watch on a contact or account.
+
+**Never:** replies, likes, comments, follows, connects, messages or posts, contacts anyone, or guesses an email address.
+
+**Reads:** after each post (two hours later), and on paid plans also at 08:00, 13:00 and 19:00 in the profile's time zone. Saved searches run once a day from 10:00.
+
+## The Crew page
+
+Open **Crew** in the sidebar. A dot next to it means an agent is working now.
+
+![Crew, Everyone: the five agents and an organization agent, what's running now, and the questions waiting on you](../../../assets/screenshots/superstar/crew.webp)
+
+- **The cards** across the top: **Everyone**, then one per agent, with what it's doing now and how many runs are **running**, **queued** and **for you**.
+- **Everyone** shows who's running (with **Steer**), what's **Queued** and who asked for it, and what's **Waiting on you**: the agents' questions, which you answer in one press, or **All N questions** in [Needs you](/superstar/needs-you/).
+- **The day**: **Done today** next to **Next 24 hours**, grouped by agent.
+
+Click an agent's card for its own view, with **Ask** with its name and its **Chats**:
+
+- **Activity**: its runs and its day.
+- **Skills**: what it knows, **X of Y on**. Skills from Superstar can be turned off by an admin, unless another part needs them. Admins can write the team's own skills with **New skill** (a name, when to use it, and the instructions).
+- **Settings**: its **Repeats**: jobs it runs on a schedule, **On** or **Paused**.
+
+![The Listener on the Crew page: what it does, its run now, done today and the next 24 hours](../../../assets/screenshots/superstar/crew-listener.webp)
+
+### Steer, stop and repeat
+
+- **Steer** tells a running agent something it reads before its next step. **Stop** ends the run.
+- **Repeats** are set by people only: in an agent's chat, write the job and choose how often. An agent can't make a post repeat or set its own schedule.
+
+## Add agents from your Surogate organization
+
+Your Surogate organization may already have agents of its own: a support agent, a research agent. An admin can bring them onto the crew, so people can ask them in Superstar like any other agent.
+
+<Steps>
+
+1. **Connect Surogate.** In **Setup** → **Connections**, check that the Surogate link is connected. If it isn't, connect it with a Surogate app token.
+
+2. **Add the agent.** On **Crew**, click **Add from your organization**. The list shows the agents in your Surogate project that aren't on the crew yet. Pick one.
+
+3. **Give it a light identity.** Set the name people will @mention it by (up to 80 characters), an icon, a one-line role (up to 140 characters), and the workspaces it shows up in. With no workspace ticked, it shows up in all of them.
+
+</Steps>
+
+Its model, tools, skills and instructions stay in Surogate: **Manage in Surogate** opens them there. To stop giving it work, open its **Settings** and click **Take off the crew**. Its runs and history stay, and the agent stays in Surogate.
+
+**What an organization agent can do in Superstar:** read, find a teammate, comment and ask questions, write pages and blocks, change tables, draft posts, emails and articles, and remember facts.
+
+**What it can't:** schedule or move posts, change rules, change the crew, call outside APIs, attach media, or open a browser. Like every agent, it never approves or sends.
+
+<Aside>
+Superstar can add, edit or remove an organization agent for you, but only when an admin asks. The five built-in agents can't be renamed or removed.
+</Aside>
 
 ## Connect the crew
 
-The crew runs in your team's Surogate project. Superstar puts the agents there through a Surogate [app token](/develop/reference/app-tokens/). An admin connects it once:
+Superstar sets up the crew in your Surogate project when you create your account. An admin manages the link in **Setup** → **Connections**, under **Surogate**:
 
-1. In Studio, make an app token for the project your agents belong to. Give it these scopes: `agents:write`, `agent-keys:write`, `skills:write`, `credentials:write` and `mcp:write`.
-2. In Superstar, open **Setup** → **Surogate** and click **Connect**. Paste the token and click **Connect**. Superstar checks it with Studio and names any scope it is missing. The token is sealed on the server and never shown again.
-3. Click **Set up the crew**. Pick **Follow the latest** to use each skill as it is in Studio, including later edits, or **Keep this version** to keep the agents on this version until the next update. Each agent joins **People** when it is ready.
+- **The crew** shows its version. When a new version of Superstar ships new instructions or skills, click **Update crew**. Agents already in the project are updated, never made twice.
+- **Freeze crew at this version** keeps the agents as they are until you update.
+- **Replace token** swaps in a new Surogate app token. The token is encrypted on the server and never shown again.
 
-When a new version of Superstar ships new souls or skills, the card says so. Click **Update the crew**. Agents already in the project are updated, never made twice.
-
-**Replace token** swaps in a new token. **Disconnect** makes Superstar forget the token. The agents stay in Studio and on the team, and keep working. Revoke the token in Studio as well.
-
-Add `scheduled-work:read` to the token and **Setup** → **Chat** also lists the scheduled work of each chat agent.
+See [the agents' tools](/superstar/agent-tools/) for everything the crew can do for you through chat, Slack and the phone.

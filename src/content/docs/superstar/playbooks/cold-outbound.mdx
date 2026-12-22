@@ -1,132 +1,68 @@
 ---
-title: "Run a cold sequence that stops on reply"
-description: "Four short emails over two weeks to people with a real reason to hear from you, and none after they write back. Most replies come by the third email; the fourth only closes the loop."
+title: "Write to someone with a real reason"
+description: "One-to-one messages to people with a reason to hear from you, drafted by the Writer, sent by you, and none after a no."
 ---
 
-import { Aside, Steps } from '@astrojs/starlight/components';
-import Tutorial from '../../../../components/Tutorial.astro';
+import { Steps } from '@astrojs/starlight/components';
 import PlaybookMeta from '../../../../components/superstar/PlaybookMeta.astro';
 
-Four short emails over two weeks to people with a real reason to hear from you, and none after they write back. Most replies come by the third email; the fourth only closes the loop.
+One-to-one messages to people with a reason to hear from you, drafted by the Writer, sent by you, and none after a no.
 
-<PlaybookMeta id="cold-outbound" template="Outbound sequence" />
-
-<Tutorial id="cold-outbound" />
-
-## Before you start
-
-- Your mailbox connected. Each email goes from the person who sends it.
-- **Do not contact** filled in. Every draft is checked against it.
-- A segment you can describe in one line, and a reason each person in it would care now.
-- If you write to people in Romania, Germany or Poland, read [Outreach rules](/superstar/outreach-rules/) first.
-- The [rules](/superstar/how-it-works/#the-rules) every agent keeps.
+<PlaybookMeta id="cold-outbound" />
 
 ## Steps
 
 <Steps>
 
-1. **Pick a segment**
+1. **Pick people, not a list**
 
-   **Templates** → **Outbound sequence**: name the segment and the first line. You get a leads board (Found, Drafted, Sent, Follow-up, Replied) and emails for day 0, 3, 7 and 14.
+   In **Pipeline**, filter to an ICP and **Status** **New**. Pick the few with a reason: a post, a hire, a change you can link.
 
-   ![The Outbound sequence template: the Who line, the Leads board, the crew's to-dos and four emails at day 0, 3, 7 and 14](../../../../assets/screenshots/superstar-template-outbound-sequence.png)
+2. **Ask for the message**
 
-2. **Fill the leads**
+   Open the contact and click **Follow up**, or ask the Writer with the reason. It drafts a LinkedIn message or an email, under 120 words, with one ask.
 
-   Ask **@Signal scout** for people with a **Why now** line each. No why-now, no email: that is what makes it not spam.
+3. **Approve and send**
 
-   ![Halcyon Data's outbound page: the segment, the Leads board by Status, and the to-dos for the Signal scout and Superstar](../../../../assets/screenshots/superstar-outbound-leads.png)
+   The draft waits in **Needs you**. A LinkedIn message goes out after you approve it, within the identity's follow-up cap. An email goes from your own mailbox when you send it.
 
-3. **Write short**
+4. **Record the answer**
 
-   Day 0: the trigger, the problem, an interest question, under 80 words (under 50 does best), a line to say no. Day 3: one proof. Day 7: something useful. Day 14: a polite close.
-
-4. **Schedule from your mailbox**
-
-   A person reads each draft and schedules it. When the prospect writes back, every follow-up still scheduled to that address is **held**, with who wrote and why. An out-of-office holds them too: schedule them again after the date they give.
-
-   ![The day-3 email to Hannah Moser, held because she wrote back, with the reason on the email](../../../../assets/screenshots/superstar-sequence-held.png)
+   Move the contact to **Contacted**, then **Replied** or **Not a fit**. Add a note with what they said.
 
 </Steps>
 
-<Aside type="caution" title="When it holds">
-A hold needs your mailbox connected: Superstar reads it every two minutes. Any mail from that address holds the sequence, an out-of-office included. Read it, then schedule again if it still fits.
-</Aside>
-
-## The template
-
-**Outbound sequence** is a campaign. Open it from **Templates** in the sidebar. It makes a **Who** line, a **Leads** board (Found, Drafted, Sent, Follow-up 1, Follow-up 2, Replied, Meeting, Not now), two to-dos for the crew, and four emails placed at day 0, 3, 7 and 14.
+![Pipeline: the ICP tabs, the filters, and each contact with who takes care of it and the next step](../../../../assets/screenshots/superstar/pipeline-contacts.webp)
 
 ## Prompts
 
-Copy one and change the names. A prompt that starts with an @name goes in a block on the page; the others go in **Ask** (**Ctrl J**).
+Copy one and change the names. A prompt that starts with an agent's name goes to that agent; the others go to Superstar, which picks who does it. Type them in **Ask** (**Ctrl J**), or on a line of a page.
 
-```text title="A block that starts with @Signal scout"
-@Signal scout Find 20 logistics CFOs with a reason to write now and add them to the Leads board with a Why now line.
+```text title="Ask Writer"
+@Writer Draft a LinkedIn message from Dorin to Hannah Moser at Kwadrat Bank about their ML platform hiring. Under 80 words, one question.
 ```
 
 ```text title="Ask (Ctrl J)"
-Write the day 0 email for each lead in Drafted: cite their Why now, under 80 words, end with an interest question and a way to say no.
-```
-
-```text title="Ask (Ctrl J)"
-Rewrite this day 3 email so it adds a new reason instead of "just following up".
-```
-
-```text title="Ask (Ctrl J)"
-Which sequences were held this week because the prospect replied? List the replies I haven't answered.
+Which New contacts in the CEE banks ICP have something worth writing about this week?
 ```
 
 ## What good looks like
 
-"Alpenfracht's annual report says you're moving three ERPs onto one in 2027. Teams doing that usually find the bad master data the week before go-live. Worth 15 minutes to see what we'd flag in yours? If this isn't for you, say so and I won't write again."
-
-Tom's day-0 email to Hannah Moser at Alpenfracht went out on 17 November. The three follow-ups were scheduled for day 3, 7 and 14:
-
-> **Subject:** Your Q4 data close
->
-> Hi Hannah,
->
-> Alpenfracht's annual report says you're moving three ERPs onto one in 2027. Teams doing that usually find the bad master data the week before go-live.
->
-> We check cost-centre, vendor and shipment records continuously and flag what would break the migration, so the clean-up happens months earlier.
->
-> Worth 15 minutes to see what we'd flag in yours?
->
-> If this isn't for you, say so and I won't write again.
->
-> Tom Berger
-> Halcyon Data
-
-Hannah replied. Superstar read Tom's mailbox, and each follow-up still scheduled to her stopped with this on it:
-
-> Held: hannah.moser@alpenfracht.example wrote ("Re: Your Q4 data close"), so this waits. Read their message, then schedule it again if it still fits.
-
-Tom got one inbox notice per held email.
-
-![Tom's inbox after Hannah replied: one line for her three held follow-ups, with what to do next](../../../../assets/screenshots/superstar-inbox-held.png)
-
-<Aside type="note" title="What the numbers say">
-Instantly's 2026 benchmark (emails sent 1 January to 18 December 2025) found the best first emails run under 80 words, and that 58% of replies came from the first email and 42% from follow-ups ([Instantly](https://instantly.ai/cold-email-benchmark-report-2026)). In Gong's analysis of 304,174 cold emails, an interest question ("Worth a look?") did best as the ask ([Gong](https://www.gong.io/blog/this-surprising-cold-email-cta-will-help-you-book-a-lot-more-meetings)), and generic "did you see my email?" follow-ups were 15 times less likely to book a meeting ([Gong](https://www.gong.io/blog/7-tips-for-writing-the-perfect-follow-up-sales-email-according-to-science)). Hunter's 2026 report (31 million emails sent in 2025) found replies drop when three or more people at one company get the same sequence, and that emails sent with open tracking off got more replies ([Hunter](https://hunter.io/the-state-of-cold-email)). Gmail asks senders to keep spam complaints under 0.1% and never reach 0.3% ([Google](https://support.google.com/a/answer/14229414)). The vendors here measure their own users: read them as direction, not promises.
-</Aside>
+"Hannah, I saw Kwadrat Bank is hiring three ML engineers for its own platform. Where models may run usually comes up first in a bank. Is that on your list yet?" One reason, one question, no deck.
 
 ## Watch for
 
-- Romania, Germany and Poland: cold commercial email needs prior consent, also to company addresses (RO Law 506/2004 art. 12, DE UWG §7, PL art. 398). Use a warm intro or inbound there. France allows it when it's about the person's job.
-- Write to one or two people per company, not the whole team. Replies drop when three or more get the same sequence.
-- Count replies, not opens. Tracking pixels cut replies, and Apple Mail opens most emails on its own.
-- Keep spam complaints under 1 in 1,000. Gmail's line is 0.1%; at 0.3% it stops helping you.
-- Every opt-out goes to Do not contact the same day.
-- Never "did you see my email?": add a reason or stop.
+- Romania, Germany and Poland: cold commercial email needs prior consent, also to company addresses (RO Law 506/2004 art. 12, DE UWG §7, PL art. 398). Use a warm intro or a LinkedIn conversation there. France allows it when it's about the person's job.
+- Write to one or two people per company, not the whole team.
+- Never a sequence. The Writer never adds anyone to one, and a no is final: mark them Not a fit the same day.
+- Before the first email, the mailbox's domain needs SPF, DKIM and DMARC. Gmail rejects mail that fails them since November 2025, and Outlook sends it to Junk.
 
 ## What to count
 
-- Positive reply rate per person written to (compare with your own last month, not with vendor reports)
-- Meetings per 100 prospects
-- Opt-out and complaint rate
-
-The Leads board shows how many reached **Replied** and **Meeting**. Count opt-outs from rows you add to Do not contact.
+- Replies per person written to (compare with your own last month, not with vendor reports)
+- Conversations per 100 contacts
+- Not a fit and opt-outs per 100 written to
 
 ## Next
 
-[Turn call notes into the follow-up](/superstar/playbooks/follow-ups/): paste the notes; get the follow-up email and the deal's next buyer action with its date.
+[Follow up after a call](/superstar/playbooks/follow-ups/): The note on the timeline, the follow-up drafted, and the buyer's next step with a date, the same day.

@@ -1,13 +1,12 @@
 ---
-// The facts at the top of a playbook: how long, who on the crew (with their faces) and the template it starts from.
-import { PLAYBOOKS } from '../../data/superstar-playbooks.mjs';
+// The facts at the top of a playbook: how long, who on the crew (with their faces) and the Superstar views it uses.
+import { PLAYBOOKS, VIEWS } from '../../data/superstar-playbooks.mjs';
 import { crewOf } from '../../data/superstar-crew.mjs';
 
 interface Props {
   id: string;
-  template: string;
 }
-const { id, template } = Astro.props;
+const { id } = Astro.props;
 const p = PLAYBOOKS.find((x) => x.id === id)!;
 ---
 
@@ -33,8 +32,8 @@ const p = PLAYBOOKS.find((x) => x.id === id)!;
     </dd>
   </div>
   <div>
-    <dt>Template</dt>
-    <dd>{template}</dd>
+    <dt>Where</dt>
+    <dd class="crew">{p.where.map((w) => <a href={VIEWS[w][1]}>{VIEWS[w][0]}</a>)}</dd>
   </div>
 </dl>
 

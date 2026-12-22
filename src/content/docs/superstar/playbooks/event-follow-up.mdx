@@ -1,86 +1,65 @@
 ---
 title: "Follow up after an event"
-description: "Every conversation from the stand followed up within two days, while they still remember you."
+description: "Everyone you met in Pipeline with a note, a follow-up each, and a post about the event."
 ---
 
-import { Aside, Steps } from '@astrojs/starlight/components';
-import Tutorial from '../../../../components/Tutorial.astro';
+import { Steps } from '@astrojs/starlight/components';
 import PlaybookMeta from '../../../../components/superstar/PlaybookMeta.astro';
 
-Every conversation from the stand followed up within two days, while they still remember you.
+Everyone you met in Pipeline with a note, a follow-up each, and a post about the event.
 
-<PlaybookMeta id="event-follow-up" template="Event presence" />
-
-<Tutorial id="event-follow-up" />
-
-## Before you start
-
-- The event's dates, and who from your team is going.
-- A way to add people at the stand: Superstar works on a phone browser.
-- The [rules](/superstar/how-it-works/#the-rules) every agent keeps.
+<PlaybookMeta id="event-follow-up" />
 
 ## Steps
 
 <Steps>
 
-1. **Before**
+1. **Add who you met**
 
-   **Templates** → **Event presence**: the posts and the invite email around the day.
+   In **Pipeline**, click **Add contact** and paste each person's LinkedIn link. Tag them with the event's name and add a note on what you talked about.
 
-   ![The Event presence template: who to meet, the invite email, posts before and after, and the follow-up to-do](../../../../assets/screenshots/superstar-template-event.png)
+2. **A follow-up each**
 
-2. **At the stand**
+   Click **Follow up** on each. The Writer drafts from your note; approve each in **Needs you**, within the day's caps.
 
-   Add each person to **People** with one line on what you talked about. A photo of the badge is fine.
+3. **Post about it**
 
-3. **Within two days**
+   Ask the Writer for a post with what you learned, and Studio for a picture. It goes on the calendar for approval.
 
-   Ask **@Follow-up keeper** to draft each follow-up from that line. Send them yourself.
+4. **Next steps**
 
-4. **After**
-
-   Ask **@Content producer** for a post on what you learned there.
+   Set a **Next step** and **Due** on the ones worth a meeting.
 
 </Steps>
 
-## The template
-
-**Event presence** is a campaign. Open it from **Templates** in the sidebar. It makes a **Who to meet** table (Name, Company, Why, Status: To reach, Reached, Meeting set, Met), an invite email ten days before, a LinkedIn post three days before and one the day after, a to-do for the booth one-pager and one for the Follow-up keeper.
+![Pipeline: the ICP tabs, the filters, and each contact with who takes care of it and the next step](../../../../assets/screenshots/superstar/pipeline-contacts.webp)
 
 ## Prompts
 
-Copy one and change the names. A prompt that starts with an @name goes in a block on the page; the others go in **Ask** (**Ctrl J**).
+Copy one and change the names. A prompt that starts with an agent's name goes to that agent; the others go to Superstar, which picks who does it. Type them in **Ask** (**Ctrl J**), or on a line of a page.
 
-```text title="A block that starts with @Follow-up keeper"
-@Follow-up keeper Draft a follow-up for everyone we met at LogiMAT, from the notes in People, each one referring to what we talked about.
+```text title="Ask Writer"
+@Writer A LinkedIn post for Tudor on the three things he learned at Danube Dev Days, one idea each, no names without permission.
 ```
 
-```text title="A block that starts with @Content producer"
-@Content producer Write a LinkedIn post on the three things we heard most at LogiMAT, in Maya's voice.
+```text title="Ask (Ctrl J)"
+Draft follow-ups for the contacts tagged danube-dev-days from the notes on each.
 ```
 
 ## What good looks like
 
-"Good to meet you at the stand on Tuesday. You mentioned your close slips on cost-centre codes; here's the two-page check we talked about."
-
-The line you add at the stand is what makes the follow-up personal. "Head of FP&A, close slips on cost-centre codes, wants the two-page check" becomes:
-
-> Good to meet you at the stand on Tuesday. You mentioned your close slips on cost-centre codes; here's the two-page check we talked about.
-
-Without the line, the keeper has nothing to say except that you met.
+Every person you met has a note and a follow-up within two days, and the post went out the next morning.
 
 ## Watch for
 
 - Only people who agreed to hear from you. A scanned badge is not consent to a newsletter.
-- The invite before the event goes only to people you already talk to. Strangers you'd like to meet: a warm intro, or a comment on their post first.
+- Follow-ups count toward the identity's daily cap: spread fifty over a few days.
 
 ## What to count
 
 - Follow-ups sent within two days
-- Meetings booked from the event
-
-Count People rows with the event as **Source**, how many got a follow-up within two days, and the deals that name the event.
+- Conversations started from the event
 
 ## Next
 
-[Turn call notes into the follow-up](/superstar/playbooks/follow-ups/): paste the notes; get the follow-up email and the deal's next buyer action with its date.
+[Follow up after a call](/superstar/playbooks/follow-ups/): The note on the timeline, the follow-up drafted, and the buyer's next step with a date, the same day.

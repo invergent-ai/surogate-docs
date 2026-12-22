@@ -1,0 +1,136 @@
+---
+title: FAQ and troubleshooting
+description: A login that needs signing in, a security check, a missed post, a post that didn't go out, a read that says unknown, and other common questions.
+sidebar:
+  label: FAQ and troubleshooting
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+
+## Troubleshooting
+
+### A login needs signing in
+
+**Home** lists the profile under **Profiles**, and **Setup** → **Profiles** shows it first, as **Signed out** or **Needs a login**. The platform signed the session out, or the login was never saved.
+
+<Steps>
+
+1. Open **Setup** → **Profiles** and click the profile.
+2. Click **Log in**. Sign in in the live browser, then click **Save login**.
+3. On LinkedIn, confirm who the login opened as.
+4. Open **Needs you** and click **Retry** on any post that didn't go out while it was signed out. Scheduled posts that are still ahead go out at their time.
+
+</Steps>
+
+Only an admin can save a profile's login. Superstar emails the admins when a profile needs a new login.
+
+### The platform asked for a security check
+
+LinkedIn sometimes asks a login to confirm it's you (a security check, or a captcha). The Publisher doesn't try to get past it. It posts nothing, pauses the profile, and the post and the profile both say why. On LinkedIn, the login also rests for 120 minutes, so LinkedIn doesn't take it for a bot.
+
+<Steps>
+
+1. Open **Setup** → **Profiles** → the profile, and click **Log in again**.
+2. Pass the check in the live browser, then click **Save login**.
+3. Click **Resume** on the profile.
+4. **Retry** the post in **Needs you**, or give it a new time.
+
+</Steps>
+
+### A post was missed
+
+**Missed** means it couldn't go out within 15 minutes of its time. Superstar never posts late on its own. The post says why, usually one of:
+
+- **Its time passed before anyone approved it.** Nobody approved it in time.
+- Its profile was paused or signed out.
+- Its login had used its ten sessions for the day, or was resting after a failed sign-in.
+- The plan ran out of browser minutes or tokens.
+
+Fix the cause, then in **Needs you** click **Reschedule** and pick a new time. If you posted it yourself, open it and click **Mark posted**.
+
+### A post didn't go out
+
+**Didn't go out** means the Publisher tried and couldn't confirm the post was out. To be sure nothing posts twice, Superstar doesn't retry on its own. The post says what happened, and the person who scheduled it gets an email.
+
+<Steps>
+
+1. Open the post in **Needs you**. Read why it failed and what **Retry** will do.
+2. Check the profile on the platform. If the post is there, open it in Superstar and click **Mark posted**.
+3. If it isn't, fix what the post names (often a login), then click **Retry**.
+
+</Steps>
+
+If the Publisher doesn't report back within an hour, the post fails with **No word from the Publisher in an hour**. Check the profile before you retry.
+
+### A post waits but never goes out
+
+It probably still **Needs approval**. Approve it in **Needs you**. If you changed its text after approving, it needs approving again.
+
+### A profile keeps its posts waiting
+
+Each profile keeps a least time between two posts (30 minutes by default), and a login does one thing at a time. A post due too soon after another waits its turn, and the post says so: **Tudor on LinkedIn keeps 30 minutes between posts**. Change the gap in **Setup** → **Rules**.
+
+### A read says unknown
+
+A read of a post's numbers, the profile's followers or the conversations says **unknown** when the page didn't look like anything the reading script knows: the platform changed its layout, the page showed neither cards nor an empty message, or the profile page showed neither followers nor connections.
+
+- Nothing is recorded as zero. The number shows **not read yet**.
+- Unknown doesn't pause the login.
+- Posts already read in the same pass are kept.
+- Post numbers are tried again six hours later, then a day later.
+
+If it keeps happening for one profile, check that its LinkedIn is set to English, and tell us: the reading script may need updating for a new layout.
+
+### LinkedIn is set to another language
+
+The Publisher and the Listener read LinkedIn in English. With LinkedIn set to another language, posting and reading stop with a message that says so. Set LinkedIn's language to English for that login.
+
+### The crew stopped working
+
+Your plan may have run out of tokens or browser minutes. The admins were told which one and when it resets. See [At the limit](/superstar/plans/#at-the-limit).
+
+### I can't change anything
+
+You're a viewer in this workspace, or a guest. Ask an admin to change your role in **Setup** → **Members** or **Setup** → **Workspace**.
+
+### I can't see an identity my colleague talks about
+
+It's someone's own identity, and it wasn't granted to you. Ask its owner or an admin to grant it in **Setup** → **Identities** → **Who acts for it**.
+
+## Questions
+
+### Do I need a Surogate account?
+
+Yes. You sign in to Superstar with your Surogate account, and the crew runs in your Surogate project on your Surogate plan. Anyone you invite needs a free Surogate account.
+
+### Will Superstar post without me?
+
+Only on a profile an admin put on Autopilot, and even then never a reply or anything from a signal. Everywhere else, a person approves every post.
+
+### Does Superstar use the LinkedIn or X API?
+
+No. The Publisher posts from your own logged-in browser session, like you would. There are no API keys to hand over.
+
+### Does Superstar like, follow or connect for me?
+
+The Listener never does. Replies, comments, reposts, quotes and follow-ups go out only after a person approves them, within the caps in **Setup** → **Rules**.
+
+### Can my client approve their own posts?
+
+Yes. Invite them and make them a guest in the workspace you keep for them. A guest opens only that workspace, and can read and approve posts there.
+
+### Can I write in Romanian?
+
+You can write posts in any language. The app itself is in English, and the LinkedIn interface of each login must be set to English.
+
+### How many people can use one account?
+
+As many as you invite, on every plan.
+
+### Where is my data kept?
+
+In the EU, with each account kept apart in the database. See [Your data](/superstar/safety-and-limits/#your-data).
+
+<Aside type="tip">
+In the app, the **Guide** (the book icon in the sidebar) covers the same ground by topic, with **Posting** for posts that didn't go out, and **Ctrl J** asks Superstar.
+</Aside>

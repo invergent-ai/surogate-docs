@@ -1,79 +1,65 @@
 ---
 title: "Publish an article"
-description: "An article drafted from your material, reviewed, and opened as a pull request on your website."
+description: "An article drafted by the Writer, with a cover from Studio, published by a person."
 ---
 
-import { Aside, Steps } from '@astrojs/starlight/components';
-import Tutorial from '../../../../components/Tutorial.astro';
+import { Steps } from '@astrojs/starlight/components';
 import PlaybookMeta from '../../../../components/superstar/PlaybookMeta.astro';
 
-An article drafted from your material, reviewed, and opened as a pull request on your website.
+An article drafted by the Writer, with a cover from Studio, published by a person.
 
-<PlaybookMeta id="blog-article" template="Blog post" />
-
-<Tutorial id="blog-article" />
-
-## Before you start
-
-- A website connected in **Setup** → **Websites**, with its repository.
-- The notes or source on a page.
-- The [rules](/superstar/how-it-works/#the-rules) every agent keeps.
+<PlaybookMeta id="blog-article" />
 
 ## Steps
 
 <Steps>
 
-1. **Brief it**
+1. **Open an article**
 
-   **Templates** → **Blog post**: the topic. Give the producer the source and who it's for.
+   Click **New** → **Article**. Pick the identity and where: **LinkedIn article**, **X article**, **Website / blog** or **Hugging Face article**.
 
-   ![The Blog post template: the brief, the outline, the article for your website and two cutdowns](../../../../assets/screenshots/superstar-template-blog-post.png)
+2. **Ask for the draft**
 
-2. **Draft and figures**
+   Fill **For Superstar** under **More options** with the brief, or ask the Writer. It writes the **Headline**, the **Dek** and the body.
 
-   **@Content producer** drafts it; **@Visual maker** makes the figures.
+3. **Add a cover**
 
-3. **Publish**
+   Ask Studio for the **Cover image**.
 
-   With a website connected (Setup → **Websites**), the article opens as a pull request. A person merges it.
+4. **Publish it yourself**
+
+   Articles on LinkedIn and X are put up by hand: post it, then mark it posted. A website article on a connected site is published by a person.
 
 </Steps>
 
-## The template
-
-**Blog post** is a campaign. Open it from **Templates** in the sidebar. It makes a **Brief**, an **Outline**, the article for your website (it opens as a pull request) and two social cutdowns.
+![The composer: the identity, the profiles under Where, the time and the text](../../../../assets/screenshots/superstar/composer.webp)
 
 ## Prompts
 
-Copy one and change the names. A prompt that starts with an @name goes in a block on the page; the others go in **Ask** (**Ctrl J**).
+Copy one and change the names. A prompt that starts with an agent's name goes to that agent; the others go to Superstar, which picks who does it. Type them in **Ask** (**Ctrl J**), or on a line of a page.
 
-```text title="A block that starts with @Content producer"
-@Content producer Write a 900-word article on why month-end close slips because of data, for finance leaders, from the notes on this page.
+```text title="Ask Writer"
+@Writer An article for Dorin: why banks run LLMs on-prem, from his talk notes. 900 words, headline and dek, one figure.
 ```
 
-```text title="A block that starts with @Visual maker"
-@Visual maker A figure showing where the two lost days of the close go.
+```text title="Ask Studio"
+@Studio A cover for Dorin's on-prem article, from the rack photo in Storage.
 ```
 
 ## What good looks like
 
-The first paragraph says what the reader will be able to do after reading it.
-
-A first paragraph that says what the reader gets:
-
-> After this, you'll know which two days of your month-end close are lost to data, and the three checks that win them back.
+One argument, sources linked, a cover that isn't stock art, and a short post that points to it.
 
 ## Watch for
 
-- A person merges every pull request.
+- A person publishes every article.
+- Articles on LinkedIn and X are put up by hand: Superstar plans them and you mark them posted.
 
 ## What to count
 
 - Readers and time on page (from your site analytics)
-- Leads citing it
-
-Readers and time on page from your site's analytics; leads that cite the article in Inbound leads.
+- Contacts citing it
 
 ## Next
 
-[Turn one source into many pieces](/superstar/playbooks/content-engine/): one talk, customer story or release becomes posts, a newsletter section and an article, each written for where it goes.
+[Turn one source into many pieces](/superstar/playbooks/content-engine/): One talk, release or customer story becomes posts for each voice and platform, each making its own point.

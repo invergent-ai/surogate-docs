@@ -11,7 +11,7 @@ export const PRODUCT_LINE = {
   keel: 'Design processes in Keel Builder, and work the cases in the business app.',
   dms: "Keep your institution's documents, from the first upload to the archive.",
   portal: 'Run your portals, and the people and sign-in behind them, from one console.',
-  superstar: 'Sell and market with a crew of agents that research and draft, while your team sends.',
+  superstar: 'Post for your company and your people with a crew of agents. A person approves every post.',
   engine: 'Train and serve your own models on your own GPUs: SFT, LoRA, RL and an OpenAI-compatible server.',
   gateway: 'Call every model on llm.buzz with one key and the OpenAI, Anthropic or OpenRouter SDK you already use.',
 };

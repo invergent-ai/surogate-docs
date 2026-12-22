@@ -1,82 +1,65 @@
 ---
 title: "Run the weekly growth review"
-description: "The week's numbers, what worked, what didn't, and next week's plan, on one page."
+description: "Last week's numbers from Results, what worked, and next week's plan, in half an hour."
 ---
 
-import { Aside, Steps } from '@astrojs/starlight/components';
-import Tutorial from '../../../../components/Tutorial.astro';
+import { Steps } from '@astrojs/starlight/components';
 import PlaybookMeta from '../../../../components/superstar/PlaybookMeta.astro';
 
-The week's numbers, what worked, what didn't, and next week's plan, on one page.
+Last week's numbers from Results, what worked, and next week's plan, in half an hour.
 
-<PlaybookMeta id="growth-review" template="Weekly growth review" />
-
-<Tutorial id="growth-review" />
-
-## Before you start
-
-- The **Weekly growth review** template: a **Numbers** table (this week and last), then wins, misses and the plan.
-- Targets written down by the team. The Strategist never sets one.
-- The [rules](/superstar/how-it-works/#the-rules) every agent keeps.
+<PlaybookMeta id="growth-review" />
 
 ## Steps
 
 <Steps>
 
-1. **Monday morning**
+1. **Open Results**
 
-   **Templates** → **Weekly growth review**. **@Strategist** fills **Numbers** (this week and last), then writes the wins, the misses and the plan.
+   **Results** → **7 days**. Read the tiles against the week before, and **Best posts**.
 
-   ![The Weekly growth review template: numbers against last week, wins, losses with reasons, and next week's bets](../../../../assets/screenshots/superstar-template-weekly-review.png)
+2. **Read what works**
 
-2. **Read it together**
+   **What works** needs ten posts with impressions read. Look at it monthly with **30 days**.
 
-   What moved and why. Keep, stop, try.
+3. **Ask for the plan**
 
-3. **Tries**
+   Ask Superstar for next week's plan from the numbers. It writes Monday's plan from the same Results.
 
-   Each try gets an owner, an end date, the number it should move and the result that would count as a win, written before it starts. Next week's review says what it showed.
+4. **Change one thing**
+
+   Pick one change for the week: a voice, a format, a day.
 
 </Steps>
 
-## The template
-
-**Weekly growth review** is a page. Open it from **Templates** in the sidebar. It makes a **Numbers** table (Metric, This week, Last week), **Wins**, **Losses, and why**, and three to-dos for **Next week's bets**.
+![Results: the six tiles, impressions over time and the best posts](../../../../assets/screenshots/superstar/results.webp)
 
 ## Prompts
 
-Copy one and change the names. A prompt that starts with an @name goes in a block on the page; the others go in **Ask** (**Ctrl J**).
+Copy one and change the names. A prompt that starts with an agent's name goes to that agent; the others go to Superstar, which picks who does it. Type them in **Ask** (**Ctrl J**), or on a line of a page.
 
-```text title="A block that starts with @Strategist"
-@Strategist Write this week's growth review: fill Numbers, then what worked, what didn't, and three things to try.
+```text title="Ask (Ctrl J)"
+What went out last week, what did best, and what should we post more of next week?
 ```
 
-```text title="A block that starts with @Strategist"
-@Strategist Which tries from last month's reviews ended, and what did each show?
+```text title="Ask (Ctrl J)"
+Compare Tudor's and Dorin's last 30 days: impressions, comments and followers gained.
 ```
 
 ## What good looks like
 
-"LinkedIn question posts got 3 times the comments of announcements this month: two more next week."
-
-A line worth keeping, because it ends in a decision:
-
-> LinkedIn question posts got 3 times the comments of announcements this month: two more next week.
-
-Every number in the review links to where it came from.
+One number you grow this quarter, one change a week, and a plan on the calendar by Monday noon.
 
 ## Watch for
 
-- Numbers from the source, not memory: the strategist links each.
-- Post numbers at 24 and 72 hours, not at the meeting: older posts look better than new ones.
+- Numbers from Results, not memory. A number not read yet is not a zero.
+- Post numbers are read a day and a week after posting: last week's newest posts look worse than they will.
 
 ## What to count
 
-- Tries started and finished
+- Changes tried and kept
 - The one number you grow this quarter
-
-Tries started and finished, from the to-dos the reviews handed out, each judged against the result written before it started.
 
 ## Next
 
-[Run the weekly pipeline review](/superstar/playbooks/pipeline-review/): three deals to push, each owner's next step, and what's missing, ready before the meeting.
+[Run the weekly pipeline review](/superstar/playbooks/pipeline-review/): Every contact with a person, a next step and a date, and the overdue ones decided, in half an hour.

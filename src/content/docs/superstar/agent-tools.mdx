@@ -1,0 +1,88 @@
+---
+title: The agents' tools
+description: What the crew can do for you through Ask, pages, chat, Slack and the phone, the tools behind it, and what stays with a person.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Anything a person can do in Superstar, Superstar can do for you when you ask, with your rights, except a short list that only a person may do. A check in the code keeps the two lists complete: every change the app can make is either an agent's tool or on the person-only list.
+
+## Where you can ask
+
+- **Ask** in the app: **Ctrl J** (**⌘ J**), or the face at the bottom right. Your chats with each agent are kept under **Chats**.
+- **On a page**: a line or comment that starts with an agent's name, like `@Writer`.
+- **A to-do** assigned to an agent.
+- **Chat channels**: an agent from your Surogate project can answer on Slack, Teams, Telegram, WhatsApp, Discord, website chat or the phone. Channels are set up on the agent in Surogate (**Publish** → **Channels**), and listed in Superstar under **Setup** → **Connections** → **Chat**. To add one, click **Connect** → **A chat agent** and give its Surogate agent ID and an agent key.
+
+Some things only happen in a run you asked for inside Superstar, never from Slack or the phone: deleting a page or a section, renaming the workspace, removing a template, restoring from Trash.
+
+## What you can ask for
+
+| You want | Ask, for example |
+|---|---|
+| An answer from your own data | `What's scheduled for Tudor next week, and what still needs approval?` |
+| Posts | `Three posts for Corvane from the release notes, Tuesday to Thursday at 9.` |
+| A picture | `A cover for Thursday's post from the dashboard screenshot.` |
+| A change to the plan | `Move everything on Friday to Monday, same times.` |
+| A reply | **New** → **Reply**: `Thank Elena for her comment and answer her question about pricing.` |
+| People to talk to | `Set up a daily search for heads of data at CEE banks, for the CEE banks ICP.` |
+| A follow-up | `Draft a follow-up to Marta Kowalska about the GPU sizing.` |
+| The week's plan | `Plan next week from last month's results.` |
+| How to do something | `How do I pause a profile?` |
+| A reminder | `Remind me on Friday to send Banca Velora the pricing.` |
+
+## The tools
+
+Superstar's agents work through these tools. Each agent has only the ones its job needs.
+
+**Reading**
+
+- `read`: pages, search, recent changes, the calendar, publishing, results, signals, Pipeline, versions, files and connections.
+- `who`: finds a teammate by name, email, phone or Slack, and says what they're doing.
+- `memory`: keeps a lasting fact, for you alone or for the whole workspace.
+
+**Pages and work**
+
+- `write`, `edit_block`, `add_note`: write pages and blocks, change any block (versions are kept), comment, or ask a person a question.
+- `table`: add and change rows, a row's page and a table's columns.
+- `organize`: pages, sections, the workspace and Trash. A delete goes to Trash for 30 days.
+- `template`: use or save templates and campaigns.
+- `media`: attach a file to a page or a post.
+
+**Drafts and the calendar**
+
+- `draft_post`, `draft_article`, `draft_email`: drafts that a person approves or sends.
+- `schedule_post`: puts a post on the calendar or moves it, and names who approves it.
+- `set_rules`: proposes an identity's or profile's rules for an admin to accept, and sets mailbox rules.
+- `engage`: the engagement queue: list, skip, or ask for a follow-up.
+
+**Pipeline**
+
+- `prospect`, `icp`, `prospect_search`, `people_view`: contacts and accounts, ICPs (only when a person asks), saved searches and their review, and a person's saved views. An agent's finds go to **Review**; it never adds rows itself.
+- `follow`: sources to watch, read only.
+- `signal`: ranks a conversation from 0 to 3.
+- `call_api`: calls a service you connected, such as RocketReach. Superstar adds the key; the agent never sees it.
+
+**The browser** (the Publisher and the Listener only)
+
+- `script`: a one-time link to a fixed browser script, to post, read, engage or check a login.
+- `publish_outcome`: the Publisher's report on each job.
+- `profile_act`: asks for permission before each click through a profile's login, then records it.
+- `watch`: the Listener's record of what a watched source showed.
+
+**The crew**
+
+- `crew`: lists the crew, and adds, edits or removes agents from your organization, only when an admin asks.
+
+## What stays with a person
+
+- Approving a post. The one exception is a profile an admin put on Autopilot.
+- Sending an email, an engagement or a newsletter, publishing an article, and changing or deleting a post that's out.
+- Deleting for good from Trash. Everything an agent deletes can come back.
+- Setting repeats, and stopping, steering or undoing a run.
+- Identities, profiles, members and roles, the Surogate link and crew skills.
+- Logins, connections, websites and mailboxes.
+
+<Aside type="note">
+Undo takes back what a run did, except renaming a workspace and deleting a comment.
+</Aside>
