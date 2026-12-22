@@ -1,104 +1,71 @@
 ---
 title: "Launch a feature"
-description: "Posts, emails and an article placed around one launch day; move the day and everything moves with it."
+description: "A launch week on the calendar: a post for each voice, pictures, approvals the day before, and the replies after."
 ---
 
-import { Aside, Steps } from '@astrojs/starlight/components';
-import Tutorial from '../../../../components/Tutorial.astro';
+import { Steps } from '@astrojs/starlight/components';
 import PlaybookMeta from '../../../../components/superstar/PlaybookMeta.astro';
 
-Posts, emails and an article placed around one launch day; move the day and everything moves with it.
+A launch week on the calendar: a post for each voice, pictures, approvals the day before, and the replies after.
 
-<PlaybookMeta id="product-launch" template="Feature launch" />
-
-<Tutorial id="product-launch" />
-
-## Before you start
-
-- A launch day, and the release notes or spec in Storage or on a page.
-- Company profiles connected in **Setup** → **Profiles**, set to **Ask first**.
-- Who validates the posts.
-- The [rules](/superstar/how-it-works/#the-rules) every agent keeps.
+<PlaybookMeta id="product-launch" />
 
 ## Steps
 
 <Steps>
 
-1. **Use the kit**
+1. **Write the source**
 
-   **Templates** → **Feature launch** (or **Model launch**). Fill the feature and the launch day.
+   Put the facts in one place: what's new, for whom, the numbers with their conditions, and screenshots. A page on a workbench account, or paste them into Ask.
 
-   ![The Feature launch template: what changed, the demo to-do, the X and LinkedIn posts on launch day and the email the day after](../../../../assets/screenshots/superstar-template-feature-launch.png)
+2. **Ask for the week**
 
-2. **Write from one source**
+   Ask Superstar for the launch: which voice posts what, on which day and profile. The Writer drafts, then Studio makes the pictures.
 
-   Give **@Content producer** the changelog note. The kit already places an X post and a LinkedIn post on the day and an email the day after; it drafts each one, and you add more pieces with their 🚀 chip.
+3. **Shape it on the calendar**
 
-3. **Make the visuals**
+   In **Calendar** → **Plan**, check each lane. Drag posts apart so no profile posts twice too close.
 
-   **@Visual maker** makes the social cards and a figure that shows the feature working.
+4. **Approve the day before**
 
-4. **Validate and schedule**
+   Tick launch-day posts on the calendar and click **Approve all**, or approve each in **Needs you**.
 
-   Each post waits for a person's Validate, then goes out at its time. Move the 🚀 launch day and every unsent piece moves. To share it from a teammate's profile, add a post there and set its kind to **Repost** or **Quote**.
+5. **Answer the replies**
 
-
-5. **Say it again**
-
-   Many people miss the first day. Put one proof post a week after launch: a customer using it, a number, a short demo.
+   On launch day, answer the signals ranked **Answer today**.
 
 </Steps>
 
-## The template
-
-**Feature launch** is a campaign. Open it from **Templates** in the sidebar. It makes a **What changed** line, a to-do for a 30-second demo, an X post and a LinkedIn post on launch day, and an email the day after.
+![Ask Superstar: the chat panel with suggested asks](../../../../assets/screenshots/superstar/ask-superstar.webp)
 
 ## Prompts
 
-Copy one and change the names. A prompt that starts with an @name goes in a block on the page; the others go in **Ask** (**Ctrl J**).
-
-```text title="A block that starts with @Content producer"
-@Content producer Fill this launch kit from the changelog note: the X and LinkedIn posts on the day and the email to customers the day after.
-```
-
-```text title="A block that starts with @Visual maker"
-@Visual maker Make the launch card for anomaly alerts: the alert as it appears, with the rows it flags.
-```
+Copy one and change the names. A prompt that starts with an agent's name goes to that agent; the others go to Superstar, which picks who does it. Type them in **Ask** (**Ctrl J**), or on a line of a page.
 
 ```text title="Ask (Ctrl J)"
-Move the launch to Thursday and tell me which pieces moved.
+Plan the anomaly alerts launch for next week from the release notes: Monday teaser from Halcyon Data, Tuesday launch from Halcyon Data, Maya and Tom on their own profiles, Wednesday a how-to thread from Tom on X. A picture for each company post.
+```
+
+```text title="Ask Studio"
+@Studio A launch card for Tuesday's Halcyon Data post from the alerts screenshot. One image.
 ```
 
 ## What good looks like
 
-Every piece says one concrete thing the feature does, with the product on screen. None of them says "excited to announce".
-
-One of Halcyon Data's anomaly-alerts posts, drafted by the Content producer from the release notes:
-
-> New in Halcyon: anomaly alerts.
->
-> Instead of a rule you write, Halcyon learns what a normal day looks like for each table and tells you when today isn't one: a feed that's 40% short, a currency column that suddenly has three values, a vendor that appears twice.
->
-> The alert lands where the owner already works, with the rows that look wrong.
-
-It says what the feature does, with three concrete cases, and stops.
-
-![The Model launch kit, for bigger launches: proof, before-launch to-dos, launch-day posts on X, LinkedIn and YouTube, the articles and the email](../../../../assets/screenshots/superstar-template-model-launch.png)
+Every launch post approved by Monday evening, spread across profiles and hours, each with one idea, and every reply worth one answered the same day.
 
 ## Watch for
 
-- Validate the numbers before the copy.
-- Posts on one profile go out its gap apart; plan launch-day posts on different profiles or minutes.
+- Check the numbers before the copy.
+- Posts on one profile go out its gap apart; plan launch-day posts on different profiles or hours.
 - On X, a second post from the same account close to the first gets about 60% of the reach. Spread launch pieces across profiles or hours.
 
 ## What to count
 
-- Clicks to the launch page per channel
+- Impressions and engagement per launch post, in Results
 - Sign-ups or demo requests in launch week
 - Replies answered the same day
 
-Each post shows **Posted** with its link once it goes out. Ask the Strategist for the launch week's numbers per channel.
-
 ## Next
 
-[Run a launch on X and LinkedIn](/superstar/playbooks/x-launch/): a thread on X, a post on LinkedIn and answers to every reply, each written for its platform.
+[Run a launch on X and LinkedIn](/superstar/playbooks/x-launch/): A thread on X and a post on LinkedIn from the same source, each written for its place.

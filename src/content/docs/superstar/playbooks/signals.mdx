@@ -1,107 +1,68 @@
 ---
 title: "Find a reason to write now"
-description: "Leadership changes, strategy, funding, hiring and regulation at your accounts, each with its source and owner."
+description: "Watch the accounts and people you sell to, and act on what's worth acting on while it's new."
 ---
 
-import { Aside, Steps } from '@astrojs/starlight/components';
-import Tutorial from '../../../../components/Tutorial.astro';
+import { Steps } from '@astrojs/starlight/components';
 import PlaybookMeta from '../../../../components/superstar/PlaybookMeta.astro';
 
-Leadership changes, strategy, funding, hiring and regulation at your accounts, each with its source and owner.
+Watch the accounts and people you sell to, and act on what's worth acting on while it's new.
 
-<PlaybookMeta id="signals" template="Sales CRM" />
-
-<Tutorial id="signals" />
-
-## Before you start
-
-- The **Sales CRM** tables (or the Sales desk), with your target accounts in **Companies** and a **Tier** on each.
-- Owners on How we work, so each signal reaches someone.
-- The [rules](/superstar/how-it-works/#the-rules) every agent keeps.
+<PlaybookMeta id="signals" />
 
 ## Steps
 
 <Steps>
 
-1. **Name the accounts**
+1. **Watch the accounts that matter**
 
-   Add your target companies to **Companies** with a Tier, or give Signal scout a list.
+   Open an account in **Pipeline**. Under **Watching**, click **Suggest** and turn on its LinkedIn page, its site or its feed, with a login to read with.
 
-2. **Ask for signals**
+2. **Read Worth acting on**
 
-   On **Signals**, ask **@Signal scout**. It records each event with what happened, the source link, how strong it is (**Act now**, **Watch**, **Background**) and routes it to the owner.
-
-   ![Signals at Halcyon Data: four sourced reasons to talk now, each with its type, what happened and the link](../../../../assets/screenshots/superstar-signals.png)
+   Each day from 11:00 Superstar reads what's new. What the Listener ranks worth acting on shows at the top of Pipeline under **Worth acting on**.
 
 3. **Start with people you know**
 
    The strongest reason to write is a person: someone who used or bought from you before and now works somewhere new, or a new leader in the role you sell to. Funding news alone is weak.
 
-4. **Make it weekly**
+4. **Draft from the item**
 
-   In Signal scout's panel, **Chat**: write the ask and press **↻** to repeat it, say every Monday at 8. **Repeats** lists them. Only people set repeats.
-
-   ![Signal scout's panel, opened from the Agents strip: asks to start from, its own ask box, and Repeats under the clock](../../../../assets/screenshots/superstar-agent-panel.png)
-
-5. **Act within days**
-
-   An **Act now** signal is worth a message this week. Start the email with what happened, not with who you are.
+   Click **Ask the Writer** on an item. The draft waits in **Needs you** for your approval. **Dismiss** what isn't worth it.
 
 </Steps>
 
-## The template
-
-**Sales CRM** is a section. Open it from **Templates** in the sidebar. It makes seven pages, each one table: **Deals**, **Companies**, **People**, **Signals**, **Paths in**, **Inbound leads** and **Do not contact**. These are the tables the sales crew reads and writes.
-
-![The Sales CRM template in Templates, before use](../../../../assets/screenshots/superstar-template-sales-crm.png)
+![Pipeline: the ICP tabs, the filters, and each contact with who takes care of it and the next step](../../../../assets/screenshots/superstar/pipeline-contacts.webp)
 
 ## Prompts
 
-Copy one and change the names. A prompt that starts with an @name goes in a block on the page; the others go in **Ask** (**Ctrl J**).
+Copy one and change the names. A prompt that starts with an agent's name goes to that agent; the others go to Superstar, which picks who does it. Type them in **Ask** (**Ctrl J**), or on a line of a page.
 
-```text title="A block that starts with @Signal scout"
-@Signal scout Research our Tier 1 accounts: every reason to talk now from the last 60 days, with its source, routed by How we work.
+```text title="Ask (Ctrl J)"
+What changed this week at the accounts I take care of? List each with its source.
 ```
 
-```text title="A block that starts with @Signal scout"
-@Signal scout Brief me for tomorrow's call with Castell Bank: who is in the room, what changed this year, three questions to ask.
-```
-
-```text title="A block that starts with @Signal scout"
-@Signal scout Find 15 logistics companies over 500 people that announced an ERP or data-platform change this quarter.
+```text title="Ask Writer"
+@Writer Draft a short note to Elena Varga at Castell Bank about her new role as Chief Data Officer. One question about what she wants fixed first.
 ```
 
 ## What good looks like
 
 "Castell Bank named Elena Varga Chief Data Officer on 12 November (link). Ask what Elena wants fixed first; a new leader's list is still open." A date, a source, and one thing to ask.
 
-Maya asked on **Signals**. The Signal scout added Castell Bank, Marisol Energy and Nordlys Shipping to Companies and four rows to Signals, and answered:
-
-> Act now: Castell Bank named Elena Varga Chief Data Officer on 2026-11-12 (announcement). Routed to you as enterprise owner.
-> Watch: Marisol Energy's smart-meter rollout names meter data quality as a risk (Q3 report).
-> Watch: Nordlys Shipping is hiring three data engineers for a port platform (careers). Routed to Tom.
->
-> Fit scores are my assessment from public sources; budgets are unconfirmed. Nothing was sent.
-
-What makes it usable: each line has a date, a link, a strength and an owner, and it says what it doesn't know.
-
-![The Signal scout's answer under Maya's ask: three accounts added, four sourced signals, each routed to its owner](../../../../assets/screenshots/superstar-signal-scout-answer.png)
-
 ## Watch for
 
-- Open the source before you quote it. Fit scores are the agent's reading of public pages.
-- A signal without a source is a rumour: the scout leaves those out.
+- Open the source before you quote it.
+- Watching only reads, with the logins you have. It never follows, likes or connects.
 - By the time a buyer writes, most have a favourite. A signal is a reason to be useful early, not a reason to pitch.
-- An email that ignores the signal is worse than none: 73% of buyers say they avoid suppliers who send irrelevant outreach.
+- A message that ignores the signal is worse than none: 73% of buyers say they avoid suppliers who send irrelevant outreach.
 
 ## What to count
 
-- Signals with a source per week
-- Act now signals that got a touch within 48 h (a team rule, not a benchmark)
-- Meetings per 100 signals
-
-Signals has **Found**, **Strength** and **Status** (New, Acted on, Dropped). Set Status to **Acted on** when you write, and count by week.
+- Items worth acting on per week
+- Items that got a message within 48 h (a team rule, not a benchmark)
+- Conversations per 100 items
 
 ## Next
 
-[Run a cold sequence that stops on reply](/superstar/playbooks/cold-outbound/): four short emails over two weeks to people with a real reason to hear from you, and none after they write back. Most replies come by the third email; the fourth only closes the loop.
+[Write to someone with a real reason](/superstar/playbooks/cold-outbound/): One-to-one messages to people with a reason to hear from you, drafted by the Writer, sent by you, and none after a no.

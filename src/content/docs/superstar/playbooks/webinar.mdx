@@ -1,89 +1,66 @@
 ---
 title: "Run a webinar"
-description: "Invites, reminders, the replay and the follow-up placed around the live day."
+description: "Posts before, a reminder on the day, the replay after, and a follow-up to the people who came."
 ---
 
-import { Aside, Steps } from '@astrojs/starlight/components';
-import Tutorial from '../../../../components/Tutorial.astro';
+import { Steps } from '@astrojs/starlight/components';
 import PlaybookMeta from '../../../../components/superstar/PlaybookMeta.astro';
 
-Invites, reminders, the replay and the follow-up placed around the live day.
+Posts before, a reminder on the day, the replay after, and a follow-up to the people who came.
 
-<PlaybookMeta id="webinar" template="Webinar or live build" />
-
-<Tutorial id="webinar" />
-
-## Before you start
-
-- A topic, a date and who presents.
-- Where registrations land: a People row per registrant, with consent.
-- The [rules](/superstar/how-it-works/#the-rules) every agent keeps.
+<PlaybookMeta id="webinar" />
 
 ## Steps
 
 <Steps>
 
-1. **Use the kit**
+1. **Plan the posts**
 
-   **Templates** → **Webinar or live build**: the topic and the date. The kit places invites two weeks out and a reminder the day before. Half the sign-ups come in the last week, so add an invite post a week out and two days out, and a reminder email one hour before the start.
+   Ask for the invites: two weeks, one week and the day before, from each voice. On a workbench account, the **Webinar or live build** campaign places them around the day.
 
-   ![The Webinar or live build template: the run of show, invite and reminder emails, posts before and after, and the replay](../../../../assets/screenshots/superstar-template-webinar.png)
+2. **Make the card**
 
-2. **Pick the time**
+   Ask Studio for the speaker card from the speakers' photos and the title.
 
-   Tuesday to Thursday, around 15:00 CET. The day matters little (51.7% to 50.3% show-up across weekdays); the hour matters more.
+3. **Add who came**
 
-3. **Fill it**
+   After, add the attendees worth a conversation to **Pipeline**, tagged with the webinar.
 
-   Ask **@Content producer** to write each piece from the outline.
+4. **Post the replay**
 
-4. **After the session**
-
-   Paste the questions people asked. The producer writes the replay email; the keeper drafts a follow-up for each attendee who asked something.
+   Ask the Writer for a post with the replay and the one thing people asked most.
 
 </Steps>
 
-## The template
-
-**Webinar or live build** is a campaign. Open it from **Templates** in the sidebar. It makes a **Run of show** table, invite posts and an email two weeks before, a reminder the day before, the replay email the day after, a to-do for three clips and a post with the best moment.
+![Ask Superstar: the chat panel with suggested asks](../../../../assets/screenshots/superstar/ask-superstar.webp)
 
 ## Prompts
 
-Copy one and change the names. A prompt that starts with an @name goes in a block on the page; the others go in **Ask** (**Ctrl J**).
+Copy one and change the names. A prompt that starts with an agent's name goes to that agent; the others go to Superstar, which picks who does it. Type them in **Ask** (**Ctrl J**), or on a line of a page.
 
-```text title="A block that starts with @Content producer"
-@Content producer Fill this webinar kit from the outline: three invite posts, the invite email, the reminder and the replay email.
+```text title="Ask (Ctrl J)"
+Plan the posts for our 20 January webinar on on-prem LLMs: invites from Halcyon Data at two weeks, one week and the day before, and one from each speaker.
 ```
 
-```text title="A block that starts with @Follow-up keeper"
-@Follow-up keeper Draft a follow-up to each attendee who asked a question, answering it.
+```text title="Ask Writer"
+@Writer A replay post for Halcyon Data with the question people asked most, and the link in the post.
 ```
 
 ## What good looks like
 
-The replay email leads with the one answer people asked about most, then the link.
-
-A replay email that leads with the most-asked answer:
-
-> **Subject:** The replay: closing in five days
->
-> The question most of you asked: where do the two lost days of the close actually go? Our answer starts at 14:20 in the replay.
->
-> Watch it here: (link)
+Posts on the calendar three weeks out, the replay out the next morning, and each attendee worth it followed up within two days.
 
 ## Watch for
 
-- Email the replay to registrants only. Post it publicly too: public replays get about four times the views of gated ones.
+- Post the replay publicly: public replays get about four times the views of gated ones.
 - Plan 45 minutes. People watch about 26 of a 68-minute session.
 
 ## What to count
 
 - Registrations
 - Show-up rate: attended over registered (about 48% is typical)
-- Meetings from attendees
-
-Registrations in People, attendance from your webinar tool, meetings as Deals with the session as **Source**.
+- Conversations from attendees
 
 ## Next
 
-[Turn a customer win into proof](/superstar/playbooks/case-study/): one customer story with a real number, then posts, an email and a sales one-pager from it.
+[Turn a customer win into proof](/superstar/playbooks/case-study/): One customer story, one number they approved, as posts for each voice.

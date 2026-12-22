@@ -1,98 +1,66 @@
 ---
 title: "Run the weekly pipeline review"
-description: "Three deals to push, each owner's next step, and what's missing, ready before the meeting."
+description: "Every contact with a person, a next step and a date, and the overdue ones decided, in half an hour."
 ---
 
-import { Aside, Steps } from '@astrojs/starlight/components';
-import Tutorial from '../../../../components/Tutorial.astro';
+import { Steps } from '@astrojs/starlight/components';
 import PlaybookMeta from '../../../../components/superstar/PlaybookMeta.astro';
 
-Three deals to push, each owner's next step, and what's missing, ready before the meeting.
+Every contact with a person, a next step and a date, and the overdue ones decided, in half an hour.
 
-<PlaybookMeta id="pipeline-review" template="Weekly growth review" />
-
-<Tutorial id="pipeline-review" />
-
-## Before you start
-
-- **Deals** with a stage, an owner, a value and a buyer action on each open deal.
-- Thirty minutes on Monday with whoever owns deals.
-- The [rules](/superstar/how-it-works/#the-rules) every agent keeps.
+<PlaybookMeta id="pipeline-review" />
 
 ## Steps
 
 <Steps>
 
-1. **Before the meeting**
+1. **Open your saved view**
 
-   On a new page, ask **@Strategist** to review **Deals**, **Signals** and **Inbound leads**. Or set it as a Monday repeat.
+   In **Pipeline**, open the view grouped by **who takes care of it**. Each person walks their own group.
 
-2. **What you get**
+2. **Fix what's late**
 
-   The deals to push this week and why, what each owner does next, and the gaps: deals with no value or date, deals with one contact, dates pushed since last week.
+   Filter to overdue next steps. For each: a new step and date, or **Not a fit** with a note.
 
-   ![The Strategist's plan for the week of 17 November at Halcyon Data: three deals to push, and what's missing](../../../../assets/screenshots/superstar-pipeline-review.png)
+3. **Move the board**
 
-3. **In the meeting**
+   Switch to **Board** and drag each contact to its real status.
 
-   Go through the three deals only. Fix stages and dates on **Deals** as you talk.
+4. **Ask for the summary**
 
-4. **After**
-
-   Hand each next step out as a to-do with an owner and a date.
+   Ask Superstar for the week: what moved, what's overdue, and each person's three to push.
 
 </Steps>
 
-## The template
-
-**Weekly growth review** is a page. Open it from **Templates** in the sidebar. It makes a **Numbers** table (Metric, This week, Last week), **Wins**, **Losses, and why**, and three to-dos for **Next week's bets**.
-
-![The Weekly growth review template in Templates, before use](../../../../assets/screenshots/superstar-template-weekly-review.png)
+![Pipeline: the ICP tabs, the filters, and each contact with who takes care of it and the next step](../../../../assets/screenshots/superstar/pipeline-contacts.webp)
 
 ## Prompts
 
-Copy one and change the names. A prompt that starts with an @name goes in a block on the page; the others go in **Ask** (**Ctrl J**).
+Copy one and change the names. A prompt that starts with an agent's name goes to that agent; the others go to Superstar, which picks who does it. Type them in **Ask** (**Ctrl J**), or on a line of a page.
 
-```text title="A block that starts with @Strategist"
-@Strategist Review the pipeline (Deals, Signals, Inbound leads) and write this week's plan: the three deals to push, what each owner does next, and what's missing.
+```text title="Ask (Ctrl J)"
+Summarise the pipeline for this week by person: what moved, what's overdue, and the three contacts each should push.
 ```
 
-```text title="A block that starts with @Strategist"
-@Strategist Compare this month's pipeline with last month's: created, won, lost, stuck, and why.
+```text title="Ask (Ctrl J)"
+Which contacts moved to Replied or Customer last week?
 ```
 
 ## What good looks like
 
-"Ostra Retail, Negotiation, €52k: legal's redlines are due Thursday. Ask Luca to name who signs, so the order form doesn't wait on a second round."
-
-The Strategist's plan for Halcyon Data's week of 17 November:
-
-> **This week: three deals to push**
-> - **Ostra Retail, Negotiation, €52k (Maya).** Legal's redlines are due Thursday 27 Nov. Ask Luca to name who signs, so the order form doesn't wait on a second round.
-> - **Marisol Energy, Pilot proposed, €65k (Maya).** The security questionnaire is the blocker. Offer a call with our security lead this week instead of waiting for procurement.
-> - **Castell Bank, Qualified, €120k (Maya).** The new CDO is the opening: send Daniel's intro request today, while it's still her first month.
->
-> **What's missing**
-> - Nordlys Shipping has no value or date yet: Tom sets both after Sofia's call.
-> - Only one deal came from outbound this month: the logistics sequence needs 20 more leads with a why-now line.
-> - No deal has a mutual close plan past Negotiation; add one to Ostra.
-
-Each line names the deal, the stage, the value, the owner and one action.
+No contact without a person, no next step in the past, and every person leaves with three things to push.
 
 ## Watch for
 
-- Review deals, not people.
-- A close date pushed three weeks or more is a red flag; deals that slip a month win about one time in eight. Requalify them in the meeting.
+- Review contacts, not people.
+- A due date pushed three weeks or more is a red flag; deals that slip a month win about one time in eight. Requalify them in the meeting.
 
 ## What to count
 
-- Deals with a future buyer date
-- Deals whose date moved this week
-- Stage-to-stage conversion
-- Pipeline cover against your win rate (at a 19% win rate you need about five times the target, not three)
-
-The Strategist reads them from Deals each time. On a Monday repeat, it also adds the week's row to a Scorecard if your workspace has one.
+- Contacts with a future due date
+- Contacts whose status moved this week
+- Contacts per status, week on week
 
 ## Next
 
-[Reopen lost and quiet deals](/superstar/playbooks/win-back/): lost deals and quiet customers get a new reason to talk when something changes on their side.
+[Reopen lost and quiet contacts](/superstar/playbooks/win-back/): Contacts that went quiet or said not now, watched for a change, and written to only when there's something new.

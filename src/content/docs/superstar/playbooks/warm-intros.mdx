@@ -1,102 +1,59 @@
 ---
 title: "Ask for a warm intro"
-description: "Who can introduce you, how sure that is, and a request the connector can forward as it is."
+description: "Find who on your team knows someone at the account, and draft the ask to them."
 ---
 
-import { Aside, Steps } from '@astrojs/starlight/components';
-import Tutorial from '../../../../components/Tutorial.astro';
+import { Steps } from '@astrojs/starlight/components';
 import PlaybookMeta from '../../../../components/superstar/PlaybookMeta.astro';
 
-Who can introduce you, how sure that is, and a request the connector can forward as it is.
+Find who on your team knows someone at the account, and draft the ask to them.
 
-<PlaybookMeta id="warm-intros" template="Sales CRM" />
-
-<Tutorial id="warm-intros" />
-
-## Before you start
-
-- The **Paths in** table (Sales desk or Sales CRM).
-- The people you know at or near the account. Only you know who you really know, and how well: LinkedIn can't tell the agent that.
-- The [rules](/superstar/how-it-works/#the-rules) every agent keeps.
+<PlaybookMeta id="warm-intros" />
 
 ## Steps
 
 <Steps>
 
-1. **Tell it who you know**
+1. **Ask who knows them**
 
-   On **Paths in**, ask **@Relationships** for a route to a person. Mention the people you know there or near there.
+   Ask Superstar who on your team or among your contacts knows someone at the account, from notes, timelines and the people you take care of.
 
-2. **Check the path**
+2. **Note the path**
 
-   Each path has a connector, how they know each other, the team member and a confidence: **Confirmed** or **Inferred**. Confirm an inferred one before anyone writes.
+   On the target contact, add a note naming the connector and how they know each other. Set **Next step** to "Intro from Daniel".
 
-3. **Ask the connector**
+3. **Draft the ask to the connector**
 
-   The request is drafted to the connector, never to the target: why this person, why now, the one ask, and a short note they can forward as it is. Give them an easy no.
+   Ask the Writer for the message to the connector, for the teammate who knows them to send. It waits in **Needs you**.
 
-   ![Maya's ask on Paths in, the intro request drafted to Daniel with a note he can forward, and the agent's answer](../../../../assets/screenshots/superstar-paths-in-intro.png)
+4. **Wait for the intro**
 
-4. **Thank them**
-
-   Whatever happens, tell the connector how it went.
+   Never write to the target as if the intro happened. Move on when the connector says yes, or after a week.
 
 </Steps>
 
-## The template
-
-**Sales CRM** is a section. Open it from **Templates** in the sidebar. It makes seven pages, each one table: **Deals**, **Companies**, **People**, **Signals**, **Paths in**, **Inbound leads** and **Do not contact**. These are the tables the sales crew reads and writes.
-
-![The Sales CRM template in Templates, before use](../../../../assets/screenshots/superstar-template-sales-crm.png)
+![Pipeline: the ICP tabs, the filters, and each contact with who takes care of it and the next step](../../../../assets/screenshots/superstar/pipeline-contacts.webp)
 
 ## Prompts
 
-Copy one and change the names. A prompt that starts with an @name goes in a block on the page; the others go in **Ask** (**Ctrl J**).
+Copy one and change the names. A prompt that starts with an agent's name goes to that agent; the others go to Superstar, which picks who does it. Type them in **Ask** (**Ctrl J**), or on a line of a page.
 
-```text title="A block that starts with @Relationships"
-@Relationships Find a warm path to Elena Varga at Castell Bank. I worked with Daniel Ruiz at Northwind; he was on her team. Draft the intro request to Daniel.
+```text title="Ask (Ctrl J)"
+Who on our team, or among our customers in Pipeline, knows someone at Castell Bank?
 ```
 
-```text title="A block that starts with @Relationships"
-@Relationships Who in our network knows someone at our Tier 1 accounts? Map them in Paths in.
-```
-
-```text title="A block that starts with @Relationships"
-@Relationships Draft a thank-you to Daniel for the intro, and tell him what came of it.
+```text title="Ask Writer"
+@Writer Draft my message to Daniel Ruiz asking for an intro to Elena Varga at Castell Bank. He worked with her at Danube Bank. Short, easy to forward.
 ```
 
 ## What good looks like
 
-"Would you be open to introducing us? Here is a short note you can forward as it is. No pressure at all if the timing isn't right." Easy to say yes, easy to say no.
-
-Maya knew Daniel Ruiz from Northwind, and Daniel had reported to Elena Varga at Danube Bank. Relationships recorded the path as Confirmed and drafted this, to Daniel, from Maya:
-
-> **Subject:** Intro to Elena Varga at Castell Bank?
->
-> Hi Daniel,
->
-> Hope Danube is treating you well. I saw Elena Varga has just joined Castell Bank as Chief Data Officer, and I remember you worked with her for a few years.
->
-> Would you be open to introducing us? We help banks find and fix data-quality issues in risk reporting before the regulators do, which tends to be high on a new CDO's list. If it helps, here is a short note you can forward as it is:
->
-> "Maya Chen at Halcyon Data works with banks on data quality for risk reporting (BCBS 239). She'd value 20 minutes to hear your priorities, with no pitch unless it's useful."
->
-> No pressure at all if the timing isn't right.
->
-> Thanks,
-> Maya
-
-It also mapped a second path, into Marisol Energy through an implementation partner, as **Inferred**, for Lina to confirm before anyone writes.
-
-<Aside type="tip" title="This is double opt-in">
-The connector asks the person first, and either can say no. That is why the request goes to the connector and never to the target. The forwardable paragraph is what makes it easy for them.
-</Aside>
+A message Daniel can forward as it is: why you, why Elena, one line on what you'd ask her, and an easy way to say no.
 
 ## Watch for
 
 - Never write to the target as if the intro happened.
 - Romania, Germany and Poland: a warm intro is the safe way into a company you haven't spoken to.
-- If a connector says no or doesn't answer in a week, don't try another path to the same person that week.
 - Worth the wait: referred deals were the most efficient channel in Ebsta's 2025 data, 1.3 times the average against 1.05 for outbound.
 
 ## What to count
@@ -105,8 +62,6 @@ The connector asks the person first, and either can say no. That is why the requ
 - Accepted by the connector
 - Intro to meeting
 
-Paths in has **Status**: Mapped, Intro asked, Intro made, Met. Move each row as it happens and count by month.
-
 ## Next
 
-[Plan a strategic account](/superstar/playbooks/account-plan/): one page per big account: the buying group, the reasons now, the plays and who runs each.
+[Plan a strategic account](/superstar/playbooks/account-plan/): Everyone you know at one account, who takes care of each, what you watch, and the next step for each.

@@ -1,79 +1,54 @@
 ---
 title: "Plan a strategic account"
-description: "One page per big account: the buying group, the reasons now, the plays and who runs each."
+description: "Everyone you know at one account, who takes care of each, what you watch, and the next step for each."
 ---
 
-import { Aside, Steps } from '@astrojs/starlight/components';
-import Tutorial from '../../../../components/Tutorial.astro';
+import { Steps } from '@astrojs/starlight/components';
 import PlaybookMeta from '../../../../components/superstar/PlaybookMeta.astro';
 
-One page per big account: the buying group, the reasons now, the plays and who runs each.
+Everyone you know at one account, who takes care of each, what you watch, and the next step for each.
 
-<PlaybookMeta id="account-plan" template="Account plan" />
-
-<Tutorial id="account-plan" />
-
-## Before you start
-
-- The account in **Companies**, ideally with a few **Signals** already.
-- An hour with the account's owner to read the plan together.
-- The [rules](/superstar/how-it-works/#the-rules) every agent keeps.
+<PlaybookMeta id="account-plan" />
 
 ## Steps
 
 <Steps>
 
-1. **Start the plan**
+1. **Open the account**
 
-   **Templates** → **Account plan**, name the account and the angle.
+   In **Pipeline** → **Accounts**, open it. Fill **Why it matters** and check its fit against each ICP.
 
-   ![The Account plan template: Stakeholders with their stance and warm path, trigger events, your angle and a first email](../../../../assets/screenshots/superstar-template-account-plan.png)
+2. **Map the people**
 
-2. **Map the buying group**
+   Add every contact you know there. Ask Superstar who else should be: the roles you haven't reached.
 
-   Ask **@Signal scout** for the people by role: who decides, who uses it, who can block it, who buys. Expect eight or more on a new deal; procurement decides more than half the time.
+3. **Watch it**
 
-3. **Find the ways in**
+   Under **Watching**, turn on its LinkedIn page and newsroom, and the profiles of the leaders you sell to.
 
-   Ask **@Relationships** for paths to each one.
+4. **Give each a step**
 
-4. **Write the plays**
-
-   Three plays with an owner and a date each: an intro, an event, a piece of proof. Review it every two weeks.
+   Set who takes care of each contact, a **Next step** and a **Due**. On a workbench account, the **Account plan** template holds the plan as a page.
 
 </Steps>
 
-## The template
-
-**Account plan** is a page. Open it from **Templates** in the sidebar. It makes a **Stakeholders** table (Name, Role, Stance: Champion, Neutral, Blocker or Unknown, Warm path), a **Signals** table (Date, What happened, Why it matters), **Our angle**, and a first email.
+![Pipeline: the ICP tabs, the filters, and each contact with who takes care of it and the next step](../../../../assets/screenshots/superstar/pipeline-contacts.webp)
 
 ## Prompts
 
-Copy one and change the names. A prompt that starts with an @name goes in a block on the page; the others go in **Ask** (**Ctrl J**).
+Copy one and change the names. A prompt that starts with an agent's name goes to that agent; the others go to Superstar, which picks who does it. Type them in **Ask** (**Ctrl J**), or on a line of a page.
 
-```text title="A block that starts with @Signal scout"
-@Signal scout Map the buying group at Castell Bank for data quality in risk reporting: names, roles, what each cares about, sources.
+```text title="Ask (Ctrl J)"
+For Castell Bank: who do we know, who takes care of each, which roles we haven't reached, and what changed there this month.
 ```
 
-```text title="A block that starts with @Strategist"
-@Strategist Turn this account plan into three plays for the next six weeks, each with an owner and a date.
+```text title="Ask (Ctrl J)"
+Watch Castell Bank's LinkedIn page and newsroom with my login.
 ```
 
 ## What good looks like
 
-Every role in the buying group has a name, a way in and a next step with a date.
-
-A filled **Stakeholders** table for Castell Bank would read like this. Every row says how you reach the person, and the stance comes from something someone said, not a guess:
-
-| Name | Role | Stance | Warm path |
-|---|---|---|---|
-| Elena Varga | Chief Data Officer | Unknown | Daniel Ruiz (Danube Bank), Confirmed |
-| Head of risk data | Uses it daily | Unknown | Ask Elena in the first call |
-| Procurement | Can block | Unknown | Ask Elena who runs it |
-
-Unknown is honest. It turns into Champion, Neutral or Blocker after a conversation.
-
-![The account plan for Castell Bank that the Sales desk made at Halcyon Data, before the crew filled it](../../../../assets/screenshots/superstar-account-plan.png)
+Every role in the buying group has a name or a gap you know about, each named person has a next step with a date, and the account's sources are watched.
 
 ## Watch for
 
@@ -82,13 +57,10 @@ Unknown is honest. It turns into Champion, Neutral or Blocker after a conversati
 
 ## What to count
 
-- Roles engaged in the buying group
-- Meetings with the economic buyer
+- Roles reached at the account
+- Contacts with a future due date
 - Days since the economic buyer last took a step
-- Pipeline created at the account
-
-Count the roles in Stakeholders with a stance other than Unknown, and the meetings logged on the account's deal.
 
 ## Next
 
-[Run the weekly pipeline review](/superstar/playbooks/pipeline-review/): three deals to push, each owner's next step, and what's missing, ready before the meeting.
+[Run the weekly pipeline review](/superstar/playbooks/pipeline-review/): Every contact with a person, a next step and a date, and the overdue ones decided, in half an hour.

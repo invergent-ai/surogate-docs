@@ -60,7 +60,8 @@ class Topics(unittest.TestCase):
     def test_superstar_sidebar_has_only_superstar_pages(self):
         links = self.sidebar_links('/superstar/')
         for route in ('/superstar/', '/superstar/quickstart/', '/superstar/crew/', '/superstar/playbooks/sales-desk/',
-                      '/superstar/playbooks/growth-review/', '/superstar/prompts/', '/superstar/outreach-rules/'):
+                      '/superstar/playbooks/growth-review/', '/superstar/prompts/', '/superstar/outreach-rules/',
+                      '/superstar/pipeline/', '/superstar/use-cases/', '/superstar/faq/'):
             self.assertIn(route, links)
         self.assertFalse([l for l in links if not l.startswith('/superstar/')])
 
@@ -108,7 +109,7 @@ class Topics(unittest.TestCase):
         self.assertNotIn('rel="prev"', page('/portal/'))
         self.assertNotIn('rel="next"', page('/portal/developer/security/'))
         self.assertNotIn('rel="prev"', page('/superstar/'))
-        self.assertNotIn('rel="next"', page('/superstar/outreach-rules/'))
+        self.assertNotIn('rel="next"', page('/superstar/faq/'))
         self.assertNotIn('rel="prev"', page('/ai-gateway/'))
 
 

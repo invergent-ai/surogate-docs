@@ -1,72 +1,54 @@
 ---
 title: "Plan a month of content"
-description: "A month on the calendar: themes per week, pieces per platform, owners and dates."
+description: "A month on the calendar, by voice and channel, with room left for news."
 ---
 
-import { Aside, Steps } from '@astrojs/starlight/components';
-import Tutorial from '../../../../components/Tutorial.astro';
+import { Steps } from '@astrojs/starlight/components';
 import PlaybookMeta from '../../../../components/superstar/PlaybookMeta.astro';
 
-A month on the calendar: themes per week, pieces per platform, owners and dates.
+A month on the calendar, by voice and channel, with room left for news.
 
-<PlaybookMeta id="content-calendar" template="Content calendar" />
-
-<Tutorial id="content-calendar" />
-
-## Before you start
-
-- Last month's best posts, and the month's goals in writing.
-- The [rules](/superstar/how-it-works/#the-rules) every agent keeps.
+<PlaybookMeta id="content-calendar" />
 
 ## Steps
 
 <Steps>
 
-1. **Themes**
+1. **Look at the month**
 
-   **Templates** → **Content calendar**. Ask **@Strategist** for four weekly themes from your goals and what performed.
+   **Calendar** → **Plan** with **Everything**: a lane per channel. Empty lanes show where the month is thin.
 
-   ![The Content calendar template: a calendar of the team's pieces and a Content board by status](../../../../assets/screenshots/superstar-template-content-calendar.png)
+2. **Ask for the plan**
 
-2. **Pieces**
+   Ask Superstar for the month: themes per week, posts per voice, launches and events.
 
-   **@Content producer** drafts the pieces into each week.
+3. **Leave room**
 
-3. **Check the calendar**
+   Leave a slot or two a week empty for news and replies.
 
-   **Calendar** shows every piece by day and profile. Select pieces to move them to another day or **Validate all**; then they go out at their times.
+4. **Check it weekly**
 
-   ![The Calendar: Month, Plan and Next 30 days, with filters for Type, Channel, State and Who](../../../../assets/screenshots/superstar-calendar.png)
+   Each Monday, read the week in **Posts** → **Week** and move what's changed.
 
 </Steps>
 
-## The template
-
-**Content calendar** is a page. Open it from **Templates** in the sidebar. It makes a calendar of the team's pieces and a **Content** board by Status.
+![Calendar, Week view: each voice's posts by day and time](../../../../assets/screenshots/superstar/calendar-week.webp)
 
 ## Prompts
 
-Copy one and change the names. A prompt that starts with an @name goes in a block on the page; the others go in **Ask** (**Ctrl J**).
+Copy one and change the names. A prompt that starts with an agent's name goes to that agent; the others go to Superstar, which picks who does it. Type them in **Ask** (**Ctrl J**), or on a line of a page.
 
-```text title="A block that starts with @Strategist"
-@Strategist Plan December's content: one theme a week from our goals and last month's best posts.
+```text title="Ask (Ctrl J)"
+Plan January: two themes, three posts a week for Maya, two for Tom, three for Halcyon Data, the webinar on the 20th, and a slot a week left empty.
 ```
 
-```text title="A block that starts with @Content producer"
-@Content producer Draft week 1's pieces: two LinkedIn posts, one X thread, one newsletter section.
+```text title="Ask (Ctrl J)"
+Which days in January have no post from any voice?
 ```
 
 ## What good looks like
 
-Each week has one theme, one owner and pieces on at most three platforms. Each person posts two to five times a week on LinkedIn; more posts got more reach per post in Buffer's data, not less.
-
-A week planned well:
-
-| Week | Theme | Owner | Pieces |
-|---|---|---|---|
-| 1 | The close is a data problem | Maya | 2 LinkedIn posts, 1 X thread, 1 newsletter section |
-
-One theme, one owner, three platforms at most.
+Each voice has its month planned, launches and events are on it, and every week has room for news.
 
 ## Watch for
 
@@ -74,10 +56,9 @@ One theme, one owner, three platforms at most.
 
 ## What to count
 
-- Pieces planned vs published
-
-The Calendar shows planned against posted, by state. Filter **State** to Posted at the end of the month.
+- Posts planned against posted
+- Missed posts in the month
 
 ## Next
 
-[Turn one source into many pieces](/superstar/playbooks/content-engine/): one talk, customer story or release becomes posts, a newsletter section and an article, each written for where it goes.
+[Turn one source into many pieces](/superstar/playbooks/content-engine/): One talk, release or customer story becomes posts for each voice and platform, each making its own point.

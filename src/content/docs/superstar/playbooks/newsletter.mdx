@@ -1,87 +1,66 @@
 ---
 title: "Send a newsletter people read"
-description: "A monthly issue from what happened, sent only to people who asked for it."
+description: "One issue a month from what you posted, written by the Writer, sent by a person."
 ---
 
-import { Aside, Steps } from '@astrojs/starlight/components';
-import Tutorial from '../../../../components/Tutorial.astro';
+import { Steps } from '@astrojs/starlight/components';
 import PlaybookMeta from '../../../../components/superstar/PlaybookMeta.astro';
 
-A monthly issue from what happened, sent only to people who asked for it.
+One issue a month from what you posted, written by the Writer, sent by a person.
 
-<PlaybookMeta id="newsletter" template="Newsletter issue" />
-
-<Tutorial id="newsletter" />
-
-## Before you start
-
-- People with **Newsletter consent** ticked, and the consent text and date kept in their rows.
-- This month's releases and best posts.
-- The [rules](/superstar/how-it-works/#the-rules) every agent keeps.
+<PlaybookMeta id="newsletter" />
 
 ## Steps
 
 <Steps>
 
-1. **Start the issue**
+1. **Check you can send**
 
-   **Templates** → **Newsletter issue**: the issue's name.
+   Newsletters need mailboxes and newsletters switched on for your account. Without them, the Writer can still draft the issue for your own tool.
 
-   ![The Newsletter issue template: subject lines to choose from and three sections](../../../../assets/screenshots/superstar-template-newsletter.png)
+2. **Start from the month**
 
-2. **Fill it**
+   Ask Superstar for the month's best posts from **Results**, and what's coming.
 
-   Ask **@Content producer** for the issue from this month's releases, posts and one story.
+3. **Ask for the issue**
 
-3. **Send**
+   On a workbench account, use the **Newsletter issue** template. Ask the Writer to fill it.
 
-   An admin: the page's **⋯** → **Send as newsletter…**, to everyone in **People** with newsletter consent; you see it first. If a send is cut off, **Send to the … left** reaches only those it missed. Tuesday to Thursday reads best.
+4. **A person sends**
+
+   Only an admin sends a newsletter. Agents never do.
 
 </Steps>
 
-## The template
-
-**Newsletter issue** is a page. Open it from **Templates** in the sidebar. It makes two subject lines to choose from and three sections: **What we shipped**, **What we read** and **One question for you**.
+![A playbook page with its contents list](../../../../assets/screenshots/superstar/playbook-page.webp)
 
 ## Prompts
 
-Copy one and change the names. A prompt that starts with an @name goes in a block on the page; the others go in **Ask** (**Ctrl J**).
-
-```text title="A block that starts with @Content producer"
-@Content producer Write this month's newsletter from our releases, best two posts and the Kestrel story. Under 400 words.
-```
+Copy one and change the names. A prompt that starts with an agent's name goes to that agent; the others go to Superstar, which picks who does it. Type them in **Ask** (**Ctrl J**), or on a line of a page.
 
 ```text title="Ask (Ctrl J)"
-Write three subject lines for this issue, under 20 characters each.
+What were our five best posts last month, and what's coming next month?
+```
+
+```text title="Ask Writer"
+@Writer Draft January's newsletter from last month's best posts: three short sections, plain text, one link each.
 ```
 
 ## What good looks like
 
-One story at the top, three short items, one link each.
-
-An issue with one story on top:
-
-> **Kestrel's first week: 37 rules, 412 failures, 380 fixed**
-> What a claims team learned when they wrote their rules as sentences.
->
-> Also this month: anomaly alerts are live; the close question from LinkedIn; one event in December.
-
-One link each, and the unsubscribe line at the foot.
+Short, plain, three things worth reading, and a reply or two from readers.
 
 ## Watch for
 
 - Consent only: no consent, no newsletter.
 - Every issue carries a way to unsubscribe.
-- Superstar sends plain text with no open or click tracking, so count replies and unsubscribes instead.
+- Count replies and unsubscribes, not opens.
 
 ## What to count
 
 - Replies per issue
 - Unsubscribes per issue (about 0.2% is normal)
-- People with newsletter consent, month on month
-
-Replies land in the sender's mailbox. Each unsubscribe is logged as a note on the person in **People**, and the Strategist counts people with **Newsletter consent** ticked.
 
 ## Next
 
-[Turn one source into many pieces](/superstar/playbooks/content-engine/): one talk, customer story or release becomes posts, a newsletter section and an article, each written for where it goes.
+[Turn one source into many pieces](/superstar/playbooks/content-engine/): One talk, release or customer story becomes posts for each voice and platform, each making its own point.

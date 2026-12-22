@@ -1,5 +1,5 @@
-// The docs and Superstar's in-app Help show the same playbooks. A page that loses a step, a prompt or a fact
-// from the catalogue fails here, and so does a playbook without a page.
+// A playbook page that loses a step, a prompt or a fact from the catalogue fails here, and so does a playbook
+// without a page.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -15,7 +15,6 @@ test('every playbook has a page that carries its catalogue entry', () => {
     const missing = [p.lead, p.good, ...p.steps.flatMap(([t, h]) => [`**${t}**`, md(h)]), ...p.prompts, ...p.watch, ...p.measure]
       .filter((s) => !page.includes(s));
     assert.deepEqual(missing, [], p.id);
-    assert.ok(page.includes(`<Tutorial id="${p.id}" />`), p.id);
   }
 });
 

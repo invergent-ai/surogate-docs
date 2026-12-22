@@ -39,13 +39,8 @@ class Content(unittest.TestCase):
 
     def test_superstar_playbook_caption_lead_and_no_empty_player(self):
         doc = page('/superstar/playbooks/cold-outbound/')
-        self.assertIn("<figcaption>The day-3 email to Hannah Moser, held because she wrote back, with the reason on the email</figcaption>", doc)
+        self.assertIn("<figcaption>Pipeline: the ICP tabs, the filters, and each contact with who takes care of it and the next step</figcaption>", doc)
         self.assertIn('class="lead"', doc)
-        videos = ROOT / 'public/videos/superstar'
-        if not (videos / 'cold-outbound.mp4').exists():
-            self.assertNotIn('data-docs="tutorial"', doc)
-        if (videos / 'meeting-brief.mp4').exists():
-            self.assertIn('data-docs="tutorial"', page('/superstar/playbooks/meeting-brief/'))
 
     def test_dms_quickstart_caption_and_lead(self):
         doc = page('/dms/quickstart/')
