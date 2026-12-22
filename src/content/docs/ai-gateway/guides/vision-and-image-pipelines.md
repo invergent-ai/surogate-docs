@@ -1,32 +1,13 @@
 ---
 title: "Vision and image pipelines"
-description: "Some models read images and some make them. Here are the models live on llm.buzz for each, with the request shapes for sending an image in and for getting one back."
+description: "Some models read images and some make them. How to find each kind on llm.buzz, with the request shapes for sending an image in and for getting one back."
 ---
 
-An image pipeline has two halves: a model that reads an image and answers in text, and a model that makes an image from a prompt. Right now 51 models on llm.buzz read images and 9 models make them.
-
-:::note
-The figures on this page come from llm.buzz's public catalog, read on 22 December 2026. Models, providers and prices change: [Models](https://llm.buzz/models) lists them as they are now.
-:::
+An image pipeline has two halves: a model that reads an image and answers in text, and a model that makes an image from a prompt. The [models page](https://llm.buzz/models) shows which models do each, with their current prices.
 
 ## Models that read images
 
-| Model | Input per 1M | Output per 1M | Context |
-|---|---|---|---|
-| [DeepSeek: DeepSeek V4.1 Flash 1017](https://llm.buzz/models/deepseek/deepseek-v4.1-flash-1017) | $0.0437 | $0.700 | 1M |
-| [OpenAI: GPT-5 Nano](https://llm.buzz/models/openai/gpt-5-nano) | $0.0500 | $0.400 | 400K |
-| [Qwen: Qwen3.6 35B A3B](https://llm.buzz/models/qwen/qwen3.6-35b-a3b) | $0.0590 | $0.531 | 256K |
-| [Tencent: Hy4 flash](https://llm.buzz/models/tencent/hy4-flash) | $0.0700 | $0.281 | 1M |
-| [Google: Gemma 4 26B A4B](https://llm.buzz/models/google/gemma-4-26b-a4b-it) | $0.0700 | $0.340 | 256K |
-| [Google: Gemini 2.5 Flash Lite](https://llm.buzz/models/google/gemini-2.5-flash-lite) | $0.0800 | $0.320 | 1M |
-| [OpenAI: GPT-6 Luna](https://llm.buzz/models/openai/gpt-6-luna) | $0.0800 | $0.400 | 1.1M |
-| [Anthropic: Claude Haiku 5.5](https://llm.buzz/models/anthropic/claude-haiku-5.5) | $0.1000 | $0.500 | 1M |
-| [Qwen: Qwen3.8 Omni Flash](https://llm.buzz/models/qwen/qwen3.8-omni-flash) | $0.1200 | $0.376 | 1M |
-| [OpenAI: GPT-4o-mini](https://llm.buzz/models/openai/gpt-4o-mini) | $0.1200 | $0.480 | 128K |
-
-And 41 more models on [Models](https://llm.buzz/models).
-
-*From the public models list, read 22 December 2026, 10:08 UTC.*
+A model that reads images says so on its page on [llm.buzz](https://llm.buzz/models), and `input_modalities` lists `image` for it in `GET https://api.llm.buzz/api/v1/models`.
 
 Every provider of a model serves every capability the model declares. Before a provider serves a model that takes images, an automated check sends it a small image and asks about it, and a provider that fails stays out of routing.
 
@@ -53,19 +34,7 @@ An agent that takes screenshots can return them where they belong: a `role: "too
 
 ## Models that make images
 
-| Model | Input | Output | Context |
-|---|---|---|---|
-| [OpenAI: GPT Image 2](https://llm.buzz/models/openai/gpt-image-2) | $5.00/M | $30.00/M | -- |
-| [OpenAI: GPT Image 2.5 Flare](https://llm.buzz/models/openai/gpt-image-2.5-flare) | $5.00/M | $30.00/M | -- |
-| [OpenAI: GPT Image 2.5 Sunburst](https://llm.buzz/models/openai/gpt-image-2.5-sunburst) | $5.00/M | $30.00/M | -- |
-| [Black Forest Labs: FLUX.2 Pro](https://llm.buzz/models/black-forest-labs/flux.2-pro) | n/a | $0.03/image | -- |
-| [Qwen: Qwen Image 3](https://llm.buzz/models/qwen/qwen-image-3) | n/a | $0.03/image | -- |
-| [Google: Nano Banana 2 Lite (Gemini 3.1 Flash Lite Image)](https://llm.buzz/models/google/gemini-3.1-flash-lite-image) | n/a | $0.0336/image | -- |
-| [Google: Nano Banana 2 (Gemini 3.1 Flash Image)](https://llm.buzz/models/google/gemini-3.1-flash-image) | n/a | $0.0672/image | -- |
-| [Black Forest Labs: FLUX.2 Max](https://llm.buzz/models/black-forest-labs/flux.2-max) | n/a | $0.07/image | -- |
-| [Google: Nano Banana Pro (Gemini 3 Pro Image)](https://llm.buzz/models/google/gemini-3-pro-image) | n/a | $0.1344/image | -- |
-
-*From the public models list, read 22 December 2026, 10:08 UTC.*
+`GET https://api.llm.buzz/api/v1/images/models` lists the image generation models your key can call.
 
 Image generation models answer `POST https://api.llm.buzz/api/v1/images` and `/images/generations`; a chat model that draws returns its images in a chat answer, below.
 

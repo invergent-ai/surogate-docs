@@ -1,40 +1,17 @@
 ---
 title: "EU-only inference"
-description: "Keeping a request on providers in the EU is one field on llm.buzz, and it holds when a provider fails. Here are the EU providers and models live right now, the request to send, and what happens when no EU provider can answer."
+description: "Keeping a request on providers in the EU is one field on llm.buzz, and it holds when a provider fails. Where to find the EU providers and models, the request to send, and what happens when no EU provider can answer."
 ---
 
 Many teams in Europe can use a hosted model only if the prompt stays in the EU. On llm.buzz that is one field in the request, `provider.only`, on every plan. It holds on failover too: a request kept on EU providers is never sent anywhere else.
 
-:::note
-The figures on this page come from llm.buzz's public catalog, read on 22 December 2026. Models, providers and prices change: [Models](https://llm.buzz/models) lists them as they are now.
-:::
+## EU providers
 
-## EU providers right now
-
-Each provider on llm.buzz serves from the EU or from outside it. These serve from the EU:
-
-- [Scaleway](https://llm.buzz/providers/scaleway): 9 live models
-- [Surogate](https://llm.buzz/providers/surogate): 0 live models
-
-*From the public providers list, read 22 December 2026, 10:08 UTC.*
+Each provider on llm.buzz serves from the EU or from outside it. The [providers page](https://llm.buzz/providers) marks the ones that serve from the EU, and the [EU page](https://llm.buzz/eu) lists them with the models they serve.
 
 ## Models you can keep in the EU
 
-Right now 9 models on llm.buzz have a live EU provider.
-
-| Model | Live providers, any region |
-|---|---|
-| [Z.ai: GLM 5.3](https://llm.buzz/models/z-ai/glm-5.3) | 5 |
-| [Qwen: Qwen3.6 35B A3B](https://llm.buzz/models/qwen/qwen3.6-35b-a3b) | 4 |
-| [Qwen: Qwen3.8 27B](https://llm.buzz/models/qwen/qwen3.8-27b) | 4 |
-| [DeepSeek: DeepSeek V4 Flash 0731](https://llm.buzz/models/deepseek/deepseek-v4-flash-0731) | 3 |
-| [Google: Gemma 4 26B A4B](https://llm.buzz/models/google/gemma-4-26b-a4b-it) | 2 |
-| [Mistral: Mistral Medium 3.5](https://llm.buzz/models/mistralai/mistral-medium-3-5) | 2 |
-| [Mistral: Mistral Small 3.2 24B](https://llm.buzz/models/mistralai/mistral-small-3.2-24b-instruct) | 2 |
-| [OpenAI: gpt-oss-120b](https://llm.buzz/models/openai/gpt-oss-120b) | 2 |
-| [OpenAI: Whisper Large V3](https://llm.buzz/models/openai/whisper-large-v3) | 2 |
-
-*From the public models list, read 22 December 2026, 10:08 UTC.*
+A model can stay in the EU when at least one of its live providers serves from there. The [EU page](https://llm.buzz/eu) lists those models.
 
 Your code can ask the same question. `GET https://api.llm.buzz/api/v1/models?region=eu` lists only the models with an EU provider, priced over those providers. It changes the listing, never how a call routes.
 
@@ -51,13 +28,15 @@ curl https://api.llm.buzz/api/v1/models/z-ai/glm-5.3/endpoints \
 
 List the EU tags in `provider.only`. With the OpenAI SDK, the `provider` object goes in `extra_body`:
 
-```python caption="Only the EU providers of Z.ai: GLM 5.3 may serve the request."
+```python
 response = client.chat.completions.create(
     model="z-ai/glm-5.3",
     messages=[{"role": "user", "content": "Hello"}],
     extra_body={"provider": {"only": ["scaleway/eu"]}},
 )
 ```
+
+Only the EU providers you list may serve the request.
 
 Use the full tag, with `/eu`. A name matches a provider's display name, its tag or the first part of its tag, ignoring case. So a name without `/eu` could also match a provider of the same name outside the EU, should one join, while the full tag matches only the EU one.
 

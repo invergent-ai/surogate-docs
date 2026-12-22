@@ -1,38 +1,15 @@
 ---
 title: "Cheapest models for coding agents"
-description: "A coding agent needs a model that calls tools, and it sends a lot of tokens. These are the cheapest models with tool calling on llm.buzz right now, and how to point Claude Code, Codex, Cline, OpenCode and Aider at them."
+description: "A coding agent needs a model that calls tools, and it sends a lot of tokens. How to find the cheapest models with tool calling on llm.buzz, and how to point Claude Code, Codex, Cline, OpenCode and Aider at one."
 ---
 
 A coding agent reads files, calls tools and sends the conversation back on every turn, so it spends far more tokens than a chat does. Two things decide which model it can use: whether the model calls tools, and what each million tokens costs.
 
-:::note
-The figures on this page come from llm.buzz's public catalog, read on 22 December 2026. Models, providers and prices change: [Models](https://llm.buzz/models) lists them as they are now.
-:::
+## Find the cheapest models with tool calling
 
-## The cheapest models with tool calling
+The [models page](https://llm.buzz/models) lists every model that calls tools, with its current prices in US dollars per million tokens, discounts included. Sort it by input price to find the cheapest today; each model's own page lists every provider's price.
 
-Right now 59 models on llm.buzz call tools. The table lists the cheapest, by input price and then output price, in US dollars per million tokens.
-
-| Model | Input per 1M | Output per 1M | Context |
-|---|---|---|---|
-| [DeepSeek: DeepSeek V4.1 Flash 1017](https://llm.buzz/models/deepseek/deepseek-v4.1-flash-1017) | $0.0437 | $0.700 | 1M |
-| [OpenAI: GPT-5 Nano](https://llm.buzz/models/openai/gpt-5-nano) | $0.0500 | $0.400 | 400K |
-| [Qwen: Qwen3.6 35B A3B](https://llm.buzz/models/qwen/qwen3.6-35b-a3b) | $0.0590 | $0.531 | 256K |
-| [Tencent: Hy4 flash](https://llm.buzz/models/tencent/hy4-flash) | $0.0700 | $0.281 | 1M |
-| [Google: Gemma 4 26B A4B](https://llm.buzz/models/google/gemma-4-26b-a4b-it) | $0.0700 | $0.340 | 256K |
-| [NVIDIA: Nemotron 3 Super](https://llm.buzz/models/nvidia/nemotron-3-super-120b-a12b) | $0.0750 | $0.400 | 256K |
-| [Google: Gemini 2.5 Flash Lite](https://llm.buzz/models/google/gemini-2.5-flash-lite) | $0.0800 | $0.320 | 1M |
-| [OpenAI: GPT-6 Luna](https://llm.buzz/models/openai/gpt-6-luna) | $0.0800 | $0.400 | 1.1M |
-| [Anthropic: Claude Haiku 5.5](https://llm.buzz/models/anthropic/claude-haiku-5.5) | $0.1000 | $0.500 | 1M |
-| [Qwen: Qwen3.8 Omni Flash](https://llm.buzz/models/qwen/qwen3.8-omni-flash) | $0.1200 | $0.376 | 1M |
-
-And 49 more models on [Models](https://llm.buzz/models).
-
-*From the public models list, read 22 December 2026, 10:08 UTC.*
-
-Each price is the model's first-ranked provider's, with any running discount applied. The model page lists every provider's price.
-
-Every provider of a model serves every capability the model declares. Before a provider serves a model, an automated check sends it real requests, tool calls included when the model declares tools, and a provider that fails stays out of routing. So a model in this table calls tools on whichever of its providers answers.
+Every provider of a model serves every capability the model declares. Before a provider serves a model, an automated check sends it real requests, tool calls included when the model declares tools, and a provider that fails stays out of routing. So a model listed with tool calling calls tools on whichever of its providers answers.
 
 ## Get a key
 
@@ -42,7 +19,7 @@ Create a key in the console under [Keys](https://app.llm.buzz/console/keys), and
 export LLM_BUZZ_KEY="exp_vk_..."
 ```
 
-The examples below use `deepseek/deepseek-v4.1-flash-1017`: the cheapest model with tool calling that has a context window of at least 131,072 tokens and at least two live providers that serve it directly, besides llm.buzz's own route. An agent's session soon outgrows a smaller window, and a second company takes over when one fails. Any name from the table works in its place, so choose one whose context window fits your sessions. Model names are matched exactly.
+The examples below use `deepseek/deepseek-v4.1-flash-1017`, a low-priced model with tool calling, a context window of at least 131,072 tokens and more than one company serving it directly. An agent's session soon outgrows a smaller window, and a second company takes over when one fails. Any model that calls tools works in its place, so choose one whose context window fits your sessions. Model names are matched exactly.
 
 ## Claude Code
 

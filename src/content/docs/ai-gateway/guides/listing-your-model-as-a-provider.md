@@ -3,11 +3,7 @@ title: "Listing your model as a provider"
 description: "An inference company can sell its endpoint on llm.buzz at its own price. The steps from sign-up to the first paid request: the application, the listing, the automated check and the monthly statement."
 ---
 
-On llm.buzz a model is served by one or more providers, and any company that serves models on a public HTTPS endpoint can become one. Right now 11 providers serve the catalog, 1 of them independent. A listing that goes live is one more provider of a public model, for every caller, at your prices.
-
-:::note
-The figures on this page come from llm.buzz's public catalog, read on 22 December 2026. Models, providers and prices change: [Models](https://llm.buzz/models) lists them as they are now.
-:::
+On llm.buzz a model is served by one or more providers, and any company that serves models on a public HTTPS endpoint can become one. A listing that goes live is one more provider of a public model, for every caller, at your prices.
 
 ## What it costs you
 

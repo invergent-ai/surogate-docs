@@ -1,36 +1,13 @@
 ---
 title: "Batch jobs"
-description: "llm.buzz does not run batch jobs today, so a large job is many single requests. How to send them so a failure never runs one twice, a busy provider slows you down instead of failing you, and the cheapest provider answers."
+description: "llm.buzz runs no batch lane, so a large job is many single requests. How to send them so a failure never runs one twice, a busy provider slows you down instead of failing you, and the cheapest provider answers."
 ---
 
 Some providers run a batch lane: you upload a file of requests and collect the answers later. llm.buzz does not run one today. Its `/batches` and `/files` routes answer 404, "batches are not enabled on this gateway". A large job on llm.buzz is many single requests, and this guide is how to send them well.
 
-:::note
-The figures on this page come from llm.buzz's public catalog, read on 22 December 2026. Models, providers and prices change: [Models](https://llm.buzz/models) lists them as they are now.
-:::
-
 ## Pick a cheap model
 
-A bulk job multiplies every price by the number of requests. These are the cheapest text models live right now, by input price and then output price, in US dollars per million tokens:
-
-| Model | Input per 1M | Output per 1M | Context |
-|---|---|---|---|
-| [DeepSeek: DeepSeek V4.1 Flash 1017](https://llm.buzz/models/deepseek/deepseek-v4.1-flash-1017) | $0.0437 | $0.700 | 1M |
-| [OpenAI: GPT OSS 120B (PowerAI)](https://llm.buzz/models/powerai/gpt-oss-120b) | $0.0500 | $0.200 | 128K |
-| [OpenAI: GPT-5 Nano](https://llm.buzz/models/openai/gpt-5-nano) | $0.0500 | $0.400 | 400K |
-| [Qwen: Qwen3.6 35B A3B](https://llm.buzz/models/qwen/qwen3.6-35b-a3b) | $0.0590 | $0.531 | 256K |
-| [Tencent: Hy4 flash](https://llm.buzz/models/tencent/hy4-flash) | $0.0700 | $0.281 | 1M |
-| [Google: Gemma 4 26B A4B](https://llm.buzz/models/google/gemma-4-26b-a4b-it) | $0.0700 | $0.340 | 256K |
-| [NVIDIA: Nemotron 3 Super](https://llm.buzz/models/nvidia/nemotron-3-super-120b-a12b) | $0.0750 | $0.400 | 256K |
-| [Google: Gemini 2.5 Flash Lite](https://llm.buzz/models/google/gemini-2.5-flash-lite) | $0.0800 | $0.320 | 1M |
-| [OpenAI: GPT-6 Luna](https://llm.buzz/models/openai/gpt-6-luna) | $0.0800 | $0.400 | 1.1M |
-| [Anthropic: Claude Haiku 5.5](https://llm.buzz/models/anthropic/claude-haiku-5.5) | $0.1000 | $0.500 | 1M |
-
-And 57 more models on [Models](https://llm.buzz/models).
-
-*From the public models list, read 22 December 2026, 10:08 UTC.*
-
-Each price is the model's first-ranked provider's, with any running discount applied. Add `:floor` to the model's name, `deepseek/deepseek-v4.1-flash-1017:floor`, and the cheapest provider of that model goes first on every request.
+A bulk job multiplies every price by the number of requests. The [models page](https://llm.buzz/models) lists every live model with its current prices in US dollars per million tokens, discounts included; sort it by price to find the cheapest text models today. Add `:floor` to the model's name, such as `deepseek/deepseek-v4.1-flash-1017:floor`, and the cheapest provider of that model goes first on every request.
 
 ## Give every request a key
 
