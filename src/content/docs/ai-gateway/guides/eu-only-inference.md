@@ -9,6 +9,8 @@ Many teams in Europe can use a hosted model only if the prompt stays in the EU. 
 
 Each provider on llm.buzz serves from the EU or from outside it. The [providers page](https://llm.buzz/providers) marks the ones that serve from the EU, and the [EU page](https://llm.buzz/eu) lists them with the models they serve.
 
+![The llm.buzz EU page: the providers that serve from the EU, each with its data policy and how many models it serves](../../../../assets/screenshots/aig-eu-providers.png)
+
 ## Models you can keep in the EU
 
 A model can stay in the EU when at least one of its live providers serves from there. The [EU page](https://llm.buzz/eu) lists those models.

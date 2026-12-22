@@ -9,6 +9,8 @@ A coding agent reads files, calls tools and sends the conversation back on every
 
 The [models page](https://llm.buzz/models) lists every model that calls tools, with its current prices in US dollars per million tokens, discounts included. Sort it by input price to find the cheapest today; each model's own page lists every provider's price.
 
+![Lowest price on the llm.buzz rankings: each model's first-ranked input and output price per million tokens, discounts marked](../../../../assets/screenshots/aig-rankings-lowest-price.png)
+
 Every provider of a model serves every capability the model declares. Before a provider serves a model, an automated check sends it real requests, tool calls included when the model declares tools, and a provider that fails stays out of routing. So a model listed with tool calling calls tools on whichever of its providers answers.
 
 ## Get a key

@@ -26,6 +26,8 @@ Requests draw on your organization's credit: one balance that every member's key
 | $25 | $1.38 | $26.38 |
 | $100 | $5.50 | $105.50 |
 
+![The credit calculator on the llm.buzz pricing page: an amount of credit, its service fee, what you pay, and about how many tokens of a model it buys](../../../assets/screenshots/aig-credit-calculator.png)
+
 With auto top-up on, llm.buzz charges a saved card for an amount you choose, $5 to $25,000 plus the service fee, whenever your balance falls below your threshold, $2 to $25,000. It tops up at most 5 times per UTC day. It turns itself off, and the Credits page says why, when the card is declined, when the bank asks to confirm the payment (buy credit once with the card, then turn it on again), when the day's 5 top-ups are used, and when the saved card is removed with no default card left.
 
 When the balance is spent, a request to a paid model answers 402 `insufficient_credits`; free models still answer.

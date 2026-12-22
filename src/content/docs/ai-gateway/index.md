@@ -9,6 +9,8 @@ llm.buzz is Surogate's hosted AI gateway. One key calls many models from many pr
 
 Each model is served by one or more providers. llm.buzz picks the provider for every request by price and speed, moves to the next one when a provider fails before it answers, and bills you only for the provider that answered, from prepaid credit.
 
+![The llm.buzz website: the open market for production inference, with Get an API key and Sell your inference](../../../assets/screenshots/aig-home.jpg)
+
 ## Base URL
 
 ```text

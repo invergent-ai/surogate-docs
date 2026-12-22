@@ -5,6 +5,8 @@ description: "Sell your endpoint on llm.buzz at your own price: the application,
 
 On llm.buzz a model is served by one or more providers, and any company that serves models on a public HTTPS endpoint can become one. A listing that goes live is one more provider of a public model, for every caller, at your prices.
 
+![Selling on llm.buzz in four steps: apply, list models at your price, pass the check, get paid each month](../../../../assets/screenshots/aig-sell-steps.png)
+
 ## What it costs you
 
 llm.buzz keeps none of your listed price: you earn it on every token you serve. Each month you get a statement of what you are owed, at the prices recorded on each request when it was admitted.

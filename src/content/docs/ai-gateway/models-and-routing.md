@@ -11,6 +11,8 @@ A model's name is `author/slug`, such as `qwen/qwen3.8-27b`, or a bare slug. Nam
 
 `GET https://api.llm.buzz/api/v1/models` lists the models your key can call. `GET https://api.llm.buzz/api/v1/models/{author}/{slug}/endpoints` lists one model's providers, each with its prices, limits and `tag`; for a bare name it is `/models/{name}/endpoints`. Both answer without a key too, for the public models.
 
+![A model's providers on its llm.buzz page: who answers now, then each provider with its prices, latency, throughput and uptime, in the order requests try them](../../../assets/screenshots/aig-model-providers.png)
+
 ## Suffixes
 
 A suffix after the name changes one request:
