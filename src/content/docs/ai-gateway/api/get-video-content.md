@@ -1,6 +1,6 @@
 ---
 title: "Download a video"
-description: "A completed job's MP4, streamed from its provider as video/mp4. A job that is not completed yet, or failed, is a 409; one whose provider no longer holds the video is a 410. Downloading bills nothing."
+description: "A completed job's MP4, streamed from its provider as video/mp4."
 ---
 
 <!-- Generated from src/data/ai-gateway/openapi.json by `npm run gateway:api`. Edit the document, not this page. -->

@@ -1,6 +1,6 @@
 ---
 title: "Batch jobs"
-description: "llm.buzz runs no batch lane, so a large job is many single requests. How to send them so a failure never runs one twice, a busy provider slows you down instead of failing you, and the cheapest provider answers."
+description: "Run a large job as many single requests: never run one twice, slow down instead of failing when a provider is busy, and pay the cheapest provider."
 ---
 
 Some providers run a batch lane: you upload a file of requests and collect the answers later. llm.buzz does not run one today. Its `/batches` and `/files` routes answer 404, "batches are not enabled on this gateway". A large job on llm.buzz is many single requests, and this guide is how to send them well.

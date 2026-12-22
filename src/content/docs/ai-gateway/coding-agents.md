@@ -1,6 +1,6 @@
 ---
 title: "Coding agents"
-description: "Point a coding agent at llm.buzz and it runs on one key and one balance: Claude Code, OpenCode and the editor agents on any model the llm.buzz website lists with tool calling, Codex on GPT and the GLM, Kimi and DeepSeek models its page lists. Each page below sets one agent up on macOS, Linux or Windows, with models that were run on llm.buzz with that agent."
+description: "Run Claude Code, Codex, OpenCode and the editor agents on one llm.buzz key and balance, with setup for macOS, Linux and Windows."
 sidebar:
   label: "Overview"
 ---

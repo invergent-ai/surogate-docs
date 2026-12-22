@@ -1,6 +1,6 @@
 ---
 title: "Create a video"
-description: "OpenRouter's Video API: submit one clip from a text prompt. The answer is **202** with the job object; poll GET /api/v1/videos/{jobId} until its status is completed, then download the MP4 from GET /api/v1/videos/{jobId}/content. A field left out takes the model's default, and a value the model does not serve is a 400 that lists the served values. With an Idempotency-Key, a retry with the same body answers the same job and starts nothing; another body under the key is a 409. A job bills once, per second of video, when its video is delivered; a refused, failed, expired or undelivered job bills nothing. GET /api/v1/videos/models lists the video models your key can call and the values each takes."
+description: "OpenRouter's Video API: submit one clip from a text prompt."
 ---
 
 <!-- Generated from src/data/ai-gateway/openapi.json by `npm run gateway:api`. Edit the document, not this page. -->

@@ -1,6 +1,6 @@
 ---
 title: "Models and routing"
-description: "Each model on llm.buzz is served by one or more providers. You name the model; llm.buzz picks a provider, moves to the next one when a provider fails, and follows your preferences when you give them."
+description: "You name the model; llm.buzz picks a provider, moves to the next when one fails, and follows your provider preferences."
 ---
 
 Each model on llm.buzz is served by one or more providers. You name the model; llm.buzz picks a provider, moves to the next one when a provider fails, and follows your preferences when you give them.

@@ -1,6 +1,6 @@
 ---
 title: "Decisions"
-description: "The decisions routes take a state and up to 32 typed questions about it, and answer each one in a fixed shape: a probability for noul, the chosen category and a probability per category for choice, and a position on your scale for score. No public model on llm.buzz answers them."
+description: "The decisions routes answer up to 32 typed questions about a state: a probability, a category or a score each. No public model on llm.buzz answers them."
 ---
 
 The decisions routes take a `state` and up to 32 typed questions about it, and answer each one in a fixed shape: a probability for `noul`, the chosen category and a probability per category for `choice`, and a position on your scale for `score`. No public model on llm.buzz answers them.

@@ -1,6 +1,6 @@
 ---
 title: "Guides"
-description: "Longer walkthroughs for llm.buzz: coding agents on cheap models, EU-only inference, failover for agents, image pipelines, bulk jobs and selling your own endpoint."
+description: "Walkthroughs: coding agents on cheap models, EU-only inference, failover for agents, image pipelines, bulk jobs and selling your endpoint."
 sidebar:
   label: "Overview"
 ---

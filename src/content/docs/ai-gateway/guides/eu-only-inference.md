@@ -1,6 +1,6 @@
 ---
 title: "EU-only inference"
-description: "Keeping a request on providers in the EU is one field on llm.buzz, and it holds when a provider fails. Where to find the EU providers and models, the request to send, and what happens when no EU provider can answer."
+description: "Keep requests on EU providers with one field, through failover too: where to find EU models, the request to send, and what happens when none can answer."
 ---
 
 Many teams in Europe can use a hosted model only if the prompt stays in the EU. On llm.buzz that is one field in the request, `provider.only`, on every plan. It holds on failover too: a request kept on EU providers is never sent anywhere else.

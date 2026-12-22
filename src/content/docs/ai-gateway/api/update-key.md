@@ -1,6 +1,6 @@
 ---
 title: "Update a key"
-description: "Changes a key's name, disabled, limit or limit_reset. A body that sets none of them answers 400 invalid_request; include_byok_in_limit and unknown fields are ignored."
+description: "Changes a key's name, disabled, limit or limit_reset."
 ---
 
 <!-- Generated from src/data/ai-gateway/openapi.json by `npm run gateway:api`. Edit the document, not this page. -->

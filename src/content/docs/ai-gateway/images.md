@@ -1,6 +1,6 @@
 ---
 title: "Images"
-description: "llm.buzz serves image generation models on OpenRouter's Image API, POST /api/v1/images, and on the OpenAI Images API, POST /api/v1/images/generations, so the OpenRouter and OpenAI SDKs reach them with the base URL alone. An answer is never streamed, and every image comes back as base64 in b64_json."
+description: "Image generation on OpenRouter's Image API and the OpenAI Images API, never streamed, every image as base64."
 ---
 
 llm.buzz serves image generation models on OpenRouter's Image API, `POST /api/v1/images`, and on the OpenAI Images API, `POST /api/v1/images/generations`, so the OpenRouter and OpenAI SDKs reach them with the base URL alone. An answer is never streamed, and every image comes back as base64 in `b64_json`.

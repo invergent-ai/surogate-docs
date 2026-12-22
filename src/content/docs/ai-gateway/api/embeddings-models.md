@@ -1,6 +1,6 @@
 ---
 title: "List embeddings models"
-description: "The model list with output_modalities=embeddings fixed, in the shape of GET /api/v1/models: with a key, the embeddings models it can call; without one, the public ones. Each lists as text->embeddings with its context window and pricing {prompt, completion: \"0\"} in US dollars per token, no cache prices and empty supported_parameters."
+description: "The model list with output_modalities=embeddings fixed, in the shape of GET /api/v1/models: with a key, the embeddings models it can call; without one, the…"
 ---
 
 <!-- Generated from src/data/ai-gateway/openapi.json by `npm run gateway:api`. Edit the document, not this page. -->

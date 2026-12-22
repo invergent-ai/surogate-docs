@@ -1,6 +1,6 @@
 ---
 title: "Cline, Kilo Code and Roo Code"
-description: "Cline, Kilo Code and Roo Code are coding agents in your editor: Cline and Roo Code in VS Code, Kilo Code in VS Code and JetBrains. Each takes an OpenAI-compatible provider in its settings."
+description: "Set up Cline, Kilo Code and Roo Code on llm.buzz: each takes an OpenAI-compatible provider in its settings, in VS Code or JetBrains."
 sidebar:
   label: "Cline, Kilo Code, Roo Code"
 ---

@@ -1,6 +1,6 @@
 ---
 title: "Create a key"
-description: "Creates an inference key of your own. The answer, 201, carries the key object in data and the key itself in key, which no later answer repeats. OpenRouter's other create fields, such as include_byok_in_limit and workspace_id, are accepted and ignored, except external.api_key, which is a 400: llm.buzz issues its own keys."
+description: "Creates an inference key of your own. The answer, 201, carries the key object in data and the key itself in key, which no later answer repeats."
 ---
 
 <!-- Generated from src/data/ai-gateway/openapi.json by `npm run gateway:api`. Edit the document, not this page. -->

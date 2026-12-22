@@ -1,6 +1,6 @@
 ---
-title: "Image generation"
-description: "OpenAI's Images API, generations only, for the OpenAI SDK: a prompt in, images out as b64_json, never streamed. It serves the same models and checks the same declarations as POST /api/v1/images: model and prompt suffice, and the model's first declared size is the default. style is accepted and never forwarded, the SDK's standard and hd qualities match no declared quality, and unknown fields are dropped. GET /api/v1/images/models lists the image models your key can call."
+title: "Generate images, OpenAI shape"
+description: "OpenAI's Images API, generations only, for the OpenAI SDK: a prompt in, images out as b64_json, never streamed."
 ---
 
 <!-- Generated from src/data/ai-gateway/openapi.json by `npm run gateway:api`. Edit the document, not this page. -->

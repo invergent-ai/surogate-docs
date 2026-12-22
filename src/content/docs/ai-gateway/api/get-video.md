@@ -1,6 +1,6 @@
 ---
 title: "Get a video job"
-description: "One video job of your organization: status is pending, in_progress, completed, failed or expired. A completed job adds unsigned_urls (its content route) and usage, whose cost is in US dollars; a failed or expired one adds error. Polling every few seconds is fine: a poll reads the job and never calls the provider."
+description: "One video job of your organization: status is pending, in_progress, completed, failed or expired."
 ---
 
 <!-- Generated from src/data/ai-gateway/openapi.json by `npm run gateway:api`. Edit the document, not this page. -->

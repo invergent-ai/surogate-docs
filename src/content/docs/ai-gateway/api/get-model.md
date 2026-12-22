@@ -1,6 +1,6 @@
 ---
 title: "Get a model"
-description: "One model, as the bare model object. A model whose name has no / is GET /api/v1/models/{model_id}, and GET /api/v1/model/{author}/{slug} answers the same model wrapped as {\"data\": ...}. Works without a key for a public model."
+description: "One model, as the bare model object."
 ---
 
 <!-- Generated from src/data/ai-gateway/openapi.json by `npm run gateway:api`. Edit the document, not this page. -->

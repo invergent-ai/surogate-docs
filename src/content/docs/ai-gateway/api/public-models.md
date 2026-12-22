@@ -1,6 +1,6 @@
 ---
 title: "Public models"
-description: "Every public model, at most 1,000, by name, with its price, features, providers, EU and data-policy flags, and published metrics. Prices are decimal strings in US dollars per million units of price_unit: token, second of audio, character of input text, or image. They are those of the model's first-ranked live provider. It is the website's data, not a stable API."
+description: "Every public model, at most 1,000, by name, with its price, features, providers, EU and data-policy flags, and published metrics."
 ---
 
 <!-- Generated from src/data/ai-gateway/openapi.json by `npm run gateway:api`. Edit the document, not this page. -->

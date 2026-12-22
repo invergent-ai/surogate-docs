@@ -1,6 +1,6 @@
 ---
 title: "Routing and failover for agents"
-description: "An agent that runs for hours meets every kind of provider failure. How llm.buzz orders a model's providers, moves to the next one when a provider fails, and how your agent steers both and retries safely."
+description: "How llm.buzz orders a model's providers and fails over, and how a long-running agent steers both and retries safely."
 ---
 
 Every provider fails sometimes. On llm.buzz a model can be served by more than one provider, so a failure at one of them is a reason to try the next, not a reason to fail your agent's turn. This guide covers the order providers are tried in, what moves a request on, and the fields your agent can use to steer it.

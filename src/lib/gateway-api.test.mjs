@@ -11,6 +11,7 @@ import {
   generatedPagesOnDisk,
   inline,
   loadDocument,
+  metaDescription,
   operationPage,
   operations,
   publish,
@@ -112,4 +113,12 @@ test('helpers', () => {
   assert.deepEqual(inline({ a: { $ref: '#/x/y' } }, { x: { y: { b: 1 } } }), { a: { b: 1 } });
   assert.equal(curlOf({ method: 'GET', url: 'https://a/b', auth: 'none' }), 'curl https://a/b');
   assert.equal(curlOf({ method: 'GET', url: 'https://a/b', auth: 'management' }), 'curl https://a/b \\\n  -H "Authorization: Bearer $LLM_BUZZ_MANAGEMENT_KEY"');
+});
+
+test('a meta description keeps the whole sentences that fit, else cuts the first at a word', () => {
+  assert.equal(metaDescription('One. Two words.'), 'One. Two words.');
+  const long = `${'word '.repeat(40)}end. Next.`;
+  const cut = metaDescription(long);
+  assert.ok(cut.length <= 160 && cut.endsWith('…') && !cut.includes(' …'));
+  assert.equal(metaDescription(`Calls api.llm.buzz first. ${'x'.repeat(170)}.`), 'Calls api.llm.buzz first.');
 });

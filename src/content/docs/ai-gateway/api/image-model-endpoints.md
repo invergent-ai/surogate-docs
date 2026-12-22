@@ -1,6 +1,6 @@
 ---
 title: "List an image model's endpoints"
-description: "One endpoint per provider that may serve the image model to you: provider_name, provider_slug, provider_tag (with /eu for an EU provider), supported_parameters as on the image model list, allowed_passthrough_parameters (always [], since every field is checked against the model), supports_streaming (false) and pricing at your rate: an input_text and an output_image line in US dollars per token for a model priced per token, one output_image line with the price of one image for a model priced per image. GET /api/v1/images/models/{model_id}/endpoints for a name with no /. A key is required, and the answer is never cached."
+description: "One endpoint per provider that may serve the image model to you: provider_name, provider_slug, provider_tag (with /eu for an EU provider)…"
 ---
 
 <!-- Generated from src/data/ai-gateway/openapi.json by `npm run gateway:api`. Edit the document, not this page. -->

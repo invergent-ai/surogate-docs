@@ -54,6 +54,8 @@ export default defineConfig({
   redirects: {
     // The Countdown kit was called "aha" for its first day (2026-12-02).
     '/engine/examples/kits/aha': '/engine/examples/kits/countdown/',
+    // The AI Gateway section was first drafted at /gateway.
+    '/gateway': '/ai-gateway/',
     '/ops': '/work/',
     '/ops/getting-started/quickstart': '/work/',
     '/ops/features/agents': '/develop/features/agents/',

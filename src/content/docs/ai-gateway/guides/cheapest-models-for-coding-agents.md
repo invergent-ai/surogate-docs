@@ -1,6 +1,6 @@
 ---
 title: "Cheapest models for coding agents"
-description: "A coding agent needs a model that calls tools, and it sends a lot of tokens. How to find the cheapest models with tool calling on llm.buzz, and how to point Claude Code, Codex, Cline, OpenCode and Aider at one."
+description: "Find the cheapest models with tool calling on llm.buzz and point Claude Code, Codex, Cline, OpenCode or Aider at one."
 ---
 
 A coding agent reads files, calls tools and sends the conversation back on every turn, so it spends far more tokens than a chat does. Two things decide which model it can use: whether the model calls tools, and what each million tokens costs.

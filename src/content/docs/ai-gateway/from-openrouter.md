@@ -1,6 +1,6 @@
 ---
 title: "Coming from OpenRouter"
-description: "llm.buzz speaks OpenRouter's API, so most OpenRouter code works after you change the base URL and the key. This page lists what else differs, with links to the pages that explain more."
+description: "llm.buzz speaks OpenRouter's API: most code works after you change the base URL and the key. What else differs, with links."
 ---
 
 llm.buzz speaks OpenRouter's API, so most OpenRouter code works after you change the base URL and the key. This page lists what else differs, with links to the pages that explain more.

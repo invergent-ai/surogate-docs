@@ -1,6 +1,6 @@
 ---
-title: "Chat Completions"
-description: "Send a conversation, get the next message. OpenAI's Chat Completions API: the OpenAI and OpenRouter SDKs call it unchanged. Set stream: true for server-sent events, which end with a usage chunk and data: [DONE]."
+title: "Create a chat completion"
+description: "Send a conversation, get the next message. OpenAI's Chat Completions API: the OpenAI and OpenRouter SDKs call it unchanged."
 ---
 
 <!-- Generated from src/data/ai-gateway/openapi.json by `npm run gateway:api`. Edit the document, not this page. -->

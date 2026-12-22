@@ -1,6 +1,6 @@
 ---
 title: "Get a generation"
-description: "One finished request's record and cost, by its generation ID: the X-Generation-Id an image or audio answer carries, or for any request gen- and the 32 hex digits of its x-request-id, which is request- and the same digits. It reads any finished request of your key's organization. total_cost and usage are what you were charged in US dollars; api_type is completions (Chat Completions, Responses and Messages), embeddings, image, stt or tts. Never cached."
+description: "One finished request's record and cost, by its generation ID: the X-Generation-Id an image or audio answer carries, or for any request gen- and the 32 hex…"
 ---
 
 <!-- Generated from src/data/ai-gateway/openapi.json by `npm run gateway:api`. Edit the document, not this page. -->

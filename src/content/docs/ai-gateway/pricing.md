@@ -1,6 +1,6 @@
 ---
 title: "Pricing and discounts"
-description: "You pay per token, or per second of audio, per character or per image on a model priced that way, at the price of the provider that answered your request, from prepaid credit. Every price is public: on each model's page, in the model list, and in the market log."
+description: "You pay the answering provider's price from prepaid credit, per token or per unit the model is priced in. Every price is public."
 ---
 
 You pay per token, or per second of audio, per character or per image on a model priced that way, at the price of the provider that answered your request, from prepaid credit. Every price is public: on each model's page, in the model list, and in the market log.

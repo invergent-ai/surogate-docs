@@ -1,6 +1,6 @@
 ---
 title: "Choosing an API"
-description: "llm.buzz serves each kind of model on the API made for it. A chat model answers Chat Completions, Responses and Messages alike; embeddings, image, audio and decision models have their own routes."
+description: "Which API to call for each kind of model: chat models answer Chat Completions, Responses and Messages; the other kinds have their own routes."
 ---
 
 llm.buzz serves each kind of model on the API made for it. A chat model answers Chat Completions, Responses and Messages alike; embeddings, image, audio and decision models have their own routes.
