@@ -1,0 +1,71 @@
+---
+title: Engagement
+description: Replies, comments, reposts, quotes and follow-ups drafted by the Writer, approved by a person, sent in one session per login within daily caps per identity.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+**Engagement** is everything your identities say to others: replies to people who wrote to you, comments on others' posts, reposts, quotes and follow-ups. The Writer drafts each one. Nothing goes out until a person approves it.
+
+## What counts as engagement
+
+| Kind | What it is | Where it comes from |
+|---|---|---|
+| **Reply** | An answer to someone who replied, commented on or mentioned your post | A [signal](/superstar/signals/): **Ask Writer to draft** |
+| **Comment** | A comment on someone else's post | An item worth acting on in [Pipeline](/superstar/pipeline/#worth-acting-on), or an ask |
+| **Repost** and **quote** | Sharing someone's post, with or without your own words on top | An ask to Superstar or the Writer |
+| **Follow-up** | A LinkedIn message or an email to a contact | **Follow up** on a contact, or a contact who has gone quiet |
+
+## Approve it
+
+Every drafted item waits in [Needs you](/superstar/needs-you/), under **Engagement**, with what it answers and the drafted text. Change the text in place if you want, then:
+
+- **Approve and send**: it goes in the next batch the login can take.
+- **Approve for the batch**: it goes with others from the same login.
+- **Send now**: moves an item waiting for its batch into the next one.
+- **Skip**: say why. The Writer reads your reason and writes the next one better.
+
+![Needs you, Engagement: the caps used today for each identity, and drafts waiting for approval](../../../assets/screenshots/superstar/needs-you-engagement.webp)
+
+Only a person sends. Agents and viewers can't, and you must be allowed to change the identity it goes out as.
+
+## Batches: one session per login
+
+Superstar sends a login's approved items together, in one browser session, up to four at a time, items marked **now** first. A batch goes when:
+
+- an item is marked to go now;
+- three items are waiting;
+- the identity's caps for the day are reached; or
+- the oldest item has waited three hours.
+
+A batch only runs when the login's posts don't need the session. Posts always come first.
+
+## Caps per identity
+
+Each identity has a daily number for each kind. An admin sets them in **Setup** → **Rules**, under **Engagement a day**:
+
+| Kind | Default a day |
+|---|---|
+| **Replies** | 15 |
+| **Comments on others' posts** | 5 |
+| **Reposts and quotes** | 3 |
+| **Follow-ups** | 5 |
+
+Pick **None** to turn a kind off. An approved item over its cap isn't lost: it says it goes tomorrow, and goes out the next day. Needs you shows what's left today, like **Maya today: 3 of 15 replies**.
+
+The profile's own [pace](/superstar/setup/#rules) applies on top: clicks are at least 200 seconds apart, and a profile acts on the same person or post at most three times a day.
+
+## Follow-ups
+
+- **By hand**: open a contact in Pipeline and click **Follow up**. The Writer drafts a LinkedIn message or an email, and it waits in Needs you.
+- **For quiet contacts**: once a day, the Writer is asked to draft follow-ups for up to five contacts at **Contacted** who haven't answered in the five days since you last wrote, and have no follow-up waiting. Contacts tied to a private identity are left to their people.
+
+## After it goes out
+
+When a reply to a signal goes out, the signal moves to **Answered**. The contact's timeline in Pipeline shows what was sent, and their status moves on.
+
+![A contact's timeline: our reply, their answer as the Listener read it, and the status moves](../../../assets/screenshots/superstar/contact-engagement.webp)
+
+<Aside type="caution" title="Never on Autopilot">
+Autopilot never approves a reply or anything that came from a signal. Engagement always waits for a person.
+</Aside>

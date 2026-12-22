@@ -1,0 +1,64 @@
+---
+title: Posts and Calendar
+description: See every post for every voice, plan the week, move a post to another day, and approve or schedule several at once.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+**Posts** is the plan of every post, by voice. **Calendar** puts posts, emails, articles, to-dos and agent jobs on one calendar. Both show the same posts, with the same states.
+
+## Posts
+
+Open **Posts** in the sidebar (or press **G** then **P**). Three views, switched with **1**, **2** and **3**:
+
+- **Orbit**: one voice at a time. The rings are **Today** by the hour, **This week** by the day, and **Next 4 weeks**. What already went out this week fades in the centre. **Next for** lists its next five posts.
+- **Week**: a row per voice, a column per day. Move between weeks with **Previous week**, **This week** and **Next week**. Tick **Weekends** to show Saturday and Sunday. Posts with no day yet wait in the **No day yet** tray.
+- **Board**: a column per state. **Add** in the Draft column opens the composer.
+
+![Posts, Orbit view: one identity's day, week and next four weeks as rings, with what comes next](../../../assets/screenshots/superstar/posts.webp)
+
+The chips at the top count posts by state: **Failed**, **Needs a person**, **Going out**, **Scheduled**, **Draft** and **Posted**, from last week to five weeks ahead. Click one to show only those. **N need you** shows what needs a person and what failed. Narrow by **Voice**, **Channel** and **Type**.
+
+### Move a post to another day
+
+In **Week**, drag a post to another day. It keeps its time of day. A post from the tray gets 10:00. A post that is out or going out doesn't move.
+
+Moving a post doesn't change its approval: the approval is for the text and the files, not the time.
+
+## Calendar
+
+Open **Calendar** (or press **G** then **C**). Four views: **Month** (**M**), **Week** (**W**), **Plan** (**P**) and **Next 30 days** (**A**). **T** goes to today.
+
+![Calendar, Month view: each day's posts with their state, voice and channel](../../../assets/screenshots/superstar/calendar-month.webp)
+
+- **Month** shows three items a day, or two and **N more**. Click an empty day to write a post for it.
+- **Week** shows each day's items by time.
+- **Plan** has a lane per channel, plus **To-dos** and **Agent jobs**. Every profile, website, email and newsletter has a lane, even an empty one, so you can see where a week is thin and click into the empty slot.
+- **Next 30 days** is a list, by day.
+
+The picker next to the title chooses what the calendar shows: **Everything** (every voice's posts, to-dos and agent jobs) or one identity. Narrow by **Channel**, **Type**, **Who** and **Voice**, or click **Clear**.
+
+Each item shows its state as a coloured dot, its time, the identity and channel, the first words, and **↻** if it repeats. To-dos with only a due date show as all day, first in their day.
+
+### Move, approve or schedule several at once
+
+- **Drag** an item to another day. It keeps its time. A post that is out or going out says **It can't move**.
+- **Tick** the box on several items. The bar that opens has **Approve all**, **Schedule all**, **Move to day** and **Delete**.
+
+## Open a post
+
+Click any post to open it. The panel shows its text for each channel, its files, who approves it, its time and its state, and the one action that fits:
+
+- **Approve**, when it waits for a person.
+- **Retry**, when it didn't go out. The panel says why, and what Retry will do.
+- **Reschedule**, when it missed its time.
+
+From the panel you can also change the text, change the time, name who approves it with **Who approves…**, or click **Post on other channels…** to write it for another profile.
+
+## A post that's out
+
+A posted post shows its link. A day and a week after it goes out, the Publisher reads its numbers into [Results](/superstar/results/). If a post is deleted on the platform, Superstar marks it **Deleted from the platform**.
+
+<Aside type="tip">
+**Needs you** is the quickest way through posts that wait for a person: one at a time, with **A** to approve and **J**/**K** to move. See [Needs you](/superstar/needs-you/).
+</Aside>

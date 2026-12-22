@@ -1,0 +1,51 @@
+---
+title: Signals
+description: Replies, comments, mentions and messages the Listener read on your profiles, ranked, with a drafted reply one click away.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+A **signal** is a conversation the Listener found on your profiles: someone **replied on**, **commented on** or **mentioned** your post, **is talking about** you, **wrote to** or **messaged** you. One signal per conversation.
+
+Open **Signals** in the sidebar. The heading says how many to answer today.
+
+![Signals, New tab: comments, mentions and messages ranked Answer today, each with its contact and Ask Writer to draft](../../../assets/screenshots/superstar/signals.webp)
+
+## Where signals come from
+
+The Listener reads every profile you have a login for (LinkedIn person profiles today): two hours after each post, and on paid plans also at 08:00, 13:00 and 19:00 in the profile's time zone. It only reads. It never replies, likes, comments, follows or messages.
+
+## Rank
+
+The Listener ranks each signal from 0 to 3. You can change it.
+
+| Rank | Means | What happens |
+|---|---|---|
+| 0 | **Nothing to do** | The signal is skipped. |
+| 1 | **Low** | It stays in New. |
+| 2 | **Worth an answer** | The Writer is asked once for a reply, and the author is added to Pipeline as a contact. |
+| 3 | **Answer today** | The same, and **Ask Writer to draft** is the main button. |
+
+## Tabs
+
+**New**, **Drafted**, **Answered** and **Skipped**, each with its count, and **All**. With more than one identity, narrow by **Identity**.
+
+## Answer a signal
+
+1. Open **New**. Start with the signals ranked **Answer today**.
+2. Click **Ask Writer to draft**. The Writer drafts a reply in the identity's voice. The signal moves to **Drafted**, and the draft waits for you in [Needs you](/superstar/needs-you/), under **Engagement**.
+3. Read it, change it if you want, and click **Approve and send**.
+
+When the reply goes out, the signal moves to **Answered**, and the author's contact in Pipeline gets it on their timeline.
+
+Not worth an answer? Click **Skip**.
+
+![Needs you, Engagement: the caps used today for each identity, and the Writer's drafts waiting for approval](../../../assets/screenshots/superstar/needs-you-engagement.webp)
+
+## Signals and contacts
+
+When the author of a signal is already in your [Pipeline](/superstar/pipeline/), the signal says so, with a **Contact** link that opens them. Signals ranked 2 or higher add their author as a new contact, with the source **From a signal**.
+
+<Aside type="caution" title="Replies always wait for a person">
+A reply drafted from a signal never goes out on Autopilot. A person approves every one.
+</Aside>

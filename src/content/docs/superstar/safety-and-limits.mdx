@@ -1,0 +1,60 @@
+---
+title: Safety and limits
+description: What Superstar never does, how approvals and Autopilot work, read-only listening, the limits on every login, private identities and how your data is kept.
+---
+
+Superstar posts under your name and your company's. These are the rules that keep it from doing anything you didn't decide.
+
+## Nothing goes out without a person or a rule
+
+- **A person approves every post**, reply, comment, repost, quote and follow-up. Agents and viewers can't approve.
+- **The one rule that approves for you is Autopilot**, which only an admin turns on, per profile. Even on Autopilot, replies, anything from a signal, empty posts and posts that name their own approvers wait for a person.
+- **An approval covers the exact words and files.** Change either and it needs approving again.
+- **Missed is never late.** A post that can't go out within 15 minutes of its time is marked missed and stays missed. Emails and website articles get an hour.
+- **A post that may have failed is never retried on its own**, so nothing goes out twice. A person checks the profile and clicks **Retry**.
+- **The Publisher never changes a word.** Before it posts, it checks that the composer holds exactly the approved text.
+
+## Listening only reads
+
+The Listener reads replies, comments, mentions, numbers and the sources you chose to watch. Saved searches read public pages. None of these clicks, follows, likes, connects, comments or messages, on any platform. Only approved engagement clicks, and only within its caps.
+
+## Logins
+
+- **You sign in yourself**, in a live browser, and click **Save login**. Superstar never asks for a password.
+- **The session stays in Surogate**, encrypted. Superstar keeps only the login's ID. Only the Publisher and the Listener open it.
+- **Real browsers, no APIs.** Superstar posts the way a person does, at a person's pace.
+- **One thing at a time.** A login runs one job; the next one waits.
+- **To disconnect**, pause or remove the profile in **Setup** → **Profiles**, and sign the session out on the platform.
+
+## Limits that don't change
+
+| Limit | Value |
+|---|---|
+| Sessions per LinkedIn login | 10 in any 24 hours. A post uses two: the check before, and the post. |
+| Rest after a failed LinkedIn sign-in, rate limit or block | 120 minutes, so LinkedIn doesn't take it for a bot |
+| Time between clicks | At least 200 seconds |
+| Actions on the same person or post | At most 3 a day per profile |
+| A new brand profile | Half pace for its first 14 days |
+| Missed | 15 minutes after its time for a post, 60 for an email or article |
+| Files on one post | 10 |
+
+Reads are held back so they never take the sessions that posts due in the next 24 hours need. An engagement batch waits for the same reason.
+
+## Limits you set
+
+In **Setup** → **Rules**, an admin sets each profile's time between posts (30 minutes by default), its pace (**Normal** or **Careful**) and its approvers, and each identity's engagement caps (15 replies, 5 comments, 3 reposts and quotes, 5 follow-ups a day by default). See [Rules](/superstar/setup/#rules).
+
+## Private identities
+
+A person's own identity, and its posts, signals, results and Pipeline rows, are seen only by its owner, the people it was granted to, and admins. See [Private identities](/superstar/permissions/#private-identities).
+
+## Your data
+
+- **Each account is kept apart** in the database itself: every table is locked to its account, and the app can't read across.
+- **Secrets are encrypted**: mailbox passwords, API keys, agent keys and tokens, each account with its own key. A key is never shown again after you save it.
+- **Hosted in the EU**, with nightly backups kept for 14 days.
+- **Support staff** can open your account only while its owner allows it.
+- **Export everything** from **Setup** → **Account**: every workspace you reach, members, identities and profiles. Logins, keys and tokens are never exported.
+- **Deleting the account** closes it for everyone, with 30 days to undo. Then it is purged and Superstar's agents are removed from your Surogate project.
+
+See also the [security page](https://superstar.surogate.ai/security.html) and the [privacy policy](https://superstar.surogate.ai/privacy.html).

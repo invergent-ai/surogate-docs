@@ -1,0 +1,71 @@
+---
+title: Permissions
+description: Account roles (admin, member, viewer, guest), workspace roles, private identities with owners and grants, and what agents may do on your behalf.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Who may do what in Superstar depends on three things: your role in the account, your role in the workspace, and the identities you may see and act as.
+
+## Account roles
+
+| Role | What they can do |
+|---|---|
+| **Owner** | Everything an admin can, plus delete the account. The owner always keeps full access. |
+| **Admin** | Also manages people, publishing and workspaces: identities, profiles, logins, rules, Autopilot, connections, members, searches. |
+| **Member** | Writes posts, pages, tables and comments, approves posts, works in Pipeline. |
+| **Viewer** | Reads everything, changes nothing. A viewer can't approve. |
+| **Guest** | Opens only the workspaces an admin ticked. Can read there and approve posts, and nothing else. Never sees Setup or Templates, and isn't added to your Surogate project. |
+
+A guest is how an agency lets a client approve their own posts.
+
+## Workspace roles
+
+Each workspace gives its members **Admin**, **Editor** or **Viewer**:
+
+- In a workspace everyone can see, an account admin is an admin, a viewer is a viewer, and everyone else is an editor.
+- In a workspace with picked people, each person has the role they were given there. Anyone not listed reads it as a viewer, if they can see it.
+
+Anything a viewer tries to change says **You can read here. Ask an admin to let you edit.**
+
+## Private identities
+
+An identity with no owner is a brand the team shares: everyone sees it. Give it an owner and it becomes that person's own identity.
+
+| | Sees it, its posts, signals, results and contacts | Writes, schedules and approves as it |
+|---|---|---|
+| The owner | Yes | Yes |
+| People granted **Can change** | Yes | Yes |
+| People granted **Can see** | Yes | No |
+| Admins | Yes | Yes |
+| Everyone else | No | No |
+
+To set the owner and grants, an admin opens the identity in **Setup** → **Identities** → **Who acts for it**. Viewers can't be granted. With no grants, the drawer says **Nobody else sees it.**
+
+What's hidden stays hidden everywhere: posts on the Calendar, signals, results, Pipeline rows tied to the identity, and the notifications about them, which name a hidden row only by its number. A duplicate you can't see is never named when you add a contact.
+
+## Approvals
+
+- Only a person approves. Agents, viewers and anyone who can't act as the identity can't.
+- A workspace admin may approve any post. Otherwise the people named on the post or its profile approve; with nobody named, any person who may act as the identity.
+- Only an admin puts a profile on Autopilot.
+
+See [Approvals](/superstar/how-it-works/#approvals).
+
+## What agents may do
+
+Agents act as the person who asked, with that person's rights: a viewer's ask can't change anything, and an agent can't see an identity for you that you can't see. On a refusal, the agent tells you; it never works around it.
+
+Some things only a person does, whatever their role:
+
+- approve a post, send an email or an engagement, publish an article;
+- delete for good from Trash;
+- set repeats, and stop, steer or undo a run;
+- save logins, connect services, change identities, profiles, members and roles;
+- change crew skills.
+
+See [Safety and limits](/superstar/safety-and-limits/).
+
+<Aside type="note">
+Deleting a page, renaming a workspace, removing a template and restoring from Trash happen only in a run a person asked for in Superstar, never from Slack or the phone.
+</Aside>
